@@ -1,0 +1,22 @@
+# Local notes and editor files
+.DS_Store
+*.swp
+drafts/
+
+# TeX build products
+math.*/*/build/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.xdv
+
+# Local verification runs
+__pycache__/
+*.py[cod]
+**/verification/run.txt

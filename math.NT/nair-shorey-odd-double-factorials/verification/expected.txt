@@ -1,0 +1,59 @@
+[spectral]
+Marks: 49 primitive pairs, gcd and contact orders 1,3,...,97 verified.
+Contact: 71 prime powers.
+C0 <= -1.121153073129
+D+ <= 0.410509754340
+Cf <= 2.113763482872
+Phi <= 1.020085154758
+M <= 1.081893257708
+M2 <= 1.294416976873
+D <= 0.304965709716
+C_infty <= 1.222767531159
+rho >= 0.0305002902841
+stability >= 11.9383377908492
+increment >= 0.0000054086562
+p=2 >= 0.0185324755842
+p=3 >= 0.0245349794971
+p>=5 >= 0.0000317488357
+Additive constant <= 133.8477013611
+
+[cutoffs]
+A=101..999: largest k passing the size test 11
+Cutoff at 600000 margin >= 0.159829241733
+Cutoff at 33554432 margin >= 0.262263227824
+Theta test: min(105 A - 35 B) = 1600375
+
+[heights]
+A >= 55003 k <= 2 minimum scaled gap 1916297548 at 55079
+A >= 60001 k <= 26 minimum scaled gap 790383792 at 60169
+Example A = 55079 coarse 225447 weighted 196052 half lower bound > 196987
+Bit lengths of A!!, radical^3 and radical^7: 394003 237167 553388
+Upper bounds on log2(x+2): fixed weight 224810 multiplicity weights 196052
+
+[comparison]
+v_2221(55079!!) = 12
+Ju D coefficient at m=12 in [1.324903587, 1.324903588]
+Theorem 1.2 coefficient at m=12 in [0.210120234, 0.210120235]
+
+[dual]
+Dual k = 2 intervals 52 max d 145 max error <= 211096 / 1000000
+Dual k = 3 intervals 39 max d 65 max error <= 273622 / 1000000
+
+[blocks]
+Exact CRT: (height bands, searches, recovered residues)
+k=3: (995, 8440, 115)
+k=4..11: (4213, 26999, 42)
+Rounded CRT k=4..26: intervals 1932 max d 14
+
+[small]
+Small indices below 2^14: smooth blocks 1168
+Small indices at or above 2^14: CRT calls 127853 residues 174588
+After largest prime test: [(25, 2), (243, 2)]
+Solutions: [(27, 23, 5, 5, 3)]
+
+[middle]
+Intermediate k=2 bands 259 roots 3599 cuts 10254 leaves 13853
+Signed CRT leaves 13853 max d 40 retries 0
+Half sums 5066612640 + 9324382448
+
+All arithmetic checks passed.

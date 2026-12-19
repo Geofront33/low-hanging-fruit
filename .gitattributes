@@ -1,0 +1,2 @@
+# Keep verification files byte-stable across checkouts for SHA256SUMS.
+math.*/*/verification/** text=auto eol=lf

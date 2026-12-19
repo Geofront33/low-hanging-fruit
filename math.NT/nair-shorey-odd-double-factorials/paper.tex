@@ -1,0 +1,1764 @@
+% Standalone source. Compile twice with pdfLaTeX, or run Tectonic.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,hmargin=1.1in,vmargin=1in,headheight=14pt]{geometry}
+\usepackage{amssymb,booktabs,microtype,iftex,needspace}
+\ifPDFTeX
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\else
+  \usepackage{unicode-math}
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={A weighted height bound and a question of Nair and Shorey on odd double factorials},
+  pdfauthor={Ruixin Wang},pdfsubject={Diophantine equations and spectral heights},
+  pdfkeywords={odd double factorials, abc theorem, spectral height, congruences}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\rlin}{R_{\mathrm{lin}}}
+\newcommand{\htp}{h_{\mathrm{abs}}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\bits}{bitlen}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\df}{\mathord{!!}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\OAIrepo}{https://github.com/openai/math/blob/b114a055eff859a44125453ac48797b1e16702db}
+\newcommand{\OAIurl}{\OAIrepo/preprints}
+\title[Weighted heights and odd double factorials]{A weighted height bound and a question\\
+of Nair and Shorey on odd double factorials}
+\author{Ruixin Wang}
+\date{December 19, 2026}
+\subjclass[2020]{Primary 11D72, Secondary 11G50, 11Y50}
+\keywords{Odd double factorial, Diophantine equation, $abc$ theorem, spectral height,
+Pad\'e approximation, Chinese remainder theorem}
+
+\begin{document}
+\begin{abstract}
+We answer a question of Nair and Shorey on products of odd double
+factorials. For odd integers $n>a_1\ge\cdots\ge a_t\ge3$ with
+$t\ge2$ and $n-a_1\ge4$, we prove that the only solution of
+$n\df=a_1\df\cdots a_t\df$ is $27\df=23\df\,(5\df)^2\,3\df$.
+The number of factors is unrestricted and repetitions are allowed.
+For odd integers at distance two or four we derive a spectral height
+bound with prime weights that are nonincreasing in the multiplicity.
+Arranging a block of consecutive odd integers in a cycle with steps
+of size two or four, we deduce $a_2<60000$. Congruences and integer
+matrices of full rank complete the classification.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+For a positive odd integer $j$ write $u_j=j\df=1\cdot3\cdots j$.
+Consider the equation
+\begin{equation}\label{eq:original}
+       u_n=u_{a_1}u_{a_2}\cdots u_{a_t},\qquad
+       n>a_1\ge a_2\ge\cdots\ge a_t\ge3,\quad t\ge2,
+\end{equation}
+where all indices are odd. If $n-a_1=2$, infinitely many solutions
+arise by taking $n=3^r$, $a_1=3^r-2$ and $r$ further indices equal to
+$3$, for $r\ge2$. Nair and Shorey \cite[p.~2, after equation~(4)]{NS}
+observed that $27\df=23\df\,(5\df)^2\,3\df$ and suggested that this
+identity accounts for every solution with a larger gap.
+
+\begin{theorem}\label{thm:main}
+The only solution of \eqref{eq:original} with $n-a_1\ge4$ is
+\[
+               n=27,\qquad (a_1,\ldots,a_t)=(23,5,5,3).
+\]
+\end{theorem}
+
+Cancelling $23\df$ gives $25\cdot27=15^2\cdot3$. To prove uniqueness,
+we make the same cancellation in general. Following \cite{NS}, put
+\begin{equation}\label{eq:block}
+ \begin{gathered}
+ A=a_2,\qquad x=a_1+2,\qquad k=(n-a_1)/2,\qquad x_i=x+2i,\\
+ F=\prod_{0\le i<k}x_i=\prod_{j=2}^t u_{a_j},\qquad
+ x\ge A+2,\quad k\ge2 .
+ \end{gathered}
+\end{equation}
+The prime divisors of $F$ are exactly the odd primes up to $A$.
+Moreover, $u_A\mid F$, so each such prime occurs at least as often
+as it does in $u_A$. We use both facts to bound $x$.
+All logarithms are natural unless a base is indicated.
+
+\subsection{Finiteness and the \texorpdfstring{$abc$}{abc} theorem}
+\label{sec:abc}
+Write $\rad(m)=\prod_{p\mid m}p$. For coprime positive integers
+$a,b,c$ satisfying $a+b=c$, put $R=\rad(abc)$. The $abc$ theorem of OpenAI
+\cite[Theorem~A]{ABC} gives, for every $\varepsilon>0$,
+\begin{equation}\label{eq:abc}
+ c\le\max\left\{T_6\big(10^{15}(1+\ceil{1/\varepsilon})\big),
+                         R^{1+\varepsilon}\right\},
+ \qquad T_0(s)=s,\quad T_{j+1}(s)=2^{T_j(s)}.
+\end{equation}
+In particular $c\le K_\varepsilon R^{1+\varepsilon}$ for a constant
+depending only on $\varepsilon$. Nair and Shorey \cite[p.~3]{NS}
+observed that this last assertion suffices for finiteness in
+\eqref{eq:original} when $n-a_1\ge4$. We give a short derivation in
+Section~\ref{sec:abcproof}.
+
+The numerical bounds in \cite[Theorem~1]{NS} assume Baker's
+explicit $abc$ conjecture. With $\omega$ the number of distinct
+prime divisors of $R$, the formulation in \cite[equation~(1.2)]{CNS} is
+\[
+              c<\frac65 R\,\frac{(\log R)^\omega}{\omega!}
+                     \qquad (R>2).
+\]
+The restriction excludes precisely $(1,1,2)$, where the proposed
+upper bound would be $\frac{12}{5}\log 2<2$.
+Under Baker's hypothesis Nair and Shorey obtained $k\le23$ and
+explicit bounds on $x$. Chim, Nair and Shorey
+\cite[\S5, Table~4]{CNS} improved the bounds for $13\le k\le23$
+under the same hypothesis. We use neither of these conditional bounds.
+For other parity patterns see Novakovi\'c \cite[Theorems~1.1 and~1.2]{Nov}.
+
+The difficulty in passing from finiteness to uniqueness is already
+visible for $k=2$. Here $x(x+2)=F$, and
+\[
+ \sqrt{u_A}<x+2,\qquad
+ \rad\big(2x(x+2)\big)=P_A,\qquad P_A=\prod_{p\le A}p .
+\]
+Taking $\varepsilon=1/2$ in \eqref{eq:abc} gives
+$x+2\le\max\{T_6(3\cdot10^{15}),P_A^{3/2}\}$.
+The tower term leaves a range far beyond our finite searches.
+Our comparison concerns this explicit bound. Theorem~A of \cite{ABC}
+also gives computability of the optimal $K_\varepsilon$ for rational
+$\varepsilon>0$.
+
+\subsection{A height bound using multiplicities}
+The radical $P_A$ counts each odd prime in $F$ once. To exploit
+the divisibility $u_A\mid F$, we keep track of how often each
+prime occurs. Normalize $v_p(p)=1$ and define $w_m$ by the
+following table, with $w_m=w_{24}$ for $m\ge24$.
+\begin{center}
+\begin{tabular}{@{}c@{\qquad}rrrrrr@{}}
+\toprule
+$m$ & \multicolumn{6}{c}{$1000w_m$ in increasing order of $m$}\\
+\midrule
+$1$--$6$   & 2842&2463&2084&1727&1456&1233\\
+$7$--$12$  & 1036&856&686&523&365&212\\
+$13$--$18$ &195&181&169&158&149&140\\
+$19$--$24$ &133&126&120&114&109&105\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[Weighted pair estimate]\label{thm:pair}
+Let $b\ge101$ be an odd integer, $a\in\{2,4\}$ and $c=b+a$.
+Then
+\begin{equation}\label{eq:pair}
+ \log_2 c\ \le\ 134+\sum_{\substack{p\mid bc\\p\ge5}}
+                         w_{v_p(bc)}\log_2 p .
+\end{equation}
+\end{theorem}
+
+For $k=2$ and $A\ge101$, apply Theorem~\ref{thm:pair} to
+$b=x$ and $c=x+2$. Since $u_A\mid x(x+2)$ and the weights
+are nonincreasing, we obtain
+\begin{equation}\label{eq:two}
+ \tfrac12\log_2 u_A<\log_2(x+2)
+ \le134+\sum_{5\le p\le A} w_{v_p(u_A)}\log_2p ,
+\end{equation}
+where $p$ runs over primes. For example, if $5\le p\le A/23$,
+then $p,3p,\ldots,23p$ occur in $u_A$. This gives
+$v_p(u_A)\ge12$ and hence a weight of at most $0.212$.
+
+For $A=55079$ the lower bound in \eqref{eq:two} exceeds $197001$.
+Replacing every weight by $w_1$ gives an upper bound of $224810$,
+whereas retaining the multiplicities gives $196052$ and thus a
+contradiction. Section~\ref{sec:example} verifies these numbers.
+
+For longer blocks we order the $x_i$ cyclically so that successive
+terms differ by two or four. Each prime $p\ge k$ divides at most
+one term, so the cycle retains the multiplicity saving for these
+primes. To control repeated divisibility across the block, we
+extend the deletion argument for $3$ in \cite[p.~6]{NS} to all
+odd primes.
+
+\subsection{Relation to Ju's method}\label{sec:ju}
+Ju \cite[Theorem~1.1]{Ju} proposes the bound $c<R^3$ for all
+coprime positive triples $a+b=c$. We study the restricted family
+$a\in\{2,4\}$ with $b$ odd. Here the factorization of $u_A$ gives
+lower bounds for many individual exponents in $bc$ when $k=2$.
+We seek a bound that can use all these lower bounds at once.
+
+Both arguments use the twelve target lines of \cite[\S15]{EMW}.
+We follow Ju \cite[\S\S2--5]{Ju} in using a cyclic cover of degree
+twelve, its metric, the two orderings $U^{12}=a/c,-a/b$, and
+auxiliary Pad\'e approximants. Ju already exploits multiplicities.
+For example, in his comparison D the saving at $p\mid bc$ is bounded
+below by $0.00134\min\{(v_p(bc)-1)\log p,120\}$
+\cite[equation~(6.2)]{Ju}. We change two parts of the comparison.
+
+\smallskip\noindent
+\emph{Stability.} In the large-height argument Ju assumes a
+counterexample to the cubic bound. With $H=\log c$, his stability
+lemma \cite[Lemma~5.2]{Ju} uses $H\ge64\log2$ and $H\ge3\log R$
+to control the mass of the flags. In our two orderings the measured
+integer $X$ is $b$ or $c$. Both are odd and $c/b\le25/24$.
+At $p\ge5$ dividing $X$ we use the same flag weight
+$v_p(X)\log p/6$ as Ju. Counting all powers of these primes and
+all but the first power of $3$ gives total flag mass at least
+$(\log X-\log3)/6$.
+Lemma~\ref{lem:stable} therefore gives stability for $H>134\log2$
+without a condition on $H/\log R$. Smaller heights are covered by
+the constant in \eqref{eq:pair}.
+
+\smallskip\noindent
+\emph{Local estimates.} Comparison D uses four auxiliary marks,
+up to three layers at the main mark, and Frobenius congruences
+between frequencies \cite[\S\S5.7--6.1]{Ju}. We use 48 auxiliary
+marks, take a second layer on just one interval and estimate each
+frequency separately. We retain the full scalar contact cost.
+The weights $w_m$ in Theorem~\ref{thm:pair} bound the coefficients
+of $\log_2p$ that remain after averaging the two orderings and
+solving for the height. Section~\ref{sec:localexample} compares these
+coefficients at the same prime and multiplicity.
+
+\smallskip
+Sections~\ref{sec:comparison}--\ref{sec:weights} derive
+Theorem~\ref{thm:pair} from the absolute spectral height inequality
+and the change of coefficients lemma of OpenAI
+\cite[Theorem~10.2 and Lemma~10.3]{O}. For related applications of
+spectral heights to factorials see Hotta \cite{Hotta} and Tariolle
+\cite{Tariolle}.
+
+The proof of uniqueness in Sections~\ref{sec:bounds}--\ref{sec:completion}
+uses \eqref{eq:pair} as its only height estimate. It is independent
+of the finiteness argument from $abc$, Baker's hypothesis and Ju's
+cubic bound. Section~\ref{sec:verification} describes the arithmetic
+checks and the computational supplement.
+
+\section{The spectral comparison}\label{sec:comparison}
+Fix $a,b,c$ as in Theorem~\ref{thm:pair} and put $H=\log c$.
+If $H\le134\log 2$, the nonnegative sum in \eqref{eq:pair}
+gives the claim. Assume henceforth that $H>134\log 2$.
+We specify the data in
+\cite[Theorem~10.2]{O} and record in detail the normalization
+after the change of coefficients. We use the December 14 edition
+of \cite{O} throughout.
+
+\subsection{The cover and its metric}
+Let $K=\Q(\sqrt3)$, $\zeta=\exp(\pi i/6)$, and set
+\[
+ Q=\begin{pmatrix}1&\zeta\\1&\zeta^{-1}\end{pmatrix},
+ \qquad L(V)=(V,1)Q .
+\]
+We use the comparison twice. For each of the following choices of
+the rational number $t$ and the measured integer $X$, fix one
+root $U$ of $U^{12}=t$.
+\begin{equation}\label{eq:orders}
+             (t,X)=(a/c,b)\quad\text{or}\quad(-a/b,c).
+\end{equation}
+Thus $t-1$ equals $-b/c$ or $-c/b$, respectively. In both cases
+$|t|<1$, and $t$ in lowest terms has denominator at most $c$.
+Let $E/\Q$ be a finite Galois extension containing $U$ and $\zeta$.
+It is totally imaginary. Write $e=[E:\Q]$. At a finite place
+$v\mid p$ of $E$ use $v(p)=1$ and $n_v=[E_v:\Q_p]/e$.
+The valuations in \cite{O} are ours multiplied by $\log p$.
+
+At an embedding $\tau:E\hookrightarrow\C$ give a row $r$ the norm
+$\|r(\tau Q)^{-1}\|_2$. Its Gram matrix is
+\[
+ \big((\tau Q)^*(\tau Q)\big)^{-1}
+ =\begin{pmatrix}2&\tau(\sqrt3)\\\tau(\sqrt3)&2\end{pmatrix}^{-1}.
+\]
+These determinant-one metrics are compatible with complex conjugation
+and depend only on $\tau|_K$. For $r\in E^2\smallsetminus\{0\}$ define
+\[
+ \htp([r])=\frac1e\sum_\tau\log\|\tau(r)(\tau Q)^{-1}\|_2
+       -\sum_p\sum_{v\mid p} n_v\min_j v(r_j)\log p .
+\]
+The matrix $Q$ is integral and invertible at every finite place
+since $\det Q=-i$. The twelve lines $[L(\omega)]$, $\omega^{12}=1$,
+are defined over $K$, since conjugation on $K(\zeta)/K$ sends
+$L(\omega)$ to $\omega^{-1}L(\omega)$. Each has height
+$\tfrac12\log 2$.
+
+\subsection{Marks and contact orders}
+For $i\ge0$ put $P_i(T)=\sum_{j=0}^i c_j T^j$, where the positive
+integer coefficients have greatest common divisor one and satisfy
+\begin{equation}\label{eq:recurrence}
+ j(12j+1)c_j=(i-j+1)\big(12(i-j+1)-1\big)c_{j-1},
+ \qquad 1\le j\le i .
+\end{equation}
+Put $Q_i(T)=T^iP_i(1/T)$. In particular $P_0=Q_0=1$.
+
+\begin{lemma}\label{lem:pade}
+The polynomials $P_i,Q_i$ are relatively prime over $\Q$, and
+\begin{equation}\label{eq:contact}
+ ZP_i(Z^{12})-Q_i(Z^{12})=(Z-1)^{2i+1}R_i(Z),
+ \qquad R_i\in\Z[Z],\quad R_i(1)\ne0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $\alpha=1/12$, $\vartheta=T\,\mathrm d/\mathrm dT$,
+$f=T^\alpha P_i(T)$ and $g=Q_i(T)$, choosing the branch of
+$T^\alpha$ equal to $1$ at $1$. By \eqref{eq:recurrence},
+$\vartheta(\vartheta+\alpha)P_i=
+T(i-\vartheta)(i-\vartheta-\alpha)P_i$.
+Conjugating this equation by $T^\alpha$, and reversing the
+coefficients for $g$, shows that both $f$ and $g$ satisfy
+\[
+ (1-T)\vartheta^2 y+\big((2i+\alpha)T-\alpha\big)\vartheta y
+                  -i(i+\alpha)T y=0 .
+\]
+The function $f-g$ vanishes at $1$ and is nonzero as a germ,
+since $T^\alpha$ is not a rational function. If its order there is $r>0$,
+the coefficient of $(T-1)^{r-1}$ gives
+$-r(r-1)+2ir=0$. Thus $r=2i+1$. Substitution of $Z^{12}$ for
+$T$ proves the order assertion. Division by a monic polynomial
+preserves integrality here.
+
+Finally $T^{-\alpha}(g\vartheta f-f\vartheta g)
+=Q_i(\vartheta+\alpha)P_i-P_i\vartheta Q_i$
+is a polynomial of degree at most $2i$. Its order at $1$ is $2i$,
+since the expression in parentheses is
+$g\vartheta(f-g)-(f-g)\vartheta g$ and $g(1)>0$. Any common factor divides this polynomial,
+and $P_i(1)>0$. This proves coprimality.
+\end{proof}
+
+Use the rows and projective marks
+\[
+ r_i=(UP_i(t),Q_i(t))Q,\qquad \mathcal P_i=[r_i],\qquad 0\le i\le48 .
+\]
+These rows are nonzero by Lemma~\ref{lem:pade} and $U\ne0$.
+Define $\mathcal P(z)$ and the order $n(z)$ on the following
+half-open intervals. Elsewhere $n(z)=0$ and no mark is needed.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Interval & Mark & Order\\
+\midrule
+$[1,17/4)$ & $\mathcal P_0$ & 1\\
+$[17/4,31/4)$ & $\mathcal P_0$ & 2\\
+$[31/4,11)$ & $\mathcal P_0$ & 1\\
+$[12i+1,12i+11)$, $1\le i\le48$ & $\mathcal P_i$ & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use $\dd\mu=\dd z/z^2$, and let $\mathcal B_i$ be the union of
+intervals labelled by $i$. Define
+\begin{equation}\label{eq:masses}
+ M=\int n\dd\mu,\qquad M_2=\int n^2\dd\mu,\qquad
+ \gamma_i=M^{-1}\int_{\mathcal B_i} n\dd\mu .
+\end{equation}
+The labels in this definition are retained even if two marks coincide.
+
+The centers of the intervals reflect the contact orders in
+Lemma~\ref{lem:pade}. At depth $h$ the first layer of mark $i$
+will contribute at least $h\min(z/12,2i+1-z/12)$ before integration.
+This function peaks at $z=12i+6$, the midpoint of $\mathcal B_i$.
+The second layer is used only near the peak for $i=0$.
+
+\subsection{Flags and stability}
+At $v\mid p$ with $p\ge5$ dividing $X$, the twelve roots of unity
+are distinct modulo $v$. Exactly one, say $\omega$, satisfies
+$h=v(U-\omega)>0$, and the factorization of $U^{12}-1$ gives
+$h=v_p(X)$. If $p=3$ and $m=v_3(X)\ge2$, put
+\[
+ U_0=\exp\big(\log(t)/12\big)\in1+3\Z_3,\qquad \omega=U/U_0
+ \quad\text{in } E_v .
+\]
+Indeed $v_3(t-1)=m$, so the logarithm has valuation $m$ and
+$v_3(U_0-1)=m-1$. Hence $\omega$ is a twelfth root of unity
+and $h=m-1$. Since $E$ contains all twelve roots, we identify
+this $\omega$ with its unique preimage in $E$. At all these places set
+\[
+  \alpha_v=[L(\omega)],\qquad \lambda_v=h/6,\qquad
+  w_v^{\mathrm{sp}}=\lambda_v\log p.
+\]
+At every other finite place take $\alpha_v=[L(1)]$ and
+$\lambda_v=w_v^{\mathrm{sp}}=0$.
+
+Write $\mathcal G=\Gal(E/\Q)$ and $\mathcal H=\Gal(E/K)$.
+For $g\in\mathcal H$ take order $a_g(z)=n(z)$ and line
+$\Lambda_g(z)=g^{-1}\mathcal P(z)$. All other orders are zero.
+The line evaluated at an active slot is $g\Lambda_g=\mathcal P$.
+For the height and stability tests the line is $\Lambda_g$.
+Its height equals that of $\mathcal P$ because $g$ fixes $K$
+and permutes the finite places with their weights.
+
+\begin{lemma}\label{lem:stable}
+In each application of \eqref{eq:orders} every line carries at most
+half the total mass in \cite[equation~(10.1)]{O}.
+\end{lemma}
+\begin{proof}
+Let $B=\sum_v n_v w_v^{\mathrm{sp}}$. The total mark mass is
+$|\mathcal H|M/e=M/2$. Since $X$ is odd and
+$\sum_{v\mid p} n_v=1$, our choice of weights gives
+\[
+ 6B=\sum_{p\ge5}v_p(X)\log p+\max\{v_3(X)-1,0\}\log3
+     =\log X-\log\gcd(X,3).
+\]
+In particular $6B\ge\log X-\log3$. This is where we dispense with
+the estimate for $\log(X/\rad X)$ used in \cite[Lemma~5.2]{Ju}.
+For any fixed $\omega$, the determinant of $L(U),L(\omega)$ is
+nonzero. At a finite place the valuation of the determinant minus
+the two row minima is nonnegative, and equals $h$ at each
+positive-weight place assigned to $\omega$. At infinity the
+absolute determinant is bounded by the product of the two norms.
+The product formula gives
+\begin{equation}\label{eq:wedge}
+ \sum_{\substack{\alpha_v=[L(\omega)]\\\lambda_v>0}}
+ n_v h\log p
+ \le \htp(\mathcal P_0)+\tfrac12\log2
+ \le H/12+\log2 .
+\end{equation}
+The last bound follows from $|\tau U|<1$ and the bound $c$ on
+the denominator of $t$.
+
+A single line can therefore carry at most
+$(H/12+\log2)/6+M/2$, even if all mark mass lies on it.
+Since $c/b\le25/24$, it suffices that
+\begin{equation}\label{eq:stability}
+ \frac{H-\log(25/24)-\log3}{6}
+       -\frac{H/12+\log2}{3}-\frac M2>0 .
+\end{equation}
+At $H=134\log2$ the left side exceeds $11.93$ by
+\eqref{eq:masses} and the bounds in Section~\ref{sec:verification}.
+Its slope in $H$ is $5/36$.
+\end{proof}
+
+\subsection{Archimedean and finite contributions}
+We give the formulas needed to evaluate the comparison. Replace each
+frequency interval $[a',b')$ by its reciprocal interval
+$I=[1/b',1/a']$ and ignore endpoints of measure zero. For
+$I=[l_I,l_I+t_I]$ write $n_I$ for the order, and for two
+intervals write $g_{IJ}$ for their distance. Put $\epsilon_{IJ}=1$ for the same mark
+label and $-1$ for different labels. With $f(s)=s\log s$, $f(0)=0$,
+and $\Gamma=\gamma_{\rm E}+\log(2\pi)$, where $\gamma_{\rm E}$
+is Euler's constant, set
+\[
+ R(a',b',g)=f(g+a'+b')+f(g)-f(g+a')-f(g+b').
+\]
+In the following formula the first pair sum is over unordered
+distinct intervals, and the second is over all ordered pairs,
+including equal intervals.
+\begin{equation}\label{eq:arch}
+\begin{aligned}
+ C_0={}&\tfrac12\sum_I n_I^2
+     \big(f(l_I+t_I)-f(l_I)-f(t_I)-t_I\Gamma\big)\\
+ &-\tfrac12\sum_{\{I,J\}}\epsilon_{IJ}n_In_JR(t_I,t_J,g_{IJ}),\\
+ D_+={}&\tfrac14\sum_{I,J}n_In_JR(t_I,t_J,l_I+l_J).
+\end{aligned}
+\end{equation}
+Here $R(a',b',g)$ is the integral of $1/(g+s+t)$ over
+$[0,a']\times[0,b']$, including the integrable case $g=0$.
+
+Let $e_p,f_p$ be the ramification index and residue degree in $K$.
+They are $(2,1)$ at $2,3$, and elsewhere $e_p=1$, with $f_p=1$
+for $p\equiv\pm1\pmod{12}$ and $2$ otherwise, by quadratic
+reciprocity. Define
+\begin{equation}\label{eq:finite}
+ \begin{aligned}
+ C_f&=\sum_{\substack{p^j<587,\ j\ge1\\ f_p\mid j}}
+         \frac{\log p}{e_p}\int n(z)n(z/p^j)\dd\mu,\\
+ \Phi&=\frac{C_0+D_++C_f}{2M}+\frac{M_2\log12}{8M}.
+ \end{aligned}
+\end{equation}
+
+\subsection{Specialization of the height inequality}
+For the identity embedding of $K$ let $V_v$ be the integrated sum
+of the pivots of \cite[\S10.2]{O} for the primitive evaluated rows,
+in units with $v(p)=1$. The pivot procedure is recalled in
+Section~\ref{sec:local}. We use the following consequence of the
+two cited results.
+
+\begin{proposition}\label{prop:normal}
+For either choice in \eqref{eq:orders},
+\begin{equation}\label{eq:normal}
+ \sum_p\sum_{v\mid p} n_v\frac{V_v-\lambda_v\log 2}{M}\log p
+ \le \frac1M\int n(z)\htp(\mathcal P(z))\dd\mu+\Phi .
+\end{equation}
+\end{proposition}
+\begin{proof}
+We apply \cite[Theorem~10.2, equation~(10.5)]{O}, whose inequality
+in the notation above is
+\begin{equation}\label{eq:external}
+ \sum_v n_v\big(G_v^E-w_v^{\mathrm{sp}}\htp(\alpha_v)\big)
+ \le\frac1e\sum_{g}\int a_g\htp(\Lambda_g)\dd\mu
+                   +\frac{1}{2e}A_{*,\mathbf b}(\mathbf a).
+\end{equation}
+Lemma~\ref{lem:stable} supplies stability. Every complex conjugation
+in $\mathcal G$ fixes $K$, so the envelopes can be taken to be
+$b_g=a_g$ in \cite[equation~(10.3)]{O}. Group the active pieces by
+the pair consisting of $g$ and the mark label $i$. Each such class
+uses a single automorphism and carries one line, as required by
+\cite[Definition~9.13]{O}. This grouping is admissible even when
+two different classes carry the same line.
+
+For a fixed embedding at infinity, each of the $e/2$ active
+automorphisms contributes $C_0$. Indeed the diagonal terms are
+those of $A_\Gamma$ in \cite[\S8.1]{O}, and the kernel for equal
+automorphisms is $1/|s-t|$ in reciprocal coordinates.
+The cross-class rule \cite[equation~(10.4)]{O} reverses the sign for
+different labels. There is no further correction since $a_g/b_g=1$
+on active pieces. For a conjugate pair of automorphisms the kernel
+is $1/(s+t)$ and all classes across the pair are distinct. This
+gives $2D_+$ per unordered conjugate pair. There are $e/4$ such
+active pairs, independently of the embedding. Thus
+\[
+      A_{*,\mathbf b}(\mathbf a)=\tfrac e2(C_0+D_+),\qquad
+      \frac1e\sum_g\int a_g\htp(\Lambda_g)\dd\mu
+              =\tfrac12\int n\htp(\mathcal P)\dd\mu .
+\]
+
+The flags are defined over $K$ and the orders and evaluated lines
+depend only on $g|_K$. Only the identity restriction is active.
+At each active slot we may take any row in $E^2$ on
+$\mathcal P_i$ primitive at $v$, since its $g^{-1}$-image is
+primitive at $g^{-1}v$ on $\Lambda_g$.
+Consequently \cite[Lemma~10.3, equations~(10.6)--(10.7)]{O}
+gives, with $C_v$ the scalar contact in our valuation units and
+$\delta_v$ the different exponent of the completion of $K$ in those units,
+\begin{equation}\label{eq:localgain}
+ G_v^E=G_v^K=\frac{\log p}{2}
+   \left(V_v-\frac{C_v}{2}-\frac{\delta_v M_2}{4}\right).
+\end{equation}
+In particular the different multiplies the integral of the
+\emph{square} of the order.
+
+For clarity, the slots at a base frequency $u\in[1,p)$ have
+frequencies $p^s u$. For two distinct shifts $s>s'$ the scalar
+contact in \cite[equations~(6.3), (6.17)]{O} is $p^{-s}/e_p$
+if $f_p\mid s-s'$ and zero otherwise. Changing variables to
+$z=p^s u$ absorbs $p^{-s}$ in the measure. Each unordered pair
+is counted once with $j=s-s'>0$. The support is in $[1,587)$, so
+$\sum_{p,v\mid p}n_v C_v\log p=C_f$. The different is generated by
+$2\sqrt3$ since $\OO_K=\Z[\sqrt3]$. Its exponents are $1$ at $2$
+and $1/2$ at $3$, giving
+$\sum_{p,v\mid p}n_v\delta_v\log p=\tfrac12\log12$.
+Thus after multiplication of \eqref{eq:external} by $2/M$ the three
+costs on the right are
+\[
+ \frac{A_{*,\mathbf b}(\mathbf a)}{eM}
+   +\frac{C_f}{2M}+\frac{M_2}{4M}\frac{\log12}{2}
+ =\frac{C_0+D_++C_f}{2M}+\frac{M_2\log12}{8M}=\Phi.
+\]
+On the left the flag term becomes
+$2w_v^{\mathrm{sp}}\htp(\alpha_v)/M=\lambda_v(\log p)(\log2)/M$.
+This proves \eqref{eq:normal}.
+\end{proof}
+
+\subsection{Integral rows}
+At $v$ take $r_{i,v}=r_i$ if $v(U)\ge0$, and
+$r_{i,v}=U^{-(12i+1)}r_i$ otherwise. In the latter case the
+two entries before multiplication by $Q$ are those for $1/U$ in
+reverse order. Thus $r_{i,v}$ is integral. Write $e_{i,v}$ for
+its minimum coordinate valuation. We have $e_{0,v}=0$. Positivity of
+the coefficients, $|\tau U|<1$ and the denominator bound on $t$ give
+\[
+ \htp(\mathcal P_i)
+ \le (i+1/12)H+\tfrac12\log2+\log P_i(1)
+           -\sum_p\sum_{v\mid p} n_v e_{i,v}\log p .
+\]
+Indeed $\sum_{p,v\mid p}n_v\max(0,-v(U))\log p\le H/12$.
+
+Let $V_v^{\rm int}$ denote the pivot sum computed on the integral
+rows. For $i>0$ each slot has just one layer. Scaling a primitive
+row to $r_{i,v}$ leaves its vanishing condition unchanged and adds
+$e_{i,v}$ to the pivot. Hence
+$V_v^{\rm int}-V_v=M\sum_i\gamma_i e_{i,v}$.
+Transferring these terms in \eqref{eq:normal} gives
+\begin{equation}\label{eq:comparison}
+ \sum_p\sum_{v\mid p} n_v
+       \frac{V_v^{\rm int}-\lambda_v\log2}{M}\log p
+ \le DH+C_\infty+\Phi ,
+\end{equation}
+where
+\begin{equation}\label{eq:heightcost}
+ D=\sum_i(i+1/12)\gamma_i,\qquad
+ C_\infty=\tfrac12\log2+\sum_i\gamma_i\log P_i(1).
+\end{equation}
+
+\section{Two local layers}\label{sec:local}
+We give the calculation for a single frequency over $K$. This is
+the two-layer argument of \cite[\S2.3]{O} in the coefficient
+ring of \cite[\S10.2]{O}. At each step imposing the vanishing
+conditions from other frequencies restricts the input and can only
+increase the minimum valuation. Thus the sum of the isolated
+contributions is a lower bound for $V_v^{\rm int}$. We have kept
+the entire scalar contact term $C_f$ in \eqref{eq:finite}.
+
+\subsection{Local coordinates}
+Fix $v\mid p$ and the embedding into $\C_p$ giving $v$. Let $K_w$
+be the completion of $K$ below $v$. We recall the local conventions
+used in \cite[\S\S6, 9, 10.2]{O}. Write
+$\mathcal A=W(\OO_{\C_p^\flat})$ for the Witt vectors of the ring
+of integers of the tilt of $\C_p$. At base frequency $u\in[1,p)$
+the evaluation at $z=p^s u$ on $\mathcal A\otimes_{\Z}\OO_K$
+uses $\theta\circ\varphi^s$ on the first factor and the chosen
+embedding on the second. Here $\theta$ is the usual evaluation
+map and $\varphi$ is Witt vector Frobenius.
+Applying $\varphi^s\otimes1$ transports the selected component to
+the one for $s=0$. This multiplies the shift by $p^s$ and changes
+the kernel generator at most by a unit relative to the chosen
+generator there. The factor $p^{-s}$ in the pivot sum changes
+$\dd\mu(u)$ to $\dd\mu(z)$.
+
+Denote this local component by $\cR$, its evaluation by $\theta$,
+and a regular generator of $\ker\theta$ by $\eta$. A bracket
+$\br y$ is the Teichm\"uller lift of a compatible system of
+$p$-power roots of $y$ with evaluation $y$. We choose systems
+multiplicatively when taking products. For a rational shift $\beta$
+use a bracket $T_\beta$ of valuation $\beta$ at evaluation,
+with $T_0=1$ and $T_{-\beta}=T_\beta^{-1}$.
+Ratios of nonzero brackets of nonnegative valuation
+difference are integral brackets. Negative shifts are interpreted
+in the localized thickening. Algebraic lifts $\widetilde y$ in
+$\cR[1/p]/(\eta^r)$ are the unique lifts given by the simple-root
+property in characteristic zero. They respect algebraic operations.
+For two layers put
+\begin{equation}\label{eq:partial}
+ \widetilde y=\br y+\eta Z_y \pmod{\eta^2},\qquad
+ \partial y=\theta Z_y .
+\end{equation}
+Here $\partial y$ refers to the chosen bracket and generator.
+In general $Z_y$ need not be integral. We set $v(0)=+\infty$.
+
+We will use the integrality of the lifts of integers in unramified
+extensions of $K_w$. Indeed, the Witt vectors of the finite residue
+field extensions lie in $\mathcal A$. Taking the residue embedding
+of the selected component and adjoining the integers of $K_w$
+gives these unramified integers in $\cR$. Their images in the
+localized thickening agree with the algebraic lifts by uniqueness.
+In particular this applies to $\zeta$ and all $\omega$, since
+$T^2-\sqrt3 T+1$ has discriminant $-1$.
+
+Put $\xi=z\lambda_v$ and $D_\xi=\diag(T_{\xi/2},T_{-\xi/2})$.
+Choose $F_v\in\mathrm{GL}_2(\OO_{K_w})$ with first row spanning
+$\alpha_v$ on the selected component. The local test uses the row
+$\widetilde r_{i,v}F_v^{-1}D_\xi$ on columns in $\cR^2$.
+The pivot in layer $j$, starting at $j=0$, is the least valuation
+of the evaluation after division by $\eta^j$, restricted to the
+kernel of the previous readings. First take $u$ rational, so the
+shifts are rational at all slots. On each interval with fixed slots
+the bounds below are continuous in $u$. They extend to real $u$
+by continuity of the joint pivot sum \cite[Lemma~10.3]{O}.
+
+For $\lambda_v>0$ replace $F_v$ on this component by the matrix
+with rows $L(\omega)$ and $(1,0)Q$. It equals $B F_v$ for a lower
+triangular integral invertible matrix $B$ with integral lift.
+The conjugate $D_\xi^{-1}B^{-1}D_\xi$ is still integral invertible,
+since the lower left entry acquires a bracket of valuation $\xi\ge0$.
+Thus the possible inputs are unchanged. In these coordinates $r_0$
+is $(1,U-\omega)$ and $r_i$ is
+\begin{equation}\label{eq:otherrow}
+       \big(Q_i(t),\,UP_i(t)-\omega Q_i(t)\big).
+\end{equation}
+At zero weight $D_\xi=I$, so any change of basis lifting to
+$\mathrm{GL}_2(\cR)$ preserves the inputs. We may use $Q$ or
+$Q$ with its rows interchanged, since its entries lie in unramified
+integers over $K_w$ and its determinant is a unit. The integral main
+row then has coordinates $(1,V)$, with $V=U$ if $v(U)\ge0$
+and $V=1/U$ otherwise.
+
+\subsection{Elimination}
+\begin{lemma}\label{lem:pivots}
+For a row $(1,y)$ with $y\ne0$ integral and algebraic over $K_w$,
+take a rational shift $\xi\ge0$. Put $h_0=v(y)$ and
+$q=\min(\xi/2,h_0-\xi/2)$. The contribution of the first layer is
+$q$. The sum of the first two pivots is
+\begin{equation}\label{eq:i2}
+         \min\{\xi,v(\partial y),2h_0-\xi\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Modulo $\eta^2$ the shifted row has the form
+\[
+ (A',B'+\eta Z_yT_{-\xi/2}),\qquad
+ A'=T_{\xi/2},\quad B'=\br y T_{-\xi/2}.
+\]
+The first pivot is $q$. If $v(\theta A')\le v(\theta B')$,
+subtract $B'/A'$ times the first column from the second. Otherwise
+subtract $A'/B'$ times the second from the first. In either case
+the ratio is an integral bracket. The modified column and $\eta$
+times the pivot column generate the first kernel freely. Indeed
+the pivot entry has nonzero evaluation and the evaluation kernel
+on $\cR$ is $(\eta)$.
+
+After division by $\eta$, the latter column again gives valuation
+$q$. The modified column gives $v(\partial y)-\xi/2$ in the
+first case and $v(\partial y)+\xi/2-h_0$ in the second. Both
+are $v(\partial y)-q$. Adding the first pivot gives
+$\min(2q,v(\partial y))$, as asserted.
+\end{proof}
+
+\subsection{Positive weight}
+Here $y=U-\omega$ and $h=v(y)$ is a positive integer.
+For $p\ge5$ the unit $U$ is in an unramified extension of $K_w$
+by separability of $Z^{12}-t$ modulo $p$. At $3$ we have
+$U=\omega U_0$ with $U_0\in1+3\Z_3$. Thus $y=p^h u_0$ with
+$u_0$ a unit in an unramified extension of $K_w$ in both cases.
+The differences $\widetilde u_0-\br{u_0}$ and $p-\br p$
+belong to $\eta\cR$. Factor the difference
+$p^h-\br p^h$ and apply \eqref{eq:partial} to the product
+$p^h u_0$, using compatible brackets. This gives
+\[
+            v(\partial y)\ge h-1 .
+\]
+Consequently the lower bound on the order-two interval is
+$\min(\xi,h-1,2h-\xi)$. On an order-one interval of label $i$,
+substitute $Z=U/\omega$ in \eqref{eq:contact}. The second
+coordinate in \eqref{eq:otherrow} has valuation at least
+$(2i+1)h$, and the first is integral. The first pivot is at least
+$\min(\xi/2,(2i+1)h-\xi/2)$, also for $i=0$.
+
+\subsection{Zero weight}
+Write $V^{12}=p^{m_0}u_0$ where $u_0\in\Z_p^\times$,
+$m_0\ge0$, and set $t_0=m_0/12$, $\ell=v_p(12)$. Choose
+the brackets of $V$ and $p$, then the bracket of $u_0$ by taking
+the quotient, so that $\br V^{12}=\br p^{m_0}\br{u_0}$.
+Taking the difference of twelfth powers gives
+$\partial(V^{12})=12V^{11}\partial V$.
+The preceding product argument gives
+$v(\partial(V^{12}))\ge m_0-1$ if $m_0>0$ and at least $0$
+if $m_0=0$. It follows that
+\begin{equation}\label{eq:zerod}
+ v(\partial V)\ge
+ \begin{cases}
+ t_0-1-\ell,&m_0>0,\\
+ -\ell,&m_0=0.
+ \end{cases}
+\end{equation}
+This argument requires integrality only for the lifts of $p$ and
+$u_0$. It accounts for the factors of $12$ at both $2$ and $3$.
+Since $\xi=0$, the first pivot of the main row is zero, and the
+sum of two pivots is at least the smaller of zero and the bound
+in \eqref{eq:zerod}. The other integral rows contribute
+nonnegative first pivots.
+
+\section{From local gains to the pair estimate}\label{sec:weights}
+The two choices of $t$ interchange the roles of $b$ and $c$.
+We average their local contributions and compare the result with
+a linear function of $v_p(bc)$. The deficit from this linear
+function will give the weights in Theorem~\ref{thm:pair}.
+
+Let $\mathcal I=[17/4,31/4)$. For $h\ge1$ and $\tau\in\{0,1\}$
+set $\xi=zh/6$ and define
+\begin{equation}\label{eq:T}
+\begin{aligned}
+ M T(h,\tau)={}&-\tfrac h6\log2
+       +\int_{\mathcal I}\min(\xi,h-\tau,2h-\xi)\dd\mu\\
+  &+\sum_{i=0}^{48}
+    \int_{\mathcal B_i\smallsetminus\mathcal I}
+        \min\big(\xi/2,(2i+1)h-\xi/2\big)\dd\mu .
+\end{aligned}
+\end{equation}
+Also set $Z(d)=\mu(\mathcal I)\min(0,d)/M$. Thus $T(h,1)$
+is a lower bound for the local contribution in \eqref{eq:comparison}
+before multiplication by $\log p$ at a positive-weight place, including
+the flag height. The zero-weight bound is $Z(d)$ for $d$ given
+by \eqref{eq:zerod}.
+
+Average the two comparisons \eqref{eq:orders}. For each rational
+prime put $m=v_p(abc)$ and $t_m=m/12$. We obtain
+\begin{equation}\label{eq:average}
+             \sum_p g_p(m)\log p\ \le\ DH+C_\infty+\Phi ,
+\end{equation}
+where $g_p(m)$ is given below.
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+$p$ & $m$ & $g_p(m)$\\
+\midrule
+$2$ & $1,2$ & $Z(t_m-3)$\\
+$3$ & $0$ & $Z(-1)$\\
+$3$ & $1$ & $\big(Z(t_m-2)+Z(-1)\big)/2$\\
+$3$ & $\ge2$ & $\big(Z(t_m-2)+T(m-1,1)\big)/2$\\
+$\ge5$ & $0$ & $0$\\
+$\ge5$ & $\ge1$ & $\big(Z(t_m-1)+T(m,1)\big)/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed $a,b,c$ are pairwise coprime. For $p\ge5$ dividing $bc$,
+one ordering measures its full exponent and the other has $m_0=m$.
+For $3\parallel bc$ the ordering measuring the multiple of $3$
+has zero weight with $m_0=0$, while the other has $m_0=1$.
+If $3\nmid bc$ both orderings still incur the term $Z(-1)$.
+At $2$ both have $m_0=v_2(a)$. Each bound holds at every place
+over the prime and $\sum_{v\mid p}n_v=1$.
+
+\begin{lemma}\label{lem:numeric}
+Let $s=167733/10^6$ and $\rho=2s-D$. Then $\rho>0.0305$ and,
+for integer multiplicities $m$ in the indicated ranges,
+\begin{equation}\label{eq:localweights}
+ \begin{aligned}
+ g_2(m)&\ge-10\rho &&(m=1,2),\\
+ g_3(m)&\ge sm-11\rho &&(m\ge0),\\
+ g_p(m)&\ge sm-\rho w_m &&(p\ge5,\ m\ge1).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The rational evaluation in Section~\ref{sec:verification} gives
+the following strict lower bounds for the finite part.
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Expression & Lower bound & Range\\
+\midrule
+$g_2(m)+10\rho$ & $0.0185$ & $m=1,2$\\
+$g_3(m)-sm+11\rho$ & $0.0245$ & $0\le m\le24$\\
+$g_p(m)-sm+\rho w_m$ & $0.0000317$ & $p\ge5,\ 1\le m\le24$\\
+$T(1,0)-2s$ & $0.00000540$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+For $m\ge24$ the zero-weight summands at $p\ge3$ vanish
+and $w_m$ is constant. Increasing $h$ by one in the order-two
+integrand of \eqref{eq:T} increases its three entries by $z/6$,
+$1$ and $2-z/6$, respectively. The increment of the minimum is
+at least the minimum of these increments. All other terms are
+linear in $h$, so
+$T(h+1,1)-T(h,1)\ge T(1,0)>2s$.
+After averaging this proves \eqref{eq:localweights} for all larger $m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pair}]
+Using $\log(bc)=2H-\log(c/b)$, insert \eqref{eq:localweights} into
+\eqref{eq:average} and move $DH$ to the left. This gives
+\[
+ \rho H\le \rho\sum_{\substack{p\mid bc\\p\ge5}}w_{v_p(bc)}\log p
+       +10\rho\log2+11\rho\log3+C_\infty+\Phi+s\log(25/24).
+\]
+The arithmetic bounds in Section~\ref{sec:verification} give
+\begin{equation}\label{eq:constant}
+ \frac{C_\infty+\Phi+s\log(25/24)}{\rho\log2}
+      +10+11\log_2 3\ \le\ 133.8477013611<134 .
+\end{equation}
+Division by $\rho\log2$ proves \eqref{eq:pair}.
+\end{proof}
+
+\section{Bounding the block length and the second index}\label{sec:bounds}
+We return to \eqref{eq:block}. We first establish two elementary
+restrictions on the prime powers in $F$ and the length $k$. They
+allow us to compare the consequences of the $abc$ theorem and
+Theorem~\ref{thm:pair} for the same block. From now on $U$ and $Q$
+denote an integer height bound and a product of moduli, respectively.
+
+\subsection{Concentration of prime powers}
+Bertrand's postulate gives a prime strictly between $a_1$ and
+$2a_1$. If $n\ge2a_1$, this prime divides $u_n$ but none of the
+factors on the right of \eqref{eq:original}. Thus
+\begin{equation}\label{eq:bertrand}
+            n<2a_1,\qquad x>2k+2,\qquad x_i<2x .
+\end{equation}
+For an odd prime $p$ let $j_p$ maximize $v_p(x_i)$. Then
+$p^{v_p(x_i)}\mid 2(i-j_p)$ for $i\ne j_p$. Multiplying, and
+using $j_p!(k-1-j_p)!\mid(k-1)!$, gives
+\begin{equation}\label{eq:deletion}
+  \sum_{i\ne j_p} v_p(x_i)\le v_p((k-1)!)=:d_p(k).
+\end{equation}
+In particular, for any integer $e_p'\le v_p(F)$ we have
+\begin{equation}\label{eq:forced}
+ q_p=p^{e_p'-d_p(k)}\mid x+2j_p\quad
+           \text{whenever } e_p'>d_p(k).
+\end{equation}
+We use both the case $e_p'=v_p(u_A)$ and stronger bounds obtained
+by adding inequalities over the remaining factors.
+
+\begin{lemma}\label{lem:cycle}
+Let $W(A)$ be the product of the odd primes up to $A$, and $D_k$
+the odd part of $(k-1)!$. If $x\ge101$, then
+\begin{equation}\label{eq:coarse}
+             \log_2 x\le134+\frac{5.70}{k}\log_2(W(A)D_k).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Traverse the even indices in increasing order and the odd indices
+in decreasing order, then return to zero. Each of the $k$ edges
+joins values differing by $2$ or $4$. For $k=2$ use the same edge
+in both directions. Apply \eqref{eq:pair} to each edge. The larger
+endpoint is at least $x$ and each vertex is incident with two edges.
+An odd prime $p$ occurs in at most $1+\lfloor(k-1)/p\rfloor$ vertices,
+and $\lfloor(k-1)/p\rfloor\le d_p(k)$. Each occurrence costs at most
+$2\cdot2.85\log_2 p$ in the sum. This proves \eqref{eq:coarse}.
+\end{proof}
+
+\subsection{The prime 3}
+Suppose first that $A\ge101$. Put $L=\log A$, $z=\log x$ and
+$V=v_3(F)$. We refine the size comparison in
+\cite[equations~(10)--(12)]{NS} by applying it to every factor
+on the right of \eqref{eq:block}.
+
+\begin{lemma}\label{lem:3}
+Assume $A\ge101$. For every odd $3\le j\le A$,
+\begin{equation}\label{eq:3ratio}
+                    \log u_j\le(2L-1)v_3(u_j).
+\end{equation}
+Consequently $k<4L^2$. For $101\le A\le999$ one has $k\le11$,
+and for $A\ge1001$ one has $k<2L$.
+\end{lemma}
+\begin{proof}
+For $j\le999$ the integer check
+$u_j11^{v}\le(4\max(101,j)^2)^v$ with $v=v_3(u_j)$
+suffices, since $\exp(1)<11/4$. For $j\ge1001$ we have
+\begin{equation}\label{eq:factor}
+ \log u_j\le\frac{(j+1)\log j-j+1}{2},\qquad
+ v_3(u_j)\ge\frac{j+1}{4}-\frac{\log(j+1)}{\log3}.
+\end{equation}
+The first inequality is the trapezoidal bound for the concave
+function $\log t$ at spacing two. For the second use
+$v_3(u_j)=v_3(j!)-v_3(((j-1)/2)!)$ and Legendre's formula.
+The ternary digit sum of $j$ is at most $2\log_3(j+1)$, since
+the smallest integers with digit sums $2r$ and $2r+1$ are $3^r-1$
+and $2\cdot3^r-1$. Now $8\log^2(j+1)<(j-3)\log3$ at $j=1001$,
+and thereafter the derivative on the left is smaller. With
+\eqref{eq:factor} this proves \eqref{eq:3ratio}.
+
+Summing over \eqref{eq:block} and applying \eqref{eq:deletion} gives
+\begin{equation}\label{eq:V}
+ kz<(2L-1)V,\qquad
+ V\le d_3(k)+\frac{z+\log2}{\log3}
+   \le\frac{k-1}{2}+\frac{z+\log2}{\log3}.
+\end{equation}
+Isolating $k$ yields
+\[
+ k<(2L-1)\frac{(z+\log2)/\log3-1/2}{z-L+1/2}<4L^2 .
+\]
+Indeed the quotient decreases for $z\ge L$ and its numerator at
+$z=L$ is less than $L$ for $L\ge\log101$.
+
+For $101\le A\le999$, $\log 1000<7$ permits the check $2\le k\le196$.
+For $N\ge1$ let $\bits(N)=1+\lfloor\log_2 N\rfloor$. Set
+\begin{align*}
+ R_A&=\max_{\substack{3\le j\le A\\j\ {\rm odd}}}
+                   \ceil{\frac{\bits(u_j^{32})}{v_3(u_j)}},\\
+ B_0&=\max\big\{\lfloor1000\log_2(A+2)\rfloor,\,
+                     1584(v_3(u_A)-d_3(k))-1000\big\}.
+\end{align*}
+Since $3^{1000}>2^{1584}$, \eqref{eq:deletion} implies
+$\log_2 x\ge B_0/1000>0$. The definition of $R_A$ gives
+$k\log_2 x<R_AV/32$, whence
+\begin{equation}\label{eq:smallcut}
+ k<\frac{R_A}{32}\left(\frac{1000d_3(k)}{B_0}
+                   +\frac{1000}{1584}\left(1+\frac{1000}{B_0}\right)\right).
+\end{equation}
+Cross multiplication for all these $A,k$ gives $11$ as the largest
+admissible $k$.
+
+For $A\ge1001$, let $B$ be any upper bound for $(k-1)/2$.
+By $V\ge v_3(u_A)$ and \eqref{eq:factor}--\eqref{eq:V},
+\[
+ z>(A/4-B)\log3-\log(A+1)-\log2 .
+\]
+If this lower bound exceeds $c_0 A$, then
+\[
+ V/z<\frac{B}{c_0 A}+\frac{1+\log2/(c_0 A)}{\log3}.
+\]
+First take $B=2L^2$. We get $z>0.14A$ and $V/z<1.7$.
+Hence $k<4L$ by \eqref{eq:V}. Now take $B=2L$ to obtain
+$z>0.24A$ and $V/z<1$, giving $k<2L$. In both steps the
+bounds follow by substitution at $A=1001$, since $B/A$ and
+$\log(A+1)/A$ decrease thereafter.
+\end{proof}
+
+\subsection{Finiteness from the \texorpdfstring{$abc$}{abc} theorem}
+\label{sec:abcproof}
+For the finiteness assertion of \cite[p.~3]{NS}, take the cyclic
+ordering in the proof of Lemma~\ref{lem:cycle}. On each edge the
+endpoints $b<c$ are odd and $a=c-b$ is $2$ or $4$. Thus
+$\gcd(a,b)=1$ and $\rad(abc)=2\rad(bc)$. Fix $\varepsilon>0$ and
+apply $c\le K_\varepsilon\rad(abc)^{1+\varepsilon}$ around the cycle.
+The larger endpoints have product at least $F$, since each
+edge starts at a different vertex. Each vertex occurs on two edges.
+By \eqref{eq:deletion} at most $1+d_p(k)$ terms are divisible by
+$p$, so $\prod_i\rad(x_i)$ divides $W(A)D_k$. Hence
+\[
+ u_A\le F\le
+ \big(2^{1+\varepsilon}K_\varepsilon\big)^k
+ \big(W(A)D_k\big)^{2(1+\varepsilon)} .
+\]
+As $A$ tends to infinity, Lemma~\ref{lem:3} gives $k=O(\log A)$.
+Thus $\log D_k\le k\log k=o(A)$, and Chebyshev's estimate gives
+$\log W(A)=O(A)$. The resulting bound $\log F=O_\varepsilon(A)$
+contradicts $\log u_A\sim\frac12 A\log A$. Hence $A$ is bounded.
+For fixed $A$ and any odd prime $q>A$, one has $k<q$, since
+$q$ consecutive terms of the progression would include a multiple
+of $q$. This bounds $F$ and hence $x$ and $t$, as $3^{t-1}\le F$.
+This proves finiteness.
+
+\subsection{An absolute bound for the index}
+We now use Theorem~\ref{thm:pair} to obtain bounds suitable for the
+classification. The argument is independent of Section~\ref{sec:abcproof}.
+\begin{lemma}\label{lem:tail}
+If $A\ge101$ then $A<600000$ and $k\le26$.
+\end{lemma}
+\begin{proof}
+Write $\theta(A)=\sum_{p\le A}\log p$. Suppose $A\ge600000$.
+We have $\log u_A>(A/2)(L-1)$ by integration, $u_A\le F<(2x)^k$,
+and $\log D_k\le k\log k<kL$. Lemmas~\ref{lem:cycle} and
+\ref{lem:3} imply
+\begin{equation}\label{eq:theta}
+       \frac{L-1}{2}
+       <5.70\frac{\theta(A)}{A}+\frac{2L}{A}(5.70L+135\log2).
+\end{equation}
+For $600000\le A\le2^{25}$ we use $\theta(A)\le1.05A$.
+In fact an Eratosthenes sieve gives
+\[
+ 105A-35\sum_{p\le A}\bits(p^2)\ \ge\ 1600375
+\]
+at the left endpoint and at each prime in the range, which suffices
+since $\log2<0.7$. For larger $A$ we use $\theta(A)\le A\log4$.
+To see this by induction, the product of primes in $(j+1,2j+1]$
+divides $\binom{2j+1}{j}\le 2^{2j}$. Apply the induction
+hypothesis at $j+1$. Even integers greater than $2$ add no prime,
+and $1,2$ are immediate.
+
+After substituting the respective bounds for $\theta(A)/A$ in
+\eqref{eq:theta}, the left side exceeds the right side at
+$600000$ and $2^{25}$ by more than $0.159$ and $0.262$ respectively.
+The difference increases on each range. This contradiction gives
+$A<600000$. Finally $2\log600000<27$, so Lemma~\ref{lem:3}
+gives $k\le26$.
+\end{proof}
+
+\subsection{Using multiplicities}
+For positive odd integers $N$ supported on primes up to $599999$, define
+\begin{equation}\label{eq:B}
+ \sigma=1024,\qquad W_p=\bits(p^\sigma),\qquad
+ B(N)=\sum_p W_p v_p(N),\qquad
+ B^-(N)=\sum_p(W_p-1)v_p(N).
+\end{equation}
+These functions are additive on products, and
+$B^-(N)\le\sigma\log_2N\le B(N)$. Both inequalities are strict
+for $N>1$. We use the following upper bounds,
+\begin{equation}\label{eq:weighted}
+ \begin{aligned}
+ S(A)&=\sigma^{-1}\sum_{5\le p\le A}w_{v_p(u_A)}W_p,\\
+ J_k&=2.85\,\sigma^{-1}\sum_{5\le p<k}
+                         (1+\lfloor(k-1)/p\rfloor)W_p .
+ \end{aligned}
+\end{equation}
+If $p\ge k$, at most one $x_i$ is divisible by $p$. When also
+$5\le p\le A$, that term has valuation at least $v_p(u_A)$.
+Since $w_m$ is nonincreasing, the cycle of Lemma~\ref{lem:cycle}
+charges this prime at most twice its contribution to $S(A)$.
+The term $2J_k$ covers all incidences at $5\le p<k$, including
+any already paid for by $S(A)$. For $A\ge101$ we obtain
+\begin{equation}\label{eq:weighted-height}
+             \log_2 x<134+\frac{2}{k}\big(S(A)+J_k\big).
+\end{equation}
+For odd endpoints $101\le a\le b\le599999$ and $2\le k\le26$ define
+\begin{equation}\label{eq:band}
+ H_k(a,b)=134+
+   \ceil{\frac{2}{k}\left(\max_{\substack{a\le j\le b\\j\ {\rm odd}}}
+                            S(j)+J_k\right)} .
+\end{equation}
+If $a\le A\le b$, then $x<2^{H_k(a,b)}$.
+We use the maximum over the whole interval,
+since an increase in a prime exponent can decrease $S$.
+
+\begin{proposition}\label{prop:finite}
+If $A\ge101$ then $A\le59999$. For $k=2$ we have $A\le55001$.
+\end{proposition}
+\begin{proof}
+By $u_A\le F<(2x)^k$ and \eqref{eq:weighted-height}, a solution
+requires
+\[
+ \Delta_k(A):=1000 B^-(u_A)
+       -1000\sigma\big(135k+2(S(A)+J_k)\big)<0 .
+\]
+This is an integer and is nonincreasing in $k$. To compute it,
+start at $u_1=1$ and factor each successive odd multiplier. For
+each copy of $p\ge5$ that increases the exponent from $m$ to $m+1$,
+add $1000(w_{m+1}-w_m)W_p$ to $1000\sigma S$, taking $w_0=0$.
+Add $W_p-1$ to $B^-$ for every prime factor, including $3$.
+The minima over the indicated odd indices are as follows.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$k$ & First $A$ & Last $A$ & $\min\Delta_k(A)$ & Index of minimum\\
+\midrule
+2  & 55003 & 599999 & $1\,916\,297\,548$ & 55079\\
+26 & 60001 & 599999 & $790\,383\,792$ & 60169\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both minima are positive. Lemma~\ref{lem:tail} now gives the result.
+\end{proof}
+
+\subsection{The two-term comparison at \texorpdfstring{$A=55079$}{A = 55079}}
+\label{sec:example}
+This index minimizes $\Delta_2(A)$ in the proof of
+Proposition~\ref{prop:finite}.
+Put $k=2$, $b=x$ and $c=x+2$. The triple $(2,b,c)$ is coprime since $x$
+is odd, and $R=\rad(2xc)=P_A$ by \eqref{eq:block}.
+Direct multiplication gives
+\[
+      \bits(u_A)=394003,\quad \bits(P_A^3)=237167,\quad
+      \bits(P_A^7)=553388 .
+\]
+Since $u_A\le x(x+2)<c^2$, a solution requires $\log_2 c>197001$.
+We compare the following upper bounds, rounded upwards.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Estimate & Upper bound for $\log_2 c$\\
+\midrule
+Effective $abc$, \eqref{eq:abc} with $\varepsilon=1/2$
+  & $T_5(3\cdot10^{15})$\\
+Ju's proposed bound $c<R^3$ \cite[Theorem~1.1]{Ju} & $237167$\\
+Fixed weight $w_1$ in \eqref{eq:two} & $224810$\\
+Multiplicity weights in \eqref{eq:two} & $196052$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first row $P_A^{3/2}<2^{118584}$, so the tower term
+determines the maximum. In the last two rows we sum over the same
+primes $5\le p\le A$ and use $W_p/\sigma$ in place of $\log_2 p$.
+The program \code{heights.py} computes the bit lengths directly
+and checks both sums after multiplication by $1000\sigma$.
+
+Using only the fixed weight and the size requirement leaves the interval
+\[
+      197001<\log_2 c<224810<237166<3\log_2 R .
+\]
+The last inequality follows from $\bits(P_A^3)=237167$ and $3\mid P_A$.
+Ju's cubic bound permits this whole interval. Every point in it lies
+outside the hypothesis $H\ge3\log R$ of \cite[Lemma~5.2]{Ju} and
+within the range of Lemma~\ref{lem:stable}. The multiplicity weights
+reduce the upper bound below $197001$.
+
+Here $6\mid P_A$, so $R=P_A>2$. Under Baker's hypothesis the bound
+$c<R^{7/4}$ of Laishram and Shorey, quoted in \cite[Theorem~2.1]{CNS}
+and \cite[Lemma~2.1]{NS}, would also exclude this case, since
+$P_A^7<2^{553388}$ gives $\log_2 c<138347$. This conditional
+comparison plays no role in the proof.
+
+\subsection{A local comparison at multiplicity twelve}\label{sec:localexample}
+The prime $p=2221$ illustrates how the weights in the last row arise.
+Since $23p\le55079<25p$ and $p^2>55079$, we have
+$v_p(u_{55079})=12$. Divisibility gives only $v_p(bc)\ge12$
+for the pair in Section~\ref{sec:example}. We compare the two
+calculations at $m=12$, the smallest allowed multiplicity.
+
+For each choice of intervals compute $M$ and $D$ by
+\eqref{eq:masses} and \eqref{eq:heightcost}, and take the corresponding
+value of $s$ in the table below. Write $g(m)$ for the local lower
+bound averaged over the two orderings, including the flag cost.
+Since $\log(bc)=2H-\log(c/b)$, subtracting $s\log(bc)$ from both
+sides of \eqref{eq:average} and solving for $H$ gives the coefficient
+of $\log p$ in the form
+\[
+                  \kappa_m=\frac{sm-g(m)}{2s-D}.
+\]
+In Ju's notation $D=d$ and $W-E_p=sm-g(m)$ for this prime
+\cite[\S6.2]{Ju}. We evaluate the local expression in his
+equation~(6.1) before the further estimate in his equation~(6.2).
+
+Ju divides $[1,11)$ at $4.72,5.06,6.94,7.28$ and takes orders
+$1,2,3,2,1$ in comparison D \cite[Table~3]{Ju}. We divide it at
+$17/4,31/4$ and take orders $1,2,1$. All auxiliary intervals have
+order one. Since $p>587$, no two frequencies in either support
+differ by a factor $p^j$ with $j\ge1$.
+
+In the ordering measuring the multiple of $p$ we have $h=12$ and
+$\xi=2z$. Put $q=\min(z,12-z)$ on $[1,11)$. The main mark gives
+the bounds $q$ and $\min(2q,11)$ at orders one and two.
+At order three Ju uses $\min(3q,q+10)$ \cite[Remark~4.3]{Ju}.
+
+In the other ordering $m/12=1$. The lower bound for either of
+the first two orders is zero. At order three Ju's parameters
+$(d_1,d_2)=(0,-1)$ give $\min(0,2d_1,d_2)=-1$
+\cite[Lemma~4.1 and \S5.6]{Ju}. Thus the loss in this ordering
+vanishes at $m=12$ for our choice of orders and persists on
+$[5.06,6.94)$ for comparison D.
+
+With $N$ auxiliary marks, both calculations take the form
+\[
+\begin{aligned}
+ 2M g(12)={}&-2\log2+\int_1^{11} f_{n(z)}(q)\dd\mu\\
+ &+\sum_{i=1}^N\int_{\mathcal B_i}
+                \min\{z,12(2i+1)-z\}\dd\mu,\\
+ f_1(q)={}&q,\quad f_2(q)=\min(2q,11),\quad
+ f_3(q)=\min(3q,q+10)-1 .
+\end{aligned}
+\]
+Using the integration rule of Section~\ref{sec:integrals} gives
+the following strict enclosures.
+\begin{center}
+\begin{tabular}{@{}lcrl@{}}
+\toprule
+Comparison & $N$ & $s$ & Range of $\kappa_{12}$\\
+\midrule
+Ju, comparison D & 4 & $0.10067176$ & $(1.3249,1.3250)$\\
+Theorem~\ref{thm:pair} & 48 & $0.167733$ & $(0.2101,0.2102)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the second row Lemma~\ref{lem:numeric} gives
+$\kappa_m\le w_m\le w_{12}=0.212$ for every $m\ge12$.
+The table compares the specified parameters at a single
+multiplicity. It uses only Ju's local formulas and does not
+apply his global inequality outside its stability hypotheses.
+
+\section{Congruences and certificates}\label{sec:crt}
+The remaining values of $x$ can have many thousands of binary
+digits. We describe three ways to exclude a whole interval using
+the powers in \eqref{eq:forced}. A subset of the available powers
+always gives necessary conditions. In this section $q_0,\ldots,q_{d-1}$
+are powers of distinct odd primes, each greater than one, and
+$Q=\prod_iq_i$. We take $d,U$ to be positive integers and retain
+the assumptions that $x$ is positive and odd and $k\ge2$.
+Write $j_i$ for a choice in $\{0,\ldots,k-1\}$
+such that $q_i\mid x+2j_i$.
+
+\subsection{Exact and rounded residue sums}
+Put $y=(x+1)/2$ and choose the least positive inverse
+$c_i=(2Q/q_i)^{-1}\bmod q_i$. Since $2y\equiv1-2j_i\bmod q_i$,
+the Chinese remainder theorem gives
+\begin{equation}\label{eq:crt}
+        \frac{y}{Q}\equiv\sum_{i=0}^{d-1}(1-2j_i)\frac{c_i}{q_i}
+                           \pmod{1}.
+\end{equation}
+When $x<2^U$ we have $1\le y\le2^{U-1}$. If $Q>2^{U-1}$, we
+can therefore recover every possible $y$ exactly. Split the moduli
+into two groups and list the sums for each group after multiplication
+by $Q$, reduced to $[0,Q)$. For $1\le l\le x<2^U$ the exact
+integer interval for $y$ is $L\le y\le H'$, where
+$L=\ceil{(l+1)/2}$ and $H'=2^{U-1}<Q$. For a residue $t'$ from
+one list, search the sorted other list in
+\[
+       [L-t',H'-t']\quad\text{and}\quad
+       [L-t'+Q,H'-t'+Q].
+\]
+These intervals include both endpoints and exhaust the possible
+translates. Each hit gives $x=2y-1$.
+
+For exclusion alone use $\mathcal M=2^r$ with $r$ a positive integer.
+Let $r_i$ be the nearest integer to $\mathcal M c_i/q_i$.
+A necessary condition for \eqref{eq:crt} is
+\begin{equation}\label{eq:circle}
+ \dist\left(\sum_i(1-2j_i)r_i,\ \mathcal M\Z\right)
+ \le \ceil{\frac{\mathcal M2^{U-1}}Q}+\ceil{\frac{d(2k-3)}2}.
+\end{equation}
+Indeed the multiplier in absolute value is at most $2k-3$,
+and each rounding error is at most $1/2$. When comparing two
+lists modulo $\mathcal M$, it is enough to find the two neighbors
+of the negative of each sum in the sorted opposite list, including
+the wrap around zero. An interval is excluded only if all distances
+are \emph{strictly} larger than the right side.
+
+\subsection{A full-rank obstruction}
+For $k=2,3$ and sufficiently large $A$ the following criterion
+replaces enumeration of all choices.
+\begin{lemma}\label{lem:dual}
+Put $Z_*=2^U+2k-2$ and choose integers
+$b_i\equiv-2(Q/q_i)^{-1}\pmod{q_i}$ for $1\le i<d$.
+For an integer $m$ let $r_i(m)$ be the nearest integer to
+$mb_i/q_i$. Suppose $d$ integers $m$ give linearly independent rows
+$(m,r_1(m),\ldots,r_{d-1}(m))$ over $\Q$ and each satisfies
+\begin{equation}\label{eq:dual}
+ \frac{|m|Z_*}{Q}+
+ (k-1)\sum_{i=1}^{d-1}
+              \left|\frac{mb_i}{q_i}-r_i(m)\right|<1 .
+\end{equation}
+Then the prescribed divisibilities have no solution with $0<x<2^U$.
+\end{lemma}
+\begin{proof}
+Take $Z=x+2j_0$ and $\varepsilon_i=j_i-j_0$. Then $q_0\mid Z$
+and $Z\equiv-2\varepsilon_i\bmod q_i$ for $i\ge1$. Therefore
+\[
+     Z/Q=\ell+\sum_{i=1}^{d-1}\varepsilon_i b_i/q_i,
+                  \qquad \ell\in\Z .
+\]
+The integer $m\ell+\sum_i\varepsilon_i r_i(m)$ has absolute value
+bounded by the left side of \eqref{eq:dual}, since $Z\le Z_*$
+and $|\varepsilon_i|\le k-1$. Thus each row annihilates
+$(\ell,\varepsilon_1,\ldots,\varepsilon_{d-1})^{\mathsf T}$.
+Independence forces this vector to vanish and hence $Z=0$,
+a contradiction.
+\end{proof}
+
+For $k=2,3$ and an interval $a\le A\le b$ in the table below,
+take $U=H_k(a,b)$ and use
+$q_i=p_i^{v_{p_i}(u_a)}$ at the first $d$ odd primes, numbered
+from $p_0=3$. We check that $p_{d-1}\le a$, and $d_p(k)=0$
+for every odd prime since $k\le3$. We use
+$b_i=-2t_i$ with $1\le t_i<q_i$ the inverse of $Q/q_i$ modulo $q_i$.
+The multipliers $m$ were found by lattice reduction. For verification
+we recompute every row and round $|m|Z_*/Q$ and each absolute
+difference in \eqref{eq:dual} upwards to multiples of $2^{-128}$
+before multiplying the sum of differences by $k-1$. The determinant
+of each matrix is nonzero modulo the prime $2147483647$, whose
+primality is checked by trial division. The following bounds are
+rounded upwards.
+\begin{center}
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+$k$ & Range of $A$ & Intervals & Maximum $d$ & Maximum bound in \eqref{eq:dual}\\
+\midrule
+2 & $5001$--$55001$ & 52 &145 & $0.211096$\\
+3 & $2001$--$59999$ & 39 &65 & $0.273622$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The verification uses only the interval endpoints, the dimension
+and the multipliers. Consecutive intervals abut on the odd integers.
+
+\subsection{Longer blocks with large second index}\label{subsec:long}
+For $4\le k\le26$ and $1001\le A\le59999$, start with $a=1001$,
+use $b=\min(59999,a+2\lfloor a/40\rfloor)$ and continue at $b+2$.
+Put $U=H_k(a,b)$, and use \eqref{eq:forced} with $e_p'=v_p(u_a)$.
+Take the prime powers in order of increasing prime, stopping when
+$\lfloor\log_2 Q\rfloor\ge U+\bits(k^d)+6$ or the first 80 odd
+primes have been considered. The rounding test \eqref{eq:circle}
+with $\mathcal M=2^{112}$ excludes all $1932$ intervals, using
+at most $14$ moduli. The stopping rule controls the amount of
+enumeration. The exclusion in each case comes from the distance test.
+
+\section{Valuation bounds for the remaining ranges}\label{sec:valuation}
+For smaller $A$, the prime powers forced by $u_A$ alone need not
+give a large enough modulus. We use a consequence of the full
+factorization of $F$ in \eqref{eq:block}. The functions in
+\eqref{eq:B} turn inequalities for individual double factorials into
+inequalities for arbitrary products. In particular the argument
+allows an unbounded number of copies of any one factor.
+
+\subsection{Linear inequalities}
+Number the odd primes $p_0=3,p_1=5,\ldots$ and write
+$\nu_i(N)=v_{p_i}(N)$,
+$B_h(N)=\sum_{j<h}W_{p_j}\nu_j(N)$, so $B_0(N)=0$.
+For an odd index bound $3\le b\le599999$ and $p_i\le b$, choose
+integers $q\ge0$ and $c>0$ such that, for every odd $3\le j\le b$,
+\begin{equation}\label{eq:support}
+      \rlin B(u_j)\le q B_h(u_j)+c\,\nu_i(u_j),\qquad \rlin=2^{20}.
+\end{equation}
+Use $h=0$ when $i=0$, and $1\le h\le i$ when $i>0$.
+For $j<p_i$ the last term vanishes, so take the least $q$
+satisfying these inequalities, or zero for the empty set.
+Then take the least positive $c$ satisfying the remaining ones.
+All inequalities are checked on the individual $u_j$.
+
+\begin{lemma}\label{lem:support}
+Suppose $F=GJ$ with $G$ a positive integer and $J$ a product
+of the permitted $u_j$, allowing the empty product $1$.
+Let $m,\beta_i$ be nonnegative integers with $B(J)\ge m$ and
+$\nu_i(G)\ge\beta_i$ for all primes in use.
+Given upper bounds $\nu_j(F)\le b_j$ for $j<h$, we have
+\begin{equation}\label{eq:improve}
+ \nu_i(F)\ge \beta_i+
+   \max\left(0,\ceil{\frac{\rlin m-q\sum_{j<h}W_{p_j}(b_j-\beta_j)}{c}}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Sum \eqref{eq:support} over $J$ and use
+$B_h(J)\le\sum_{j<h}W_{p_j}(b_j-\beta_j)$. Since $\nu_i(J)$
+is a nonnegative integer, the result follows.
+\end{proof}
+
+\subsection{Short blocks with at least three terms}\label{subsec:short}
+Consider $k=3$, $101\le A\le1999$, and $4\le k\le11$,
+$101\le A\le999$. Cover each range by odd intervals $[a,b]$
+starting at $a=101$, with $b=a+2\lfloor a/42\rfloor$ clipped at
+the last index, and continue at $b+2$. For each interval cover
+$2^Y\le x<2^U$ by starting at
+\[
+ Y=\max\big(0,\lfloor B^-(u_a)/(k\sigma)\rfloor-1\big)
+\]
+and taking successive steps of $\max(5,\lfloor a/10\rfloor)$ up to
+$H_k(a,b)$, shortening the last step as needed. The lower endpoint
+follows from $u_a\le F<(2x)^k$.
+
+Take $G=u_A$ and $J=F/u_A$. Then
+$B(J)\ge m=\max(0,kY\sigma-B(u_b))$.
+We use a simpler form of \eqref{eq:support} for the first 22
+odd primes,
+\[
+        B(u_j)\le r_i\nu_0(u_j)+c_i\nu_i(u_j)
+                 \qquad(3\le j\le b,\ j\ {\rm odd}).
+\]
+As before choose the least integer $r_i\ge0$ from $j<p_i$, then
+the least integer $c_i\ge1$ from $j\ge p_i$. In particular $r_0=0$. We have
+$\lceil m/c_0\rceil\le\nu_0(J)\le U+k$, the last bound by
+\eqref{eq:deletion} and $x_i<2^{U+1}$. Subdivide this integer
+interval into consecutive ranges $[l,u]$. On each, use
+\[
+ \nu_0(F)\ge\nu_0(u_a)+l,\qquad
+ \nu_i(F)\ge\nu_i(u_a)+\max\big(0,\lceil(m-r_i u)/c_i\rceil\big)
+                      \quad (1\le i<22).
+\]
+More precisely the left endpoints are the distinct values
+$\max(\lceil m/c_0\rceil,\lceil jm/(256\sigma)\rceil)$ up to $U+k$,
+where $j$ runs through
+$0,11,14,17,21,25,31,39,52,75,100,140$. Terminate the last
+interval at $U+k$. If $\lceil m/c_0\rceil>U+k$ there is no interval.
+
+Sort the powers from \eqref{eq:forced} in decreasing order and
+take a prefix of length $d$ until $Q>k^d2^U$ or the list ends.
+In every search $Q>2^{U-1}$. Apply \eqref{eq:crt} exactly with
+$x\ge\max(2^Y,a+2)$. For each recovered $x$ check the full
+valuation bounds, $u_a\mid F$ and the condition that all prime
+factors of $F$ are at most $b$. None passes all these tests.
+The counts include repeated recoveries from different ranges.
+\begin{center}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+$k$ & Height intervals & Residue searches & Recoveries\\
+\midrule
+3 & 995 & $8\,440$ &115\\
+4--11 & $4\,213$ & $26\,999$ &42\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Two terms and intermediate indices}\label{subsec:middle}
+Let $k=2$ and $101\le A\le4999$. Since $101\df>2^{202}$ and
+$F<4x^2$, we have $x>2^{100}$. Here $H_2(101,4999)=17755$.
+Starting at $Y=100$, set
+\[
+ U=\min\{17755,Y+\max(1,\lfloor Y/50\rfloor)\}
+\]
+and continue at $Y=U$ until the upper endpoint is reached. For
+each interval $2^Y\le x<2^U$, the following bounds hold,
+\begin{align*}
+ a&=\min\{j:H_2(j,j)>Y\}\le A,\\
+ b&=\max\{j:B^-(u_j)<2\sigma(U+1)\}\ge A ,
+\end{align*}
+where $j$ runs over the odd integers from $101$ to $4999$.
+An empty set or $a>b$ excludes the interval. The second condition
+uses $u_A\le F<(2x)^2$.
+
+Take the first 40 odd primes and put $p_*=p_{39}=179$,
+$F_0=2Y\sigma$. We have $B(F)\ge F_0$. If $a<p_*$, apply
+Lemma~\ref{lem:support} with $G=1$, $J=F$, $m=F_0$,
+$\beta_i=0$ and allowed indices up to $b$. Retain separately
+the lower bounds $\nu_i(F)\ge\nu_i(u_a)$.
+
+For $a\ge p_*$, put in $G$ all factors on the right of
+\eqref{eq:block} whose index is at least $p_*$, and put the rest
+in $J$. In particular $u_A\mid G$. Define
+\[
+ C_i=\max_{\substack{p_*\le j\le b\\j\ {\rm odd}}}
+                 \ceil{\frac{\rlin B(u_j)}{\nu_i(u_j)}}\qquad(0\le i<40).
+\]
+All denominators are positive. We have $\rlin B(G)\le C_i\nu_i(G)$.
+The unknown integer $s_0=\max(0,F_0-B(G))$ lies in
+$[0,T]$ with $T=\max(0,F_0-B(u_a))$. Cover this range by starting
+at $m=0$, ending each interval at
+\[
+       m'=\min\{T,m+\lfloor Y\sigma/50\rfloor+\lfloor m/16\rfloor\}
+\]
+and continuing at $m'+1$. If $m\le s_0\le m'$, then $B(J)\ge m$,
+$B(G)\ge F_0-m'$ and
+\begin{equation}\label{eq:base}
+        \nu_i(G)\ge\beta_i=\max\left(\nu_i(u_a),
+                         \ceil{\frac{\rlin(F_0-m')}{C_i}}\right).
+\end{equation}
+We can therefore apply Lemma~\ref{lem:support} to $J$ with index
+bound $p_*-2$.
+
+In either case subdivide by integer cuts on the $\nu_i(F)$.
+Each cut $(i,t')$ has the two children $\nu_i(F)<t'$ and
+$\nu_i(F)\ge t'$. At a leaf use \eqref{eq:improve} only for primes
+up to the index bound for $J$, namely $b$ in the first case and
+$p_*-2$ in the second. Larger primes have $\nu_i(J)=0$.
+Retain all previous bounds, and use every admissible $h\le14$
+for which the prefix of upper bounds exists.
+The file \code{splits.txt} gives only the cuts
+and the locations of the leaves. The verifier reconstructs each
+root, visits both children of each cut and derives all the prime
+powers at the leaves.
+
+Here $d_p(2)=0$. Use the nontrivial powers in increasing order of
+their primes and take a prefix with $d\ge3$ and
+$\lfloor\log_2 Q\rfloor\ge U+d+16$. In \eqref{eq:circle} the
+multipliers are now just signs. With $\mathcal M=2^{64}$, reversing
+every sign preserves the circular distance, so fix the last sign
+to be positive. Split the other signs into two groups of sizes
+$\lfloor(d-1)/2\rfloor$ and $\lceil(d-1)/2\rceil$ and enumerate
+each group in reflected binary Gray order. A list of $2^l$ left
+sums is stored in $2^l$ buckets according to the top $l$ bits.
+For each right sum, including the fixed term, inspect every bucket
+intersecting the closed interval of the required radius about its
+negative, modulo $2^{64}$. The full residues are compared inside
+each bucket.
+
+The $259$ nonempty height intervals give $3599$ roots and
+$10\,254$ cuts, hence $13\,853$ leaves. All leaves fail the
+necessary condition \eqref{eq:circle} with at most 40 moduli.
+The test includes both endpoints even when the interval crosses zero.
+
+\Needspace{10\baselineskip}
+\subsection{All second indices below 100}\label{subsec:small}
+It remains to consider $3\le A\le99$. Nair and Shorey
+\cite[Lemma~2.6]{NS} treated small indices using tables of smooth
+pairs. We include a direct check so that this range uses the same
+verification procedure as the others.
+
+For every odd $3\le j\le99$ we check
+$u_j\le3^{7v_3(u_j)}$. Using \eqref{eq:deletion} at $3$ gives
+\begin{equation}\label{eq:tiny}
+ x^{2(k-7)}<2^{14}3^{7(k-1)} .
+\end{equation}
+If $k\ge50$ this implies $x<100$ since
+$2^{14}3^{343}<100^{86}$ and the logarithm of the bound on $x$
+decreases with $k>7$. This contradicts \eqref{eq:bertrand}.
+Hence $2\le k\le49$.
+
+For $5\le x<2^{14}$ enumerate the odd $x$ and the permitted $k$
+subject to \eqref{eq:bertrand}. Retain only blocks whose terms have
+no prime factor exceeding $99$. This gives $1168$ blocks. For
+$x\ge2^{14}$, take $2^Y\le x<2^{Y+1}$ for every integer
+$14\le Y<U_{\max}$. Start with the upper bound
+\[
+ U_{\max}=134+\ceil{\frac{570\bits(W(99)D_k)}{100k}}
+\]
+for the binary logarithm, from Lemma~\ref{lem:cycle}. For $k>7$
+reduce $U_{\max}$ further if allowed by \eqref{eq:tiny}, using
+$\lceil\bits(2^{14}3^{7(k-1)})/(2(k-7))\rceil$.
+
+For each interval set $U=Y+1$. Apply Lemma~\ref{lem:support} with
+$G=1$, $J=F$, $m=kY\sigma$, and all odd primes up to $99$.
+Use all available $h\le i$. Start with zero lower bounds and
+subdivide integer valuation intervals as follows.
+\begin{enumerate}
+\item Apply \eqref{eq:improve} and discard inconsistent bounds.
+Form the powers in \eqref{eq:forced} in decreasing order. Take a
+prefix until $Q>k^d2^{U+1}$ or until all powers have been used.
+If $Q>2^{U-1}$, enumerate exactly by \eqref{eq:crt}.
+\item Otherwise, for each prime as needed impose the cap
+\[
+      v_p(F)\le d_p(k)+\max\{j\ge0:p^j<2^{U+1}\},
+\]
+valid by \eqref{eq:bertrand} and \eqref{eq:deletion}.
+Bisect the first nontrivial interval in prime order and repeat
+the test on both halves. If the bounds are inconsistent, discard
+the branch.
+\item If all valuations are fixed and $Q\le2^{U-1}$,
+form the product $\prod_{3\le p\le99} p^{v_p(F)}$.
+The verifier checks that each such product is less than $2^{kY}$,
+excluding the branch.
+\end{enumerate}
+The caps make this procedure finite. There are $127\,853$ exact
+searches with $174\,588$ recovered residues, counted with repetition.
+
+For each candidate from either search, check that all prime factors
+of $F$ are at most $99$. Let $P$ be the largest. Since $P\le A\le x-2$,
+a solution requires $P\le x-2$ and $u_P\mid F$, as in
+\cite[Lemma~2.3]{NS}. After these tests the distinct pairs are
+\[
+                   (x,k)=(25,2),\quad(243,2).
+\]
+Both can be settled by inspection. For $x=243$ we have
+$F=243\cdot245=3^5\cdot5\cdot7^2$. Every allowed factor $u_j$
+must have $j\le9$, since $11\nmid F$. Each such factor containing
+$7$ contains a single $7$ and also a $5$, so $v_7(F)\le v_5(F)$,
+a contradiction. For $x=25$ we have $F=25\cdot27=3^3\cdot5^2$.
+Only $u_3=3$ and $u_5=15$ can occur. The two copies of $5$
+force precisely two factors $u_5$, leaving one $u_3$.
+
+As a check, the program also enumerates factorizations before the
+test with $u_P$. Starting with $(N,b)=(F,\min(99,x-2))$, it tries
+every odd $j\in[3,b]$ with $u_j\mid N$ and continues at
+$(N/u_j,j)$. The next index may equal $j$. The recursion terminates
+since each $u_j\ge3$, and $N=1$ records a solution. It gives
+exactly the same factorization.
+
+\Needspace{16\baselineskip}
+\section{Completion of the proof}\label{sec:completion}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $A\ge101$, Lemmas~\ref{lem:3} and \ref{lem:tail} and
+Proposition~\ref{prop:finite} reduce the problem to the ranges
+in the following table. All endpoints in the $A$ column are
+inclusive and only odd indices are considered.
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+$k$ & $A$ & Exclusion\\
+\midrule
+2 & $101$--$4999$ & Signed sums, Section~\ref{subsec:middle}\\
+2 & $5001$--$55001$ & Lemma~\ref{lem:dual}\\
+3 & $101$--$1999$ & Exact residues, Section~\ref{subsec:short}\\
+3 & $2001$--$59999$ & Lemma~\ref{lem:dual}\\
+4--11 & $101$--$999$ & Exact residues, Section~\ref{subsec:short}\\
+4--26 & $1001$--$59999$ & Rounded residues, Section~\ref{subsec:long}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each range is empty of solutions. For $A\le99$ the enumeration
+of Section~\ref{subsec:small} gives $a_1=x-2=23$ and
+$n=x+2k-2=27$, with the three further indices stated there.
+The identity was verified in Section~\ref{sec:intro}.
+\end{proof}
+
+\section{Arithmetic verification}\label{sec:verification}
+We specify the numerical checks so that the calculation can be
+repeated with integer and rational arithmetic. Decimal constants in
+inequalities denote exact rationals. Displayed numerical bounds
+are rounded outwards.
+
+\subsection{Logarithms and integrals}\label{sec:integrals}
+For a positive rational argument first remove a power of $2$ to
+obtain $1\le x'\le2$. With $u=(x'-1)/(x'+1)$ use
+\[
+ 0\le \log x'-2\sum_{j=0}^{19}\frac{u^{2j+1}}{2j+1}
+          \le \frac{2u^{41}}{41(1-u^2)} .
+\]
+Apply the same rule to $\log2$ and account for the sign of the
+removed exponent. Round the resulting endpoints outwards to multiples
+of $10^{-18}$. In \eqref{eq:arch} only a lower bound for $\Gamma$
+is needed. We use
+\[
+ \Gamma\ge\sum_{i=1}^{100}\frac1i-\log100-\frac1{200}
+                            +\log(6.28318)>2.41508 .
+\]
+The estimate for Euler's constant follows from the trapezoidal
+upper bound for the integral of $1/t$ from $100$ to an integer
+tending to infinity. The inequality $\pi>3.14159$ follows by
+taking six and three terms respectively in the alternating series
+in $16\arctan(1/5)-4\arctan(1/239)$.
+
+In \eqref{eq:finite} there are $71$ prime powers with $f_p\mid j$
+and $p^j<587$. In reciprocal coordinates sum the lengths of the
+intersections $I\cap p^{-j}J$, weighted by $n_I n_J$.
+For \eqref{eq:T}, subdivide at every intersection of the affine
+functions inside each interval. Select the minimum at the midpoint
+of each resulting subinterval and use
+\[
+ \int_l^r (az+b)\,\frac{\mathrm dz}{z^2}
+             =a\log(r/l)+b(1/l-1/r).
+\]
+Use the appropriate endpoint for the sign of $a$. The following
+upper bounds result from \eqref{eq:masses}, \eqref{eq:arch},
+\eqref{eq:finite} and \eqref{eq:heightcost}.
+\begin{center}
+\begin{tabular}{@{}lr@{\qquad\qquad}lr@{}}
+\toprule
+Quantity & Upper bound & Quantity & Upper bound\\
+\midrule
+$M$ & $1.081893257708$ & $C_0$ & $-1.121153073129$\\
+$M_2$ & $1.294416976873$ & $D_+$ & $0.410509754340$\\
+$D$ & $0.304965709716$ & $C_f$ & $2.113763482872$\\
+$C_\infty$ & $1.222767531159$ & $\Phi$ & $1.020085154758$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The calculation uses the exact rational values of $M,M_2,D$
+and $\rho$, including in denominators. As a separate check on
+Lemma~\ref{lem:pade}, for each $i=0,\ldots,48$ the program
+checks the coefficients of $(Z-1)^r$ in the left side of
+\eqref{eq:contact} for $0\le r\le2i+1$, and tests coprimality
+modulo $65537$ with preservation of degrees.
+
+\subsection{Computational supplement}
+The accompanying directory \code{verification} contains the programs,
+three data files and a reference transcript. From the root of the
+distribution, the command
+\begin{center}
+\code{sh verification/verify.sh}
+\end{center}
+runs the checks with Python 3.10 or later, an LP64 C++17 compiler
+and GMP with its C++ interface. The Python programs use only the
+standard library for verification.
+The following table identifies the programs for each step.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Programs & Verification\\
+\midrule
+\code{bounds.py}, \code{spectral.py} & Spectral constants and Lemma~\ref{lem:numeric}\\
+\code{cutoffs.py}, \code{heights.py} & Index, length and height bounds\\
+\code{comparison.py} & Local coefficients in Section~\ref{sec:localexample}\\
+\code{dual.py} & All $91$ matrices in Lemma~\ref{lem:dual}\\
+\code{blocks.py}, \code{congruences.py} & Residue searches for $k\ge3$, $A\ge101$\\
+\code{support.py}, \code{small.py} & Linear bounds and the range $A\le99$\\
+\code{middle.py}, \code{signs.cpp} & The signed residue searches for $k=2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The files \code{dual2.txt} and \code{dual3.txt} supply integer
+witnesses, and \code{splits.txt} supplies a subdivision.
+The mathematical tests for these data are given in
+Sections~\ref{sec:crt} and \ref{sec:valuation}. The optional
+\code{rebuild.py} regenerates the cuts and searches for multipliers
+using lattice reduction. Verification is independent of the search
+and of the reference transcript. The programs verify
+the arithmetic and the finite searches. The spectral results
+of \cite{O} are taken as stated, and the specialization and
+local arguments are mathematical proofs in the text.
+
+\section*{Acknowledgments and disclosure}
+The routines for directed logarithms, polynomials and interval
+integrals adapt parts of Ju's verification code \cite{JuCode}.
+The supplement retains its MIT license notice. OpenAI Codex was
+used extensively in developing and checking the mathematical
+argument, writing the verification programs, running the computations
+and preparing the manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{CNS}
+K.~C. Chim, S.~G. Nair and T.~N. Shorey,
+\emph{Explicit $abc$-conjecture and its applications},
+Hardy--Ramanujan J. \textbf{41} (2018), 143--156.
+\href{https://doi.org/10.46298/hrj.2019.5117}{doi:10.46298/hrj.2019.5117}.
+
+\bibitem{Hotta}
+K.~Z.-U. Hotta,
+\emph{The Brocard--Ramanujan equation and the separation of factorials
+from perfect powers}, preprint, 2026.
+\href{https://hexagonmath.org/pdf/2612.02559v1}{Hexagon 2612.02559v1}.
+
+\bibitem{Ju}
+Q.~Ju,
+\emph{The inequality $c<\operatorname{rad}(abc)^3$ for all $abc$-triples},
+preprint, 2026.
+\href{https://hexagonmath.org/pdf/2612.03879v1}{Hexagon 2612.03879v1}.
+
+\bibitem{JuCode}
+Q.~Ju, \emph{abc-cubic-certificate}, verification software, 2026.
+\href{https://github.com/fbhou/abc-cubic-certificate/tree/418a0ec9aee99c337aabee998c940bcd925df7c5}{GitHub, commit \texttt{418a0ec9aee9}}.
+
+\bibitem{NS}
+S.~G. Nair and T.~N. Shorey,
+\emph{On products from blocks of consecutive odd integers},
+Publ. Math. Debrecen \textbf{92} (2018), no.~1--2, 1--15.
+\href{https://doi.org/10.5486/PMD.2018.7582}{doi:10.5486/PMD.2018.7582}.
+
+\bibitem{Nov}
+S.~Novakovi\'c, \emph{A comment on the equation
+$n\df=a_1\df\cdots a_t\df$}, preprint, 2026.
+\href{https://arxiv.org/abs/2604.09730v1}{arXiv:2604.09730v1}.
+
+\bibitem{ABC}
+OpenAI, \emph{The $abc$ conjecture},
+OpenAI Math Release, December 11, 2026 edition.
+\href{\OAIurl/The-abc-conjecture-December-11-2026/paper.pdf}{Preprint},
+\href{\OAIurl/The-abc-conjecture-December-11-2026/build/main.tex\#L123-L137}{Theorem~A, equation~(1.1)}
+(commit \texttt{b114a055eff8}).
+
+\bibitem{O}
+OpenAI, \emph{Absolute spectral height inequalities on the projective line},
+OpenAI Math Release, December 14, 2026 edition.
+\href{\OAIurl/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}{Preprint},
+\href{\OAIurl/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex\#L16161-L16480}{\S\S10.1--10.2 in the source, commit \texttt{b114a055eff8}}.
+
+\bibitem{EMW}
+OpenAI, \emph{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful
+progressions}, OpenAI Math Release, December 14, 2026 edition.
+\href{\OAIurl/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf}{Preprint, commit \texttt{b114a055eff8}}.
+
+\bibitem{Tariolle}
+F.~Tariolle, \emph{A Lean proof of the Brocard--Ramanujan conjecture},
+preprint, 2026.
+\href{https://arxiv.org/abs/2612.26449v1}{arXiv:2612.26449v1}.
+
+\end{thebibliography}
+\end{document}
