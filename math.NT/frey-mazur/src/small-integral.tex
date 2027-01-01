@@ -1,0 +1,467 @@
+\section{Two and three away from the cusps}\slabel{21}
+
+Let \(\ell=2\) or \(3\) and suppose both invariants are
+integral. We need lower bounds independent of \(r\).
+Both the horizontal order and some terms from the height
+bounds will occur here. To specify their coefficients without
+anticipating the choice of weights, let \(X_i\ge0\) be
+multipliers of \Eq{2.1} for the two curves, and let
+\(\lambda\ge\alpha_0\). In this section a sum such as
+\(\sum s_2\) means \(\sum_i X_i s_2^{(i)}\), with the
+discount belonging to the interval of the corresponding
+curve. Put \(n_2=6,\ n_3=3\), so that
+\[
+             \nu_\ell(N_i/b_i)=(n_\ell-\vord(j_i))_+ .
+\]
+We give bounds for
+\begin{equation}\eqn{21.1}
+          G_\ell+\sum_i\{\lambda\nu_\ell(N_i/b_i)+X_i c_\ell(j_i)\}.
+\end{equation}
+By \Sec{17.1} the two fibres are both ordinary or both
+supersingular and have the same trace \(\tau\) for a common
+Frobenius lift. We use \(e=e_\ell\).
+
+\subsection{Successive obstructions over the prime field}\slabel{small:stack}
+Suppose \(e=1\). In the descent of \Sec{17.1} take the
+models over \(\F_\ell\) with the prescribed Frobenius.
+Choose their slices over \(\Z_\ell\), using the nonzero
+minor in \Eq{10.2}. Inertia acts by signs and the sign
+lifts as \([-1]\). Thus the parameters are unramified.
+The chosen arithmetic Frobenius acts by coefficient
+Frobenius in these identifications, hence the parameters
+are in \(\Z_\ell\). Equivalently, after killing the sign
+by the common twist of \Sec{10.4}, the two models descend
+with good reduction. The anticommuting plane at trace zero
+is treated over the prime field by twisting the target over
+the unramified quadratic extension, which preserves the
+geometric lifting depth.
+
+In the relevant lattice, with the marking already imposed,
+let \(\Lambda_j\) consist of maps lifting modulo
+\(\ell^{j+1}\), including zero. By \Eq{obstruction} the
+obstruction at each step is additive with values in a
+one-dimensional space \emph{over \(\F_\ell\)}. The same
+local lifting proof works over this field. Thus
+the index \([\Lambda_j:\Lambda_{j+1}]\) is one or \(\ell\). We may count each of \(j=0,\ldots,5\)
+with depth one, since a map present in several lattices
+lifts to at least the sum of the depths used for it.
+Use the abbreviation
+\[
+ \mathcal B_\ell(v,k)=\sum_{j=0}^{5}G_k(\ell^j v),
+ \qquad
+ \mathcal B_\ell^\pm(v,k)=\sum_{j=0}^{5}(G_k+H_k)(\ell^j v).
+\]
+At two use only type zero for these sums. At three the
+indices are odd, so the norm parity is preserved.
+
+Ordinary reduction gives units \(j_i\) and \(\ell\nmid\tau\).
+The possibilities for \(|\tau|\) are \(1\) at two and
+\(1,2\) at three. At three the discriminants \(-11,-8\)
+give types \(3,2\), respectively. Thus the ordinary bounds
+for \Eq{21.1} are
+\begin{equation}\eqn{small:ordinary}
+ \begin{cases}
+  \mathcal B_2(\sqrt7/2,0)+12\lambda+\sum s_2,&\ell=2,\\
+  \min\{\mathcal B_3(\sqrt{11}/2,3),\mathcal B_3(\sqrt2,2)\}
+                +6\lambda+\sum s_3,&\ell=3 .
+ \end{cases}
+\end{equation}
+If the trace is zero, we have the two planes and the
+horizontal lower bound \(\mathcal B_\ell^\pm(\sqrt\ell,0)\).
+We add the discounts for trivial projective inertia below.
+
+\subsection{A supersingular lifting bound using both curves}\slabel{small:ss}
+The following applies for any residue characteristic
+\(\ell\ne p\). Work over a complete valuation ring as in
+\Sec{10.2}, with algebraically closed residue field and discrete
+value group. Suppose both curves modulo \(I_\delta\), for
+\(0<\delta\le1\), are pulled back from supersingular curves
+over the residue field. This holds when both parameters
+have valuation at least \(\delta\). The ring modulo \(I_\delta\)
+has characteristic \(\ell\) and a coefficient field from the
+unramified base.
+
+\begin{lemma}\label{lem:ssstep}
+If a homomorphism \(f\) lifts modulo \(I_v\), \(v\ge\delta\),
+then \([\ell]f\) lifts modulo \(I_w\) for
+\[
+                     w=\min(1+v,\ell v+2\delta).
+\]
+Here the depths are in the value group.
+\end{lemma}
+\begin{proof}
+On an affine cover of the source with affine intersections
+take arbitrary local lifts \(f_i\) as maps modulo \(I_w\).
+Write \(x_{ij}\in I_v\) for the formal parameter of
+\(f_i-f_j\) in the target. In the power series
+\([\ell](X)=\sum b_n X^n\), all coefficients of degrees
+prime to \(\ell\) are divisible by \(\ell\), by the invariant
+differential identity in \Sec{10.6}. Moreover \(b_\ell\in
+I_\delta\) because on the supersingular target multiplication
+by \(\ell\) has purely inseparable degree \(\ell^2\), and the
+target is constant to this depth. As \(2\ell v\ge\ell v+2\delta\),
+\[
+                  [\ell](x_{ij})=b_\ell x_{ij}^{\ell}
+                                          \pmod {I_w}.
+\]
+Take \(\nu_\ell(c)=v\). By flatness,
+\(z_{ij}=x_{ij}/c\bmod I_\delta\) is well defined, since
+\(w\ge v+\delta\). It is an additive one-cocycle of the
+structure sheaf, by the formal group law and \(2v\ge v+\delta\).
+
+The absolute Frobenius kills its class. Indeed relative
+Frobenius on the supersingular source induces Verschiebung
+on the dual elliptic curve. Its differential is zero, which
+is the assertion about pullback on \(H^1(\OO)\). Over the
+constant family modulo \(I_\delta\), base change and the
+\(\ell\)-power map on scalars give the same vanishing for
+absolute Frobenius. Write
+\(z_{ij}^{\ell}=z_i-z_j\). Lift the \(z_i\) arbitrarily
+and subtract from \([\ell]f_i\) the formal group sections
+with parameters \(b_\ell c^\ell z_i\). Their valuations
+are at least \(\ell v+\delta\). Changing a lift or retaining
+terms of degree two or higher in the correction makes no
+difference modulo \(I_w\). Also raising \(x_{ij}/c\) to the
+\(\ell\)-th power needs only its reduction modulo \(I_\delta\).
+Thus the corrected maps agree. After gluing, translate to
+preserve the origin and apply the group law argument of
+\Sec{10.2}. The result still agrees with the prescribed
+multiple modulo \(I_v\).
+\end{proof}
+
+For \(\delta=1/e_0,\ e_0\ge2\) define
+\begin{equation}\eqn{small:depth}
+ b_0=1,\qquad b_1=2,\qquad
+ b_{n+2}=\min(b_n+e_0,\ell b_n+2).
+\end{equation}
+Every nonzero special isogeny of degree of valuation \(n\)
+has depth at least \(b_n/e_0\). Indeed for \(n\ge2\)
+it factors through \([\ell]\), since the \(\ell\)-primary
+kernel is supported at the origin, where the subscheme
+of a given length on the smooth curve is unique. For
+\(n=0\) use the constant family, and for \(n=1\) use the
+two directions of \Sec{10.3}, which give
+\(H_f\in(\ell,S^2,ST,T^2)\). Then apply Lemma~\ref{lem:ssstep}
+inductively. This is a bound on the valuation of a single
+\(H_f\). We do not add to it the earlier elementary divisor
+estimate. The sequence is nondecreasing by induction and
+\(b_n\ge n+1\).
+
+For a line in \(S\) generated in degree \(D\), with
+\(j=\nu_\ell D=0\) or \(1\), put
+\begin{equation}\eqn{small:ray}
+       \mathcal R_{\ell,e_0}(D)=
+       \frac1{e_0}\sum_{i=0}^{9}
+                (b_{2i+j}-b_{2i+j-2})\,R_{D\ell^{2i}}^- ,
+             \qquad b_{-2}=b_{-1}=0 .
+\end{equation}
+Grouping multiples divisible by \(\ell^i\) proves this
+lower bound. For example, at \(\ell=2,e_0=12\) the first
+ten \(b_n\) are \(1,2,4,6,10,14,22,26,34,38\).
+The line already accounts for the scalar graph on those
+multiples.
+
+\subsection{Two quadratic lattices}\slabel{small:quadratic}
+Suppose the fibres are supersingular, and either
+\(e=\ell\) or \(e=1,\ \tau\ne0\). For \(e=\ell\), align
+the actions of an inertia element of order four at two,
+or one of order three at three. At two conjugation in
+\(Q_8\) changes signs and an order-three automorphism
+cycles the axes. At three the order-four unit inverts
+the order-three translations. For \(e=1,\tau\ne0\)
+we have \(\tau=\pm\ell\), and
+\(\pi_i-\operatorname{sgn}(\tau)\) has degree one and
+trace zero at two or \(\pm1\) at three. The same alignment
+is possible, multiplying both by \(-1\) if necessary.
+Thus \(\vp\) commutes with a common quadratic order \(O\),
+the Gaussian integers at two or the Eisenstein integers at
+three. We have the index-\(p\) lattice in \(O\) for \(S\)
+and the whole \(uO\) in \(Z\), where \(u\) is an automorphism
+inverting the chosen unit. The latter assertion follows by
+taking the trace on the geometric eigenlines of the unit.
+
+Use the slices
+\[
+    y^2+Sxy+y=x^3 \quad(\ell=2),\qquad
+    y^2=x^3+Sx^2-x \quad(\ell=3),
+\]
+writing \(T'\) for the other parameter. At two
+\(c_4=S^4-24S\), and at three
+\(c_4=16S^2+48,\ c_6=-64S^3-288S\).
+If \(e=1\) both parameters have valuation at least one.
+Thus \(\nu_2j_i\ge12\) or, at three,
+\(\nu_3(j_i/1728)=0,\ \nu_3(1-j_i/1728)\ge3\).
+These assertions also hold in the zero-trace case by the
+same depth. At two both lattices lift to depth one when
+\(\tau\ne0\), and their doubles to depth two by \Sec{10.6}.
+At three their full first layer suffices. For later use set
+\[
+ \begin{aligned}
+  V_2&=G_2(1)+H_2(1)+G_0(4)+H_0(4),\\
+  v&=\sqrt3/2,\quad
+  g=G_3(v),\quad h=H_3(v),\quad j'=G_3(3v),\quad k'=H_3(3v).
+ \end{aligned}
+\]
+In particular at \(e=1\) the supersingular bounds are
+\begin{equation}\eqn{small:trivial}
+ \begin{cases}
+ \min(\mathcal B_2^\pm(\sqrt2,0),V_2)+\sum d_2,&\ell=2,\\
+ \min(\mathcal B_3^\pm(\sqrt3,0),g+h)+\sum d_3,&\ell=3.
+ \end{cases}
+\end{equation}
+
+\subsection{Cyclic wild inertia}\slabel{small:wild}
+Now let \(e=\ell\). The parameters belong to the same
+extension of ramification index \(\ell\) over the completed
+maximal unramified field, since the projective inertia
+kernels agree. Let \(\varpi\) be a uniformizer there. In
+this subsection an order means order in \(\varpi\).
+Choose \(\sigma\) as in the alignment above. It acts
+trivially on each graded piece of the valuation ring,
+since the multiplicative group of the residue field has
+no element of order \(\ell\). We use the action on the
+slice of the same closed automorphism on both sides,
+choosing the direction so that \(\sigma S=h(S)\) and
+\(\sigma T'=h(T')\). Replacing the automorphism by its
+inverse in both identities has no effect on the argument.
+The change of variables is integral over the unramified base
+in the formal parameter by the same unit minor as in
+\Sec{10.1}.
+
+\boxnote{Agreement of first terms}
+At two the change gives
+\(h(S)=(S+2s_0(S))/U(S)\), with \(U(0)\equiv1\bmod2\)
+and \(s_0(0)\not\equiv0\bmod2\) by the order-four elements
+of \Sec{10.5}. Hence \(h(0)\) has order two and
+\(h'(0)\equiv1\bmod2\). If \(S\) had order at least two,
+\(\sigma S-S\) would have order at least three whereas
+\(h(S)-S\) would have order two. Both parameters have
+order one.
+
+In either residue characteristic, if both parameters have
+order one, then
+\[
+                         \overline{T'/S}\in\F_\ell^\times .
+\]
+Indeed take the same lift of arithmetic Frobenius, acting
+on the two closed curves by coefficient Frobenius followed
+by automorphisms \(v_1,v_2\). The images of \(\sigma\)
+have been aligned. Its conjugate by the Frobenius lift
+therefore acts by the same generating power of that element
+on both sides, by faithfulness and the identification of
+the two inertia actions. Thus \(v_2v_1^{-1}\) centralizes
+this power. By \Sec{10.5} the centralizer is the cyclic
+group of order four at two, or the translations together
+with the signs at three. All its elements act trivially on
+the tangent to the slice. In fact, in the change of variables
+of \Sec{10.1} the linear multiplier modulo \(\ell\) is
+\(U(0)^{-1}\) at two and \(U(0)^{-2}\) at three, from
+\(a'_1=(S+2s_0)/U\) or \(a'_2=(S+3r_0)/U^2\) respectively.
+The constant term of the action has order at least \(\ell\).
+It follows that applying this Frobenius lift to the ratio
+preserves its residue, as claimed.
+
+\boxnote{At two}
+The ratio is one in the residue field. Modulo \(\varpi^2\)
+the two deformations are identical, and the order-four
+generator and the element \(u\) inverting it both preserve
+this parameter, since both lie in \(Q_8\). By taking sums
+and composites all of \(O,uO\) lift to depth one. Their
+doubles lift to depth two, as above. Also \(\nu_2j_i=6\)
+by \(c_4=S^4-24S\) at order one. Thus we can take
+\begin{equation}\eqn{small:wild2}
+                               V_2+\sum a_2 .
+\end{equation}
+
+\boxnote{At three}
+Call an end shallow here if its parameter has order one.
+At such an end \(\nu_3j_i=2\), contributing \(\lambda\).
+Otherwise \(\nu_3j_i=3\) and
+\(\nu_3(1-j_i/1728)\ge1\), from the formulas for \(c_4,c_6\).
+We can use \(r_3\) also at higher order because \(d_3\ge r_3\).
+
+Let \(\omega\) be the translation of order three, and \(u\)
+the order-four unit conjugating it to its inverse. Standard
+Frobenius \(\Pi\) of \(y^2=x^3-x\) has trace zero by counting
+points and commutes with \(\omega\). The quadratic field of
+\(\omega\) is its own centralizer in the quaternion algebra,
+so \(\Pi^2=-3\) gives \(\Pi=\pm(1+2\omega)\).
+In particular \(\Pi\) generates the ramified ideal
+\(\mathfrak l\) of \(O\). In characteristic three the
+equation \(H_\Pi\) is divisible by
+\begin{equation}\eqn{small:pi}
+                          (T'-S^3)(S-T'^3).
+\end{equation}
+Indeed one family is relative Frobenius and the other is
+the negative of its dual with source and target reversed,
+both with closed map \(\Pi\). Hence the equation vanishes
+on both distinct prime divisors. The same proof applies
+in the formal rings by taking their Artin quotients.
+
+If both ends are shallow, the ratio is \(1\) or \(-1\).
+The translation has tangent multiplier one and \(u\)
+has multiplier \(-1\). Thus modulo \(\varpi^2\) either all
+of \(O\) or all of \(uO\) lift. In the other lattice the
+multiples of \(\mathfrak l\) also lift, by \Eq{small:pi}
+and composing with the units, changing the sign of the
+target parameter when necessary. The intersection of the
+scalar lattice with \(\mathfrak l\) has index three in
+that lattice, since \(p\ne3\), and there is the same index
+on the other side. The parity type remains three.
+
+When just one end is shallow, \Eq{small:pi} vanishes modulo
+\(\varpi^3\) because the two factors have orders at least
+one and two in some order. At the deeper end, modulo
+\(\varpi^3\) the parameter has square zero, and the ring
+has characteristic three. The translation fixes that
+parameter and \(u\) negates it. If this end is the target,
+use \Eq{small:pi} with either sign of its parameter and
+then compose there. This lifts \(\mathfrak l\) and
+\(u\mathfrak l\) to order three. If it is the source,
+use duality, since \(\bar{\mathfrak l}=\mathfrak l\)
+and \(u\) normalizes \(O\). When neither end is shallow
+both curves are constant modulo \(\varpi^2\).
+The three bounds for \Eq{21.1}, in order of decreasing
+number of shallow ends, are therefore
+\begin{equation}\eqn{small:wild3}
+ \begin{aligned}
+ &\tfrac13\min(2g+h+k',\,2h+g+j')+2\alpha_0,\\
+ &\tfrac13(g+h+2j'+2k')+\lambda+\min_i X_i r_3^{(i)},\\
+ &\tfrac23(g+h)+\sum r_3 .
+ \end{aligned}
+\end{equation}
+We have weakened \(2\lambda\) to \(2\alpha_0\) in the first
+line. In each bound a further layer on a sublattice adds
+only its extra depth beyond the preceding layer.
+
+\subsection{Cyclic tame inertia and noncyclic inertia}\slabel{small:remaining}
+First let \(e=b=5-\ell\). Identify the two lifted groups with the diagonal units
+\(\mu_{2b}\), since the order-three subgroups at two and order-four
+subgroups at three are respectively conjugate. Here \(\mu_{2b}\)
+denotes the abstract cyclic group of geometric automorphisms.
+In particular at two the diagonal subgroup of order three
+together with the central minus sign generates a group of order
+six. The field \(\ov{\F}_2\) contains exactly three
+distinct sixth roots of unity.
+
+Let \(O_b\) be the corresponding quadratic order and \(\Pi\)
+standard Frobenius. We have \(\Pi u=\bar u\Pi\).
+At two it inverts the cube roots and fixes the rational central
+sign. The chosen Frobenius lift acts by the \(\ell\)-th power
+on the tame cyclic quotient of inertia. It therefore inverts
+these lifted units as well, preserving the central sign and
+orders of elements. The two actual Frobenius endomorphisms have
+the form \(u_E'\Pi,u_F'\Pi\). Indeed the automorphism comparing
+each with \(\Pi\) centralizes the unit group, whose centralizer
+in the list of \Sec{10.5} is exactly \(\mu_{2b}\).
+
+For equal or opposite orientations write \(\vp=\alpha\) or
+\(\alpha\Pi\), respectively, on \(p\)-torsion. The conjugate
+unit ratios of \Sec{17.2} give an isogeny in \(S\) of some
+degree \(D=1,b,\ell,b\ell\). Apply \Eq{small:ray} with \(e_0=b\). In the tame
+case we have the bound
+\begin{equation}\eqn{small:tame}
+               \min_{D\in\{1,b,\ell,b\ell\}}\mathcal R_{\ell,b}(D).
+\end{equation}
+The minimum is taken over the actual possible degrees,
+without any monotonicity assumption beyond the two intervals
+in \Sec{planes:transforms}.
+
+\smallskip\noindent
+\emph{Supersingular with noncyclic projective inertia.}
+Put \(e_0=12,6\) at two and three respectively. We claim that
+some geometric endomorphism of degree one or \(\ell\) has its
+matrix in \(S\).
+
+At two the lifted group is \(Q_8\) or the full group.
+An automorphism of \(Q_8\) is determined by the images of two
+generators \(i,j\), giving \(6\cdot4\) choices. Conjugation by
+the full group gives twelve, since only the signs centralize
+\(Q_8\). Conjugation by the degree-two endomorphism \(1+i\)
+fixes \(i\), sends \(j\) to \(k=ij\) and \(k\) to \(-j\).
+This transposes axes, supplying the other twelve.
+
+The endomorphism \(1+i\) also normalizes the full group in the
+rational endomorphism algebra. Its conjugation carries the image
+of the full group in \(\Aut(Q_8)\) into itself since that image
+has index two. Thus \((1+i)u(1+i)^{-1}\) induces the same
+conjugation on \(Q_8\) as some group element. Their ratio commutes
+with \(i,j\), hence is a rational scalar, because \(1,i,j,k\)
+span a quaternion algebra and the geometric endomorphism algebra
+has dimension at most four. Degree one forces this ratio to
+be a sign. Finally the restriction of an automorphism of the
+full group to its characteristic subgroup \(Q_8\) determines it.
+An automorphism fixing \(Q_8\) pointwise could give only a
+character \(C_3\to\{\pm1\}\) in the centralizer.
+
+At three the lifted group is the full group. Let \(g\) be a
+translation of order three and \(u\) the element of order four
+without translation. An automorphism takes \(g\) to \(g^{\pm1}\)
+and \(u\) to \(\pm g^i u\). Conjugation by \(u,g\) realizes
+inversion and all \(i\). The degree-three Frobenius fixes
+\(g\) and takes \(u\) to \(-u\), as required.
+
+The centralizer on \(p\)-torsion of each of these groups is
+scalar, since the two geometric eigenlines of one generator
+are interchanged by another. The endomorphism just constructed
+to give the inertia identification is therefore a nonzero
+scalar multiple of \(\vp\) on \(p\)-torsion. Denote it by \(f_*\), of degree \(D=1\) or \(\ell\).
+Using geometric automorphisms before or after it merely
+changes coordinates on these lattices. In addition to its
+\(S\)-line we have the maps \(f\) with
+\(\Tr(f f_*^{-1})=0\) in \(Z\), since \(p\nmid D\).
+We use the following sublattices, retaining both signs of
+every vector.
+\begin{equation}\eqn{small:orthogonal}
+\begin{array}{cc|l|l}
+ \ell&D&N(i,j,k)=\deg f&\text{restrictions}\\\hline
+ 2&1&i^2+j^2+k^2&\\
+ 2&2&(2i^2+j^2+k^2)/4&i\equiv j\equiv k\bmod2\\
+ 3&1&3i^2+j^2-jk+k^2&\\
+ 3&3&i^2+j^2-jk+k^2&
+\end{array}
+\end{equation}
+For two use quaternion generators \(I,J,K=IJ\) from
+\(Q_8\). The endomorphism ring also contains
+\((1+I+J+K)/2\). Indeed, with suitable signs and orientation
+of the generators, its conjugation is that of the automorphism
+cycling the three axes. Their ratio is a scalar of norm one. Thus we have the Hurwitz order. Taking \(f_*=1\)
+or \(1+I\) gives respectively the pure integral quaternions
+or \((i(1-I)+jJ+kK)/2\). For three take
+\(O+Ou\) with \(u^2=-1\), \(u\omega=\bar\omega u\).
+The norm is the sum of the two Eisenstein norms. The
+orthogonal complement of \(1\) or \(\Pi\) in the first
+summand is generated by \(\Pi\) or \(1\), as asserted.
+
+In \Eq{small:orthogonal} take \(|i|,|j|,|k|\le19\)
+at two or \(\le12\) at three and \(1\le N\le90\).
+Define the combined estimate for this same \(D\) by
+\begin{equation}\eqn{small:two-spaces}
+ \mathcal N_{\ell,e_0}(D)=\mathcal R_{\ell,e_0}(D)
+       +\frac{12q}{e_0}\sum_{i,j,k} b_{\nu_\ell N}\,
+                      W^-_{N\bmod2}(2\pi\kappa N/X).
+\end{equation}
+The factor \(12\) accounts for both signs in the sum.
+Use \Eq{small:depth} with the indicated \(e_0\) in each term.
+At three \(e_0=6\) suffices. At two we may always take
+\(e_0=12\). If some \(\nu_2j_i=1\) we also have at least
+\(5\alpha_0\) from the denominator difference. If both
+orders are at least two, both parameters have valuation
+at least \(1/6\), since below this value \(c_4=S^4-24S\)
+would give \(\nu_2j_i=12\nu_2S<2\). The noncyclic bounds
+are therefore
+\begin{equation}\eqn{small:nc}
+ \begin{cases}
+ \displaystyle\min_{D=1,2}\min\{\mathcal N_{2,12}(D)+5\alpha_0,
+                                  \mathcal N_{2,6}(D)\},&\ell=2,\\[2pt]
+ \displaystyle\min_{D=1,3}\mathcal N_{3,6}(D),&\ell=3 .
+ \end{cases}
+\end{equation}
+The recurrence is recomputed at each depth. Doubling its
+initial value need not double subsequent gains.
+
+In conclusion, take the least of \Eq{small:ordinary},
+\Eq{small:trivial}, the applicable \Eq{small:wild2} or
+\Eq{small:wild3}, \Eq{small:tame}, and \Eq{small:nc}.
+They exhaust the groups of \Sec{10.5}. We have used no
+auxiliary determinant at these integral places.

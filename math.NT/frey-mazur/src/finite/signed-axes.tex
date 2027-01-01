@@ -1,0 +1,97 @@
+\subsection{Removing the two axial series before interpolation}
+\label{vfour:signedaxes}
+
+Here both depths \(d,e\) are at least 200 and the real position
+is opposite. Keep the marking \(k\) in \eqref{f:A1} fixed and let
+\(s,t\in\{1,-1\}\) be the two signs. For a real elliptic curve
+in the deep cusp the Tate coordinate is real and can be positive
+or negative. Its real \(p\)-th root is available since \(p\)
+is odd. One can take the real part of the period to be zero
+or \(p/2\), respectively. On the Tate model conjugation
+fixes the real root and inverts the roots of unity, for
+either sign. A real quadratic twist multiplies both
+eigenvalues by \(-1\) and preserves both lines. Thus after
+the relative position of the lines is fixed, either real
+root sign is compatible with the same choice of coordinates
+for the antidiagonal mark. Write
+\[
+ X(d)=\exp(-(d+7.4)/p),\qquad
+ x=sX(d+\delta_1),\quad y=tX(e+\delta_2),\quad
+ 0\le\delta_1,\delta_2\le 0.06.
+\]
+Fix a convex polygon of depth pairs as in
+Section~\ref{vfour:boxreal}. All constants used to modify the
+function below are fixed on this polygon.
+
+\paragraph{A holomorphic modification.}
+For \(0\le\lambda,\mu\le1\) form the normalized logarithm
+of the modulus of \(F\) after dividing out
+\[
+ \prod_{s^i=t^j}(x^i-y^j)^{N_0 b_{ij}}\,
+ \exp\{N_0(\lambda\mathcal A_k(x)+\mu\mathcal A_k(y))\}.
+\]
+Here \(\Re\mathcal A_k=A_k\) and the holomorphic series is
+given explicitly above \eqref{f:A2}. Division by the binomials is
+legitimate by the triangular factorization. This modified
+holomorphic function satisfies the same logarithmic convexity
+statement as the original one. On the vertex circles apply the
+proof of \eqref{f:A2} before estimating the triangular factors. Its
+two axis terms are now bounded by
+\[
+ |v-\lambda|\mathcal B_k(d)+|u-\mu|\mathcal B_k(e),
+ \qquad |A_k(z)|\le\mathcal B_k(d)\quad (|z|\le X(d)).
+\]
+The Jensen terms \eqref{f:A4}, the constant term and the contribution
+\((1-u)(1-v)r\min(i,j)\) of each binomial are unchanged.
+For \(s^i\ne t^j\) retain the old vertex term
+\(\log(X(d)^i+X(e)^j)\). For \(s^i=t^j\) the remaining
+vertex term is bounded above by
+\[
+ -\log(1-X(d)^iX(e)^j\exp(2r\min(i,j))).
+\]
+This uses the reverse triangle inequality on the Poisson
+integral. In particular there is no assumption that
+\(1-x^i\bar y^j/R^{2\min(i,j)}\) is holomorphic on the bidisk.
+
+To restore such a binomial at the real point let
+\[
+ D_{ij}=\max_{(d,e)\text{ a vertex}}
+ \max_{q\in\{-0.06j,0.06i\}}
+ |i(d+7.4)-j(e+7.4)+q|.
+\]
+A convex majorant for its real logarithm is
+\[
+ \max(i\log X(d),j\log X(e))+\log(1-\exp(-D_{ij}/p)).
+\]
+The first term bounds the larger logarithm and the second
+bounds the correction for the difference of magnitudes.
+This step uses the real signs only at the actual point.
+
+\paragraph{Signed series.}
+Put \(c'_m=-2\sum_{j\mid m} c_j/j\) and \(M=32\).
+For \(T=X(d)\), the discarded absolute sum is bounded by
+\[
+ E(T)=2\|d_\bullet\|_1 (M+1)T^{M+1}/(1-T)^2
+\]
+since \(\sum_{j\mid m}1/j\le m\). We can use
+\(\mathcal B_k(d)=E(T)+\sum_{m\le M}|c'_m|T^m\).
+A convex upper bound at a signed real point is obtained by
+adding the following three terms.
+\begin{enumerate}
+\item Use \(E(X(d))\), a series with nonnegative coefficients.
+\item For the nonnegative parts of \(s^m c'_m\) use \(X(d)^m\).
+\item For each negative part take the tangent line to
+\(\min(0,s^mc'_m)X(d+0.06)^m\) at a reference depth
+fixed on the polygon. This function is concave.
+\end{enumerate}
+Use the same rule for \(A_k(y)\) and multiply the two
+majorants by \(\lambda,\mu\), respectively. Add the restored
+binomials, the original spectral intercepts and all fixed
+costs. The resulting upper bound is convex on the polygon
+for each choice of \(k,s,t\). Consequently one plane above
+the vertex costs for all choices suffices. Our implementation
+uses for reference depths the two midpoints of the coordinate
+ranges rounded to multiples of 25, and for \(\lambda,\mu\)
+the values of \(v,u\) at those references. A decision to use
+the original estimate instead is made for a whole supporting
+plane, never independently at different vertices.

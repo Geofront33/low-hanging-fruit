@@ -1,0 +1,142 @@
+\subsection{Two estimates for a deep real end}
+\label{vfour:rays}
+
+We use the normalization of Section~\ref{vfour:price}. These
+estimates are uniform in the two real signs. They retain the
+same marking as the finite computation. Their application below
+has $p=239$, $Y=5/4$, and target height $v\ge v_0=33$.
+
+\subsubsection{A lower bound using the length of each progression}
+
+Take $Y<T<v_0$ and $\eta=\Im Aw>Y$ in \eqref{f:M14}. Let \(m\) be the entry of \eqref{f:O1} used for this
+row in \eqref{f:M9}. Define $e=\min(\eta-Y,T-Y)$, $s=(\eta-T)_+$,
+and for $c>0$ put
+\[
+ K(c,s)=
+ \frac{\log\cosh(c(v_0+s+T-2Y))-
+       \log\cosh(c(v_0+s-T))}{2c(T-Y)} .
+\]
+The total decrease from these $m$ copies, before multiplication
+by the graph weight, is at least
+\begin{equation}
+             (2\pi m/p)\, e\, K(\pi m/p,s). \label{f:DR1}
+\end{equation}
+Indeed take $-1$ for the common cosine in \eqref{f:M14} after grouping.
+The resulting expression is a difference of logarithms of
+hyperbolic cosines. Dividing by $2ce$ gives the average of
+$\tanh(cu)$ on the interval of radius $e$ about $v+s-Y$.
+This function increases in $u>0$ and in $c$. Its concavity in
+$u$ implies that the average decreases as the radius increases
+with the centre fixed. This proves \eqref{f:DR1}, including the two
+ranges $\eta\le T$ and $\eta\ge T$.
+
+Thus we may replace $m$ by $\min(m,16)$ in the argument of $K$,
+and $s$ by $\min(160,\lfloor s\rfloor)$. The prefactor still
+uses all \(m\) copies.
+% @source reader4.py | Lower endpoint of the product of the height and the gain factor
+Round \(\eta-Y\) down
+to a multiple of $10^{-12}$, then round $K$ down to the same
+grid, truncate the product $eK$ downwards and use lower graph
+weights. All operations inside the enumeration are over
+integers. The factor $2\pi/p$ and passage to the $10^{-6}$
+price grid use ball arithmetic. Only a nonnegative lower bound
+is used. The computed gain is subtracted at each source knot
+from the existing upper bound for $U_Y$ on $v\ge33$. Apply
+\eqref{f:M8} to the resulting values with boundary $T$. In particular
+the radius test uses $T$, including when the source interval
+touches a knot. Take \(T=18\), using a strip only if the
+selected knots cover its entire source interval.
+% @source ray9.py | Bound with T equal to 18 for one deep end, routine mixed
+For the
+opposite order apply adjunction before projecting the mark.
+
+\subsubsection{Two deep ends}
+
+Assume $200\le d_i\le20400$ for both ends. The estimate
+$d_i+7.4\le 2\pi v_i\le d_i+7.48$ puts both heights in
+\([33,3300]\). If one height is at most \(52\), call that
+end the source. At its real part centre a hyperbolic disk
+of radius \(\log20\) at height \(a=67/2\). The uniform bound
+\(M\) applies since \(a/20>1\). As \(20Y\le33\), the proof
+of \eqref{f:M8} gives \(J(a)\le U_Y(z,w_a)\) for the harmonic
+majorant. On the vertical segment of heights \(33\) to
+\(52\) the disk coordinate has modulus at most
+\[
+ q=\frac{21}{19}\max_{x=33,52}\left|\frac{a-x}{a+x}\right|<1 .
+\]
+Apply Harnack's inequality to $M-J$. For each target sign
+and mark we may use
+\begin{equation}
+     M-\frac{1-q}{1+q}\max(0,M-U_Y(z,w_a)). \label{f:DR2}
+\end{equation}
+Allow either end to be the source and take the larger bound
+after the corresponding change of marking.
+
+It remains to treat heights $y,v\ge b=52$. We give details so
+that this step needs no extension of the numerical Fourier
+transfer beyond its stated range. On the target boundary
+at height $Y$ use the full horizontal wave bound $B$ of
+Section~\ref{vfour:price}, with source height fixed at $33$
+and with both poles removed. The maximum principle in the
+source disk makes this an upper bound for every $y\ge33$.
+In particular the height term in the wave estimate is
+$-6\log(33Y)$ before multiplication by the graph degree.
+For an upper bound $C$ for the mean at the given source
+we obtain from the degree-zero minorant
+\begin{equation}
+      B-\tanh(\pi(b-Y)/p)\max(0,B-C). \label{f:DR3}
+\end{equation}
+We specify how to construct $C$.
+
+In the axis formula of Section~\ref{vfour:price} the
+discriminant contributes the linear term $-2\pi\alpha y$.
+Write $q_0=\exp(-2\pi b)$, $r=\exp(-2\pi b/p)$ and
+$U=\sum_m |d_m|$. Use $24\alpha q_0/(1-q_0)^2$ for the
+remaining discriminant term. In the diagonal case use the
+linear Bernoulli term and allow another $2Uq_0/(1-q_0)^2$.
+In the antidiagonal case keep the constant and linear terms
+of $A_j$. For $p\nmid k$ put
+\[
+ C_k=-2\sum_m d_m\cos(2\pi [mk^{-1}]_p/p),
+\]
+where the brackets denote the least residue modulo $p$.
+At mark $g_{i0}$,
+an upper bound for the remaining absolute error is
+\[
+ \sum_{h=1}^{24}\frac{|C_{i/h}|r^h}{h(1-r^h)}
+ +\frac{2U r^{25}}{25(1-r^{25})(1-r)} .
+\]
+This follows by expanding both logarithms before taking
+absolute values. The tail uses $|C_k|\le2U$, including the
+terms with frequency divisible by $p$ interpreted directly
+by the cosine sum.
+
+All vertical terms of the mean with $c=0$ are positive
+parts of affine functions of $y$. Add them to the affine
+axis term and take the maximum at $b$ and $3300$, separately
+for each mark. For $c>0$ the trace-zero part is empty since
+$Yb>35$, and $c\le\sqrt{44000/(Yb)}<p$. In the scalar
+part $p\mid d$. Put $e=|cps+2d|$ for the real sign index
+$s=0,1$. On $y\ge b$ one has
+\[
+ \frac{4hy}{4c^2y^2+e^2}\le
+ \begin{cases}
+ 4hb/(4c^2b^2+e^2)&e\le 2cb,\\
+ h/(ce)&e>2cb .
+ \end{cases}
+\]
+In particular it suffices to take $e\le44000/(cY)$, by the
+unrestricted maximum for $e>0$. Use every such multiple $d$
+of $p$, every $h\le44000$ divisible by $\gcd(c,d)$, and
+the mark $i^2=Dc^2/h$ from the original rule. Take the positive
+part after subtracting $Y$ and round upwards. This gives the
+remaining upper allowance for the mean. Use integer ceilings
+in units of \(10^{-12}\) and the same upper graph weights
+as for the full mean.
+% @source deep9.py | Upper allowance for the mean with two deep ends
+
+The maximum of \eqref{f:DR2} in the two orders and \eqref{f:DR3} in a fixed
+order is valid on the whole two-cusp cell. One may take
+the smaller of this bound and the other graph estimates
+at that cell. All maxima over possible preimages of the
+real word are made after the comparisons at the marked points.

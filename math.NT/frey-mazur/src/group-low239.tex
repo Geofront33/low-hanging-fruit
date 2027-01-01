@@ -1,0 +1,67 @@
+\section{The ordered products at 239 with square multiplier}\label{part:low239}
+
+\begin{lemma}[Support reduction at \(239^+\)]\label{lem:239products}
+With the assumptions of \S\ref{part:entry} at \(239^+\),
+suppose all common poles are matched of orders prime to
+\(239\), and \(X>Y\ge1\) in \Eq{core:products}. Then
+\[
+       Y>1,\qquad X<500000,\qquad XY<11902329807,
+\]
+and at least one of \(X,Y\) is prime.
+\end{lemma}
+
+Here Corollary~\ref{vfour:coarsetable} still allows \(K=15\).
+We bound the products before listing any factors. For
+\(X>Y>1\), use \(x=\log X,\ y=\log Y\) and the two
+regions of \S\ref{vfour:productsnine}.
+% @source cert/shares/group10.json | The caps10 weights for the two excluded regions at the square sign of 239
+Apply the comparisons of \S\ref{vfour:extendednine} to
+the ordered vertices of Section~\ref{vfour:productsnine}.
+Each comparison is over the entire specified region, with
+no restriction on the character at either end. In each row
+of the following table the indicated number of comparisons
+covers all $576$ real cells. No preliminary bound on the
+multiplicities is used.
+\[
+\begin{array}{c|rrr|r}
+ \text{region excluded}&A&B&C&\text{comparisons}\\\hline
+ X\ge500000 &500000&211&1&18\\
+ XY\ge11902329807 &211&211&11902329807&16
+\end{array}
+\]
+The notation $(1,1)$ at this step of the verification
+specifies the lower bounds of one factor on each end.
+Since \(500000<211^3\), the occupied types are
+\(s,r,d\) of \S\ref{vfour:productten}. We first dispose of
+a vacant end and of \(rr,rd,dr\), then treat \(dd\).
+% @source verify/low9.py | 239p lone9/group10; even9 for rr, opposite9 for rd and dr, paired10 for dd
+\input{finite/lone9}
+\input{finite/even9}
+\input{finite/opposite9}
+
+\input{finite/rank-cut}
+
+\subsection{The remaining ordered pairs}
+\label{vfour:remaining239}
+
+% @source cert/shares/group10.json | The twelve rectangles for two products of distinct primes, entry paired10
+For \(dd\) the trace restriction makes a substantial
+difference even before we use the words. Each prime factor
+\(q\) belongs to \([211,\lfloor499999/211\rfloor]\).
+By \eqref{f:Q4} there is a rational point of order \(239\)
+over \(\mathbf F_q\) on the curve used there. Consequently
+\[
+            \min_{a\in\Z}|q+1-239a|^2 < 4q .
+\]
+This keeps \(173\) of the \(304\) primes, including \(239\)
+itself with trace one. Forming the products \(qu<500000\)
+with \(q<u\) now gives \(2076\) labels, of which \(145\)
+involve \(239\). The first catalogue segment supplies all
+their words.
+% @source check_domains.py | Hasse trace restriction, products and full integer domain
+The least possible label is \(211\cdot223=47053\).
+Use the full ordered domain with \(XY<11902329807\) in
+the twelve rectangles above. The support test of
+\S\ref{vfour:slots10} followed by the cyclic test
+leaves no tuple. Together with the preceding exclusions
+this proves Lemma~\ref{lem:239products}.\qed

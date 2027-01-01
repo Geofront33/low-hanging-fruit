@@ -1,0 +1,175 @@
+\section{Two real lattices selected by complex conjugation}\slabel{18}
+
+We need a sharper bound at infinity than the uniform estimate
+of \Sec{8.1}. We return to the Green function before its
+nonpositive part was dropped. At a real pair with the given
+marking, complex conjugation selects two plane lattices in that
+part, one for each of \(S,Z\). We use them only at points with
+the required conjugation action.
+
+Use \Eq{18.1} and set
+\[
+ K^\circ=6(\log B+q\log A)+(6H_*-11.5)s=K_W-13s .
+\]
+Write \(z_i\) for reduced periods of the real curves and
+\(v_i=\Im z_i\), with \(i=1,2\) corresponding to \(E,F\).
+Keep \(H_i,d_i,N_i,b_i\) of \Sec{1.1}.
+
+\subsection{Symmetrizing the archimedean constant}\slabel{18.1}
+Write \(\cF(z)=-\log\Del(z)\) for a variable period \(z\).
+The constant \(C_z=C_{\Z^2}\) of \Secs{8.3}{8.4} satisfies
+\begin{equation}\eqn{18.2}
+                             6C_z-\cF(z)\le-11.5 .
+\end{equation}
+We give the proof to fix the additive normalization.
+Use the positive Laplacian \(\cL\) of \Sec{8} and
+\(\theta_z(t)=\sum_{m,n}\exp(-\pi t Q_z(m,n))\).
+As \(\cL Q_z=-2Q_z\) and the hyperbolic gradient square is
+\(Q_z^2\), we have
+\[
+            \cL\theta_z(t)=-((t\partial_t)^2+t\partial_t)\theta_z(t).
+\]
+Apply this identity to
+\(\int_\epsilon^\infty(\theta_z(t)-1)\,dt/t\).
+It gives \(\epsilon\theta_z'(\epsilon)+\theta_z(\epsilon)-1\to-1\)
+by \(\theta_z(t)=t^{-1}\theta_z(1/t)\).
+On compacta in \(z\) the dual tail and its first two derivatives
+are uniformly exponentially small. Hence \(\cL C_z=-1\).
+Since \(\cL\cF=-6\), the left side of \Eq{18.2} is harmonic
+and invariant at level one.
+
+Both terms grow at most as \(O(v)\) at the only cusp, \(v=\Im z\).
+For \(C_z\) use
+\[
+              C_z=-1+\int_1^\infty(\theta_z(t)-1)(1+1/t)\,dt .
+\]
+The nonzero terms with \(m=0\) give at most
+\(2\sum_{n\ne0}v/(\pi n^2)\). For \(m\ne0\) the shifted Gaussian
+sum in \(n\) is at most \(1+\sqrt{v/t}\). Integrate against
+\(\e^{-\pi t m^2v}\) and sum. The horizontal Fourier expansion
+of a harmonic function of this growth has only exponentially
+decaying modes apart from its affine constant mode.
+The divergence theorem on a truncated fundamental domain cancels
+the paired edges, so the affine slope is zero. The cusp is
+removable and the harmonic function is constant. At \(z=\ii\),
+\[
+ \theta_{\ii}(1)-1\le
+       (1+2\cdot.0433/(1-.0433^3))^2-1<.181 ,
+ \quad
+ \theta_{\ii}(t)-1\le(\theta_{\ii}(1)-1)\e^{-\pi(t-1)}
+                       \quad(t\ge1).
+\]
+Together with \(\log|\Delta(\ii)|\le-2\pi\) this proves \Eq{18.2}.
+
+In the subharmonic mean argument of \Sec{8.7} we can retain
+\(T_W\) itself. First keep in \(-T_W\) only a finite number
+of nonnegative terms on bounded integration intervals, which
+are continuous. After taking the limit and shrinking the disc
+use monotone convergence. With the scaling in \Eq{8.8} and
+\Eq{8.6}, \Eq{18.2} gives for any fixed marking
+\begin{equation}\eqn{18.3}
+ \limsup_n N_n^{-1}\log|\wt R_n(z_1,z_2)|
+       \le K^\circ+s\{\cF(z_1)+\cF(z_2)\}+T_W(z_1,z_2).
+\end{equation}
+On fixed compact sets the bound after dropping \(T_W\le0\)
+is uniform by the proof of \Sec{8.7}. We use this on the
+boundaries of complex discs. The extra real lattices below
+will be used only at the actual Galois markings.
+
+
+\subsection{The areas and the intertwining condition}\slabel{18.2}
+The form \(R_M\) of \Sec{6.2} is the squared Frobenius norm of
+\(g_{z_2}^{-1}Mg_{z_1}\), and \(D_M=R_M-2\det M\).
+In the lattice bases \((1,-z_i)\), complex conjugation on the
+real curves induces antiholomorphic group automorphisms of
+the complex tori. They lift to \(u\mapsto c_i\bar u\) with
+\(|c_i|=1\) since their squares are the identity.
+Write \(C_i\) for their integral matrices.
+The map \(g_{z_i}^{-1}\) sends \((m,n)\) to the real part and
+negative imaginary part of \((m-z_in)/\sqrt{v_i}\).
+Thus \(g_{z_i}^{-1}C_i g_{z_i}\) is a Euclidean reflection.
+This also covers periods on the circular arc of the fundamental
+domain, real twists and special \(j\)'s.
+
+Put
+\[
+                  L_\pm=\{M\in M_2(\Z):C_2MC_1=\pm M\}.
+\]
+The two real planes are orthogonal for both \(R\) and \(\mB\),
+since the involution preserves both forms. Rotate the two
+reflections separately to \(\diag(1,-1)\).
+The planes become the diagonal and antidiagonal planes.
+In their respective orthonormal coordinates \(u',v'\) one has
+\(R_M=(u')^2+(v')^2,\ D_M=(u'\mp v')^2\).
+For \(b\ge1\) replacing \(R_M\) by \(R_M+(b-1)D_M\) therefore
+multiplies area on each plane by \(\sqrt{2b-1}\).
+
+\smallskip\noindent
+\emph{The integral lattices.}
+Each \(L_\pm\) has area at most two in \(R\).
+On either side complete a primitive invariant vector to an
+integral basis. The reflection becomes \(\twoby1u0{-1}\).
+By shearing take \(u=0\) or \(1\). In the latter case the
+second vector and its image form a basis in which the reflection
+is a swap. First give the two resulting integral bases the
+orthonormal metric. If both reflections are diagonal, each
+plane has a coordinate basis of area one. If at least one is
+a swap, the involution on four entries consists of two signed
+transpositions. The two lattices each have two orthogonal
+generators of length \(\sqrt2\), giving area two.
+In the original metric the eigenlines remain orthogonal and on
+each side the stretches along the axes are reciprocal since
+the determinant of the metric is unchanged. Both plane areas
+are preserved, by multiplying the two stretches on each plane.
+
+\smallskip\noindent
+\emph{The congruence condition.}
+At our complex points, \(C_2\psi C_1=\psi\) modulo \(p\).
+The same is true at each algebraic conjugate by rationality of
+the curves and Galois equivariance, transporting all three
+matrices when returning to the reference bases. As \(p\) is odd,
+\(L_\pm\) map onto the two modular eigenplanes. Lift an arbitrary
+matrix, apply \(1\pm C_2(\cdot)C_1\) and multiply by a lift of
+the inverse of two modulo \(p\). Hence
+\[
+         L_S=\{M\in L_+:M\bmod p\in S\},\qquad L_Z=L_-
+\]
+have areas at most \(2p,2\) respectively. The second lattice
+maps entirely into \(Z\) by orthogonality, and in the first
+we impose only one linear condition.
+
+\subsection{Integrating over the two lattices}\slabel{18.3}
+After coefficient extraction in \Sec{8.2} we have
+\[
+ -T_W=6\!\!\sum_{(U,D,w)=(S,A,1),(Z,B,q)}\!\! w
+ \sum_{\substack{M\ne0\\M\bmod p\in U}}
+  \int_1^\infty W_{\det M\bmod2}
+   \left(\frac\pi D(R_M+(b-1)D_M)\right)\frac{\dd b}b .
+\]
+On \(L_S,L_Z\) use \(W_{\det M\bmod2}\ge W_0\).
+For each integration parameter \(b\) apply \Sec{planes:lattice}
+with scale \(2D\). Here we count both signs and remove the
+origin. This leaves a sum at least
+\((u/\sqrt{2b-1}-1)_+\) with
+\(u=E_0 A/(2p)\) or \(E_0 B/2\).
+Substitute \(h=\sqrt{2b-1}\) to integrate
+\(2(u-h)/(1+h^2)\) from one to \(u\) when \(u\ge1\).
+Thus
+\begin{equation}\eqn{18.4}
+ \begin{aligned}
+ \mathcal J(u)&=
+ \begin{cases}
+ 2u(\arctan u-\pi/4)-\log((1+u^2)/2)&u\ge1,\\
+ 0&0\le u<1 ,
+ \end{cases}\\
+ -T_W&\ge\cT(r):=6\{\mathcal J(u_1 r)+q\mathcal J(u_2 r)\},\\
+ u_1&=\kappa X E_0/2,\qquad u_2=X E_0/(2\kappa).
+ \end{aligned}
+\end{equation}
+The two lattices occur in separate sums. Here \(u_1,u_2>1\)
+and \(\mathcal J'(u)=2(\arctan u-\pi/4)\) increases on
+\(u\ge1\). By convexity and \(r-1\ge t\) we have
+\begin{equation}\eqn{18.5}
+                     \cT(r)\ge\cT(1)+\cT'(1)t .
+\end{equation}
+We will use this improvement at the marked real points only.

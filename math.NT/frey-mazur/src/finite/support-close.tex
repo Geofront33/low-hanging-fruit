@@ -1,0 +1,50 @@
+\subsection{The support bound at thirty-seven signed levels}\slabel{core:support-close}
+
+\begin{lemma}\label{lem:supports}
+Under the hypotheses of \S\ref{part:entry}, once all
+double poles are matched with both orders prime to \(p\),
+one has \(X=Y=1\) except possibly at \(239^+\).
+\end{lemma}
+\begin{proof}
+Orient the pair so that \(X>Y\ge1\) if either end
+is occupied. By Lemma~\ref{vfour:short}, \(H'_i>110\).
+In applying \eqref{f:S1}, \(13\) signed levels close
+already by the height cut \(h<2\lambda\) and
+\(h+20<\lambda+M\), in the notation of
+\S\ref{vfour:highsingles}. For the eleven in \eqref{f:HS3}
+use Lemma~\ref{lem:intermediate-single}. This accounts for
+both signs at all twelve primes from \(251\) to \(313\).
+
+For the other thirteen levels in the lemma,
+\eqref{f:E5} forces at least one matched pole. The table
+gives the remaining applications. An entry \(B\) followed
+by a section means that the indicated comparison first
+excludes \(X\ge B\) and then uses the prime labels for
+\(X<B\). A reference alone requires no prime labels.
+\[
+\begin{array}{l|l|l}
+ &Y=1&Y>1\\\hline
+ 211^+ &16384\quad\S\ref{vfour:grouped}&18800\quad\S\ref{vfour:orderedseven}\\
+ 211^- &24576\quad\S\ref{vfour:grouped}&18800\quad\S\ref{vfour:orderedseven}\\
+ 223^+ &2048\quad\S\ref{vfour:onebase}&2560\quad\S\ref{vfour:grouped}\\
+ 223^-,227^- &1024\quad\S\ref{vfour:onebase}&640\quad\S\ref{vfour:onebase}\\
+ 227^+ &640\quad\S\ref{vfour:onebase}&\eqref{f:M12},\ \S\ref{vfour:green}\\
+ 229^+,\ 229^-,\ 233^+&512\quad\S\ref{vfour:onebase}&\eqref{f:M12},\ \S\ref{vfour:green}\\
+ 233^-&\S\ref{vfour:sole}&\eqref{f:M12},\ \S\ref{vfour:price}\\
+ 239^-,241^-&\eqref{f:S2}&\eqref{f:S2}\\
+ 241^+ &34816\quad\S\ref{vfour:grouped}&34816\quad\S\ref{vfour:orderedseven}
+\end{array}
+\]
+% @source verify/low9.py | 211p,211n union6/pair7; 223p capsole5/union6; 223n,227n capsole5/pair5
+% @source verify/low9.py | 227p,229p capsole5/twin4; 229n,233p capsole5/bridge4; 233n sole4/realbill4
+% @source verify/low9.py | 239n,241n singlebill4; 241p union6/sector8. joint8 shares the real table at 211p,211n,241p.
+In \eqref{f:M12} take \(r=s=1\) regardless of
+multiplicities. Every displayed cutoff is below
+\(191^2\). Thus by Lemma~\ref{lem:prime-product}
+the bounded tests need one prime per occupied end, with
+distinct primes when both occur. Restore the labels of
+\S\ref{vfour:catalogue}, keeping the same dyadic and real
+words in \eqref{f:P7}. All assignments fail, including
+the five cycle classes at \(241^+\) and all returned pairs
+at \(211^\pm\) after \S\ref{vfour:primedual}.
+\end{proof}

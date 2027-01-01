@@ -1,0 +1,354 @@
+\subsection{A finite check on the first coefficient}\label{vfour:atlas}
+
+In this section $211\le p\le241$. We certify the first
+coefficient on a half-strip by a finite collection of
+polynomials in one variable. Only their sizes and discrepancies
+on the boundaries enter the proof.
+
+\subsubsection{Exact terms at the top boundary}
+
+With \(D=\det g\) as above, use the lower row
+representatives
+\[
+ g_{rj}=\begin{pmatrix}0&-D/r\\r&rj\end{pmatrix},\qquad
+ h_r=\begin{pmatrix}D/r&0\\0&r\end{pmatrix},
+ \quad 1\le r\le (p-1)/2,\quad j\in\mathbf F_p .
+\]
+The $g_{rj}$ go to $g_{r,j+1}$ under right translation by $T$.
+For the $h_r$ this translation multiplies the first coefficient by
+$e_p(-D/r^2)$. Under right translation by $S$, $g_{r0}$ and $h_r$
+interchange, and for $j\ne0$ the new indices are $|rj|_p,-1/j$,
+with multiplier $e_p(D/(r^2j))$. The notation $|\cdot|_p$ here
+means the least absolute representative in absolute value.
+
+Let $d_m$ be the coefficients of the cusp unit, obtained by solving
+\begin{equation}
+ \sum_{m=1}^{(p-1)/2}\frac{p^2}{2}B_2(\{mr/p\})d_m
+ =-p\alpha+\sum_{i,j\ge1}i\left\{
+  a_{ij}[i/j=Dr^2]+p b_{ij}[i/j=-Dr^2]\right\}.
+ \label{f:M4}
+\end{equation}
+The braces in the arguments of $B_2$ mean fractional part. The
+subscripts $ij$ mean the product. The indicators refer to equality
+in $\mathbf F_p$. This is \eqref{f:A1} with $k=D$ and with
+the two dummy divisors interchanged. In \eqref{f:M4} the index $r$
+runs over the parallel cusps, independently of the label of
+the input mark. In addition to \eqref{f:M3}, the constant in $F_g$ is
+\begin{equation}
+ C^1_{g_{rj}}=-2\sum_m d_m\cos(2\pi [m/r]_p/p),
+ \qquad C^1_{h_r}=0 . \label{f:M5}
+\end{equation}
+Indeed, after interchanging the variables by adjunction, the relevant
+Siegel rows $(u,v)$ for $m$ satisfy $u g_{11}+v g_{21}=m$.
+Only $u=1,-1$ contribute to the first coefficient. For $g_{rj}$
+the two phases are opposite with $v=m/r$. For $h_r$ summing over
+$v$ kills the frequency. This computes the constant after removing
+the negative powers. Locally the remaining cusp binomials may first
+be divided by their leading terms in the target variable, so their
+logarithms supply precisely the negative powers described in \eqref{f:M3}.
+The discriminant factor has no first frequency at width $p$.
+
+\subsubsection{Finite pieces of the principal part}
+
+Put $L_h=2\pi h/p$, $m_h=\lfloor 502654824h/(10^8p)\rfloor$,
+$C_h=\lfloor\sqrt{m_h/2}\rfloor$ and
+$K_{hc}=\lfloor(m_h+c^2)/(2c)\rfloor$. These are just cutoffs.
+For $w$ in the strip centered at zero let $P_g(w)$ consist of \eqref{f:M3}
+and the following terms. Take $1\le c\le C_h$, $|d|\le K_{hc}$,
+$\gcd(c,d)=1$ and $h=Dr^{-2}c^2\bmod p$.
+Write $j=d/c\bmod p$ and $t=h(pd)^{-1}\bmod c$, using zero if
+$c=1$. Add to $P_{g_{rj}}$ the term
+\begin{equation}
+ -a_h e^{-2\pi i t/c}\big\{\exp(i L_h/(c(cw+d)))-1\big\}.    \label{f:M6}
+\end{equation}
+This is the exponential for the lower row $(c,d)$ of a determinant
+$h$ matrix with top left entry $pt$, less its limiting constant.
+Simultaneous sign is immaterial. Its reduction has the required
+scalar mark. No assertion of convergence of a series of all such
+terms is needed.
+
+Use heights
+\[
+        V=.79,\quad 2.2,\quad 7.5,\quad 26,\quad 97,\quad 365.
+\]
+On each of the five intervening bands the candidate is $P_g(w)$
+plus a polynomial in $(w-iA)/(R(w+iA))$, with the two real numbers
+$1<A<200$ and $.31<R<.37$ supplied for that band. The respective
+lengths are $30,24,21,21,20$. Real and imaginary parts of coefficients
+have absolute value less than $100$. Coefficients at $g_{r,-j}$ are
+the conjugates of those at $g_{rj}$, and coefficients at $h_r$
+are real. Above the last band use \eqref{f:M3} plus \eqref{f:M5} and at $g_{rj}$
+add
+\[
+           \sum_{l=1}^3 t_{rl} e_p(l(w+j-365i)),
+           \qquad t_{rl}\in\mathbf R,\quad |t_{rl}|<2.
+\]
+For $h_r$ let $l$ represent $-D/r^2$ in $[1,p-1]$ and add
+$s_r e_p(l(w-365i))$ only if $l\le3$. The $s_r$ are exact real
+binary numbers with $|s_r|<1/10$. The verification program
+chooses them from the top polynomial at $365i$ before the seam
+test. Their accuracy as estimates plays no role. These choices
+are periodic with
+the required marks and tend to the prescribed constant after the
+principal part has been removed.
+
+The three types of difference are evaluated as follows.
+\begin{enumerate}
+\item At a horizontal cut remove the common $P$ before subtracting.
+At the top cut remove \eqref{f:M3} on both sides, keeping \eqref{f:M6} on the
+lower side.
+\item Across the right edge, the terms of $P_{gT}(w-1)-P_g(w)$
+are exactly \eqref{f:M6} at $d=-b$ with positive sign and $d=b-c$ with
+negative sign for $K_{hc}<b\le K_{hc}+c$. Indeed the translated
+set of allowed $d$ in the original coordinate is
+$[-K_{hc}-c,K_{hc}-c]$. Both sets are read in that coordinate.
+\item At the bottom compare $w=x+iV$ to $u=-1/w$ under $S$.
+For the scalar terms of \eqref{f:M6} with $0<|d|\le C_h$ the exponential
+parts cancel. In the difference $P_{gS}(u)-P_g(w)$ their constant
+contribution is
+\[
+ a_h\{\exp(-2\pi i b/(pd))-\exp(-2\pi i t/c)\},
+ \qquad b=(ptd-h)/c .
+\]
+This follows by changing the lower row to $(d,-c)$, with the
+simultaneous sign chosen as necessary. At $h_r$ the term of \eqref{f:M3}
+for $C_h\ge1$ instead leaves $+a_h$, with $h=D/r^2\bmod p$.
+Its partner at $g_{r0}$ leaves $-a_h$. Use both signs for $d$
+on both sides in all remaining terms with $C_h<|d|\le K_{hc}$.
+Retain \eqref{f:M3} for the trace-zero part and the scalar part with $C_h=0$.
+Put $x_0=1-\sqrt{1-V^2}$.
+For $x\in[0,x_0]$ use the patch at $u$. For
+$x\in[x_0,.50000001]$ use the one at $u+1$ with mark $gST^{-1}$,
+including the resulting edge difference of the explicit parts.
+Thus the new real coordinate has absolute value at most $.5$.
+Reflection in the imaginary axis gives negative $x$, conjugating
+the coefficient and replacing $j$ by $-j$ in $g_{rj}$.
+\end{enumerate}
+
+\subsubsection{From nodes to continuous cuts}
+
+Denote by $\mathcal E_\rho$ the closed ellipse obtained by filling
+the image of $|q|=\rho$ under $(q+q^{-1})/2$. On the bottom
+subintervals use an affine parameter $s\in[-1,1]$, and on each
+horizontal cut use $x=.50000001s$. On each vertical edge of a band
+$[a,b]$ use
+\[
+  w=\tfrac12+i m(1+rs)/(1-rs),\qquad
+  m=\sqrt{ab},\quad r=(m-a)/(m+a)<.35 .
+\]
+All differences just listed are holomorphic on a neighborhood of
+$\mathcal E_{7/2}$ and bounded there by $10^{24}$. Here are details
+for this deliberately loose bound. In the polynomial coordinates
+the arguments have modulus at most $1/.31$, since all transformed
+points are in the upper half-plane. The polynomial bound is
+$30\cdot150\cdot(.31)^{-29}$. On the horizontal cuts the imaginary
+part differs from the given height by less than $.81$. At the top
+the horizontal exponential series of length three is bounded by
+$7$, and the real part of the exponent in \eqref{f:M6} is less than $4$.
+For the bottom comparisons,
+$\Im w>.47$, $|\Re w|<.6$ and $\Im w<1.11$.
+A surviving term with $|d|>C_h$ has $L_h<2.501d^2$.
+Using
+\[
+ \frac{\Im w}{|cw+d|^2}\le\frac{|w|^2}{d^2\Im w}
+\]
+and the same inequality at $-1/w$, the real exponents are below
+$10$. This bound also covers the small negative powers.
+For a vertical difference put $v=w-1/2$ and $d'=d+c/2$.
+The endpoint test gives $L_h<2.501c |d'|$.
+For a fixed $v$ in the upper half-plane,
+\[
+ \frac{c |d'|\Im v}{|cv+d'|^2}\le
+       \frac{|v|+|\Re v|}{2\Im v}.
+\]
+On the ellipse $|rs|<.663$, so $|v|/\Im v<2.58$.
+The extra edge difference on the bottom outer piece uses
+$v=1/2-1/w$ with $|v|/\Im v<5$ by the same bounds on $w$.
+Thus the extra exponent is below $13$.
+For a direct count, $C_h\le23$ and $K_{hc}<550$ for all
+$h\le44000$. Even $10^{10}$ terms of weight at most $1000$ with
+these exponential bounds fit in the asserted majorant.
+
+\paragraph{Interpolation on all the cuts.}
+Check at \(s_j=\cos((2j+1)\pi/128)\), \(0\le j<64\),
+that the discrepancies have modulus at most \(6.5\cdot10^{-7}\).
+The bound on the continuous discrepancies, including motions
+of the horizontal and vertical cuts by \(10^{-8}\), is
+\(\delta=2.69\cdot10^{-6}\). In fact the moved arguments
+are within \(10^{-6}\) of \([-1,1]\) by the given maps,
+including the endpoints. This neighborhood lies in
+\(\mathcal E_{\exp(.002)}\), by the two semiaxes.
+Expanding on the larger ellipse and truncating at degree
+\(63\) costs at most
+\(2\cdot10^{24}\sum_{j\ge64}(\exp(.002)/3.5)^j<10^{-10}\).
+
+Here is a direct norm bound for the remaining polynomial
+\(P\). Write \(N=128\). The values of \(P(\cos t)\) on the
+\(N\) equally spaced angles starting at \(\pi/N\) repeat the
+given samples. Its frequencies have modulus below \(N/2\).
+Hence the interpolation kernel at angle difference \(2u\) is
+\[
+ \frac{1+2\sum_{j=1}^{N/2-1}\cos(2ju)+\cos(Nu)}{N}
+                    =\frac{\sin(Nu)\cot u}{N},
+\]
+by discrete orthogonality. The extreme frequency in the
+kernel pairs to zero. Let \(a\) be half the distance from
+a midpoint of two consecutive nodes, \(0\le a\le\pi/(2N)\),
+and \(u_j=\pi(j+1/2)/N\). Pair opposite offsets.
+Before division by \(N\) each pair of absolute weights is
+\[
+ \cos(Na)(\cot(u_j-a)+\cot(u_j+a))
+    =\frac{2\cot u_j\cos(Na)}{1-\sin^2 a/\sin^2 u_j}
+    \le2\cot u_j,\qquad 0\le j<N/2 .
+\]
+Indeed \(\sin(Na/2)/\sin a\) decreases to
+\(1/(\sqrt2\sin u_0)\), since \(x\cot x\) decreases.
+Use continuity at a node. From \(\cot u\le 1/u-u/3\),
+obtained by differentiating \((1-u^2/3)\sin u-u\cos u\),
+the interpolation norm is at most
+\[
+ \frac2\pi\sum_{j=0}^{63}(j+1/2)^{-1}-\frac\pi{12}<3.636.
+\]
+Apply the maximum principle outside the unit circle to
+\(q^{-63}P((q+q^{-1})/2)\), including infinity. Thus
+\(10^{-10}+3.636e^{.126}(6.5\cdot10^{-7}+10^{-10})<\delta\),
+as required.
+% @source leb4.py | Rational sum and error constants
+
+\subsubsection{Propagation to the whole half-strip}
+
+\begin{lemma}[Propagation of the boundary errors]\label{vfour:patches}
+Let $f_g$ denote the candidate in the band under consideration.
+Suppose the continuous errors on the three kinds of boundaries
+above are at most $\delta$, including the indicated movements.
+Then
+\begin{equation}
+              |f_g(w)-F_g(w)|\le14000\delta \label{f:M7}
+\end{equation}
+at every point of the central strip with $\Im w\ge .79$.
+In particular the preceding node test gives \(.03766\).
+\end{lemma}
+
+\begin{proof}
+Put $b_g=f_g-F_g$. In the strip centered at $j\in\mathbb Z$
+use $b_{gT^j}(w-j)$, with the vertical divisions at
+$j+1/2+\theta$, $\theta=\pm10^{-8}$. Choose each horizontal
+division within $10^{-8}$ of its prescribed height. This gives
+a piecewise holomorphic function, periodic of period $p$,
+with jumps of modulus at most $\delta$. The exact negative
+powers and constant in the top band imply that the difference
+tends to zero at infinity. There are no vertical jumps in that
+band, so its horizontal mean is zero. Below it, differentiating
+the integrals between successive vertical divisions with
+$\partial_y b=i\partial_x b$ bounds the derivative of the mean
+by $\delta$. Each of five horizontal jumps costs at most
+$\delta$. Hence the mean at $V$ has modulus below $371\delta$.
+
+For a point $z=x+i(V+h)$ off the cuts sum the Cauchy integrals
+on the pieces, using the kernel
+\[
+ \frac{1}{2\pi i}\left(\frac1{\xi-z}
+                -\frac1{\xi-\bar z-2iV}\right).
+\]
+The exterior sides of expanding rectangles disappear by
+boundedness and quadratic decay. The bottom integral is the
+Poisson integral. On each cut only the jump remains, against
+a kernel of modulus $h/(\pi|\xi-z||\xi-\bar z-2iV|)$.
+
+Let $B$ be the supremum of the bottom errors over all marks
+and both choices of strip at an overlap. At an inversion
+image of a bottom point we have $.11<h<.48$ by substitution.
+The periodized Poisson kernel, relative to normalized
+Lebesgue measure, is bounded below by
+\(\tanh(\pi h/p)>1/700\) for \(p\le241\). Subtracting
+this much uniform measure bounds the bottom term by
+\((1-1/700)B+371\delta/700\).
+
+Choose the side of the nearest vertical division giving
+distance \(a\ge10^{-8}\). In units of \(\delta\) it costs
+at most
+\[
+ \pi^{-1}\big(\operatorname{arsinh}(h/a)
+                   +\tfrac12\log(4/3)+\tfrac12\log3\big).
+\]
+Indeed pair the heights \(h\pm u\), \(0\le u\le h\),
+above the bottom. Replacing the reflected distances by
+\(2h\pm u\) bounds the sum of kernels by
+\(1/(\pi\sqrt{a^2+u^2}(1-u^2/(4h^2)))\).
+Use \(\sqrt{a^2+u^2}\ge u\) in the excess over
+\(1/(\pi\sqrt{a^2+u^2})\). Above \(2h\) integrate
+\(h/(\pi(y^2-h^2))\). For the other divisions use distances
+at least \(j-1/2\), \(j\ge1\), on either side.
+The arithmetic mean of the squared inverse distances
+integrates to a bound \(h/(2a)\) per division. Beyond
+\(j=400\) use \(366h/(\pi a^2)\), since jumps vanish above
+the last band. The additional cost is therefore at most
+\[
+ h\left(\sum_{j=1}^{400}(j-1/2)^{-1}
+                      +732/(399.5\pi)\right).
+\]
+At an inversion image the two vertical bounds are below
+\(6.1,4.2\). The five horizontal cuts of heights \(s\)
+above the bottom cost together at most
+\(\sum_s h/\sqrt{s^2-h^2}<.5\) by Cauchy--Schwarz on the
+two inverse distances, allowing the stated movements.
+Including the bottom check and at most one strip change gives
+\[
+ B\le(1-1/700)B+(371/700+6.1+4.2+.5+2)\delta .
+\]
+
+For a general point choose the horizontal cuts independently at
+distance at least $10^{-8}$ in height. If the height above the
+bottom of one cut is $s$, its integral is at most
+\[
+ \frac2\pi\operatorname{arsinh}((s+h)/|s-h|)+\frac2\pi .
+\]
+Split at horizontal distance $s+h$ and use the inverse-square
+estimate outside. All five together cost less than $100\delta$.
+The two vertical bounds total less
+than \(3550\) for \(0<h\le366\). Thus
+\(B+(3550+100+2)\delta<14000\delta\), allowing two
+changes of patch. Above the last cut use the maximum
+principle on the periodic cylinder.
+\end{proof}
+
+\subsubsection{Certification at the nodes}\label{vfour:node-errors}
+% @source a4in.py atlas4.py | Exact inverse in (M4), patch bounds and all nodes
+Invert the integer matrix in \(12\) times \eqref{f:M4}
+exactly. Check degrees, sizes and conjugations on the binary
+rationals. Use at least \(150\)-bit balls for the real
+coordinates \(x\), phases and polynomial arguments, with
+errors \(2^{-51}(1+|x|),2^{-50},2^{-50}\) respectively.
+Enclose \eqref{f:M5} and the low scalar terms to \(10^{-9}\),
+including the graph correction.
+
+\paragraph{From a node test to a bound on the strip.}
+% @source seam4.cpp check_boundary.py | Exponentials and absolute errors for complete node sums
+At every node check the computed \(1\)-norm on every row
+against \(3\cdot10^{-7}\). We allow a further
+\(3.5\cdot10^{-7}\) for evaluation. Here and in the next
+two estimates we give the principal error bounds, with
+individual operation counts in \path{docs/rounding.md}.
+For binary64 arithmetic take \(\epsilon=2^{-52}\) per
+real operation and \(6\epsilon\) per complex product,
+using absolute errors on subtraction. After \(s\le8\)
+halvings of the argument use Taylor degree \(18\) at
+\(1\)-norm at most \(1/2\), or \(12\) below \(.08\).
+The tails are \(<10^{-21}\). Each backward step adds
+at most \(12\epsilon\) and contracts errors by a factor
+at most \(.501\). Squaring back gives relative error at most
+\[
+ (1+10^{-14})^{2^s}(1+6\epsilon)^{2^s-1}-1<4\cdot10^{-12}.
+\]
+Reduce phases in rational turns first. In \eqref{f:M6}
+the exponential modulus is below \(68\). In blocks of \(128\)
+indices this gives absolute error below \(8\cdot10^{-10}\)
+per unit weight, including phases. With at most \(3000\)
+terms, total weight below \(51\) and total radius below
+\(1.1\cdot10^{-11}\), allow \(5\cdot10^{-8}\) per sum.
+Horner evaluation costs less than \(10^{-8}\) for each of two
+patches and two trace polynomials. Thus the four sums, these
+four polynomials and a further \(1.8\cdot10^{-8}\) for the
+constants and final additions fit the allowance.
+It follows that the exact node errors are below
+\(6.5\cdot10^{-7}\), as used in the interpolation above.

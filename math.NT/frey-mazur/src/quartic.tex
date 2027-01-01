@@ -1,0 +1,318 @@
+\section{The quartic map and its three power covers}\slabel{4}
+For large real depth we use one map with two choices of
+coefficient lattice. At level 19 the determinant
+of the lattice has a nonzero valuation at one prime. This
+reduces the flag height, but it also affects the first-order
+coefficients at that prime.
+
+\subsection{The cover, the metric and the rows}\slabel{4.1}
+For \(k\in\{6,7,30\}\) use the cover of degree \(4k\)
+\begin{equation}\eqn{4.1}
+ \begin{aligned}
+ a&=z^k,\qquad G_0(a)=27a^2-18a-1,\\
+ 1-t&=\frac{G_0(a)^2}{64a},\qquad
+ t=\frac{(9a-1)^3(1-a)}{64a}.
+ \end{aligned}
+\end{equation}
+This is the quartic of Pineda Montoya
+\cite[\S3.1, p.~10, and (3.3)]{Covers}, with \(f(U)=1-t\)
+and \(a=U^6\) in the notation there. We use only the map.
+As with the Legendre cover, all local estimates will be made
+on individual roots before we take averages. Above zero we have \(k\)
+simple and \(k\) triple points, above one \(2k\) double points,
+and at the two poles indices \(k,3k\). In fact
+\(t'=-(9a-1)^2G_0(a)/(64a^2)\). At every \(\ell\ge5\) the quartic
+has the same ramification description, with distinct centres over
+an unramified field. The discriminant of \(G_0\) is \(432\) and
+\(G_0(0),G_0(1),G_0(1/9)\) are units there. The power map calls for
+additional analysis at primes dividing \(k\).
+
+
+Here \(a\) is the coordinate on the quartic, unrelated to
+the numerator of \(j\). Set \(\zeta=\zeta_k\), a primitive
+\(k\)-th root of unity. For \(k=6\) take \(K_0=\Q(\zeta)\)
+and \(Q=I_2\). Otherwise take
+\[
+ K_0=\Q(\zeta)^+,\qquad
+ Q=\begin{pmatrix}1&\zeta\\\chi&\chi\zeta^{-1}\end{pmatrix},
+ \qquad
+ \chi=\begin{cases}
+    -1&k\text{ prime},\\
+     1&k=30.
+ \end{cases}
+\]
+Write \(b_0=[K_0:\Q]\). Keep the standard finite lattice and
+give the row space at each infinite embedding the norm
+\[
+          \|x\|_\iota=|\det\iota Q|^{1/2}\|x(\iota Q)^{-1}\|_2 .
+\]
+It has Gram determinant one. Conjugating the entries of \(Q\)
+in the real-subfield case interchanges its rows and multiplies
+both by \(\chi\). Thus the metric does not depend on the lift of
+the embedding and is compatible with conjugation.
+
+Use the \(k\) flags \(\alpha_\omega=[(\omega,1)Q]\) with
+\(\omega^k=1\). They are distinct. In the real-subfield case
+the line is fixed by complex conjugation since
+\((\omega^{-1},1)\) with coordinates interchanged is proportional
+to \((\omega,1)\). For \(k=6\) add the two axes, of height zero.
+Put
+\[
+  L_k=\begin{cases}(\log k)/(k-1)& k\text{ prime},\\
+                          0& k=6,30.\end{cases}
+\]
+For \(k=30\), \(\det Q\) is a unit since \(\Phi_{15}(1)=1\).
+For prime \(k\), the determinant has valuation \(\tau=1/(k-1)\)
+at \(k\) and zero at other primes. The two entries of each flag
+row then have common depth \(\tau\) at \(k\). Indeed both vanish
+modulo \(\zeta-1\) and multiplication by the adjugate bounds
+the common depth by that of the determinant. By the product
+formula the archimedean determinant term contributes \(L_k/2\).
+Thus
+\begin{equation}\eqn{quartic:flag}
+             \mathfrak h(\alpha_\omega)=h_*=
+                 \tfrac12(\log2-L_k).
+\end{equation}
+
+Write \(\sigma_r\) for the restriction of
+\(\zeta\mapsto\zeta^r\), \(Q_r\) for its indicated action on
+\(Q\). For \(i,r\) as below use at \(\sigma_r\) the row
+\[
+                   (R(z),S(z))Q_r ,
+\]
+with \((s,r,i)=(k,r,i)\) in \Sec{row:family}. Write \(E_i=2i+1\).
+Lemma~\ref{lem:row} gives order \(E_i\) at \(\omega\)
+with target \(\sigma_r\alpha_\omega\). For \(k=6\) use
+\(r_+\) for the order at each axis, allowing zero on
+\((i,r)=(0,-1)\). The row height in \Eq{2.2} uses
+\(g^{-1}Q_r\) for \(g|_{K_0}=\sigma_r\). This is \(Q\) up
+to a signed permutation of its rows. Consequently in the
+metric we use the ordinary Euclidean norm of the polynomial
+pair at the conjugate root, plus the determinant term \(L_k/2\)
+in logarithmic units per layer after averaging the embeddings.
+The flags themselves are fixed for the entire frequency integral
+at a place.
+
+\subsection{Bands and congruence gains}\slabel{quartic:bands}
+Intervals below are open and pieces of zero length are omitted.
+The order is one, increased to two on the indicated inner
+intervals. Endpoints do not affect the integrals.
+
+\smallskip\noindent
+\emph{Prime \(k\), at level \(19\).}
+Take \(k=7,\ \epsilon=.030\). For the three embeddings
+\(r=1,2,3\) take consecutive \(i\) starting at zero and
+ending at \(189,111,47\), respectively.
+
+Use \(2i+2r/k<u<2i+2-2r/k\).
+The second layers are only for \((i,r)=(0,1)\), within
+\(\epsilon\) of \(2/3\) or \(4/3\).
+
+\smallskip\noindent
+\emph{Composite \(k\).}
+We specify all the bands together. The unstarred choices
+give \Eq{largeheight} and \Eq{2.1}, with \(k=30\) used
+also in \Eq{height:bridge}. Stars distinguish alternatives
+for \S\ref{vfour:extendednine}. In the tables
+\((a,b)\) means the two widths to the left and right of a
+centre, in units of \(10^{-5}\). A single number means
+both widths are equal.
+
+For \(k=6\), use \(0\le i\le I\) and take \(r=3i-1,3i+1\)
+at even \(i\), \(3i+2,3i+4\) at odd \(i\).
+Intersect the conditions
+\[
+  3|u-E_i|+(1-\theta)|3u/2-r|+\theta r<3
+          \qquad(\theta=0,\ \text{also }\theta=\theta_0
+                     \text{ if }i>0).
+\]
+Use the second layer about \(2r/3\) at \((0,1)\) and for
+\(1\le i\le I'\) when \(2r-3E_i=\pm1\), as follows.
+\[
+\begin{array}{c|rrr|ccc}
+ &I&\theta_0&I'&(0,1)&-1&+1\\\hline
+ 24&32&.017&3&10500&7000&7000\\
+ 24^*&78&.0102&13&(9810,7750)&(6100,4690)&(5520,6945)
+\end{array}
+\]
+For \(k=30\) take the first-layer formula for prime \(k\)
+with \(r=1,7,11,13\), starting at \(i=0\) and ending
+at \(780,322,144,52\) respectively. At \(r=1\) use
+second layers about \(2i+2/3,\ 2i+4/3\) with these widths.
+\[
+\begin{array}{c|cc|cc}
+ &\multicolumn{2}{c|}{i=0}&\multicolumn{2}{c}{1\le i\le8}\\
+ &2/3&4/3&2/3&4/3\\\hline
+ 120&7900&7900&5500&5500\\
+ 120^* &(7154,5614)&(5563,7064)&(6166,4813)&(4782,6117)\\
+ 120^{**}&(8500,6600)&(6600,8500)&(6800,5600)&(5600,6800)
+\end{array}
+\]
+There are no other second layers.
+The bands are disjoint at each embedding. All double intervals
+are internal and use \(r>0\). These assertions may also be
+checked by solving the linear inequalities above for each
+listed \(i,r\) and sorting endpoints. For \(k=6\) the only negative \(r\)
+is at \((0,-1)\). In all cases \((r,k)=1\). We set
+\(J=\int ni\,\dd\mu\), in addition to \(A,M,B\) in
+\Eq{row:data}, using degree \(ki+|r|\).
+
+For the gain \(G\) of \Eq{2.13}, at prime \(k\) use every
+\(\ell\ne k\), including two, and take one predecessor for
+each noninitial first layer. At \(k=6,30\) take all
+\(\ell\nmid k\) and count all predecessors on every layer.
+At all these primes the centres have distinct reductions, and
+the determinant of \(Q_r\) is a unit. The flag conjugation
+formula gives compatibility in \Sec{2.7}. More explicitly,
+on one component the embeddings at a higher and a lower
+frequency satisfy \(\sigma_j=\sigma_q\sigma_i\) on \(K_0\),
+where \(q\) is the frequency ratio. The low target at
+\(\omega\) transported by \(\sigma_q\) is therefore
+\(\sigma_j\alpha_\omega\). This also treats the possible
+interchange of the two rows of \(Q\). The test \Eq{2.11} reads
+\[
+ k\min(u/2,E_i-u/2)+[k=6]\,2\min(3u/4,r_+-3u/4)>ki+|r|.
+\]
+For \(k\ne6\) this is precisely the band condition.
+For \(k=6\) it follows from the untilted condition, also
+for \(r=-1\) by direct substitution. When using only the
+first layers, the sole row of order two is \((z,1)Q_1\).
+In the primitive chart its isolated first pivot is zero at
+zero weight. For a positive weight the depth with the flag
+is the actual contact depth by the unit determinant. Thus
+\Sec{ordinary:gains} applies in both conventions.
+
+\subsection{The ordinary places}\slabel{4.2}
+Write \(P_0=211\) for \Eq{largeheight} and \(P_0=311\)
+for \Eq{2.1}. For all three choices of \(k\) put
+\begin{equation}\eqn{4.2}
+ \begin{aligned}
+ \mathcal V(x)={}&
+  \int_{n=1}\min(u/2,E_i-u/2)\,\dd\mu\\
+ &+\int_{n=2}\min(u,2E_i-u,E_i-x)\,\dd\mu-b_0h_*,\\
+ K_m^\circ={}&\mathcal V(1/m),\qquad
+ K^\circ=K_3^\circ,\qquad K_m=kK_m^\circ,\quad K=K_3 .
+ \end{aligned}
+\end{equation}
+Allow \(m=\infty\), with \(1/m=0\). For \(k=6\) and
+\(\lambda=3/2\) put
+\begin{equation}\eqn{4.3}
+ \begin{aligned}
+ \mathcal N_e(m)={}&
+   \int_{n=1}\min(\lambda u/2,r_+-\lambda u/2)\,\dd\mu\\
+  &+\int_{n=2}\min(\lambda u,2r-\lambda u,r-e/m)\,\dd\mu,\\
+ F_e={}&\mathcal N_e(P_0),\qquad F=F_6+F_{18}.
+ \end{aligned}
+\end{equation}
+Otherwise \(F=0\). Throughout put \(D=K+F-A\). In all
+cases \(D>0,\ K>K_2>K_1>0\) and at \(k=6\) both \(F_e>0\)
+for \(e=6,18\), as checked below. Relative to the target
+\begin{equation}\eqn{4.4}
+               \frac{K\vord V+F\vord N}{4k}
+\end{equation}
+per root we keep the following accounts, always net of flag
+costs. The predecessor gain is included only once, by using
+\(\Phi-G\) on the right. First take \(\ell\ge5,\ \ell\nmid k\).
+All contacts are tame, as in \Sec{3.2}.
+
+If \(\vord V=m>0\), the simple branch over zero has
+depth \(m\) at each of the \(k\) centres. Use weight \(w=m\).
+The first-order coefficient has depth at least \(m-1\),
+so \Eq{ordinary:full} or the first-layer version gives
+at least \(mK_m^\circ\). We use only \(mK^\circ\)
+for \(m\ge3\). On the remaining \(3k\) roots take zero
+weight and lose at most \(B(1-m/3)_+\) per root. If
+\(\vord U=m>0\), take zero weight on all roots and lose
+at most \(B(1-m/2)_+\) per root. Thus summing over all roots
+and dividing by \(D\) gives the coefficients
+\begin{equation}\eqn{4.5}
+       u'=\frac{2kB}D,\qquad v'=u'+\frac{K-K_1}D,\qquad
+       j'=u'/2+\frac{2(K-K_2)}D
+\end{equation}
+at orders \(1\) in \(U\) and \(1,2\) in \(V\), respectively.
+
+At a pole with \(\vord N=m>0\) the two depths in integral
+axis charts are \(c=m/e,\ e=k,3k\), with multiplicities
+\(k,3k\). For \(k=6\) take weight \(\lambda c\), giving at
+least \(c\mathcal N_e(m)\), again by \Eq{ordinary:full}.
+We keep only \(cF_e\) if \(m\ge P_0\). For other \(k\)
+take zero weight and lose \(B(1-c)_+\) at most. The resulting
+charge after summing and dividing by \(D\) is
+\begin{equation}\eqn{4.6}
+ w_{4k}(m)=
+ \begin{cases}
+  \dfrac mD\big(F-\mathcal N_6(m)-\mathcal N_{18}(m)\big)_+& k=6,\\
+  \dfrac{u'}2\big((1-m/k)_++3(1-m/(3k))_+\big)& k\ne6.
+ \end{cases}
+\end{equation}
+For any other ordinary fibre Hensel lifting gives no loss.
+For \Eq{largeheight} all pole charges vanish by \Sec{1.5}.
+
+\subsection{The archimedean cost of the quartic covers}\slabel{4.6}
+% @source check_charts.py | Refined real estimates for the quartic covers used in the finite comparison
+We need a lower bound on each height to deal with instability,
+and an upper bound on their average to apply the spectral height
+theorem. For each root \(4k h_0(z)\ge H-\log2008\), since the sum of
+absolute coefficients of \(G_0(a)^2\) is
+\(729+972+270+36+1=2008\) and that of \(64a-G_0(a)^2\) is \(2000\).
+Use \(2000\) only for the latter polynomial. Let \(r_0=\e^{-d}\),
+so \(\e^d-1\le|t|\le\e^d\). For \(d\ge7/2\),
+\(2000r_0<64(1-r_0)\). Rouch\'e's theorem on the unit circle
+in \Eq{4.1}, with \(64ta\) dominant, gives one root inside and
+three outside. With \(T_0=r_0/(64(1-r_0))\) iterate four times (five for prime \(k\))
+starting from \(x=y=1\),
+\[
+ x\longleftarrow T_0(1+9x)^3(1+x),\qquad
+ y\longleftarrow\big(T_0(9+y)^3(1+y)\big)^{1/3}.
+\]
+These bound \(|a|\) inside and \(|1/a|\) outside, by direct
+substitution. Define \(|R|_{\rm abs}(v)=\sum_j|[Z^j]R|v^j\)
+and use
+\[
+ \begin{aligned}
+ P_*(v)&=\int\frac n2\log\big(|R|_{\rm abs}(v^{1/k})^2+
+                                     |S|_{\rm abs}(v^{1/k})^2\big)d\mu,\\
+ C_b&=(P_*(x)+3P_*(y))/4 .
+ \end{aligned}
+\]
+Inverting the coordinate only interchanges the terms. The bound
+for each root is nonnegative since at least one constant term is
+a nonzero integer. When we average over all roots at each embedding,
+they occur up to permutation, giving \(C_b\) for the average
+archimedean excess apart from the degree and determinant terms.
+
+Bound the Mahler measure of \(NG_0(a)^2-64Ua\) by the Euclidean
+norm of its coefficient vector, by Jensen's inequality and
+Parseval on the unit circle. At finite places use Gauss norm
+multiplicativity and content at least \(\min(6,\nu_2 N)\) at two.
+Using \(|U|\le\e^H,\ N=\e^{H-d}\) gives
+\begin{equation}\eqn{4.7}
+ \begin{aligned}
+ H_c&=\half\log\big((729^2+972^2+270^2+1)r_0^2+(64+36r_0)^2\big),\\
+ 4k\ov{h_0(z)}&\le H+H_c-\min(6,\nu_2 N)\log2,\qquad
+ \log|V|\ge H+\log(1-r_0).
+ \end{aligned}
+\end{equation}
+The three functions \(H_c,C_b,-\log(1-r_0)\) are nonincreasing
+and convex in \(d\). Both \(r_0,T_0\) are log convex, and positive
+linear combinations, products and positive powers preserve log
+convexity. Taking the logarithm gives convexity. This allows us
+to evaluate only endpoints and use chords on continuous intervals.
+
+
+For prime \(k\) we use a variant of \Eq{4.7}. Evaluate
+\(r_0,x,y\) at \(d_*\), which gives upper bounds for all
+\(d\ge d_*\). We have \(9x<1,\ y<1\). The finite height
+sum is at most
+\(\log(729N)-(-\nu_2t)_+\log2\), by the leading term and
+the content, since \(\nu_2 N\le6\) here. The four \(a\)'s
+have product \(1/729\), so the archimedean part is
+\(-\log(729|a_s|)\) for the inner root \(a_s\).
+By \Eq{4.1} and \(|t|\le\e^d\) we get
+\begin{equation}\eqn{4.8}
+ 4k\ov{h_0(z)}\le H+L-(-\nu_2t)_+\log2,\qquad
+ L=\log64-3\log(1-9x)-\log(1-x).
+\end{equation}
+The determinant term \(ML_k/2\) in the row heights is
+additional in this case. The dyadic content in \Eq{4.7}
+or \Eq{4.8} will be included exactly once in the local costs.

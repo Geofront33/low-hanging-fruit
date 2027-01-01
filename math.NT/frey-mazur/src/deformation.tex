@@ -1,0 +1,526 @@
+\section{Horizontal orders at integral invariants away from \texorpdfstring{\(p\)}{p}}\slabel{10}
+
+Here \(\ell\ne p\) and the two invariants are integral at \(\ell\).
+Write \(O=W(\ov{\F}_\ell)\) and let \(A_1,A_2\) be the geometric
+special fibres after obtaining good reduction. Both level bases
+are transported through the same embedding. We want to count the
+isogenies \(A_1\to A_2\) satisfying the congruences of \Sec{6.1}
+with their prescribed multiplicities.
+
+We use a separate deformation parameter on each side, even on
+the diagonal. This lets us extract the horizontal factors in
+\(O[[S,T]]\) before evaluating at the given curves. The common
+estimate is \Eq{10.3}. Off the diagonal we also keep track of the
+elementary divisors of the kernel. We end by describing the
+inertia action and the normalization of the lattice sums that
+will be used with this estimate.
+
+\subsection{Coordinates on the two deformation spaces}\slabel{10.1}
+For \(\ell\ge5\) use \(y^2=x^3+a_4x+a_6\). Normalize one unit
+coefficient by a fourth or sixth root. Use for the parameter
+the other coefficient minus a fixed unramified lift of its residue.
+At reduced \(j=0\) take \(a_6=1\), at \(1728\) take \(a_4=1\),
+and in the general case we can take \(a_6=1\).
+After fixing the special-fibre identification the change near
+the identity is unique by Hensel's lemma. From
+\(j=1728\cdot4a_4^3/(4a_4^3+27a_6^2)\) we obtain
+\begin{equation}\eqn{10.1}
+                  \frac{j^4(j-1728)^3}{(dj/dS)^6}
+                           \quad\text{is a unit on the slice}.
+\end{equation}
+At simultaneous zeros cancel the common powers as rational functions.
+
+\smallskip\noindent
+\emph{The long equation at two and three.}
+For \(\ell=2,3\) start with the good long equation
+\[
+               y^2+a xy+c y=x^3+b x^2+d x+e
+\]
+and define
+\[
+ \begin{aligned}
+ B&=a^2+4b,\qquad C=ac+2d,\qquad D=c^2+4e,\\
+ u&=B^2-24C,\qquad v=-B^3+36BC-216D,\qquad
+                                  \Delta=(u^3-v^2)/1728 .
+ \end{aligned}
+\]
+Write \(z_0,\ldots,z_4=a,b,c,d,e\). The derivative matrix of
+the new coefficients under
+\(x=U^2x'+r,\ y=U^3y'+sU^2x'+t\) with respect to
+\((U,r,s,t)\) at the identity is
+\[
+ M=\begin{pmatrix}
+ -a&0&2&0\\
+ -2b&3&-a&0\\
+ -3c&a&0&2\\
+ -4d&2b&-c&-a\\
+ -6e&d&0&-c
+ \end{pmatrix}.
+\]
+Writing \(M_{\wh i}\) for deletion of row \(i\), direct expansion
+and \(j=u^3/\Delta,\ j-1728=v^2/\Delta\) give
+\begin{equation}\eqn{10.2}
+ \begin{aligned}
+ F_{z_i}&=(2u\partial_{z_i}v-3v\partial_{z_i}u)/1728
+                                      =-(-1)^i\det M_{\wh i},\\
+ \partial_z j&=u^2v F_z/\Delta^2,\qquad
+ \frac{j^4(j-1728)^3}{(\partial_z j)^6}=\Delta^5/F_z^6 .
+ \end{aligned}
+\end{equation}
+For nonzero reduced \(j\) use \(z=e\), so \(F_e=-u\) is a unit.
+For reduced \(j=0\) use the following centres. Equal \(j\) over
+the algebraically closed residue field gives isomorphic curves.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+\(\ell\)&Centre&Varying coefficient&\(F_z\) at the centre\\ \midrule
+2&\(y^2+y=x^3\)&\(a\)&\(-9\)\\
+3&\(y^2=x^3-x\)&\(b\)&\(-16\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Fix unramified lifts of the other four coefficients. Let \(S\)
+be the difference of the varying coefficient from the centre.
+Given a residue identification, first lift the change of variables
+integrally. The invertible four-row minor gives a unique
+normalization to the slice by multivariate Hensel lifting.
+Use \(T\) similarly on the second curve. This proves \Eq{10.1}
+also at these primes. The specified bases lift uniquely from
+the closed points since the \(p\)-torsion is finite \'etale.
+
+\smallskip\noindent
+\emph{Good models and the choice of identification.}
+The same slices give potential good reduction when \(\vord(j)\ge0\). Choose a smooth
+special-fibre equation for the prescribed residue of \(j\).
+For a short slice \(j(S)\) is nonconstant on reduction. In the
+ordinary small-characteristic slice \(u\) is independent of \(e\),
+and \(\partial_e\Delta=v\equiv-B^3\) is a unit on reduction.
+In the two special slices \(u\) reduces to \(a^4,b^2\), respectively.
+Thus \(j(S)-j\) vanishes at the closed point and is nonzero modulo
+\(\ell\) as a series. Weierstrass preparation gives a root of
+positive valuation over a finite extension. The coefficients can
+first be chosen over a finite unramified extension. Curves with
+the same characteristic-zero \(j\) become isomorphic over a
+finite extension, giving the good model.
+
+Any generic isomorphism of good models extends integrally.
+The discriminants show that the scaling is a unit.
+Take two torsion points of sufficiently large prime order away
+from \(\ell\), with distinct reduced \(x\)-coordinates.
+Neither they nor their images reduce to the origin by finite
+\'etaleness. The change of coordinates first gives \(r\) integral,
+then \(s,t\) integral from the distinct \(x\)'s. The same holds
+for the inverse. In particular the residue identifications and
+inertia descent do not depend on the good equations chosen.
+
+
+\subsection{Simultaneous horizontal factors}\slabel{10.2}
+Pull \(\wt R_n\) back to the product of the slices. Independence
+of the parameters and nonconstancy of the \(j\)'s give a pullback
+on the characteristic-zero function field. By the monic polynomial
+of \Sec{7.4} and normality the resulting function \(\cR\) lies
+in \(O[[S,T]]\). The pairing field is unramified here.
+On the diagonal take the same slice and the same basis.
+The construction below allows \(\ell\) to divide an isogeny
+degree. Write \(R=O[[S,T]],\ \mathfrak m=(\ell,S,T)\),
+\(k_0=\ov{\F}_\ell\).
+
+\begin{lemma}\label{lem:equation}
+For each nonzero \(f:A_1\to A_2\) over \(k_0\), lifting \(f\)
+between the two families is given by one equation
+\(H_f\in\mathfrak m\) on complete local bases with specified
+special fibre. The lifting, when it exists, is unique. We have
+\(\ell\nmid H_f\), and \(H_f\) is squarefree. At fixed degree
+distinct \(f\)'s up to sign have no common prime factor.
+\end{lemma}
+\begin{proof}
+Set \(k=\deg f\). To represent the lift, choose a finite locally
+free subgroup of rank \(k\) in the \(k\)-torsion of the source
+and an isomorphism of its quotient with the target. We use
+\cite[Propositions 1.1, 1.3 and 1.5]{Conrad} for isogenies,
+kernels and compatibility of quotients with base change.
+The kernel lies in the \(k\)-torsion by duality. To choose it,
+take locally free quotients of rank \(k\) of the coordinate
+algebra of that torsion group. The ideal and Hopf algebra
+conditions on the quotient are closed conditions on the
+Grassmannian, by vanishing of the relevant maps on the kernel.
+The isomorphism is given locally by the four Weierstrass parameters
+with invertible scale. We can use integral Weierstrass equations
+over local bases by choosing bases of functions with poles at the
+origin of orders at most one, two and three. Completing the resulting
+scheme of finite type at the specified point gives a complete
+local algebra \(B\) with an actual universal homomorphism.
+
+Lifts are unique over a small extension with square-zero kernel
+\(J\) killed by the maximal ideal. Their difference, after
+translation to the origin of the target, gives a global function
+on the special source with values in \(\operatorname{Lie}(A_2)
+\otimes J\), hence a constant, zero by evaluation at the origin.
+Induction and completeness give uniqueness. In particular the
+relative tangent space vanishes. By Nakayama's lemma
+\(\mathfrak m_B=\mathfrak m B\). Since the residue field is
+unchanged, approximation to every order and completeness give
+\(B=R/I\).
+
+For a small extension the obstruction to lifting a homomorphism
+lies in
+\begin{equation}
+ H^1(A_1,\OO_{A_1})\otimes_{k_0}\operatorname{Lie}(A_2)
+                                      \otimes_{k_0}J .              \eqn{obstruction}
+\end{equation}
+Indeed smoothness of the target gives local lifts as maps
+on affine opens of the source \cite[Tag 02H6]{Stacks}.
+The differences on overlaps give the indicated \v Cech class
+by translation invariance of the tangent bundle. If it vanishes,
+adjust and glue, then translate to take the origin to the origin.
+The difference for the group law gives a constant on the product
+of two copies of the special source, hence vanishes again.
+The construction is additive in the map and natural for base
+change, in particular for Frobenius. It works also over a local
+Noetherian base with kernel killed by the maximal ideal, since
+the differences are supported on the special fibre.
+
+Apply this to \(R/\mathfrak m I\to R/I\). The first two factors
+in \Eq{obstruction} have tensor product of dimension one. If
+\(\dim I/\mathfrak m I>1\), choose a one-dimensional quotient
+killing the obstruction vector. Over the corresponding intermediate
+complete ring the universal homomorphism lifts. This gives a
+local \(R\)-map from \(B\) to that ring, impossible since \(I\)
+still has nonzero image. Thus \(I\) is generated by one element.
+
+If \(I\subseteq(\ell)\), there is such an isogeny over
+\(k_0[[S,T]]\). For a fixed source over an algebraically closed
+field, its subgroups of degree \(k\) acquire no new possibilities
+under algebraically closed extension. The support lies in the
+finite \(k\)-torsion, and the lengths at the points specify the
+subscheme on a smooth curve. Taking the quotient would make
+\(j(T)\) algebraic over \(k_0((S))\), contradicting nonconstancy
+modulo \(\ell\) and independence of the variables. Hence
+\(I=(H_f)\), \(H_f\ne0,\ \ell\nmid H_f\).
+
+For a height-one prime \(\mathfrak q\) of \(H_f\) the fraction
+field \(K\) of \(R/\mathfrak q\) has characteristic zero.
+Both \(j\)'s are transcendental over \(\operatorname{Frac}O\).
+If one were algebraic then both would be, since there is an
+isogeny. Each nonzero relation in the corresponding variable
+can be cleared of denominators and \(\ell\)-content. Weierstrass
+preparation gives monic relations in \(S\) and \(T\), making
+\(R/\mathfrak q\) finite over \(O\), whereas it has dimension two.
+Likewise \(\partial_T j(T)\) cannot vanish in \(K\), since
+preparation would then make \(T\) and \(j(T)\) algebraic.
+
+If \(\mathfrak q^2\mid H_f\), reduction to \(K\) plus
+\(\epsilon\partial_T\) defines a map to
+\(K[\epsilon]/(\epsilon^2)\) still killing \(H_f\).
+Base change of the universal homomorphism keeps the source
+constant. The kernel is finite \'etale in characteristic zero
+and lifts uniquely inside the constant torsion. Its quotient
+cannot have changing \(j\), a contradiction. Thus \(H_f\)
+is squarefree. At fixed degree two maps at this generic point
+differ by sign, since a curve of transcendental \(j\) has no CM.
+Equality up to sign extends over \(R/\mathfrak q\) by flatness
+of the source and separatedness of the target, proving the last
+assertion on specialization.
+\end{proof}
+
+Since \(p\)-torsion is finite \'etale, the matrix of a lift
+on it equals \(f[p]\) in the lifted bases. Every prime factor of
+\(H_f\), after inverting \(\ell\), thus maps into \(D(k,U)\)
+if \(f[p]\in U\). A local equation of this effective Cartier
+divisor has at least one order in the corresponding discrete
+valuation ring. Using \Eq{7.1}, Lemma~\ref{lem:equation} and
+unique factorization in \(R\), we obtain
+\begin{equation}
+ \prod_{f/\pm}\prod_{U:\ f[p]\in U}
+             H_f^{\,d_p w_{\deg f,U,n}}\quad\mid\quad\cR.            \eqn{allH}
+\end{equation}
+The product is finite for each \(n\). Across different degrees or
+markings common factors occur with added multiplicities already
+in the divisor. At a fixed degree and marking they are separated
+by the lemma.
+
+\smallskip\noindent
+\emph{Scalar factors.}
+On the diagonal \(T-S\) divides \(H_{[b]}\) for each positive
+integer \(b\), since this map lifts throughout the diagonal.
+Its multiplicity is one and no nonscalar \(H_f\) is divisible
+by \(T-S\), by the generic point argument. Write
+\(H_{[b]}=(T-S)P_b\). We have the additional divisibility
+\begin{equation}
+                          P_b(S,S)\in bO[[S]].                      \eqn{P-b}
+\end{equation}
+To see this put \(T=S+\epsilon\) over
+\(O[[S]][\epsilon]/(\epsilon^2,b\epsilon)\). Lift the identity
+modulo \(\epsilon\) locally as maps, and compose on the target
+with \([b]\). The differences on overlaps are killed by \(b\),
+so we can glue and translate to preserve the origin. The group
+law holds since the kernel of the extension is a copy of
+\(O[[S]]/(b)\) and global functions on the product of the curves
+over this quotient come from the base. Thus \([b]\) lifts,
+giving \(\epsilon P_b(S,S)=0\), which proves \Eq{P-b}.
+
+Write \(\cU=\cR/(T-S)^{m_n}\) on the diagonal and \(\cU=\cR\)
+otherwise. The total exponent removed is exactly the one in
+\Sec{9.1}. For actual parameters \(S_0,T_0\) put
+\[
+             \delta_\ell=\min(1,\vord(S_0),\vord(T_0)).
+\]
+Every \(H_f\) has valuation at least \(\delta_\ell\) there.
+More generally take \(I_v\) to be the ideal of elements of
+valuation at least \(v\) over a sufficiently large finite extension,
+with \(v\) in the value group. If \(f\) lifts modulo \(I_v\)
+then \(H_f\) has valuation at least \(v\). On the diagonal take
+\(T_0=S_0\) only after extracting the factors. By \Eq{9.2},
+\Eq{10.1}--\Eq{10.2} and \(\ell\ne p\),
+\(\vord(\rho_n)/6=\vord(\cU(S_0,S_0))\). Hence in both cases
+\begin{equation}\eqn{10.3}
+ \frac{\vord(\cU(S_0,T_0))}{N_n}
+ \ \ge\ \frac{d_p}{N_n}\sum_{f/\pm}\sum_{U:\ f[p]\in U}
+                     w_{\deg f,U,n}\,v(f).
+\end{equation}
+On the diagonal take \(v([b])=\vord(b)\) using \Eq{P-b}.
+For all other terms in the respective applications take
+\(v(f)=\delta_\ell\) or any larger proved depth for \(H_f\).
+In the limit \(d_p w_{k,U,n}/N_n\to24c_{k,U}\). We can first
+retain any finite subsum. In particular, for the diagonal
+case every prime factor of \(2\le b<P\) is away from \(p\)
+and a nonpole by \Sec{1.5}. Thus the scalar terms alone give
+\begin{equation}
+ \sum_{\ell<P}G_\ell^{\rm scal}\log\ell\ \ge\
+           24\sum_{2\le b<P}c_{b^2,\mC}\log b.                       \eqn{gain:scalar}
+\end{equation}
+These terms can be added to the nonscalar terms of the same
+inequality.
+
+\subsection{Elementary divisor types of one special isogeny}\slabel{10.3}
+Let \(k=\deg f\). Off the diagonal we use another estimate for \(H_f\).
+We describe prime factors of different kernel types inside
+the single equation.
+
+\smallskip\noindent
+\emph{Lifting the kernel.}
+Start with the source over \(O[[S]]\). Adjoin all its \(k\)-torsion
+over the fraction field, and take the integral closure \(B'\)
+in that finite splitting field. It is finite by excellence of
+complete Noetherian local rings, and a complete local domain with
+the same residue field by Henselianity and integrality.
+Each generic \(k\)-torsion point extends to a section, by finiteness
+and normality of the base. These sections reduce onto all geometric
+points in the special fibre. Indeed their finite closed union
+contains the dense generic fibre of the finite flat torsion group.
+
+The prime-to-\(\ell\) part of the desired kernel lifts uniquely
+by finite \'etaleness. Write \(\ell^a\Vert k\). We can arrange
+for the generic \(\ell\)-part to be cyclic. In the supersingular
+case take any cyclic subgroup of order \(\ell^a\), all of whose
+points specialize to zero. In the ordinary case reduction gives
+a surjection \((\Z/\ell^a)^2\to\Z/\ell^a\), which we make the
+second projection. If the special kernel has \(\ell^b\) geometric
+points in its \(\ell\)-part, take the cyclic group generated by
+\((1,\ell^{a-b})\). It gives length \(\ell^{a-b}\) at each of
+those points on specialization. For \(a=0\) use the trivial group.
+A finite subscheme of a smooth curve is specified by its support
+and these lengths, so the resulting specialization is precisely
+\(\ker f\).
+
+\smallskip\noindent
+\emph{The quotient and its horizontal prime.}
+Add the chosen sections as relative effective Cartier divisors.
+The resulting subscheme is finite locally free. Its support is
+quasi-finite and the curve proper, and on adding one section
+the kernel in the exact sequence of structure sheaves is an
+invertible sheaf on that section. The group conditions hold on
+the generic fibre and extend by flatness of the subscheme and
+its square. Use \cite[Proposition 1.5]{Conrad} to take the quotient
+by this finite locally free subgroup, compatibly with base change.
+Identify the special quotient with \(A_2\) using \(f\) and normalize
+as in \Sec{10.1} over \(B'\), obtaining \(T_f\in\fm_{B'}\).
+The target basis lifts from the prescribed special one and the
+matrix on \(p\)-torsion is \(f[p]\). An integral Weierstrass
+equation over this local base can be written by successively
+choosing bases of the spaces of functions with poles at the
+origin of orders at most one, two and three.
+
+The map \(O[[S,T]]\to B'\) with \(T\mapsto T_f\) has image
+finite over \(O[[S]]\), being a submodule of \(B'\) containing
+\(O[[S]]\). Its image has dimension two, so its kernel is a
+height-one prime avoiding \(\ell\). The lifted isogeny
+shows that the prime divides \(H_f\). Several conjugate solutions
+need not give several primes.
+If
+\(f=[\ell^j]f_j\), put \(d=\vord(k)-2j\). Lift \(f_j\) with
+cyclic \(\ell\)-part as above and compose with \([\ell^j]\).
+The generic kernel at \(\ell\) has elementary divisors
+\((\ell^j,\ell^{j+d})\), by multiplying both Smith axes by
+\(\ell^j\). Distinct \(j\)'s yield distinct horizontal primes.
+Otherwise the same-degree isogenies at the common generic point
+would agree up to sign and have the same kernel type.
+Each type retains \(f[p]\), so we may count \(\delta_\ell\)
+once for each available \(j\). The prime-to-\(\ell\) kernel is
+unchanged.
+
+If both curves are supersingular and \(d\ge1\), each such type
+permits replacing \(\delta_\ell\) by \(\min(1,2\delta_\ell)\).
+Indeed take two different cyclic subgroups in the full generic
+\(\ell^d\)-torsion of the source. Both specialize to the prescribed
+\(\ell\)-part and give different \(T\)-solutions in the maximal
+ideal of a common finite complete extension ring. Equal solutions
+would give isogenies agreeing up to sign generically and hence
+equal kernels. Starting from the target with \(\wh f_j\) and then
+dualizing likewise produces at least two distinct \(S\)-solutions
+with the original special isogeny and kernel type.
+
+Let \(H_j\) be the product of all distinct horizontal prime factors
+from the two constructions, each taken once. If the coefficient
+of \(T\) were a unit, the formal implicit function theorem would
+give a unique solution near the origin, also over the extension
+ring just used. The same holds for the coefficient of \(S\).
+Consequently \(H_j\in(\ell,S^2,ST,T^2)\), giving the asserted
+depth. The estimate is capped at one and counts no factor twice
+on account of the number of roots.
+
+\subsection{Depth from inertia and the Frobenius action}\slabel{10.4}
+Take good models and residue identifications over a finite Galois
+extension. Inertia acts on \(p\)-torsion through automorphisms of
+the geometric special fibre by finite \'etaleness. If a degree-one
+automorphism \(u\) acts by a scalar on \(p\)-torsion, then
+\(u=\pm1\). Indeed for an integer lift \(c\), \(u-[c]\) factors
+through \([p]\), so \(p^2\mid(\Tr u)^2-4\) by taking the
+discriminant of this translated endomorphism. The degree form
+gives \(|\Tr u|\le2\), with equality only for \(\pm1\).
+In characteristic two \([-1]\) is still a nonidentity morphism.
+The action of automorphisms on \(p\)-torsion is faithful.
+
+Write \(H_\ell\) for the projective inertia image and
+\(e_\ell=|H_\ell|\), using this notation henceforth for inertia
+of the marked curves. For an inertia element acting by the minus
+sign on the special fibre compose with \([-1]\) on the good model.
+The resulting isomorphism preserves the special identification.
+Uniqueness of the slice normalization shows that the projective
+inertia kernel fixes the parameter. Thus each positive parameter
+valuation is at least \(1/e_\ell\), by the value group after
+passing to the maximal unramified base. This argument for the
+parameter does not require the sign to preserve a basis. The
+basis is uniquely lifted from the closed fibre separately.
+The projective inertia kernels of the two curves agree. Hence
+\begin{equation}\eqn{10.4}
+                              \delta_\ell\ge1/e_\ell .
+\end{equation}
+
+Choose a common lift of arithmetic Frobenius. On each special
+fibre \(A\) it is represented by relative \(\ell\)-Frobenius
+followed by an isomorphism \(A^{(\ell)}\to A\). Denote the
+result by \(\pi_A\), of degree \(\ell\) and zero differential.
+Its matrix on \(p\)-torsion is that of the lift. The original
+isomorphism intertwines the two such actions.
+If \(e_\ell=1\), inertia acts by the same sign character on
+both sides. We can twist simultaneously to kill it if needed.
+Indeed this inertia character is invariant under local Galois,
+and a lift of arithmetic Frobenius gives a continuous section
+of the quotient onto \(\wh\Z\), so the character extends to a
+local quadratic character. The common twist preserves \(j\), the
+isomorphism and the geometric full-level moduli points.
+
+For \(\ell\ge5\) the short equation gives, beyond the signs,
+only automorphisms of order four at reduced \(j=1728\) and order
+three or six at reduced \(j=0\). Thus \(e_\ell=1,2,3\).
+At finite positive orders the nontrivial cases are
+\[
+ \begin{array}{c|c|l}
+ e_\ell&\text{centre}&\text{condition}\\\hline
+ 2&1728&0<\vord(j-1728)<\infty,\quad 2\nmid\vord(j-1728)\\
+ 3&0&0<\vord(j)<\infty,\quad 3\nmid\vord(j).
+ \end{array}
+\]
+Indeed after fourth- or sixth-root normalization the varying
+coefficient has depth the displayed order divided by two or
+three. Inertia on it acts by powers of the scaling root and
+detects the projective automorphism exactly. At the exact
+characteristic-zero centre the parameter is zero. Use the root of
+the remaining nonzero coefficient to determine the twisting there.
+We call a potentially good place \(\ell\ge5,\ \ell\ne p\) with
+\(e_\ell>1\) a \emph{genuinely additive place}. In this range
+positive numerator charges for nonspecial invariants can occur
+only at such places. The exact special points carry no such charge.
+
+
+\subsection{Automorphisms in characteristics two and three}\slabel{10.5}
+In this subsection \(\ell=2\) or \(3\), and we put \(e=e_\ell\).
+At an ordinary centre \(j\) is a unit, the only automorphisms
+are the signs and \(e=1\). In these two characteristics the
+supersingular centre is characterized by reduced \(j=0\).
+For the long equation of \Sec{10.1}, at two we have
+\(c_4\bmod2=a^4\) and a nonzero geometric two-torsion point
+requires \(ax+c=0\). If \(a=0\), smoothness forces \(c\ne0\).
+At three complete the square. The coefficient of \(x^2\) gives
+the Hasse invariant and \(c_4\) reduces to its square up to a
+unit. The ordinary automorphisms can be read off from the same
+changes of variables. At two normalize \(a=1,\ c=d=0\).
+They then have \(U=1,\ r=t=0,\ s^2+s=0\). At three normalize
+the quadratic coefficient to one after completing the square
+and eliminate the linear term. Only the signs remain.
+
+On the supersingular centres of \Sec{10.1} substitution gives
+the complete lists
+\[
+ \begin{array}{c|ll}
+ \ell& (x,y)\ \text{maps to}&\text{conditions}\\\hline
+ 2 &(u^2x+r_0,\ y+u^2r_0^2x+t_0)
+       &u^3=1,\ r_0^4=r_0,\ t_0^2+t_0=r_0^3\\
+ 3 &(u^2x+r_0,\ u^3y)
+       &u^4=1,\ r_0\in\F_3 .
+ \end{array}
+\]
+At two the eight elements with \(u=1\) form \(Q_8\), the six with
+\(r_0\ne0\) squaring to \([-1]\). A diagonal element of order
+three cycles the three noncentral axes. At three the group is
+\(C_3\rtimes C_4\), with a generator of order four inverting the
+translations of order three. Modulo signs these groups are
+\(A_4,S_3\), respectively. Thus at two \(e\in\{1,2,3,4,12\}\)
+and at three \(e\in\{1,2,3,6\}\).
+We call the images of inertia on the geometric special fibres,
+with the signs adjoined, the lifted groups. When \(\vp\)
+identifies two residual representations, it also identifies
+these groups by the faithfulness in \Sec{10.4}.
+
+
+
+\subsection{Lifting through higher powers}\slabel{10.6}
+In the diagonal case put
+\begin{equation}
+ v_{-1}=0,\qquad v_0=1/e_\ell,\qquad
+ v_{i+1}=\min(1+v_i,\ell v_i),\qquad h_i=v_i-v_{i-1}.               \eqn{depths}
+\end{equation}
+Modulo \(I_{v_0}\) both models are obtained from the special
+one by base change, so all \(f\)'s lift. If a map lifts modulo
+\(I_v\), use smoothness to lift locally modulo
+\(I_w,\ w=\min(1+v,\ell v)\). The differences on overlaps are
+in the formal group with parameter in \(I_v\). An invariant
+differential \(g(X)\,\dd X\) gives
+\(g([\ell](X))[\ell]'(X)=\ell g(X)\). Thus the coefficients of
+degrees one through \(\ell-1\) of \([\ell](X)\) are divisible
+by \(\ell\). After multiplication by \(\ell\) the differences
+vanish modulo \(I_w\). Glue, translate to preserve the origin
+and apply the group law argument successively along the nilpotent
+extension. It follows that any integer multiple of \([\ell^i]f\)
+plus any scalar lifts to depth \(v_i\).
+When we count such sets on several layers we add only lengths
+\(h_i\). Even if one map occurs on several layers the sum of the
+lengths counted for it is at most the greatest depth attained.
+In this use of \Eq{10.3} we always omit scalar maps, already
+accounted for in \Eq{gain:scalar}.
+
+For later use off the diagonal define, for any lattice
+\(\Lambda\) of maps with integral squared lengths given by degree,
+\[
+ \mS(\Lambda,X)=24\sum_{f\in(\Lambda\setminus\{0\})/\pm}
+                      W_{\deg f\bmod 2}(2\pi\deg f/X).
+\]
+By \Sec{planes:lattice}, in rank two we have
+\begin{equation}\eqn{10.5}
+ \mS(\Lambda,X)\ge 12\left(\frac{S X}{2\area\Lambda}-1\right)_+ ,
+\end{equation}
+with \(S=E_0\), or \(S_3,S_4\) under the respective hypotheses
+there. Use \(X=A\) in the first space and \(X=B\) with an
+extra factor \(q\) in the second. If \(f[p]=0\), both weights
+occur. Each must be multiplied by its available depth.

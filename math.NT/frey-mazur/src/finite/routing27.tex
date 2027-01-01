@@ -1,0 +1,85 @@
+\subsection{Refinement at a fixed primitive}\label{vfour:routing27}
+
+\paragraph{Keeping the dyadic unit.}
+% @source prime28.py | Dyadic costs at a fixed unit class and the two exclusive sources
+For the stronger rows retain the dyadic charges of
+Section~\ref{vfour:uniteight}. Generate
+the words for every directed pair from the local formula
+twice, tagging them first by the sign in \eqref{f:P36} and then by
+the four possible residues of the equality-ray unit modulo
+eight. Require agreement of the sets of words at every pair
+in the short and general tables. The two minima are used
+separately, which only enlarges the possibilities. Both orders
+even allow all four residues. Add the unit charge to the fee
+of the actual directed pair before minimizing. Competing good,
+wild and other sources are retained. For a word supplied only
+by Tate pairs, both invariants have a pole and therefore both
+$\delta_2=6$. The last paragraph of
+Section~\ref{vfour:ordinary25} applies also in this case.
+Use either this content charge or the ordinary one according
+to the exclusive source, never both. For supplemental rows it
+is permissible to retain the weaker costs of
+Section~\ref{vfour:ordinary25} together with the odd-unit
+charges alone.
+
+\paragraph{Refining the two depths.}
+On a bounded cell \(J=J_1\times J_2\), \eqref{f:P7} has the form
+\begin{equation}
+   C_h\le
+   A_h(J,t)+\sum_{i=1}^2
+       \max_{d\in\partial J_i}\bigl(S_{hi}(J_i,d)+m_{hi}d\bigr)
+       -B_h(X,Y,z). \label{f:P42}
+\end{equation}
+Here \(C_h\) is the common-prime cost, \(A_h\) the graph
+allowance for the real word \(t\), \(S_{hi}\) a nonnegative
+combination of spectral chords, \(m_{hi}\) signed slopes and
+\(B_h\) the other charges. Recompute chords on a child and
+sum \emph{before} maximizing on each axis. This uses the
+convexity of \S\ref{vfour:physical}. On rays retain their
+original bounds.
+
+On the \(24^2\) grid, indexed from zero, cells \(321,345,369\)
+have respective first intervals \([34,34.5]\), \([34.5,35]\),
+\([35,36]\) and common second interval \([29,31]\).
+Bisect both axes, so \(576-3+12=585\). Use the common
+radius for the two graphs on these children.
+% @source retile42.py | First subdivision with graphs ct0 and ct2
+All subdivisions use equally spaced closed intervals on each
+affected axis, keeping all prior cuts. Check the endpoint
+identities, full Cartesian products and unique containment of
+each child in its parent, including unsplit rays.
+% @source real53.py | Later parent indices and all preimages
+
+Each additional graph satisfies \S\ref{part:graphs} with
+its own integral certificate. Use on a child any upper
+bound for this graph on a containing rectangle. In particular
+for \(n\) equal parts of a parent \([a,b]\), \(h=(b-a)/n\),
+the candidate part for \([u,v]\) is indexed by
+\(j=\lfloor(u-a)/h\rfloor\). Require \(0\le j<n\) and
+\(a+jh\le u<v\le a+(j+1)h\) on each axis.
+This coarser substitution applies only to the graph term.
+% @source pack70.py | Green terms shared across weight columns
+
+Recompute \eqref{f:M10} and the disk terms with the same
+error checks at added rational nodes. In \S\ref{vfour:deep60}
+the source nodes reach height \(12\) and the target intervals
+reach \(19\). For each orientation use its prescribed
+permutation of marks. Maximize over all marks of the given
+word and all closed pieces covering the target interval
+before minimizing with an inherited upper bound. At common
+nodes evaluate the Green terms once, retaining separate
+weight columns, integer sums and divisions. Omit a term for
+all columns only if all its rounded lower weights vanish.
+% @source deep64.py | Two orientations and all target intervals
+
+\paragraph{The six successive refinements.}
+The verification proceeds in six steps. The first
+subdivision is used in steps \(0,1,2\). At step \(3\)
+refine another \(91\) of the original cells and retain
+the resulting \(1998\) cells for all remaining steps.
+The six lists in the certificate specify additional graphs,
+multipliers of the inequalities and trees of the kind
+described below. These lists need not exhaust any family
+of graphs. At every step it is the set of possible
+\emph{lifts} that must be exhausted.
+% @source finish42.json finish42-[1-5].json | Six lists of tests, in order

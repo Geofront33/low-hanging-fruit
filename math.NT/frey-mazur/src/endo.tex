@@ -1,0 +1,315 @@
+\section{Endomorphisms contributing to the diagonal product formula}\slabel{11}
+
+Return to the non-CM curve \(E\) and the operator \(J\) of
+\Eq{1.2}. Its Galois image lies in the normalizer of a nonsplit
+Cartan subgroup. Throughout this section and the next we use the
+parameters of \Sec{9}, in particular \(q=r^2,\ t_B=\sqrt{B/2}\)
+and \(qt_B=R^2\sqrt{P/(2R)}\).
+
+We seek a lower bound for the left side of \Eq{9.10}. At \(p\)
+the level structure requires a separate analytic calculation.
+Away from \(p\) we use \Eq{10.3} at all primes below \(P\) and
+at every genuinely additive place. Where these sets meet we must
+allow for the contribution already retained at the small prime.
+In \Sec{diag:comparison} we will combine the estimates.
+\subsection{The geometric endomorphism lattice}\slabel{11.1}
+For a supersingular special fibre in characteristic \(\ell\)
+write \(\OO_\ell\) for its geometric endomorphism ring.
+By Deuring's theorem \cite{Deuring}, in the form of
+\cite[Proposition 42.1.7 and Theorem 42.1.9]{Voight}, this is
+a maximal order in the quaternion algebra ramified exactly at
+\(\ell,\infty\). We use the rank-four case over the algebraic
+closure, characterized by the absence of nonzero geometric
+\(\ell\)-torsion. One may enlarge the finite field first to
+define all the generators. The reduced discriminant of the maximal
+order is \(\ell\) by \cite[Theorem 23.2.9]{Voight}, so the absolute
+determinant of the trace pairing is \(\ell^2\).
+Duality is quaternion conjugation and degree is the norm.
+With Euclidean inner product \(\langle x,y\rangle=\Tr(x\bar y)/2\),
+\begin{equation}\eqn{11.1}
+                              \vol\OO_\ell=\ell/4 .
+\end{equation}
+
+For \(m\) prime to \(\ell\), the action on \(m\)-torsion
+identifies \(\OO_\ell/m\OO_\ell\) with \(M_2(\Z/m)\). Indeed a
+map killing that torsion factors through \([m]\), so the action
+is injective on this quotient, and both orders are \(m^4\).
+The Weil pairing identifies norm with determinant modulo \(m\),
+and hence also the two polarizations of these quadratic forms.
+
+\subsection{Lifting nonscalar endomorphisms on a disc at \texorpdfstring{\(p\)}{p}}\slabel{11.2}
+By \Sec{1.5} the curve has potentially good reduction at \(p\),
+supersingular after acquiring good reduction, and \Eq{1.5} holds.
+Fix one unit coefficient of its good short equation and vary
+the other by \(u\), with the actual point at \(u=0\).
+We may arrange that the actual equation agrees coefficientwise
+\emph{modulo \(p\)} with an unramified equation. If \(j\) or
+\(j-1728\) reduces to zero, fix \(a_6=1\) or \(a_4=1\),
+respectively. The other coefficient has valuation at least one
+by \Eq{1.5}. If both are units use
+\[
+               a_4=-3j/(j-1728),\qquad a_6=-2j/(j-1728)
+\]
+and fix \(a_6\). The identifications can be made over a base
+\(K\) of ramification index at most six as in \Sec{1.2}.
+Indeed the changes between good short equations here use only
+roots of units, and we work over a strictly Henselian base.
+Write \(\nu=\nu_p\).
+\smallskip\noindent
+\emph{Analytic sections of the level structure.}
+Use \(T=-x/y\) and write
+\([p]_u(T)=pT+\sum_{i\ge2}c_i(u)T^i\).
+For \(2\le i<p\) the coefficients are divisible by \(p\)
+by the formal logarithm argument of \Sec{1.5}.
+For \(p\le i<p^2\) we have \(c_i(0)\in p\OO_K\), and
+\(c_{p^2}(0)\) is a unit, by comparison modulo \(p\) with
+the unramified supersingular model. Take
+\(\eta_0^{p^2-1}=-p/c_{p^2}(0)\).
+On each strictly interior closed disc of
+\begin{equation}\eqn{11.2}
+                              \nu(u)>p/(p+1)
+\end{equation}
+the function \([p]_u(\eta_0 Z)/(p\eta_0)\) is integral and
+convergent on the closed unit disc in \(Z\), with reduction
+\(Z-Z^{p^2}\). The critical estimate is
+\(\nu(u)-1+(p-1)/(p^2-1)>0\), and the other coefficients
+satisfy the required bounds above.
+
+Lift each reduced root by Hensel's lemma. Explicitly, over a
+complete algebraically closed field scale the closed parameter
+disc linearly to the unit disc. In the Gauss norm of the
+convergent power series iterate Newton's method from a fixed
+lift of each residue root. The initial error is strictly less
+than one and the derivative a unit, giving uniform convergence
+on that disc. Uniqueness makes the solutions agree on overlaps.
+Thus the \(p\)-torsion on the entire open disc is labeled by
+\(\F_{p^2}\), linearly over \(\Fp\) by the leading term in
+the formal group law. The pairing of two sections is a root of \(X^p-1\) in
+the analytic function ring. This is a domain, as is seen by
+taking series at the centre. After adjoining the constant
+roots we see that the pairing is constant.
+
+\smallskip\noindent
+\emph{Identification of the commuting plane.}
+At \(u=0\) inertia over the good base acts on these labels by
+multiplication by \(\ov{\sigma(\eta_0)/\eta_0}\), since the
+residue labels themselves are unramified. This image has order
+at least \((p^2-1)/6\), by the valuation \(1/(p^2-1)\)
+and the base ramification bound. It lies in the given Cartan
+by \Sec{1.5}. A nonscalar multiplication in the image therefore
+commutes with \(J\), so its centralizer, the full multiplication
+algebra of \(\F_{p^2}\), is exactly \(\mC\).
+\smallskip\noindent
+\emph{Location of the zeros.}
+Take a nonscalar \(f\in\OO_p\) with \(p\nmid\deg f\).
+Lift its kernel by finite \'etaleness and take the quotient with
+the prescribed special identification. The target in our slice
+has parameter \(u_f\) with \(\nu(u_f)\ge1\).
+To verify the precision, take the corresponding quotient also
+on the unramified model congruent to the source modulo \(p\).
+The two finite \'etale subgroups are identified modulo \(p\) by
+uniqueness of lifting from the closed fibre. The quotients with
+identification agree modulo \(p\) by base change. The unramified
+quotient and unramified source already agree with the indicated
+identification modulo \(p\). Choose integral short equations and
+lift the prescribed scaling by the fourth or sixth root fixing
+the unit coefficient. Hensel uniqueness preserves the congruence
+of the other two coefficients modulo \(p\).
+
+On the disc labels the lift acts by multiplication by the
+differential of \(f\), since after division by \(\eta_0\)
+all higher terms reduce to zero. This nonzero differential is
+in \(\F_{p^2}\), since it takes the label 1 to a label.
+Thus we get a graph in \(\mC\) with the prescribed
+basis. We have \(u_f\ne0\), since otherwise the non-CM source
+would have an endomorphism reducing to the nonscalar \(f\).
+At a fixed degree two coincident \(u_f\)'s must arise from the
+same sign class. Across degrees the original divisor multiplicities
+still add.
+
+
+\subsection{The normal coefficient and the sum at \texorpdfstring{\(p\)}{p}}\slabel{11.3}
+Pull \(\wt R_n\) with fixed first point back to this disc, writing
+\(H_n(u)=b_nu^{m_n}+\cdots\). The order is exactly \(m_n\)
+by \Eq{9.1} and \(j'(0)\ne0\). The invariant is integral on
+the disc, so the monic polynomial gives \(|H_n|_p\le1\).
+The pullback is analytic on the closed subdiscs since the level
+bases are analytic there and the function is regular in the interior.
+The bound on values bounds the Gauss norm as well. After division
+by a coefficient of largest absolute value, the reduction on the
+rescaled unit disc is a nonzero polynomial over an infinite field.
+On \(\nu(u)\ge r_0,\ p/(p+1)<r_0<1\), remove \(u^{m_n}\)
+and any finite list of the nonscalar zeros just obtained.
+The Gauss valuation of \(u-u_f\) on this closed disc
+is \(r_0\). Factoring out the listed linear terms, using
+multiplicativity of the Gauss norm and evaluating the residual
+factor at zero gives
+\[
+          \nu(b_n)\ge-r_0m_n+
+                  (1-r_0)\sum_{f/\pm}d_p w_{\deg f,\mC,n}.
+\]
+The short-equation identity \Eq{10.1} is valid algebraically
+at \(p\ge5\) as well, and gives a unit in parentheses in
+\Eq{9.2}. Including \(p^{6m_n}\) there and letting
+\(r_0\downarrow p/(p+1)\) gives
+\begin{equation}\eqn{11.3}
+ \frac{\nu(\rho_n)}{6N_n}\ge
+ \frac{1}{p+1}\left\{\frac{m_n}{N_n}
+             +\sum_{f/\pm}\frac{d_pw_{\deg f,\mC,n}}{N_n}\right\}.
+\end{equation}
+The positive term from the normal coordinate normalization
+covers the \(\mC\)-weights of all nonzero integer scalars.
+Using only degrees prime to \(p\) and taking limits therefore gives
+\[
+       G_p^{\rm diag}\ge\frac{12}{p+1}
+             \sum_{\substack{f\in\OO_p\\p\nmid\deg f}}c_{\deg f,\mC}.
+\]
+Here the sum is on the full lattice after restoring both signs.
+
+\smallskip\noindent
+\emph{The entire lattice and the subgroup to remove.}
+Write \(N(f)=\deg f\), extending the formula for the commuting
+weights to zero. Substitution \(X=(m/d)f\) gives
+\[
+ q^{-1}\sum_{f\in\OO_p}c_{N(f),\mC}
+              =\sum_{X\in\OO_p}a_-(X)W(2\pi N(X)/(mB))
+\]
+with \(a_-\) of \Eq{filter} under the matrix identification
+modulo \(m\). The pairing modulo \(m\) is perfect, so
+\Eq{fintrans}, also with signs reversed by Fourier inversion,
+makes every finite Fourier coefficient nonnegative. The mean
+is \(1/m^2\) since \(a_+(0)=1\).
+Sum by Poisson on the cosets of \(m\OO_p\). The continuous
+transform is nonnegative by \Sec{planes:parity}. The frequency
+zero alone gives at least
+\[
+         \frac1{m^2}\frac{(mB/2)^2}{p/4}=\frac{B^2}p .
+\]
+
+The excluded \(f\)'s, including zero, have zero differential.
+Indeed the fibre is supersingular, so a separable isogeny
+has degree prime to \(p\), while an inseparable isogeny has
+zero differential and degree divisible by \(p\). The excluded
+set is an additive subgroup. Dividing it by \(\sqrt p\) gives
+points at mutual distance at least one. For each such point
+\(x\), the integral of \(\e^{-\sigma|y|^2}\) on its open ball
+of radius \(1/2\) is at least
+\(\e^{-\sigma|x|^2-\sigma/4}\pi^2/32\), by averaging opposite
+displacements. The balls are disjoint and the integral on
+the whole space is \((\pi/\sigma)^2\).
+For \(d\mid m\) ignore the degree congruence, bound
+\(W(y)\le2\e^{-3y/4}\) and take \(\sigma=3\pi mr/(2d^2)\).
+Including \(q/d\), the sum of excluded weights is at most
+\[
+ D_m=\frac{256}{9\pi^2}\sum_{d\mid m}\frac{d^3}{m^2}
+                                    \exp(3\pi mR/(8d^2)),
+\]
+using \(q=r^2,\ r\le R\). As \(qB^2/p=p\), we have proved
+\begin{equation}\eqn{11.4}
+            G_p^{\rm diag}\ge\frac{12(p-D_m)}{p+1}
+                      \ge\frac{12(P-D_m)}{P+1}=:\mu .
+\end{equation}
+Here \(\mu\) is a local gain, independent of any choice of Weil
+multiplier. The cost of the rescaling by \(p^{e_n}\) has already
+been included in \Eq{9.10}.
+
+\subsection{Anticommuting lines away from \texorpdfstring{\(p\)}{p}}\slabel{11.4}
+Let \(f\) be a nonscalar endomorphism of the special fibre of
+degree \(h\) with \(f[p]\in\mT\). Use the positive multiples to
+account for sign. For each \(d\mid m\), \(hn^2\equiv1\bmod d\)
+is equivalent to \(h\equiv1\bmod d,\ (n,d)=1\), by the particular
+choice of \(m\). Put \(g=(m,h-1)\). M\"obius inversion gives
+\[
+ \sum_{n\ge1}c_{hn^2,\mT}=
+        \sum_{b\mid g}\frac{\varphi(g/b)}g
+                      \sum_{n\ge1}W(2\pi mhn^2/(Ab^2)).
+\]
+Indeed the coefficient of the sum indexed by \(b\) is
+\(\sum_{e\mid g/b}\mu_{\rm M\ddot ob}(e)/(be)=\varphi(g/b)/g\).
+These coefficients are nonnegative and sum to one. By the
+one-dimensional Poisson inequality from \Sec{planes:parity}
+and removal of the origin,
+\begin{equation}\eqn{11.5}
+ 24\sum_{n\ge1}c_{hn^2,\mT}\ge\gamma(h)s-12,\qquad
+ \gamma(h)=12J_1\sqrt{RP/(2mh)}\sum_{d\mid g}\frac{\varphi(d)}d .
+\end{equation}
+Define \(Y(h)\) by taking the left side with \(n\le30\), at
+\(s=1\), including in \Eq{diagonal:weights} only summands
+whose argument is at most seven there. This gives a lower
+bound at all \(s\ge1\) by \Sec{6.3}. With \(e=e_\ell\) and
+the lengths of \Eq{depths}, another available bound, now
+including depths, is
+\begin{equation}
+                      Y_\ell(e,h)=\sum_{i=0}^5 h_i Y(h\ell^{2i}).
+                                                                    \eqn{line:finite}
+\end{equation}
+This uses only the corresponding multiples. We do not add
+the estimate for the entire original line a second time.
+
+\subsection{Commuting planes away from \texorpdfstring{\(p\)}{p}}\slabel{diag:planes}
+Suppose \(f\) is nonscalar with \(f[p]\in\mC\), degree \(h\),
+trace \(t\), and put \(n=\sqrt{h-t^2/4}\ge\sqrt3/2\).
+Indeed \(4h-t^2>0\) is zero or three modulo four. The nonscalar
+sign classes of \(\Z+\Z f\) are obtained once each from
+\(af+b,\ a>0,\ b\in\Z\). Write
+\[
+ Q_a(b)=a^2h+atb+b^2=a^2n^2+(b+at/2)^2,\qquad
+ g_d(a)=\frac1d\#\{b\bmod d:Q_a(b)\equiv-1\bmod d\}.
+\]
+Put \(F(y)=\Phi(y)\) for \(0\le y\le6\), zero for \(y>6\).
+For each allowed class of \(b\) the parameter in \Eq{9.4} is
+\(T=t_B/\sqrt m\). Thus the entire column with given \(a\)
+contributes at least
+\begin{equation}
+ \frac{24u}{\sqrt m}\sum_{d\mid m}g_d(a)
+ \left(F\left(\frac{2\pi m a^2 n^2}{B d^2}\right)-10^{-8}\right)
+                                                                    \eqn{diag:column}
+\end{equation}
+before applying the depth. Here \(10^3\e^{-\pi B/(4m)}<10^{-8}\)
+for all four rows. Take \(B=B_0\) inside \(F\) by monotonicity.
+For \(a=j\ell^i,\ 1\le j\le160\), retain only terms at which
+\(g_d(a)>0\) and the argument at \(B_0\) is at most six,
+and allow subtraction of the full \(10^{-8}\) in place of
+\(10^{-8}g_d(a)\). Take the positive part of the sum for
+each \(i\), multiply by \(h_i\), then add over \(0\le i\le5\).
+Call this \(X_\ell(e,h,t)\), or \(X_\infty(e,h,t)\) if we retain
+only \(i=0\). The sign of \(t\) does not matter by reversal
+of \(b\). The cutoffs omit only nonnegative original terms.
+
+\smallskip\noindent
+\emph{A growing bound for odd degree.}
+When \(h\) is odd we can instead use just \(d=1,2\) but all
+columns. Start with all signs, scalars and zero, omitting the
+factor \(q\). For \(d=1\), plane Poisson gives \(\eta T^2/n\).
+For \(d=2\) select one class of \(b\bmod2\) with \(Q_a(b)\)
+odd for each integer \(a\). Such a class always exists. For
+\(at\) even the two values have opposite parity, while for
+\(at\) odd both are odd. Use \Eq{9.4} for the chosen class.
+The main term is
+\[
+       \frac T2\sum_{a\in\Z}\Phi\left(\frac{\pi a^2 n^2}{4T^2}\right)
+                                         \ge \frac{\eta T^2}n .
+\]
+Indeed \(\Phi(\pi x^2)\) has nonnegative one-dimensional transform
+by restriction and integration from the four-dimensional
+self-dual kernel, and its integral is \(\eta\). Only at this
+stage do we retain the zero frequency in the \(a\) direction.
+The shift of the \(b\)-class could depend on \(a\). The sum of
+absolute errors for those shifts is at most
+\[
+ 500T\e^{-\pi T^2/2}\sum_{a\in\Z}\e^{-\pi a^2n^2/(8T^2)}
+            \le500T(1+\sqrt8\,T/n)\e^{-\pi T^2/2}.
+\]
+After division by \(t_B\) this is bounded by
+\(8\cdot10^{10}(1+3\sqrt{B/m})\e^{-\pi B/(4m)}<10^{-8}\),
+decreasing for \(B\ge B_0\). The scalar line including zero
+contributes at most \(t_B(J_C+10^{-8})\) by the two scales of
+\Sec{9.2} and \Eq{9.4}. Removing it and multiplying by
+\(12q/e\), we obtain
+\begin{equation}
+ a_*s^2+b_*,\qquad
+ a_*=\frac{24u\eta\sqrt{B_0/2}}{men},\qquad
+ b_*=-\frac{12u(J_C+10^{-6})}{e}.                                   \eqn{diag:growing}
+\end{equation}
+This uses only depth \(1/e\) and permits any upper bound for \(n\)
+in \(a_*\).

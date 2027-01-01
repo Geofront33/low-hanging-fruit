@@ -1,0 +1,75 @@
+\subsection{Comparisons at a common real mark}\label{vfour:retained}
+
+Use one value \(D_0\) of the determinant \(D=\det g\)
+for all harmonic estimates. It fixes the corresponding multiple
+of \(\vp\) up to sign.
+In \S\ref{vfour:law} we convert this choice to \(D\) of
+\Sec{words}. Fix the two real bases throughout. Let $\mathcal M$ consist of pairs of
+phases in $\{0,p/2\}$ together with one of the $p-1$ marks of
+Section~\ref{vfour:price}. Changing the order of the arguments of
+the harmonic estimate interchanges the phases and acts on the
+mark by
+\[
+     h_r\mapsto h_{|D_0/r|_p},\qquad g_{r0}\mapsto g_{r0}.
+\]
+These identities are the adjugate identities modulo sign. The
+absolute representative belongs to $[1,(p-1)/2]$. Both orders
+therefore give estimates on the same set of marks. In particular,
+this change of coordinates in the real calculation does not
+interchange the coefficients \(\xi_1,\xi_2\) in \eqref{f:S1}.
+
+Let $B$ be a product of two real intervals. For any row $j$
+of \eqref{f:S1} write $L_j(B)$ for the lower bound on its left side
+with the term \(-q_jG_j\) omitted, using \eqref{f:M12}. Here
+\(q_j>0\) is the scale of the graph in row \(j\). Let \(U_{jm}(B)\)
+be an upper bound on $G_j$ valid for mark $m\in\mathcal M$.
+Dividing each row by \(q_j\) gives \eqref{f:HS5}
+with the real mark as label,
+\begin{equation}
+       \min_{m\in\mathcal M}\max_j
+       \left( L_j(B)/q_j-U_{jm}(B) \right)>0 . \label{f:M13}
+\end{equation}
+
+% @source retained4.py | Upper bounds at a fixed pair of phases and a fixed mark
+Keep the target phase, source phase and mark separate in
+the positive kernel. Take the cumulative maximum only in
+the radial variable, rounding up to \(10^{-6}\).
+In \eqref{f:M8} the positive multiplier is rounded down and the
+subtraction is rounded towards zero. A maximum over every
+source interval intersecting the source range is required.
+No estimate is taken if the range is not covered or a radius
+condition fails. The source heights are the actual imaginary
+parts after the basis change, including at the two shallow ends.
+The uniform wave estimate is an alternative upper bound for all
+marks. In each rectangle comparisons are made with the lower
+bound on $L_j/q_j-\alpha_{j,+}(\beta_1+\beta_2)$ rounded down
+and the upper bound on the bare harmonic term rounded up, both
+to $10^{-6}$.
+
+For this test the ordered depth cover uses the two
+shallow charts. Keep the first, for $1-e^{1/2}\le t\le1$,
+unchanged and split the other at depths $1$ and $5/2$.
+This second chart has $t>1$ or $t<0$, so that its standard
+period is already on a vertical line of real part $0$ or
+$1/2$. Its imaginary part is at least $.866$.
+Use \eqref{f:S5} as an additional choice on its first two pieces.
+The remaining finite intervals come from adjacent pairs of the list
+\[
+   5,16,22,25,27,29,31,32,33,34,34.5,35,36,38,40,
+   44,56,75,110,200,
+\]
+and are followed by $[200,\infty)$. The finite intervals starting at
+$5$ or higher can be bisected. The degree $24$ chart may be
+used up to $40$, and the degree $120$ chart from $22$ onwards.
+Both claims follow from the root estimates, convexity in the
+first chart and monotonicity in the second. The root and stability
+conditions have no change at $25$ or $34.5$. The last ray
+is never split. For a lower bound on a linear charge use its
+left endpoint if the coefficient is nonnegative, and otherwise
+the upper bound $20400$ from Section~\ref{vfour:coarse}.
+The wave bound uses the lower period estimate. At each nonterminal rectangle both
+closed children are checked. The number of final rectangles is
+\(24^2\) plus the number of bisections. In particular the
+cover can be reconstructed from the initial grid and the
+splitting rule alone.
+% @source tiling4.py | Generation of the initial boxes and both closed children of each split

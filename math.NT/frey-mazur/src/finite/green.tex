@@ -1,0 +1,294 @@
+\subsection{Subtracting zeros before interpolation}\label{vfour:green}
+
+We record a refinement of \eqref{f:M8} which does not require a second
+table of Fourier coefficients. Use source $w=x+iy$, target
+$z=u+iv$ and numbers $Y<T<v$. For each zero $t=Aw=\xi+i\eta$
+with $\eta>Y$ let $T_t=\min(T,\eta)$. The zero and all its
+translates by $p$ decrease the majorant in passing from $Y$ to
+$T$ by their multiplicity times
+\begin{equation}
+ B_{Y,T}(z,t)=\tfrac12\log
+ \frac{\cosh(2\pi(v+\eta-2Y)/p)-\cos(2\pi(u-\xi)/p)}
+      {\cosh(2\pi(v+\eta-2T_t)/p)-\cos(2\pi(u-\xi)/p)}.   \label{f:M14}
+\end{equation}
+Subtract \eqref{f:O2} for the two cutoffs, cancelling common
+singularities first. This works for \(m\) copies with \(p\)
+replaced by \(p/m\), and \(v+\eta-2T_t>0\).
+
+Use a fixed progression and a closed target interval $[v_0,v_1]$,
+where $T<v_0$ and $v_1=\infty$ is allowed. The minimum in
+\eqref{f:M14} occurs at one of the endpoints. To see this, put $a$ and $b$
+for the arguments of the two hyperbolic cosines, $a>b>0$, and
+$C$ for the common cosine. The derivative has the sign of
+\[
+ \sinh(a-b)-C(\sinh a-\sinh b)
+ =2\sinh((a-b)/2)
+        \{\cosh((a-b)/2)-C\cosh((a+b)/2)\}.
+\]
+If $C\le0$ this is positive. Otherwise the sign can only go
+from positive to negative. At infinity the limit is
+$2\pi m (T_t-Y)/p$. A lower bound for $C$ may be used in
+both numerator and denominator, since \eqref{f:M14} increases in $C$.
+
+For a source interval $[a_0,b_0]$ with $Tb_0<v_0a_0$, apply
+\eqref{f:M8} with $T$ as its boundary. At each endpoint read any valid
+upper bound for $U_Y$ and subtract lower bounds for \eqref{f:M14} for
+any subset of distinct progressions, counted with their graph
+weights. Each progression is taken once on this endpoint. The
+result bounds $U_T$. The interior estimate uses the new radius
+condition with $T$, even if all subtracted values are zero.
+Consequently it is valid at every mark individually and can
+participate in \eqref{f:M13}.
+
+For each row of \eqref{f:M9} use the phase of
+Lemma~\ref{lem:marked-orbits}. Explicitly a scalar entry at
+\(h_r\) requires \(p\mid c,\ b=0,\ r^2a=Dd\bmod p\)
+for the chosen upper row, and at \(g_{r0}\) it requires
+\(p\mid d,\ a=0,\ r^2b=-Dc\bmod p\).
+For trace zero the respective equations are
+\(r^2a+Dd=0,\ r^2b-Dc=0\bmod p\).
+
+\subsubsection{Interpolation with the disk correction}\label{vfour:deep60}
+
+There is a sharper alternative to \eqref{f:M14}. Put $Y=5/4$,
+$3\le v_0\le v\le v_1\le 19$, $3\le a<b\le12$.
+Choose $1/10\le\kappa\le3/10$ and $Q=(1+\kappa)/(1-\kappa)$,
+with $Q>b/a$. In \eqref{f:M8} take $R=\log Q-d$. Then $b/Q>.866$
+and $v_0>QY$, so we can use $M_{\rm circ}$ without a surcharge.
+At a source endpoint the difference between the correction
+in the half-plane and that in the interpolation disk is at least
+\[
+ \min\left\{
+ \tfrac12\log\left(1+\frac{4(v-Y)(\eta-Y)}
+                  {x^2+(v-\eta)^2}\right),\quad
+ \log\left|\frac{z-\bar t-2iY}{\kappa(z-\bar t)}\right|
+ \right\},\qquad x=\Re(z-t).
+\]
+In fact the centered disk of radius $\log Q$ in the comparison
+of \eqref{f:M8} has kernel $\log^+(\kappa|(z-\bar t)/(z-t)|)$.
+As before the inequality extends across a common pole.
+For a progression of spacing $p/k$ put
+\[
+ \lambda=\operatorname{dist}(x,(p/k)\mathbf Z),\qquad
+ \gamma=\frac{v_0+\eta-2Y}{\kappa(v_0+\eta)},\qquad
+ D_0=4(v_0-Y)(\eta-Y),\qquad \omega=2\pi k/p.
+\]
+The second logarithm is at least $\log\gamma$ and
+$\gamma>1.36$. Put
+\[
+ B^2=\max\{.101,(v_0-\eta)^2,(v_1-\eta)^2,
+                      D_0/(\gamma^2-1)-\lambda^2\},\qquad
+ A^2=B^2+D_0 .
+\]
+For each translate, both entries of the minimum are at least
+$\tfrac12\log((x^2+A^2)/(x^2+B^2))$, using its own value of $x$.
+Summing the last bound gives the following deduction from $U_Y$
+at that endpoint,
+\begin{equation}
+ \frac{\omega D_0}{2(A+B)}
+  +\frac{\mathcal L(\omega A)-\mathcal L(\omega B)}2,\qquad
+ \mathcal L(t)=\log(1+e^{-2t}-2e^{-t}\cos(\omega x)). \label{f:M15}
+\end{equation}
+Indeed, this is the same sine product as in \eqref{f:M14}.
+The deduction need only be made for a subset of progressions,
+with any nonnegative lower bounds for their weights. Formula
+\eqref{f:M8} then applies with these reduced endpoint prices. We can
+minimize over the choices of $\kappa$ after taking the endpoint
+maximum. We also retain the original bound \eqref{f:M8}.
+
+\subsubsection{A finite sum over progressions}
+
+% @source disk4.cpp | Progression sums with explicit errors for (M15)
+For each of the two graph components, the upper determinant
+cutoff $N$ is $44000$ or $35$, respectively. In this
+progression sum $3\le y\le12$ and $Y=5/4$. Thus
+$c^2\le4N/(5y)$ gives $c\le108<p$. Use the enumeration
+of \eqref{f:M9} with $y=m/n$, $n\le1000$, $x_w=sp/2$, $s=0,1$,
+retaining just the lower rows
+\[
+ 5mc^2\le4Nn,\qquad
+ -U-\lfloor spc/2\rfloor\le d\le U-\lfloor spc/2\rfloor,
+ \qquad U=660\text{ or }20 .
+\]
+For $c=0$ start at $d=1$. For the scalar part and $c>0$
+require $p\mid d$. Write $X=2d+spc$,
+$J=(2mc)^2+n^2X^2$, so $\eta=4hmn/J$. Require $16hmn>5J$
+and discard also rows with computed $\eta<1.2501$. Given an
+allowed first upper row $(f,u)$, for $c>0$ reduce the fraction
+\[
+  \frac{k(fJ-2hXn^2)}{pcJ}\pmod1 ,
+\]
+and for $c=0$ reduce $k(fps+2u)/(2pd)$ modulo one.
+This gives $k\xi/p$ on the circle. For the target at $p/2$
+translate by $k/2$ before measuring distance to the nearest
+integer, and change the cosine by $(-1)^k$.
+Make these reductions exactly. Unlike the mean on the
+original source, this deduction allows any subset of the
+progressions. In particular the extra cutoff \(1.2501\)
+can only weaken it.
+
+Use \S\ref{vfour:node-errors}, with \(10^{-4}\) as mesh
+for the target endpoints and \(\kappa\). We can avoid
+cancellation near the diagonal. Put \(S=\max(1,\eta/40)\).
+Then \(D_0<2752 S^2,\ B^2\ge .101 S^2\), the latter by
+\(\eta-19\ge21S\) for \(S>1\). With errors at most
+\(4\cdot10^{-15},1.2\cdot10^{-13}S\) in \(v_i,\eta\),
+the error in either square \(A^2,B^2\) is at most
+\(7\cdot10^{-10}S^2\), since \(\gamma>1.36\) and
+taking a maximum does not increase a uniform error.
+The quotient in \eqref{f:M15} costs less than
+\(3\cdot10^{-6}\) absolutely. Indeed it is bounded by
+\(\omega\min(v_0-Y,\eta-Y)<543\), using \(g\le660\)
+for \(k=g\) and \(\eta\le420/g^2\) for \(k=pg\).
+For the logarithms use
+\[
+ |t\mathcal L'(t)|\le2t/(\e^t-1)\le2,\qquad
+ (1-\e^{-\omega B})^2>6\cdot10^{-5}.
+\]
+Each costs less than \(10^{-6}\), including phase error.
+Subtract \(10^{-5}\) per progression, take the positive
+part, round down on the \(10^{-7}\) mesh and use lower
+weights on the \(10^{-9}\) mesh. Round the sum down to
+millionths.
+
+\paragraph{Target intervals.}
+For a closed finite target interval only the radius cells in
+\eqref{f:M10} intersecting its radius interval need be used. Both
+limits are rounded out. For depth $[a,b]$ with $16\le a<200$
+one may use
+\[
+ 2\pi\Im\tau\in[a+\log(1728-3809 e^{-a}),
+                  b+\log(1728+3809 e^{-a})],
+\]
+by the same bound for $j-1/q$ and the two choices of sign of
+$j$. Here $q=\exp(2\pi i\tau)$. We may widen this range
+before using \eqref{f:M15}.
+
+\subsubsection{An interior zero in every opposite marking}
+
+There is an additional term in the last sentence of \eqref{f:M8}
+which can be particularly useful at similar depths. Keep the
+data of \eqref{f:M15}. Let $i,j\in\{0,1\}$ be the target and source
+phases, respectively. For $1\le m\le5$, require $m$ even
+if $i\ne j$. The integral matrix
+\[
+     \begin{pmatrix}m&m(i-j)p/2\\0&m\end{pmatrix}
+\]
+has determinant $m^2$ and satisfies the trace condition at
+every $g_{r0}$. Its inverse image of $z$ is $jp/2+iv$.
+With $a\le y\le b$ the interpolation disk contains the
+disk about $jp/2+iy$ of radius $R-d$. Hence for all these
+marks we can subtract after the interpolation in \eqref{f:M8}
+\begin{equation}
+ \left(\sum_m b_{m^2}\right)
+ \max\left\{0,\log\frac{Qa-b}{(Qa+b)\theta}\right\},
+ \qquad
+ \theta=\max_{y=a,b\,;\ v=v_0,v_1}
+                   \left|\frac{v-y}{v+y}\right|. \label{f:M16}
+\end{equation}
+Indeed $\tanh((R-d)/2)=(Qa-b)/(Qa+b)$ and the coordinate
+distance is maximized at the indicated corners. Different
+contents in this formula have their own graph multiplicities.
+This term belongs to the difference $J-H$ in the interior.
+The deductions at the two endpoints in \eqref{f:M15} bounded $U_Y-J$,
+so the uses of the same zero are compatible. We take zero
+instead of this term in every $h_r$ marking.
+
+\subsubsection{Two shallow periods}
+
+In \eqref{f:A9} one can also use the position with $x=tw/(sv)$
+and $y=twsv$. Indeed each monomial in the denominator still
+has exponent $1$ or $-1$ in each variable. The argument by
+corners applies unchanged. In particular, the same contributions
+at \((x_0,y_0)=(1,2)\) can be used for either position.
+% @source bridge4.py | Nonaxial contribution at the pair (1,2)
+The nonaxial cut at that point is
+$f\ge1/4096$, with weights less than $10^{-4}$ discarded
+and both complete degree ranges available. Use \eqref{f:A9} together
+with the three axial sums at the same mark. Use the wave bound
+at the original standard representatives.
+
+When the first shallow chart is needed we have
+$1-e^{1/2}\le t_0=j(E)/1728<1$ and $t_0\ne0$. The real
+period lattice is of index two in the convention of \eqref{f:A9}.
+For $t_0<0$ this follows from the half-integer vertical
+representative. For $0<t_0<1$ the unit arc gives the same
+choice after the transformation in Section~\ref{vfour:price}.
+Equivalently the real discriminant is negative in both cases,
+since $j-1728=c_6^2/\Delta$. This applies only to the chart
+selected by this condition, even in a range where a degree
+$12$ estimate is also available for other reasons. Use the
+interval $[1/2,3/2]$ for this period parameter. For an end
+in the second chart we can use $[.866,2.1]$ when its $t_0$
+lies outside the first range. Take both possible indices
+there. Thus, with an end in the first chart, only $(2,2)$
+and $(1,2)$ are needed, taking adjugates if necessary.
+Split the two closed intervals successively at $5/4$ times
+their left endpoints rounded down to hundredths, stopping
+at their right endpoints. Both relative directions are
+tested on every resulting rectangle.
+
+\paragraph{A choice with equal height weights.}
+Use \eqref{f:S1} with \(c=d=1\), the first graph of the coarse
+comparison and local refinements through \(43\). Start at the centre lower bound rounded
+up to $10^{-7}$. For a negative tail column $t$ of this
+comparison let $a_t$ be its unscaled graph contribution, $b_t$ the sum
+of its orders, and $d_t$ its current cost, all in the integer
+units of the finite calculation. Increase $q_0$ by
+\[
+ 10^{-7}\left\lceil 10^7\max_t
+ \frac{10-d_t}{a_t-b_t\alpha_+}\right\rceil,
+\]
+taking zero for an empty list. Check all denominators for
+positivity. The choice just supplies a candidate. Recompute all
+costs including the centre condition and require all
+tail columns and both single coefficients to be nonnegative.
+Use \eqref{f:M12} with \(r=s=1\).
+ 
+% @source cert/shares/green.json verify/tiling4.py verify/bridge4.py | Graph any at 233 square and 229 nonsquare, with 27 source heights and the boundary and truncation parameters
+Use \(27\) source heights with their respective boundary
+and truncation parameters. Start with the \(24^2\) ordered
+boxes of \S\ref{vfour:retained}. A successful test covers
+the whole box. Each bisection replaces it by two closed boxes with their
+union equal to the parent. At $(233,+)$ six bisections suffice.
+Of 582 leaves, 34 use the wave alone, 15 use the additional
+matrix terms and 533 use the real interpolation estimates.
+The smallest outward rounded difference exceeds $0.004110$.
+At $(229,-)$ the same rule gives nine bisections and 585 leaves.
+There are 36 wave tests, 13 matrix tests and 536 interpolation
+tests. The smallest difference exceeds $0.008630$. Neither
+calculation uses a table of individual single primes.
+
+\paragraph{Unequal weights with an unordered pair of bases.}
+If both ends have a single pole then for any $\xi_1,\xi_2\ge0$
+\[
+ \xi_1 L_1+\xi_2 L_2\ \ge\
+ (\xi_1+\xi_2)\log P+\min(\xi_1,\xi_2)\log(P'/P).
+\]
+Indeed one of the two ends must use at least one prime other
+than $P$. This permits both assignments of the two spectral
+weights even when the larger coefficient goes to the end of
+smaller single mass. All finite payments are made for the
+chosen order. For adjunction on the real upper bound we take
+the transposed graph with its transported mark. In particular
+this choice does not change any underlying identification.
+
+% @source cert/shares/twin227p-1.json cert/shares/twin229p-1.json verify/twin4.py | Nine rows on the graph bh1 at the two square levels
+At \(227^+,229^+\) take nine rows on one graph at each
+level, with both assignments of the weights. The source
+height list is unchanged. In the first two shallow ranges
+include the pair of indices $(1,1)$ in the calculation with
+additional matrix terms if both ranges allow index $1$.
+Allow both assignments for different indices whenever the
+period intervals allow them, transposing the two intervals
+together with the two indices. Take the minimum over the two
+relative directions. This gives the following counts and
+bounds, with the last column rounded down.
+\[
+\begin{array}{c|r|r|r|r|r}
+ p&\text{splits}&\text{wave}&\text{matrix}&
+       \text{interpolation}&\text{margin}\\\hline
+ 227&3&35&18&526&.397589\\
+ 229&2&35&18&525&.135324
+\end{array}
+\]

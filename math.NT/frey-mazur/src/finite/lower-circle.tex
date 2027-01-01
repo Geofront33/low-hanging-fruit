@@ -1,0 +1,30 @@
+\subsection{Allowing a lower comparison circle}\label{vfour:lowcircle}
+
+Apply range II of \S\ref{vfour:transfererror}, including
+the additional positive multiples of \(p\) in the diagonal
+rule and the separate count \eqref{f:M9} for the mean.
+Use the two shallow domains in Section~\ref{vfour:retained}.
+On the first domain the period either comes from the unit
+arc or has negative $j$, so it can always be put on the
+half-integral line. On the second domain both lines must
+be allowed. When both variables belong to the same domain
+take the one with smaller imaginary part as the source,
+using the adjugate if necessary. Both phases and all marks
+are maximized over before the result is used. If the lower
+source knot is $a$, this allows $a$ as a lower bound for the
+target height in this block.
+
+In \eqref{f:M10} add the discriminant cost $-12\alpha_+\log y$
+for each height below $.866$, including $Y$ itself.
+In \eqref{f:M8}, for successive rational knots $a<b$, and target
+lower bound $v$, take $R=\log(v/Y)-\tfrac12\log(b/a)$,
+requiring $av>bY$. The two lower heights for the uniform
+bound on the disk are $bY/v$ and $v$. Apply the same
+surcharges there. For \eqref{f:M10} the partition in $r$ has endpoints
+in units of $1/20000$, with step $100$ to $18000$, $10$
+to $19600$ and $1$ to $20000$. Use the same outward rational
+bounds for $q_j$ as before. At most $241$ entries of size
+below $6000$ at scale $10^6$, multiplied by entries between
+$0$ and $10^6$ and with a constant below $2000$ at scale
+$10^{12}$, fit signed 64-bit sums.
+% @source below7.py reader4.py packet4.cpp | The unequal mesh below the usual circle

@@ -1,0 +1,289 @@
+\subsection{A common family of rectangular determinants}
+\label{vfour:rect}
+We apply the evaluation determinant of \Secs{surford}{14}
+with vertical extraction as in \Sec{15}. We retain the full
+multiplicities of the equality binomials. Each rectangle
+provides one bound on all the matched poles simultaneously.
+
+Write \(m=gu,n=gv\) locally, with \((u,v)=1\), \(u\le v\), and
+\(p\nmid guv\). The actual order may be reversed at any place. Let
+\(K,D\) be coprime positive \(p\)-units, and let \(a,b\) be
+coprime positive odd integers with \(a\le b\), \(ab<p\).
+We require \(\chi_p(KD)=\eps\). Set
+\[
+ N=pab,\qquad \lambda=(b/a)^2K/D\pmod p .
+\]
+A scalar multiple \(\psi\) of the given isomorphism has determinant
+\(\lambda\). For each rectangle we fix one such scalar globally.
+
+\paragraph{Admissibility.}
+Use Corollary~\ref{cor:admissible}. Thus we require
+\(Da^2+Kb^2\ne0\bmod p\) and check \eqref{f:R1} in place
+of the sufficient size condition in \Eq{rect}.
+For each \(j\) there is at most one candidate \(r\), since
+\(a\le b\). If \(a=1\) there are none. Indeed \(j<b/4\)
+and \(j\ge1\) give \((j+1)/b<1\). Thus even very long
+rectangles can be used with a fixed marking. The conclusion
+\(4h<p^2\) for each isogeny degree and nonvanishing at the
+given pair both hold without change.
+
+\paragraph{Global denominator.}
+Write \(H'=H'_1+H'_2\), as in Section~\ref{vfour:route}.
+The normalized finite valuation of the determinant is bounded
+below by
+\[
+ -(m+n)+[\ell=p]12N/(N-1)+\Xi_\ell .
+\]
+One may take \(\Xi_\ell=0\) unless there is a matched double pole.
+Here and below the contribution at \(p\) requires the matching
+component of the integral model. The archimedean estimate cancels
+the displayed vertical term in the product formula. We may use any
+common saving $q$ in the following range
+\begin{equation}
+ \sum_\ell\Xi_\ell\log\ell\le H'-q,\qquad
+ q\le-\Theta_{\rm f}(d_1)-\Theta_{\rm f}(d_2),
+ \quad\Theta_{\rm f}(d)=
+ \begin{cases}5&d<34.5,\\-7&34.5\le d<200,\\-17&d\ge200.\end{cases}
+ \label{f:R2}
+\end{equation}
+In particular one can always use $q=-10$. We may take the largest
+allowed value when both depths are specified. On a box we may
+reduce it to a common lower bound for that box.
+% @source verify/direction.py | The three archimedean costs at the minimum level
+Indeed \(\Theta\le\Theta_{\rm f}\) by \Eq{theta-cost}
+at \(7/2,34.5,200\) and monotonicity. Use \Eq{15.4}.
+
+\paragraph{Two readings of one permutation.}
+Specialize \Eq{14.6} and round down to a common mesh to get
+\begin{equation}
+ \Xi_\ell\ge g\frac{6N\sqrt{uv}/\pi-u-v}{N-1}
+ \ge\sigma:=g\left\lfloor
+ \frac{6p\sqrt{uv}/\pi-u-v}{p-1}\right\rfloor_{10^{-9}} .
+ \label{f:R3}
+\end{equation}
+The subscript specifies the mesh. Monotonicity follows from
+\(u+v>6\sqrt{uv}/\pi\).
+
+For coprime positive \(p\)-units \(r,s\) satisfying
+\((s/r)^2=Kv/(Du)\pmod p\), set
+\[
+ e=(us,vr),\quad h=(ar,bs),\quad c=(ubs/e,var/e).
+\]
+Parentheses between integers denote greatest common divisor.
+A second reading is
+\begin{equation}
+ \Xi_\ell\ge gP_Z(u,v;r,s),\qquad
+ P_Z=\frac{uv(N^2-h^2)+e^2(N^2-c^2)}
+               {(N-1)(ub^2s^2+va^2r^2)},\quad Z=(K,D,a,b).
+ \label{f:R4}
+\end{equation}
+Indeed put \(A=ar/h, B=bs/h, g_0=(uB,vA)=ec/h\).
+Since \((a,b)=(r,s)=(us/e,vr/e)=1\), the moduli of \Sec{14.3} are obtained from
+\[
+ h_1=(b,B)(a,A)=ab/h,\qquad
+ h_2=(a,vA/g_0)(b,uB/g_0)=ab/c .
+\]
+Substitution in \Eq{14.5} gives \eqref{f:R4}. Reversal
+uses the reduced pair \((vA/g_0,uB/g_0)\), interchanging
+\(h_1,h_2\) and replacing \(g_0\) by \(uv/g_0\). It gives the
+same estimate. No restriction on the size of that reversed lift
+is necessary.
+
+For \(\ell<211\), put \(J=0\) if \(KDuv\) is not a square.
+Otherwise use
+\begin{equation}
+ J=\frac{24}{N-1}\!
+ \sum_{\substack{t>0,\ \ell-1\mid t,\ 4uvt^2<p^2\\
+                  i=t\sqrt{KDuv}/(KD)\in\mathbb Z}}
+ (N-(Kb^2+Da^2)i)_+
+ (1+\nu_\ell t+[\ell=2,\ 2\mid t]).
+ \label{f:R5}
+\end{equation}
+For larger primes set \(J=0\). Indeed, in \Eq{rectord} take the indices
+\((j,n,m)=(0,Ki,Di)\). They determine the multiplicity in
+the divisor of degree \(KDi^2=uvt^2\). At the cusp take the
+isogeny matrix of that degree with diagonal \(vt,ut\).
+These entries give equal weights \(guvt\) on both sides of
+the binomial. Since \(\ell<211\) is prime we have \(\ell<p-1\).
+Thus \eqref{f:R5} is a subsum of \Eq{auxunit}. It adds to the
+larger of \eqref{f:R3} and \eqref{f:R4} once, independently of \(g\).
+
+For each fixed admissible rectangle $Z$, the same quantity
+\[
+ z=(H'-q-\sum\sigma\log\ell)/p
+\]
+therefore satisfies
+\begin{equation}
+ pz\ge\sum\big(\max(0,g\max_{r,s}P_Z-\sigma)+J\big)\log\ell .
+ \label{f:R6}
+\end{equation}
+Any nonempty subset of the lifts may be used in this maximum.
+We use the positive representatives up to \((p-1)/2\) for
+both lifts and discard noncoprime pairs.
+The two forms have uniform marginal distributions separately.
+We sum \eqref{f:R6} at a fixed \(Z\) before combining rows.
+There is always a lift with \(r=1\), since
+\(\chi_p(KDuv)=1\) by \Eq{14.1}.
+
+For \(H'\le20400\) we have \(0<\sigma<m+n\).
+Indeed \(1\le v/u\le20400/\log2\), whence
+\(\sqrt{v/u}+\sqrt{u/v}<173<6p/\pi\) and the unrounded
+quantity in \eqref{f:R3} exceeds one. The upper bound follows
+from \(6\sqrt{uv}/\pi<u+v\).
+In particular \(0\le pz\le H'+10\) when \(q\ge-10\).
+
+The same \(z\) works for every \(Z\). Write \(x,y\) for
+the sums of \(m\log\ell/p,n\log\ell/p\), respectively,
+over poles outside the matched set, using order zero on
+an integral end. With the sum now over matched poles only,
+\begin{equation}
+ S=m+n,\quad R=S-\sigma,\qquad
+ d_1+d_2+p(x+y)=q+pz-\sum R\log\ell. \label{f:L1}
+\end{equation}
+This follows by expanding \(H'\), including when either
+set of poles is empty. We retain the ordered pair \(m,n\)
+at each prime.
+
+\paragraph{Generating the list of orders.}
+For \(H'\le20400\), Lemma~\ref{vfour:before-sides}
+uses an admissible rectangle with \(K=u,D=v\) and
+\(b/a\) within a factor \(3/2\) of \(\rho=\sqrt{v/u}\).
+% @source verify/walls73.py | An alternative check of the admissible pairs in the order bound
+Thus \(mn\le(13(H'+10)/(6p\log\ell))^2\).
+The preceding bound \(1\le\rho\le\sqrt{20400/\log2}<172\)
+gives \(\rho+1/\rho<p\). We can now apply \eqref{f:R6} to a
+better approximation to the optimal ratio \(\rho\), separately
+for each primitive direction. Among admissible coprime odd
+sides with \(a\le b,\ ab\le210\), seek to minimize \(ub/a+va/b\).
+% @source projection77.py angle4.py | Choices of the two sides for each primitive direction
+For \(251\le p<317\) restrict \(b\le25\). Below \(251\)
+compare the admissible ratios on either side of \(\rho\),
+allowing \(b\) up to \(209\). Only admissibility and the actual value at
+the chosen sides enter the proof. For this chosen
+rectangle let \(P=P_Z(u,v;1,1)\). The single-place consequence
+of \eqref{f:R6} is
+\begin{equation}
+ z\ge (gP+J-\sigma)\log\ell/p .\label{f:R7}
+\end{equation}
+The rectangle chosen after enumeration need not be the one
+used to establish the product bound.
+
+\paragraph{Using all positive degrees.}
+This is an optional strengthening of \eqref{f:R6} on the same rectangle.
+For every pair of integers \(1\le S<N\), \(0\le 4jS<N\), find the
+least nonnegative solution
+\[
+ X\equiv-jN\pmod{b^2},\qquad
+ X\equiv(j+1)N-S\pmod{a^2},\qquad
+ X\equiv-\frac{Kb^2S}{Da^2+Kb^2}\pmod p.
+\]
+The product of the three coprime moduli is \(p(ab)^2\ge N\). Put
+\[
+ H=\frac{X(N-X)-S(jN+X)}{a^2b^2}.
+\]
+For \(H>0\), add \(S\) to \(W_H\), initially zero. This counts
+each term of the positive horizontal divisor once. Indeed,
+\(n=(X+jN)/b^2\), \(m=((j+1)N-X-S)/a^2\) are precisely the
+positive integers with \(Dn=Km\pmod p\) in the pushforward,
+and \(H=nm-j(j+1)p^2\). Positivity implies \(0<X<N-S\),
+\(4jS<N\), and \(4H<p^2\). The congruence modulo \(p\)
+and the range of \(H\) exclude \(p\mid H\) whenever the divisor
+does not have both entries divisible by \(p\). If they are both
+divisible by \(p\), the degree is a multiple of \(p^2\), which
+is impossible. Conversely the displayed formulas recover the
+original summand. All counts are independent of the
+multiplicity \(g\) of the primitive direction.
+ 
+Besides \eqref{f:R3} and \eqref{f:R4} the horizontal expansion at a matched cusp
+gives
+\begin{equation}
+ \Xi_\ell\ge g\left(\frac{(a^2+b^2-2)(u+v)}{N-1}
+ +\frac{24}{p(N-1)}
+     \sum_{ui\equiv vj\bmod p}W_{ij}\min(ui,vj)\right). \label{f:R8}
+\end{equation}
+Here \(W_{ij}\) means \(W_{i\cdot j}\). In \eqref{f:R6} take the
+maximum over \eqref{f:R3}, \eqref{f:R4}, and \eqref{f:R8}, then use
+\begin{equation}
+ J=\frac{24}{N-1}\sum_{\substack{t>0,\ \ell-1\mid t\\4uvt^2<p^2}}
+ W_{uvt^2}\big(1+\nu_\ell(t)+[\ell=2,\ 2\mid t]\big) \label{f:R9}
+\end{equation}
+when \(\ell<211\), and zero otherwise. Indeed the equality
+binomials have \(i=vt,j=ut\). After subtracting the Gauss
+valuation, their unit contributions are lower bounds for the
+remaining valuation, whichever bound was used for the
+Gauss part. Thus this replacement is also valid at a tie.
+The symmetry of both \eqref{f:R8} and \eqref{f:R9} follows by exchanging \(i,j\).
+All three estimates concern the same Gauss valuation, so we
+use only their maximum.
+% @source rect4.cpp | The full positive-degree sum and the strengthened packing bound
+Before taking this maximum one may strengthen \eqref{f:R3}
+by keeping the actual \(N\) in the first bound, using
+\(678/355\le6/\pi\) and a square root rounded down to millionths. The excess over \(\sigma\) and the unit
+contribution are both nonnegative, so the logarithm in that
+calculation can be rounded down.
+
+\paragraph{A common list of possible columns.}
+For the initial graph \(X\) let \(\widehat B_{ij}\) be the
+upper bounds in \eqref{vfour:c4}. Put
+\[
+ \widehat H_0=\max_{i,j}\frac{\widehat B_{ij}}{\rho},\qquad
+ \widehat H_+=\max_{i,j}
+ \frac{\widehat B_{ij}-(\rho-r_{ij})(D_i+D_j)}{r_{ij}},
+ \qquad r_{ij}=\rho-\max(\omega_i,\omega_j)/p .
+\]
+Use \((H_*,r)=(\widehat H_0,\rho)\) if \(K=0\) is known.
+Without any restriction on the support use
+\((\widehat H_+,\rho-w_{\max}(p)/p)\).
+At a matched pole we may test
+\begin{equation}
+ \begin{aligned}
+ e_\ell&=\left(\Gamma_{n/m}(m,n)+
+ \begin{cases}
+ 12\alpha_--h_2&\ell=2,\\
+ 6\alpha_--h_3&\ell=3,\\
+ -w_{\max}(m)-w_{\max}(n)&\ell\ge5
+ \end{cases}\right)_+,\\
+ r\max\big\{S\log\ell,&\ (6p/13)\sqrt{mn}\log\ell-10,\
+               (gP+J)\log\ell-10\big\}
+        +e_\ell\log\ell\le \rho\widehat H_0 . 
+ \end{aligned} \label{f:L2}
+\end{equation}
+Indeed, before replacing the local surplus by its coarser
+bound in \eqref{vfour:c4}, one can retain \(e_\ell\) at this
+place. The negative terms on \(U\) use at most
+\((\rho-r)\mathcal H\), even with a nonparallel pole.
+Each term in the maximum bounds \(H'\) from below by
+definition, \eqref{f:E1} and \eqref{f:R2} respectively.
+The last test uses one admissible rectangle, with zero
+credit at every other place.
+
+Generate \(1\le m\le n\) with \(\chi_p(mn)=\eps\) up to
+the smaller-order bound, \(S\log2\le H_*\) and
+\(\sqrt{mn}\log2\le13(H_*+10)/(6p)\). Allow both orders.
+A test may be weakened or omitted. In particular, for
+\(\ell\ge5\), failure using just the first two terms in
+the maximum eliminates every larger base. No monotonicity
+of \(J\) is needed. For all \(\ell\ge211\) use the single
+lower endpoint 211 with \(J=0\) and no unit credit.
+Its columns give rates for a mass at most
+\(\lceil H_*/2\rceil\). This argument includes \(\ell=p\).
+
+\paragraph{The other twenty-four signed levels.}
+For \(251\le p<317\) the same calculation with \(X\)
+and wave parameter 13 gives
+\begin{equation}
+ h=\widehat H_+<5150,\qquad h+10<19p,\qquad
+ h_0=\widehat H_0<5050,\qquad
+ (B_{ij}/\log2+c)/(T+2\rho)<p . \label{f:HS1}
+\end{equation}
+Here and in \eqref{f:L2} use the two maxima bounding
+\(\mathcal H\) above, with upward rounding of \(B_{ij}\).
+In this range \(mn\le (13\cdot19/(6\log 2))^2<3600\)
+at a matched pole, by \eqref{f:E1}. We use a possibly
+larger list than \eqref{f:L2}: require the multiplier,
+\(\sqrt{mn}\log\ell\le 13\cdot19/6\) and
+\((gP+J)\log\ell\le19p\) with the left sides rounded
+down. The latter inequality follows from \eqref{f:R2}.
+In either range the smaller order bound implies that
+\emph{both} matched orders are prime to \(p\).
+% @source hold.py flags.py atomrate.py | Coarse bounds and the list for Y=19

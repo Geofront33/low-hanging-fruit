@@ -1,0 +1,564 @@
+\subsection{The contribution of a zero}\label{vfour:wave}
+
+We need a bound for the value of the function \(F\) of
+\S\ref{vfour:comparison} at one point \((z,w)\).
+Averaging first gives a spectral estimate. In recovering
+the point value from the average, each zero close to the
+point improves the estimate. We shall need the size of
+this improvement as well as its sign.
+
+Let \(\mu_z=\mu_z^S+\mu_z^Z\) be the measure in the equation
+for \(F\), split according to the two kinds of marks. Write
+\(\mathcal T_I f(z)=\int f\,d\mu_z^I\), for \(I=S,Z\).
+The total mass of \(\mu_z^I\) is \(D\alpha_I\).
+Use unnormalized hyperbolic area and the positive Laplacian
+\(\mathcal L\). Take \(a,b_0>0\) with
+$a^2=975/4096$, $b_0^2=1/4-a^2=49/4096$.
+Write $d_h^S=W_h$, $d_h^Z=z_h Z_h$ and
+\[
+ \alpha_I=D^{-1}\sum_h d_h^I\sigma_1(h),\qquad
+ O_I=\sum_h d_h^I\sqrt h\sum_{ij=h}(i/j)^{7/64}
+                   \quad (I=S,Z).
+\]
+Write \(\overline F\) for the constant mean, bounded above
+by \eqref{f:G2}. Let \(R,J_R\) and the two bounds \(B_I\)
+for ball averages be as in \Sec{wave:balls}. For \(T>0\)
+with \((8/5)b_0^2T<2a\), let \(u_T,F_T\) and
+\(K_{R,T}\) be as in \Sec{wave:kernel}. The function
+\(K_{R,T}\) is radial and vanishes outside radius \(2R+T\).
+
+\begin{proposition}[A pointwise estimate for a marked relation]
+\label{prop:wave}
+Suppose that \(w\) is outside the support of \(\mu_z\) and
+that the imaginary parts of the chosen lifts of \(z,w\) lie in intervals
+\([l_j,u_j]\subset[.866,34]\). Choose a time \(T_I\) in
+the indicated range for each block. For each point mass of
+\(\mu_z^I\), sum \(K_{R,T_I}\) over its lifts to the plane,
+at distances from a fixed lift of \(w\), with the weight
+of the point mass. Denote the total by \(\mathcal K_I\).
+Then \(\mathcal K_I\ge0\) and
+\begin{equation}\eqn{wave:decomposition}
+ F(z,w)-\overline F
+  =\sum_{I=S,Z}\bigl(6\alpha_I(2J_R+u_{T_I})
+                             -\mathcal K_I+\mathcal E_I\bigr),
+\end{equation}
+where
+\[
+ \lvert\mathcal E_I\rvert\le
+ F_{T_I}O_I\sqrt{B_I(l_1,u_1)B_I(l_2,u_2)} .
+\]
+\end{proposition}
+
+This separates three effects. The first term depends on
+the degrees, the second on the locations of individual
+zeros and the third on an operator norm. Increasing \(T_I\)
+decreases the bound \(F_{T_I}\) exponentially but increases
+the first term. One can make this choice separately for the
+two blocks because their measures can be centred separately.
+We prove the formula in \Sec{wave:point}, then bound the
+contribution of an individual zero in \eqref{f:W4}.
+
+\subsection{The norm estimates}\slabel{wave:norms}
+
+For \(p\nmid h\), let \(T_h(B)\) sum over all integral matrices of
+determinant \(h\) congruent to \(B\bmod p\), modulo \(\Gamma(p)\)
+on the left, with \(\det B=h\bmod p\). Choose one of \(B,-B\).
+On the orthogonal complement of the constants on
+\(Y=\Gamma(p)\backslash\mathbb H\) we claim, with \(\theta=7/64\),
+\begin{equation}
+ \mathcal L\ge\tfrac14-\theta^2,\qquad
+ \|T_h(B)\|\le \sqrt h\sum_{ij=h}(i/j)^\theta . \label{f:NC1}
+\end{equation}
+Summing the latter bound over the marks and degrees gives
+\(\|\mathcal T_I\|\le O_I\). We keep the full level structure
+at \(p\) and use the same decomposition for both estimates.
+
+\paragraph{One component of the full level quotient.}
+Put \(K_\ell=\mathrm{GL}_2(\mathbf Z_\ell)\) and
+\(K(p)=\ker(\prod_\ell K_\ell\to\mathrm{GL}_2(\mathbf F_p))\).
+Work in the space of square-integrable functions on
+\[
+ \mathrm{GL}_2(\mathbf Q)\backslash
+ \mathrm{GL}_2(\mathbf A_{\mathbf Q})/\mathbf R_{>0},
+\]
+where the positive scalars are at infinity. In its
+\(\mathrm{SO}(2)K(p)\)-invariants, the component with
+representatives \((g_\infty,1)\), \(\det g_\infty>0\), is
+exactly \(Y\) by \(z=g_\infty i\). Indeed a rational matrix
+identifying two representatives is integral with determinant
+one and is the identity modulo \(p\). The component is open
+and closed by the finite and sign conditions, and Haar measure
+restricts to a fixed multiple of hyperbolic area. Extend
+functions on \(Y\) by zero with the corresponding normalization.
+
+Lift \(B\) to \(K_p\) and act on the right at \(p\) by its inverse.
+For each \(\ell^m\Vert h\) act also by the unnormalized integral
+of right translations over
+\[
+ \mathcal D_m^{-1},\qquad
+ \mathcal D_m=\{A\in M_2(\mathbf Z_\ell):v_\ell(\det A)=m\},
+ \qquad \operatorname{vol}K_\ell=1.
+\]
+Compression to this component is \(T_h(B)\). In fact the
+right cosets in the product of the \(\mathcal D_m^{-1}\)
+are represented by \(M^{-1}\) for the integral Hermite
+matrices \(M\) of determinant \(h\). Equality implies
+\(M_1M_2^{-1}\in\mathrm{SL}_2(\mathbf Z)\), and the counts
+agree by the local Hermite form for row lattices, giving
+\(\prod_{\ell^m\Vert h}\sum_{j=0}^m\ell^j=\sigma_1(h)\).
+Choose \(U\in\mathrm{SL}_2(\mathbf Z)\) lifting \(BM^{-1}\)
+modulo \(p\). Left multiplication by \(UM\) now puts all
+finite coordinates in \(K(p)\) and gives the term \(f(UMz)\).
+The choices of \(U\) differ on the left by \(\Gamma(p)\).
+This includes imprimitive matrices.
+
+\paragraph{Spectrum.}
+The remaining centre
+\(\mathbf Q^\times\backslash\mathbf A^\times/\mathbf R_{>0}\)
+is compact. Its action here factors through the units modulo
+\(p\), with \(-1\) acting trivially by rotation. Decompose
+under all these unitary central characters \(\omega\).
+We use the automorphic Plancherel decomposition and local
+factorization in \cite[\S\S2.2--2.3, (8)--(9)]{BH}, with
+\cite[items 1--2]{BHe}. The one-dimensional terms are
+\(\chi\circ\det\), \(\chi^2=\omega\). They restrict to constants
+on the chosen component since \(\chi\) is trivial on positive
+real scalars. Hence the extension of a mean-zero function is
+orthogonal to all of them. The continuous part is induced
+from unitary characters. In the cuspidal part apply
+\cite[Definition~1 and Theorem~1, pp.~582--583]{BB} at infinity
+and at \(\ell\mid h\). Every nontempered local factor is a
+normalized induction from two characters with real exponents
+bounded in absolute value by \(\theta\). For tempered factors
+we use the \(L^{2+\epsilon}\) estimate modulo centre on
+\(K\)-finite matrix coefficients for every \(\epsilon>0\)
+as in \cite[\S2.5]{Nel}. No conductor equality is assumed.
+The factor at \(p\) acts by a unitary translation.
+
+\paragraph{Finite local computation.}
+In a factor at \(\ell^m\Vert h\) consider the integral over
+\(\mathcal D_m\) divided by \(\ell^{m/2}\), denoting it by \(S_m\).
+Inversion gives its adjoint. On \(K_\ell\)-invariants these
+operators act by scalars. Indeed \(S_0=1\) there and
+\[
+ S_1 S_m=S_{m+1}+\omega_\ell(\ell)S_{m-1}\quad(m\ge1).
+\]
+For a sublattice of index \(\ell^{m+1}\) there is just one
+intermediate index-\(\ell\) lattice unless it is contained in
+\(\ell\mathbf Z_\ell^2\), when there are \(\ell+1\).
+Dividing the latter sublattices by \(\ell\) gives the formula.
+Together with central translations the \(S_m\) span the
+spherical algebra by elementary divisors, subtracting the
+matrices divisible by \(\ell\) at each step. It is thus
+commutative and acts irreducibly on the fixed vectors, since
+the translates of any nonzero one span densely and can be
+averaged back over \(K_\ell\).
+
+Let \(\alpha,\beta\) have sum the eigenvalue of \(S_1\)
+and product \(\omega_\ell(\ell)\). In normalized induction
+they are the two inducing characters on \(\ell\), by summing
+the \(\ell\) triangular cosets with diagonal \((\ell,1)\)
+and the one with diagonal \((1,\ell)\). The characters
+are unramified whenever a nonzero fixed vector exists, by
+restriction to the triangular units. Thus in the nontempered
+case their moduli lie in \([\ell^{-\theta},\ell^\theta]\).
+In the tempered case the eigenvalue of \(S_m\) is
+\[
+ \sum_{j=0}^m\alpha^j\beta^{m-j}
+   =O_{\ell,\epsilon}\bigl(\ell^{m(1/2-1/(2+\epsilon))}\bigr).
+\]
+Indeed apply H\"older to the matrix coefficient of a unit spherical
+vector over \(\mathcal D_m\), a set of volume \(\sum_{j=0}^m\ell^j\), where the
+fixed determinant valuation allows only central units in
+each fibre. A root of modulus greater than one would violate
+this for small \(\epsilon\), since the other would have modulus
+less than one. In either case pair opposite powers in the
+geometric sum, using \(|\alpha\beta|=1\). The result is bounded
+by \(\sum_{j=0}^m\ell^{(2j-m)\theta}\). Multiplication and
+compression give the second assertion of \eqref{f:NC1}.
+
+\paragraph{Infinity.}
+On the rotation-invariants the Casimir is the positive
+hyperbolic Laplacian. In nontempered induction a rotation-invariant
+vector on the positive component is proportional to
+\(y^{1/2+\nu}\) in triangular coordinates, with
+\(|\Re\nu|\le\theta\), as the real central character on positive
+scalars is trivial. One can first translate by a reflection
+to make this restriction nonzero. The eigenvalue is
+\(1/4-\nu^2\), real and at least \(1/4-\theta^2\).
+In a tempered factor an eigenvalue \(\mu<1/4\) would give
+\(s=1/2-\sqrt{1/4-\mu}<1/2\). The normalized radial coefficient
+of a rotation-invariant unit vector is the circle average of
+\(y^s\) about \(i\), by uniqueness of the smooth radial
+eigenfunction taking value one at zero. At distance \(r\)
+it is at least \(e^{-sr}\) if \(s\ge0\), and at least one
+if \(s<0\) by convexity, since the harmonic function \(y\)
+has circle mean one. This contradicts \(L^{2+\epsilon}\) for
+small \(\epsilon>0\), since radial area is proportional to
+\(\sinh r\,dr\). The Casimir acts fibrewise on smooth vectors,
+so the bound passes by integration to compactly supported smooth
+mean-zero functions on \(Y\) and by form closure to the whole
+mean-zero space. One may correct the mean of a compact
+approximation by a fixed smooth bump of integral one.
+This proves \eqref{f:NC1}.
+
+\subsection{Averaging on the full cover and at level one}\slabel{wave:balls}
+
+Take $R=\lfloor1000\log(p^2-4)\rfloor/1000$, $Y=\cosh R$,
+$V=2\pi(Y-1)$, $A=(1+Y)/2$ and
+$J_R=\log A-1+\log A/(A-1)$. Then $2Y<p^2-2$.
+Let $q_z$ be the density of a probability ball of radius $R$ about $z$,
+projected from the plane, and $\Pi_0,\Pi$ the projections onto
+constants and deck invariants. Write $H_j=\sum_{m=1}^j1/m$.
+For $.866\le l\le y=\Im z\le u\le34$ put $X=p^2$,
+$b=\log(2X/l)$ and define
+\begin{equation}
+\begin{aligned}
+ M(l,u)={}&1+\frac{8uH_{\lfloor pu\rfloor}}{\pi p}
+ +\frac{8\coth(\pi l)}p\sum_{m\le\sqrt{p/l}}\frac{\phi(m)}{m^2}
+             H_{\lfloor p/(lm^2)\rfloor}-\frac{3V}{\pi D},\\
+ DP(l,u)={}&1+4u(1+\log(Xu))+2(2/l+4b)(1+\log(X/l))\\
+ &+\tfrac23b(2+4ub)+
+   \tfrac23\big(2\pi X/l+\pi(2/l+4+4\log(2X))\big)
+    +(\pi/3-3/\pi)V .
+\end{aligned} \label{f:W1}
+\end{equation}
+In this formula $\phi$ denotes Euler's totient, and $DP(l,u)$
+is the product of $D$ and $P(l,u)$.
+Then
+$V\|(1-\Pi_0)q_z\|_2^2\le M$ and
+$V\|(\Pi-\Pi_0)q_z\|_2^2\le P$.
+
+For the first inequality unfold to the sum of area ratios
+$\Phi(\rho)$ of two overlapping balls at distance $\rho$.
+A nonparabolic nonidentity element has absolute trace at least
+$p^2-2$ by the determinant identity, so only translations after
+conjugation contribute. For a primitive bottom row $(m,n)$ up
+to sign write $Q=|mz+n|^2/y$. Translation by $pk$, $k\ne0$,
+has $2\sinh(\rho/2)=p|k|Q$, and overlap requires $|k|Q<p$.
+Cut along the perpendicular bisector. Each half is contained
+in a sector at the farther centre of angle $2\theta$ with
+$\cos\theta=\tanh(\rho/2)/\tanh R$. Hence
+$\Phi\le 2\theta/\pi\le4/(\pi p|k|Q)$. Sum both signs.
+For $m>0$ use $Q\ge lm^2$ and split $n$ into reduced classes
+modulo $m$. In each class the sum of $Q^{-1}$ is at most
+$\pi\coth(\pi l)/m^2$, by periodizing $y/(x^2+y^2)$
+whose Fourier transform at $j$ is $\pi e^{-2\pi y|j|}$.
+For $m=0$ take $n=1$. Subtracting the constant gives $M$.
+
+For comparison the weaker, uncentred bound at a specified $y$
+is
+\[
+ B_0(y)=1+\frac4p\left(yH_{\lfloor py\rfloor}
+ +\sum_{m\le\sqrt{p/y}}H_{\lfloor p/(ym^2)\rfloor}
+                    (1/(ym^2)+\pi/m)\right).
+\]
+Indeed the lens lies inside the ball about the midpoint
+of radius with hyperbolic cosine $Y/\cosh(\rho/2)$, giving
+$\Phi\le\operatorname{sech}(\rho/2)$. Drop primitivity for
+$m>0$ and bound a sum by its peak plus its integral.
+
+For $P$ unfold instead at level one and divide by $D$.
+The row $(0,1)$ contributes at most $1+4u(1+\log(Xu))$.
+For a primitive row $(c,d)$ with $c>0$ put $v=|cz+d|$,
+$P_v(s)=\Phi(d_{\mathbb H}(i,s+i/v^2))$. By counting upper
+translations on intervals the contribution is bounded by
+$F(v)=P_v(0)+y\int_{\mathbf R}P_v(s)\,ds$. The function
+$\Phi$ is decreasing, by the two equal cap areas, so $F$ is
+decreasing for $v\ge1$ by the formula
+$2\cosh d=v^2+v^{-2}+v^2s^2$. It vanishes for $v>X$.
+For $0<v\le X$ the preceding midpoint bound gives
+$F(v)\le(2+4y\log(2X/v))/v$. Indeed the integral uses
+$|s|\le X/v$ and the denominator
+$\sqrt{(1+v^{-2})^2+s^2}$, with the maximum reach
+$\sqrt{X^2/v^2-(1+v^{-2})^2}$ after using
+$2\cosh R<X$. Use this upper bound itself below $1$,
+giving a decreasing extension $F_+$. By Fubini,
+$\int_0^\infty v\int P_v(s)\,ds\,dv=V/2$ since the
+integral of the area ratio in the plane is $V$. For
+$J(t)=\int F_+(\sqrt{t^2+x^2})\,dx$ polar integration yields
+\[
+ y^{-1}\int_0^\infty J(t)\,dt
+ \le\pi(2X/l+V/2+2/l+4+4\log(2X)).
+\]
+For a fixed $c$ keep just coprimality with $\gcd(6,c)$.
+The sum is at most $2F_+(cy)+\gamma_c J(cy)$, by counting
+each horizontal interval modulo six, with $\gamma$ periodic
+from $c=1$ of values $1,1/2,2/3,1/2,1,1/3$.
+Its prefix sums are at most $2n/3+1/3$. Thus the integral
+part sums to at most $2\int J/(3y)+J(y)/3$ with
+$J(y)\le2b(2+4ub)$. Summing the peaks by the harmonic bound
+and subtracting $3V/\pi$ gives \eqref{f:W1}.
+
+\subsubsection{The trace-zero block}
+
+Put $B_S=M$, $B_Z=\eta_0 M+(1-\eta_0)P$ with
+$\eta_0=2/(p-1)$. These can be used in the two-ball estimate
+for the respective blocks. In fact the trace-zero marks of
+a fixed determinant modulo sign give a conjugacy class in
+$H=\operatorname{PGL}_2(\mathbf F_p)$, by the separable
+characteristic polynomial. Translating this class into the
+deck group, its normalized sum has norm at most $\eta_0$ on
+the complement of deck invariants. Induce a nontrivial deck
+irreducible to $H$. On restriction both summands are
+nontrivial, and translation is unitary. It suffices to bound
+the character ratio for each constituent.
+
+Let $U,T$ be the upper unipotent and split diagonal subgroups.
+If there are no $U$-invariants, $T$ acts regularly on the
+nontrivial characters of $U$, with equal multiplicity $m$.
+Thus the restriction to $T$ is $m$ copies of its regular
+representation. An antidiagonal representative inverts $T$,
+so only two self-inverse characters can contribute, with trace
+bounded by $2m$. Otherwise the constituent occurs in an
+induction of a character $\chi$ of $T$ from $UT$. The two
+Bruhat cells give self inner product
+$1+[\chi=\chi^{-1}]$. In the irreducible case the trace
+is bounded by the number of fixed projective lines, at most
+two. In the self-inverse case the representation twists the
+permutation representation by a determinant character.
+Besides the excluded one-dimensional summand it has an
+irreducible of dimension $p$ with trace of absolute value at
+most one. This proves the ratio in both determinant classes.
+The Hecke operators preserve the deck-invariant splitting.
+Cauchy--Schwarz on the two orthogonal components now gives
+the factors $\sqrt{B_I(z)B_I(w)}/V$ for the two centred
+ball sources.
+
+\subsection{A nonnegative kernel of finite radius}\slabel{wave:kernel}
+
+Choose $r=8/5$, $T>0$, $r b_0^2 T<2a$. With
+$\xi^2=x-a^2$, $q=aT$, $N=\cosh q+r\sinh q$, set
+\[
+ \begin{aligned}
+ H_T(x)&=\frac{\cos(T\xi)-(r/a)\xi\sin(T\xi)}{N},\\
+ u_T&=\frac{q(\sinh q+r\cosh q)+r\sinh q}{2a^2N},
+ \qquad
+ F_T=\frac{r^2}{2\sqrt{r^2-1}\,N a^2(Y-1)}.
+ \end{aligned}
+\]
+These are entire functions of $x$ where applicable, with
+$H_T(0)=1$, $-H_T'(0)=u_T$. Maximizing
+$\sqrt{1+r^2z}/(1+z)$ for $z\ge0$ gives
+$2\pi\sup_{x\ge a^2}|H_T(x)/x|/V\le F_T$.
+Only the quotient on the positive spectrum has to be bounded.
+The dependence on time in Proposition~\ref{prop:wave} follows
+from \(N\ge e^q\) and
+\[
+  2a^2\frac{du_T}{dq}=\frac{N'}N+\frac{r-(r^2-1)q}{N^2}>0 ,
+\]
+since \(N'/N\ge1\) and \(qe^{-2q}\le 1/(2e)\).
+
+First $M_T(x)=(1-H_T(x))/x$ is represented by a nonnegative
+spatial kernel. On the plane the shifted sine kernel is
+\[
+ S_s=\frac{\sin(s\sqrt{\mathcal L-1/4})}
+                {\sqrt{\mathcal L-1/4}},\qquad
+ S_s(\rho)=\frac{(\cosh s-\cosh\rho)_+^{-1/2}}{2\pi\sqrt2}
+\]
+with zero outside $\rho<s$. Indeed for $v=\cosh s$,
+$w=\cosh\rho$, $f(q)=q_+^{-1/2}$, the wave operator
+$\partial_s^2+\mathcal L_\rho$ on $f(v-w)$ gives
+$(v-w)(v+w)f''+(v+2w)f'=f/4$ distributionally. The radial
+boundary term at $w=1$ vanishes for $s>0$. The mass is
+$2\sinh(s/2)$, giving initial value zero and initial speed
+the identity on smooth test functions. Uniqueness gives the
+formula, which descends by summing lifts.
+
+Use the identity
+\[
+ \frac{\sin(v\sqrt{\lambda^2+b_0^2})}{\sqrt{\lambda^2+b_0^2}}
+   =\int_0^v J_0(b_0\sqrt{v^2-s^2})\cos(s\lambda)\,ds .
+\]
+It follows by averaging the plane wave of frequency
+$(\lambda,b_0,0)$ on the sphere in three dimensions and
+then by analytic continuation. The angular integral for
+$J_0$ gives $|J_1(y)|=|J_0'(y)|\le y/2$ for $y\ge0$.
+With $\lambda^2=x-1/4$, insert this identity into
+\[
+ NM_T(x)=\left(1+\frac r a\partial_T\right)
+ \int_0^T\cosh(a(T-v))\frac{\sin(v\xi)}{\xi}\,dv .
+\]
+The equality follows by elementary integration. Differentiation
+in $T$ gives the measure $C(T-v)\,dv+(r/a)\delta_T(dv)$ on
+$[0,T]$, where $C(v)=\cosh(av)+r\sinh(av)$. Put
+\[
+ D_b(v,s)=\frac{b_0s J_1(b_0\sqrt{v^2-s^2})}{\sqrt{v^2-s^2}},
+ \qquad 0\le s<v.
+\]
+Integration by parts in $s$ replaces $\sin(v\xi)/\xi$ by
+$S_v-\int_0^v D_b(v,s)S_s\,ds$. Thus the measure multiplying
+$S_s$ has an atom of mass $r/a$ at $T$ and interior density
+\[
+ C(T-s)-\frac r a D_b(T,s)-\int_s^T C(T-v)D_b(v,s)\,dv.
+\]
+Since $|D_b(v,s)|\le b_0^2s/2$, the density is at least
+\[
+ C(T-s)-\frac{b_0^2s}{2a}
+ \big(\sinh(a(T-s))+r\cosh(a(T-s))\big)
+ \ge C(T-s)\left(1-\frac{r b_0^2 T}{2a}\right)\ge0 .
+\]
+Here the term from the atom supplies the constant $r$ in
+$r+r(\cosh(a(T-s))-1)$, and $r\ge1$.
+All endpoint singularities are integrable. Divide by $N$ to
+obtain a nonnegative kernel of mass $u_T$.
+
+Let $B_R$ denote ball averaging. For
+$g(\rho)=\log\coth(\rho/2)=\operatorname{atanh}(\operatorname{sech}\rho)$,
+the plane fundamental solution for $\mathcal L$ is $g/(2\pi)$
+by the radial flux identity $\sinh(\rho)g'(\rho)=-1$.
+Integration of that identity gives
+\[
+ B_R g(\rho)=g(R)+\frac{\log((Y+1)/(1+\cosh\rho))}{Y-1}
+ \quad(0\le\rho<R)
+\]
+and $B_Rg=g$ outside. Hence $(g-B_Rg)/(2\pi)$ is nonnegative,
+compactly supported, of mass $J_R$. The plane kernel
+\[
+ K_{R,T}=(1+B_R)(g-B_Rg)+2\pi B_R^2 M_T(\mathcal L)
+\]
+is nonnegative, supported in radius $2R+T$, and of mass
+$2\pi(2J_R+u_T)$. Its periodization satisfies
+$\mathcal L K_{R,T}=2\pi(1-B_R^2H_T(\mathcal L))$.
+Radial averaging commutes with $\mathcal L$ by symmetry of
+the radial equation in its two variables.
+
+\subsection{The point value and the archimedean cost}\slabel{wave:point}
+
+\begin{proof}[Proof of Proposition~\ref{prop:wave}]
+Since the area is \(\pi D/3\), each of the two sources
+\(6\alpha_I-2\pi\mu_z^I\) has integral zero. Their sum
+is \(\mathcal L_w(F-\overline F)\). Invert the Laplacian
+on the complement of constants.
+To justify this, first smooth the source by a smooth compactly
+supported probability density. In the other variable the
+resulting function is in $L^2$ by
+the cusp growth in Section~\ref{vfour:comparison}, and its
+distributional Laplacian belongs to $L^2$ by the operator bound.
+The energy identity follows with cutoffs equal to one on radius
+$A$, zero outside $2A$, gradient bounded by $2/A$, first bounding
+the cutoff energy by Cauchy--Schwarz and then letting $A$ tend
+to infinity. This identifies the inverse on mean-zero functions.
+The contribution of each block to this inverse can be treated
+separately by linearity. No principality is required of either
+block in isolation.
+
+In detail, for each block use
+$\mathcal L K_{R,T_I}/(2\pi)=1-B_R^2 H_{T_I}$ on that
+centred inverse. The kernel on its constant source gives
+$6\alpha_I(2J_R+u_{T_I})$. Its negative point sources
+subtract the corresponding $K_{R,T_I}$ at the distances of
+all the lifts with their weights. For the remaining term put \(q_z^0=q_z-\Pi_0q_z\) and
+similarly for \(w\). Moving one ball average to the first
+variable by the local isometries of the correspondence gives
+\[
+ \mathcal E_I=-2\pi
+   \left\langle \mathcal T_I^* q_z^0,\,
+           \frac{H_{T_I}(\mathcal L)}{\mathcal L}q_w^0
+   \right\rangle .
+\]
+The estimate for \(H_{T_I}(x)/x\) on \(x\ge a^2\),
+the norm bounds of \Sec{wave:norms} and \eqref{f:W1}
+give \Eq{wave:decomposition} with the stated error.
+Here one uses the deck projection on the trace-zero block.
+We may now remove the smoothings at both points. The translated
+ball densities vary continuously in \(L^2\). The compact
+kernel is a sum over locally finitely many lifts. Away from
+distance zero it is continuous, by the formulas for
+\(g,B_Rg\) and the boundedness of \(M_T(\mathcal L)\)
+between two ball densities. The hypothesis on \(w\)
+avoids its logarithmic singularities.
+\end{proof}
+
+Geometric nonisogeny ensures this hypothesis at our point.
+For any two heights in the stated intervals
+and a discriminant allowance $\beta=\beta_1+\beta_2$ as
+below, the resulting cost is at most
+\begin{equation}
+ G=M_0+L+\sum_{I=S,Z}\left[
+ \alpha_{I,+}\{6(2J_R+u_{T_I})+\beta-6\log(l_1l_2)\}
+ +F_{T_I}O_I\sqrt{B_I(l_1,u_1)B_I(l_2,u_2)}
+ \right] . \label{f:W2}
+\end{equation}
+The brackets multiplying degrees are checked positive.
+Any lower bound on the sum of the returned kernels may still
+be subtracted. When an extra circle of radius $t$ is used
+in place of the wave multiplier, an alternative bound at
+specified heights $y,w$ is
+\begin{equation}
+ \begin{aligned}
+ M_0+L+{}&\alpha_+\{6(2J_R+2\log\cosh(t/2))+\beta-6\log(yw)\}\\
+ &+\frac{2\pi C e^{-25t/64}}{a^2V}
+          (O_S+O_Z)\sqrt{B_0(y)B_0(w)},\qquad
+ C=\frac{\Gamma(7/64)}{\sqrt\pi\Gamma(39/64)} .
+ \end{aligned} \label{f:W3}
+\end{equation}
+Indeed a circle average loses at most $6\alpha$ times
+$2\log\cosh(t/2)$ by the radial mean identity for $\log y$
+and subharmonicity after removing the curvature. For
+$x=s(1-s)$ its multiplier is the angular average of
+$(\cosh t-\sinh t\cos\theta)^{-s}$. This solves the radial
+equation $f''+\coth(t) f'+xf=0$ with $f(0)=1$, $f'(0)=0$,
+by averaging the eigenfunction $y^s$ at $i$, and the regular
+solution is unique by its integral equation. For $x\ge a^2$
+use absolute values, symmetry $s\leftrightarrow1-s$ and
+convexity in the real exponent to reduce to $s=25/64$.
+The denominator is at least $e^t\sin^2(\theta/2)$, giving
+the beta integral in \eqref{f:W3}.
+
+For explicit return at distance $d$, compare with the plane
+inverse. The plane spectrum begins at $1/4$ by Hardy's inequality,
+so $g-K_{R,T}$ is the kernel of
+$2\pi B_R^2 H_T(\mathcal L)/\mathcal L$. The two ball sources
+on the plane have squared norm $1/V$. Rotate one centre at
+distance $d$ about the other and use the circle multiplier just
+proved, now with $\Re s=1/2$. Its modulus is bounded by
+\[
+ \frac{2v}{\pi}\int_0^{\pi/2}
+  (\sin^2 t+e^{-2d}\cos^2 t)^{-1/2}\,dt
+ \le v(1-2\log v),\qquad v=e^{-d/2},
+\]
+by splitting the minimum of $e^d$ and $\pi/(2t)$.
+Thus $|g-K_{R,T}|\le F_T v(1-2\log v)$. Take the tangent
+of this concave function at $h=1/500$ and complete the square
+using $g(d)\ge2v^2$. For $\eta=1/80$ the available return is
+\begin{equation}
+ K_{R,T}(d)\ge(1-\eta)(g(d)-\delta_T)_+,\qquad
+ \delta_T=\frac{2h F_T+(1+2\log h)^2 F_T^2/(8\eta)}{1-\eta}.
+ \label{f:W4}
+\end{equation}
+Use a single time for the three terms of each block.
+% @source verify/wave.py verify/waveparam.py | Finite propagation, the choice of times and the error term for a block
+
+\subsection{Restoring the discriminants}\slabel{wave:disc}
+
+At each real end in the usual domain use $y\ge.866$.
+For $d\ge3.5,32$ we may take lower bounds $1.7,6.25$
+respectively. To check them use $|j|\ge1728(e^d-1)$,
+$j=E_4^3/\Delta$ and, with $q=e^{-2\pi y}$,
+\[
+ |E_4-1|\le240q(1+4q+q^2)/(1-q)^5,\qquad
+ |\log|\Delta|+2\pi y|\le24q/(1-q)^2 .
+\]
+For instance bound the right sides at the left endpoints
+and $2\pi y$ at the right endpoints on the intervals cut at
+$.866,1.25,1.5,1.7,6.25$. For actual points
+$2\pi y-d<7.48$ if $y\ge1.7$, using $d\ge\log(|j|/1728)$
+and these product estimates. On $1.25\le y<1.7$ the same
+bound with $7.8$ suffices, and below $1.25$ use $2\pi y$.
+After clearing the cusp pole, maximum modulus permits moving
+to any smaller positive height $y_0$. One adds the original
+$2\pi y-d$ and the error $24q_0/(1-q_0)^2$ at the new
+radius. Thus the allowance is $8.02$ from $.866$ and $7.49$
+from $1.7$, the term $-6\log y_0$ being accounted for
+separately. For the reverse estimate at \(d\ge7/2\)
+we have \(2\pi y-d>7.4\) by \Sec{13.4}. At \(d\ge32\)
+we will also use the sharper upper bound obtained from
+the two error bounds \(e_4,b_\Delta\) above at \(6.25\),
+\[
+ 7.4<2\pi y-d\le\log 1728-3\log(1-e_4)+b_\Delta<7.46 .
+\]
+These estimates include all horizontal translates.
+Where a real phase is retained we use a true point or a
+proved interpolation there, without selecting a favoured
+phase on a maximum circle.

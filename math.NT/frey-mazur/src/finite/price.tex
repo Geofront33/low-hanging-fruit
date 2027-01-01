@@ -1,0 +1,332 @@
+\subsection{A positive finite Fourier estimate}\label{vfour:price}
+
+We continue with $H_g$ of Section~\ref{vfour:firstmode}. The
+target and source are both on real lines, of real parts $0$ or
+$p/2$. The same basis conventions work for both signs of the
+Weil multiplier. We consider every $g_{r0}$ and $h_r$ from
+Section~\ref{vfour:atlas}. We may maximize over these marks
+after the arithmetic operations on each edge. In particular,
+when the two variables are interchanged the adjugate is used,
+which permutes this entire list up to sign.
+
+\subsubsection{The mean}
+Use $w=sp/2+iy$ with $s\in\{0,1\}$,
+$\zeta=\exp(2\pi i/p)$ and $q=\exp(2\pi i w/p)$. Write
+$j=|m/r|_p$ in the two expressions below. For $C_\infty$ use
+$\alpha\log|\Delta(w)|$ plus $\sum_m d_m D_j$ or
+$\sum_m d_m A_j$ for $h_r$ or $g_{r0}$, respectively, where
+\begin{align*}
+ D_j&=-\pi p y B_2(j/p)+
+   \sum_{n\ge1,\ n\equiv\pm j\ (p)}\log|1-q^{pn}|,\\
+ A_j&=\log|1-\zeta^j|-\pi y/(6p)
+           +\sum_{n\ge1}\log|(1-\zeta^jq^n)(1-\zeta^{-j}q^n)|.
+\end{align*}
+Indeed the rows of the Siegel products at the first cusp are
+$(u,v)/p$ with $u g_{22}-v g_{21}=m$. For the first mark
+the product over $v$ gives the factors with indices $n\equiv
+\pm j$. For the second mark take the product over $u$ as in
+\eqref{f:A1}. The norm constant cancels with $L$. A log series having
+terms $\log|1-\epsilon_n x^n|$, $|\epsilon_n|\le1$, has tail
+from $n=N$ bounded in absolute value by
+$|x|^N/((1-|x|)(1-|x|^N))$. This also applies to a subseries.
+Jensen's formula on the disk at infinity yields
+\begin{equation}
+ C_Y=C_\infty+\frac{2\pi}{p}
+    \sum_{A\bmod T^p}\ell_g(A)(\Im Aw-Y)_+. \label{f:M9}
+\end{equation}
+The action in \eqref{f:M9} is on the left, modulo sign.
+Use all rows of \eqref{f:O1} on the original source,
+with \(p\nmid h\) and \(h\le44000,35\) in the scalar
+and trace-zero classes respectively. In its first line use
+\[
+ \begin{array}{c|cc}
+ P&\text{condition}&q\\\hline
+ h_r &p\mid c&d/r\\
+ g_{r0}&p\mid d&c/r
+ \end{array}
+\]
+Thus \(c^2<h/(yY)\). One may impose \(c<p\) if
+\(p^2yY\ge h\), with no such restriction in general.
+Unlike \eqref{f:M2}, the mean retains all contents. For $y=m/n$ one has
+\[
+  \Im Aw=\frac{4hmn}{4c^2m^2+n^2(cps+2d)^2}.
+\]
+Thus all strict cutoff tests in \eqref{f:M9} are over integers.
+Rounding each positive height excess up in units of $10^{-12}$
+and using the upper weights preserves the desired inequality.
+
+\subsubsection{A polynomial minorant}
+Let $v=\Im z>Y$, $r=\exp(-2\pi(v-Y)/p)$, and $m=N+1$.
+The Poisson kernel $P_r$ on the circle has a nonnegative
+minorant of degree $N$,
+\[
+ Q_r(\theta)=P_r(\theta)
+      \frac{|1-r^m\exp(im\theta)|^2}{(1+r^m)^2},
+ \qquad
+ q_j=\widehat Q_r(j)=\frac{r^j-r^{2m-j}}{(1+r^m)^2}
+                 \quad(0\le j\le N).
+\]
+These claims follow from the triangle inequality and
+$\widehat P_r(j)=r^{|j|}$. Let $M$ bound $H_g$ on the whole
+circle of height $Y$ at the source $w$. Applying the minorant
+to $M-H_g$ gives, at either real phase $\Re z=ip/2$ with
+$i=0,1$,
+\begin{equation}
+ U_Y(z,w)\le M+q_0(C_Y-M)+
+   \sum_{j=1}^N q_j\exp(-2\pi jY/p)
+                 (-1)^{ij}\Re L_{j,g}(Y,w). \label{f:M10}
+\end{equation}
+A logarithmic singularity on the boundary is integrable and
+the harmonic extension is the Poisson integral, by factoring off
+its boundary binomial first. There is no unsigned Fourier tail
+to add in this inequality.
+
+Here is the constant \(M_{\rm circ}\) used for both
+\eqref{f:M8} and \eqref{f:M10}. Write \(I_0=[.866,1.155]\),
+\(B_I(I_0)=B_I(.866,1.155)\). Take
+\[
+ \begin{split}
+ M_{\rm circ}={}&M_0+L+(4-12\log(.866))\alpha_+\\
+ &+\sum_{I=S,Z}\min_{2T\in\{4,\ldots,19\}}\!
+   \left\{6\alpha_{I,+}(2J_R+u_T)+F_TO_I B_I(I_0)\right\}
+ \end{split}
+\]
+with upper bounds in \(M_0,L,O_I\), rounded up in units of
+\(10^{-6}\). Here \(M_0\) is only the mean bound \eqref{f:G2}.
+% @source verify/reader4.py | The common bound on comparison circles and the means for the two phases
+Indeed \(H_g=F+L-6\alpha\log(\Im z\,\Im w)\).
+Proposition~\ref{prop:wave} without the nonnegative
+\(\mathcal K_I\) gives this bound on \(I_0\), with
+\(4\alpha_+\) to spare. At a zero the upper bound holds
+automatically. For either argument above height \(1\)
+we may pass to the entire horizontal circle at height \(1\)
+by the maximum modulus principle. On \([.866,1]\)
+we can reduce to height at most \(1/.866<1.155\) with
+automorphy factor of modulus at least \(.866\). For both
+variables together this costs at most
+\(-24\alpha\log(.866)<4\alpha\). This proves the bound when
+both heights are at least \(.866\). At a fixed source of
+height \(y<.866\) add \(-12\alpha\log y\) in \eqref{f:M10}.
+
+For range I below partition the \(r\)-axis into intervals \([l,u]\) of length
+\(1/400\) and use all intervals from \(0\) to an upper bound computed
+at the lower target height. The constant multiplier $q_0$ is
+decreasing. For $j\ge1$ the two rational bounds used are
+\[
+ \frac{l^j(1-u^{2m-2j})}{(1+u^m)^2}\le q_j\le
+ \frac{u^j(1-l^{2m-2j})}{(1+l^m)^2}.
+\]
+Each coefficient in \eqref{f:M10}, including its error allowance, is
+rounded up in units of $10^{-6}$. Use the upper multiplier for
+a positive resulting coefficient and the lower one for a negative
+one, rounding the multipliers out at the same scale. There are
+at most $161$ terms of size at most $6000$ before scaling, and
+the constant costs at most $2000$. Thus all integer dot products
+and sums in units of $10^{-12}$ fit in signed 64-bit arithmetic.
+After maximizing over marks and phases use \eqref{f:M8} on the closed
+intervals between the source samples. The bound on $v$ may be
+decreased for the purpose of choosing the radius.
+
+\subsubsection{Transfer and error bounds}\label{vfour:transfererror}
+Use the following two ranges for \eqref{f:M1}, with
+\(211\le p\le241,\ 1\le n\le N<p\). Both rational heights
+have denominators at most \(1000\). Put \(X=2\pi nY/p\),
+\(e(t)=\exp(2\pi it)\).
+\[
+ \begin{array}{c|ccc|cc}
+  & y & Y & N\le & X\le & c\text{ in \eqref{f:M2}}\\\hline
+  {\rm I}&[1/2,40]&[5/4,3]&160&6.25&0\le c<p\\
+  {\rm II}&[1/2,21/10]&1/4&240&\pi/2&0\le c<451
+ \end{array}
+\]
+The bound on \(X\) is a restriction on the choice of
+\(N,Y\) and is checked before using the row.
+These bounds on \(c\) concern the reduced source and first
+frequency only. In the mean \eqref{f:M9} use the original
+source and all translates, also for \(p\mid c\) in either
+range. In II one has \(c^2<8\cdot44000<(3p)^2\) in that mean.
+
+For frequency $n$, $uv=n$ and $0\le b<v$, reduce
+$\tau=(uw+pb)/v$ by $J\in\mathrm{SL}_2(\mathbf Z)$ to $z_0$.
+Initially use the homogeneous coordinates
+\[
+ x=usp\operatorname{den}(y)+2pb\operatorname{den}(y),
+ \quad y_0=2u\operatorname{num}(y),\quad a=2v\operatorname{den}(y).
+\]
+The form with coefficients $A=a^2,B=xa,C=x^2+y_0^2$ and
+$K=ay_0$ satisfies $AC-B^2=K^2$. Subtracting the nearest
+integer to $B/A$ from $\tau$ and inverting by $S$ when $C<A$
+reduces this form. At each step update $J$ modulo $p$.
+In the reduced coordinates $z_0=(B+iK)/A$,
+$|2B|\le A\le C$ and $v_0=K/A>.866$.
+
+Write $L=\operatorname{diag}(v,u)J^{-1}$ for a diagonal
+input mark, or $L=S\operatorname{diag}(v,u)J^{-1}$ for an
+antidiagonal one. This $L$ is local notation. The mark becomes
+\[
+ \operatorname{diag}(D/r,r/n)L .
+\]
+If $L_{21}\ne0$, set $h_0=L_{21}/n$, $j=L_{22}/L_{21}$,
+$k=L_{11}$. Otherwise set $h_0=L_{22}/n$ and $k=L_{12}$.
+The new representative has subscript $|r h_0|_p$, of type
+$g_{|r h_0|_p,j}$ in the first case and $h_{|r h_0|_p}$ in the
+second. Its first coefficient is multiplied by
+$e_p(-Dk/(r^2 h_0))$, by left translation in \eqref{f:M3}.
+This accounts for all $\sigma_1(n)$ terms.
+
+For primitive lower row $(c,d)$ put
+$T=c^2C+2cdB+d^2A$. For determinant $h$,
+$\Im(A_h z_0)=hK/T$ where $A_h$ denotes the matrix of the
+branch. The condition in \eqref{f:M2} is exactly
+$h>\lfloor nYT/K\rfloor$. Put $v_0=K/A$. For $c>0$ the bounds
+for the rows of height above $nY$ are
+\[
+ c^2<\frac h{nYv_0},\qquad
+ d^2<\frac{h|z_0|^2}{nY v_0}.
+\]
+The second follows by minimizing $|cz_0+d|^2$ over real $c$.
+The first proves the table. Only \(c=0,d=1\) is
+triangular. Scalar marks of subscript \(r'\) require
+\[
+ \begin{array}{c|cc|l}
+       &\text{lower row}\bmod p &(r')^2&a\pmod{pc}\quad(c>0)\\\hline
+ g_{r'j} & d=cj & Dc^2/h & ph((pd)^{-1}\bmod c)\\
+ h_{r'} & c=0  & Dd^2/h & h(d^{-1}\bmod pc)
+ \end{array}
+\]
+Indeed in the first line primitivity excludes \(p\mid c\),
+and we need \(p\mid a,\ ad\equiv h\bmod c\). In the second
+we need \(p\mid(ad-h)/c\), including the additional positive
+multiples of \(p\) in II.
+The complex exponential for \eqref{f:M2} has
+phase
+\[
+ e\left(\frac{h(cB+dA)-aT}{pcT}\right).
+\]
+The lower index $h$ may be varied along the ray by taking $a$
+linear in $h$. The phase at $(0,1)$ is $e(-hB/(pA))$.
+
+Let $x_h=2\pi h K/(pT)$. For $c>0$
+inside \eqref{f:M6} include the constant $a_h e(-a/(pc))$,
+then subtract the weighted phase with modulus
+$\exp(\min(x_h,2X-x_h))$. This is exactly the sum of \eqref{f:M6}
+and \eqref{f:M2}. The same rule without the constant is used for the
+triangular principal part \eqref{f:M3}. Outside \eqref{f:M6} include only
+$x_h>X$, with modulus difference $\exp(x_h)-\exp(2X-x_h)$.
+Above the top band there are no \eqref{f:M6} terms.
+For the height of a contributing scalar row outside \eqref{f:M6}
+below the top band, one has
+\[
+ x_h\le\frac{2\pi h}{pc^2v_0}
+ \quad\hbox{and}\quad
+ x_h\le\frac{2\pi h}{2pc(|d|-c/2)}
+       \quad\text{if }|d|>c/2.
+\]
+Indeed $|cz_0+d|^2\ge2cv_0(|d|-c/2)$ for the second bound.
+If either cutoff for \eqref{f:M6} fails, these give $x_h<2.9$ by the
+values of $C_h,K_{hc}$. Above the top band use
+$2\pi\cdot44000/(211\cdot365)<3.6$.
+
+For a trace-zero row with $c>0$, start with $ad-bc=h$,
+$0\le a<c$. The translation of the upper row by $l(c,d)$
+has to satisfy
+\[
+ l c=-a-Dd/(r')^2\qquad\text{or}\qquad
+ l(jc-d)=b-ja-Dc/(r')^2
+\]
+for the diagonal or antidiagonal type respectively. Zero
+coefficient of $l$ gives cancellation, whether all translations
+or none are permitted. For a unique class multiply its phase
+by $e_p(-l)$. At $(0,1)$ use \eqref{f:M3}, with \eqref{f:M2} included as above.
+The trace-zero support is at most $35$, so $x_h<1.3$ on the
+nontriangular rows.
+
+\paragraph{A uniform error bound for the transfer.}
+Use integer cutoffs and rational reduction of the phases.
+For each output, count scalar rays with \(c>0\) by
+\(d=cj\bmod p\) on an interval of length at most
+\(2\sqrt{44000 v_0/(nY)}\). This gives at most
+\(\sqrt{44000/(nYv_0)}+88000/(pnY)\) rays. On the
+diagonal take steps of \(p\) in \(c\) instead.
+Add the triangular row and at most \(23\cdot6\)
+cutoff rays with \(|d|\le573\). For trace zero use \(35\)
+in place of \(44000\), unit steps and the triangular row.
+Each scalar ray uses one residue of \(h\), at most \(209\)
+determinants of total weight below \(50\) and total
+radius below \(10^{-10}\). The trace-zero weight per ray
+is at most \(100\). Counting two terms per determinant
+gives the following bounds for the two ray counts, absolute
+weight, number of terms and modulus per term respectively.
+\[
+\begin{array}{c|rr|rrr}
+ &S&Z&W&J&M\\\hline
+ {\rm I}&680&64&80800&300000&520\\
+ {\rm II}&2400&300&300000&1100000&44
+\end{array}
+\]
+
+As in \S\ref{vfour:node-errors}, reduce the phases
+before evaluating exponentials. In a block of \(256\)
+terms the step costs at most \(5\cdot10^{-13}\) for
+real increments of magnitude at most \(6.5\).
+Larger increments occur only under reflection, fewer
+than ten since \(2X+46<59\), at \(5\cdot10^{-12}\)
+each. Use \(2\cdot10^{-10}\) relatively per exponential.
+Allow \(10^{-4}\) absolutely for the patches, terms
+omitted below exponent \(-46\), translation and final
+summation. Hence the error per summand before division
+in either range is
+\[
+ WM(2\cdot10^{-10}+(J+10)2^{-51})
+       +2SM\cdot10^{-10}+10^{-4}<.02 .
+\]
+Adding \eqref{f:M7} and summing the \(\sigma_1(n)\)
+terms in \eqref{f:M1} proves for both ranges
+\begin{equation}
+ |\widetilde L_{n,g}-L_{n,g}|
+        \le .058\,\sigma_1(n)/n\qquad(1\le n\le N). \label{f:M11}
+\end{equation}
+The calculations may therefore retain the larger allowances
+\(.062\) and \(.31\) with the same normalization.
+% @source packet4.cpp leb4.py | Both transfer ranges and absolute rounding charges
+
+\subsubsection{Applying the real bound}
+At each source node use the full mean rule above, including
+positive multiples of $p$ for $c$ whenever the strict height
+test allows them. For $y\ge1/2,\ Y\ge5/4$ the scalar range has
+$c<2p$, and the trace-zero range has $c<p$.
+In the shallow bands we may take imaginary parts in
+$[1/2,1.5]$ and $[1/2,2.1]$, respectively. A point
+$\tau=\exp(i\theta)$ on the right half of the standard
+unit arc can be replaced by $1/(1-\tau)$, of imaginary
+part $\tfrac12\cot(\theta/2)\ge1/2$. Since $|1-\tau|\ge1$,
+the original discriminant cost remains an upper bound in
+the new basis. Reflections of the arc can first be dealt with by
+$S$. Integer shifts bring either real part to $0$ or $p/2$.
+In the deeper bands take the closed intervals deduced from
+the real \(j\) estimate. The final interval \([200,\infty)\)
+in depth has only a lower bound in height. It cannot serve
+as a bounded source interval. For the sole purpose of
+rejecting it in the coverage test one can represent infinity
+by any number above \(40\), beyond the last source height.
+When $H\le H_0$ has been proved in a box, use
+$G\le H_0+\alpha_+(\beta_1+\beta_2)$, where the two
+$\beta_i$ bound $-\log|\Delta|-d_i$.
+
+In \eqref{f:M12} use lower endpoints for both logarithms
+and the orientation of the coefficients in \eqref{f:S1}.
+At $233^-$ with both ends occupied, use \eqref{f:M12} with
+\(r=s=1\), independently of the two factorizations.
+% @source real233n-1-1.json realbill4.py | Comparison rows and horizontal samples at 233 with nonsquare multiplier
+Apply \eqref{f:S1}
+on all $23^2$ pairs of intervals of Section~\ref{vfour:squarepair},
+with either the wave bound or the present positive kernel.
+For the latter one extra check is needed when both depths
+are below $1/2$. Use the wave bound at the actual points
+with their discriminant allowances and subtract only the
+axis zeros. Split $[1/2,3/2]$ on each axis by multiplying the
+left endpoint by $3/2$, rounding down to hundredths and
+cutting off at $3/2$. The smallest correction on the product
+is at least $22.002071$, exceeding the required $2.814$.
+The strict margin after division by the graph scale exceeds
+$1.75$.

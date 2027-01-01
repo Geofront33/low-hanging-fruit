@@ -1,0 +1,156 @@
+\subsection{Hecke transfer on a horizontal circle}\label{vfour:firstmode}
+
+Here we work over \(\mathbf C\). We use the convention that \(z\) is
+the target, \(w\) the source and \(g\) the matrix from source to target,
+of fixed determinant \(D\). Thus, if a mark for the ordered pair
+\((z,w)\) points from the first curve to the second, we take its
+adjugate in period coordinates. Use \(N_R\) for the common
+integer \(N\) in \S\ref{vfour:comparison}. With the
+normalization of \eqref{f:G1} remove the cusp poles by putting
+\[
+ H_g(z,w)=N_R^{-1}\log|R_g(z,w)|
+       +\alpha\log|\Delta(z)\Delta(w)|+L .
+\]
+In particular the powers of the two imaginary parts in
+\(\Delta^*\) are absent. The \(H_g\) are logarithms of moduli of
+holomorphic functions divided by one common integer, with the
+following properties.
+\begin{enumerate}
+\item The open zeros with their normalized multiplicities are
+\(z=A w\) for integral matrices of positive determinant \(h\),
+modulo simultaneous sign, with weight
+\[
+ \ell_g(A)=a_h\mathbf 1_{A\in\mathbf F_p^*g\bmod p}
+         +b_h\mathbf 1_{\operatorname{tr}(g^{-1}A)=0\bmod p}.
+\]
+Here \(a_h=W_h\) and \(b_h=Z_h\) are the actual coefficients
+of the corrected relation. They are nonnegative, have finite
+support and vanish at multiples of \(p\). All estimates below
+must hold over their full permitted intervals.
+\item In one variable at a time the resulting function after
+exponentiation extends to the cusps and is nonzero there when the
+second variable is interior. The change of bases is
+\[
+ \begin{gathered}
+ H_{M g N^{-1}}(Mz,Nw)=H_g(z,w)+
+ 12\alpha(\log|j(M,z)|+\log|j(N,w)|),\\
+ j(M,z)=M_{21}z+M_{22},
+ \end{gathered}
+\]
+where \(M,N\in\mathrm{SL}_2(\mathbf Z)\).
+\end{enumerate}
+The first assertion follows from the divisor of the graph
+function. In the second, the order of \(\Delta\) in a cusp
+parameter is \(p\), cancelling the pole of normalized order
+\(p\alpha\). The transformation rule follows from the norm
+normalization of \Sec{7.2} and the weight of \(\Delta\).
+
+Write \(e_p(v)=\exp(2\pi i v/p)\). Define the complex coefficient for
+\(k\ge1\), \(Y>0\), by
+\[
+ L_{k,g}(Y,w)=\frac2p\int_0^p H_g(x+iY,w)e_p(-k(x+iY))\,dx .
+\]
+The normalization is for taking the real part of a holomorphic
+expansion. Zeros on the line give integrable singularities.
+Let \(F_g(w)\) be the coefficient of \(e_p(z)\) in the holomorphic
+logarithm at the target cusp, divided by the common integer. For
+fixed \(w\) this is \(L_{1,g}(Y,w)\) at all sufficiently large
+\(Y\), since the imaginary parts of all zeros are bounded.
+It is holomorphic in \(w\).
+
+\begin{proposition}\label{vfour:hecketransfer}
+For \((k,p)=1\), let \(\psi=\operatorname{diag}(1,k^{-1})g\).
+For all \(Y>0\) one has
+\begin{equation}
+ kL_{k,g}(Y,w)=
+ \sum_{uv=k}\sum_{0\le b<v}
+ L_{1,\psi\operatorname{adj}B}(kY,Bw),
+ \qquad B=\begin{pmatrix}u&pb\\0&v\end{pmatrix}.
+ \label{f:M1}
+\end{equation}
+Moreover
+\begin{equation}
+ L_{1,g}(Y,w)=F_g(w)+
+ \sum_{\substack{A\bmod T^p\text{ on the left}\\
+                  \Im(Aw)>Y,\ (A_{21},A_{22})=1}}
+ \ell_g(A)\left(e_p(-Aw)-e_p(-\overline{Aw}-2iY)\right),
+ \quad T=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+ \label{f:M2}
+\end{equation}
+Matrices are still taken modulo sign.
+\end{proposition}
+
+\begin{proof}
+The upper triangular matrices in \eqref{f:M1} represent left cosets
+under \(\mathrm{SL}_2(\mathbf Z)\) of matrices of determinant \(k\).
+Consider the two sums
+\[
+ \sum_B H_{B\psi}(Bz,w),\qquad
+ \sum_B H_{\psi\operatorname{adj} B}(z,Bw).
+\]
+Their interior divisors agree. Indeed a branch represented by a
+matrix \(C\) of determinant \(kh\) is counted on the left by
+\(C=\operatorname{adj}B\,A\) and on the right by \(C=A B\).
+In either equation the conditions on \(C\bmod p\) are exactly
+proportionality to \(\psi\) and the vanishing of
+\(\operatorname{tr}(\psi^{-1}C)\), respectively. For the first
+equation count index-\(k\) column lattices containing the columns
+of \(C\), for the second count the corresponding row lattices.
+The two finite cokernels have the same invariant factors.
+The parameter \(A\) is then determined. If multiples of a matrix
+define the same branch, the argument applies to each determinant
+separately. The change of variables is unramified in the open
+half-plane.
+
+For fixed interior \(w\), the difference of the sums is harmonic
+in \(z\). To check boundedness on the modular curve, for
+\(M\in\mathrm{SL}_2(\mathbf Z)\) write \(BM=M'B'\) with \(B'\)
+another representative. For \(M\equiv1\pmod p\), \(M'\equiv
+B(B')^{-1}\pmod p\). Thus the marks return to the prescribed
+ones on using the transformation rule. The automorphy factors
+cancel in the sums, since
+\[
+ \log|j(M',B'z)|=\log|j(M,z)|+
+                      \log B_{22}-\log B'_{22}
+\]
+and \(B\mapsto B'\) is a permutation. For arbitrary \(M\) the same
+cancellation leaves sums at other marks, still bounded at infinity
+by the separate cusp condition. Hence the difference is constant
+in \(z\). Taking the first frequency at height \(kY\), the sum
+over \(b\) on the left forces the old frequency to be divisible
+by \(v\). To give frequency one we must have \(u=1,v=k\),
+with old frequency \(k\) and old mark \(g\). This proves \eqref{f:M1}.
+
+For \eqref{f:M2} put \(Q=e_p(z)\), \(Q_0=e_p(Aw)\) and
+\(r=\exp(-2\pi Y/p)\). For each zero \(|Q_0|<r\), replacing
+\(Q-Q_0\) by \((r^2-\overline{Q_0}Q)/r\) preserves the boundary
+modulus and alters the first coefficient by
+\(1/Q_0-\overline{Q_0}/r^2\). The list is finite by Lemma~\ref{lem:marked-orbits}.
+When the lower row has content \(t>1\) the orbit length
+is divisible by \(t\), so both exponentials in \eqref{f:M2}
+sum to zero. At equality of the heights the difference is zero,
+also by continuity of the circle integral.
+\end{proof}
+
+The target translations and the source changes of basis give
+\[
+ F_{T^a g}(w)=e_p(-a)F_g(w),\qquad F_{gN}(w)=F_g(Nw).
+\]
+It therefore suffices to treat nonzero lower rows modulo sign,
+\((p^2-1)/2\) indices. For
+\(g=\left(\begin{smallmatrix}a&b\\c&d'\end{smallmatrix}\right)\)
+the negative terms of \(F_g\) at infinity are
+\begin{equation}
+ -\begin{cases}
+  \displaystyle e_p(-b/d')\sum_{h\equiv a/d'\bmod p}
+                                      a_h e_p(-hw),& c=0,\\
+  \displaystyle\sum_h b_h e_p(-(d'h+a)/c)e_p(-hw),& c\ne0 .
+ \end{cases}
+ \label{f:M3}
+\end{equation}
+Here quotients in constant phases are in \(\mathbf F_p\).
+This follows from the cusp binomials
+\(e_p(jz)-e_p(iw+b')\) for
+\(A=\left(\begin{smallmatrix}i&b'\\0&j\end{smallmatrix}\right)\).
+Only \(j=1\) survives. When \(c=0\), all trace translations
+at a permitted degree cancel.

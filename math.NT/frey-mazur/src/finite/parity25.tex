@@ -1,0 +1,76 @@
+\subsection{Primitives and the discriminant sign}\label{vfour:parity25}
+Let \(w\) be the sum required at the odd matched poles
+and \(b=\sum b_\ell\) the actual primitive chosen before
+projection. It must work in every comparison.
+
+\begin{lemma}\label{lem:119lifts}
+When \((\rho,\kappa)w=0\) the lifts \(\pi\partial b=w\)
+differ by constants on the \(d\) cycles, except at \(239\)
+where they differ by arbitrary repeated seven-bit blocks.
+Further, for the actual primitive,
+\begin{equation}
+ |b|=[\Delta<0]+\chi(2^{-\nu_2(\Delta)}\Delta)
+                      +\chi(X)+\chi(Y)\pmod2, \label{f:P36}
+\end{equation}
+where \(\Delta=\Delta_E\Delta_F\) and
+\(\chi(u)=(u-1)/2\bmod2\) on dyadic units.
+Prescribing this bit halves the number of lifts when \(n/d\)
+is odd, including \(239\). For \(n/d\) even it checks
+the whole fibre at once.
+\end{lemma}
+\begin{proof}
+Use \eqref{eq:odd-cokernel} and its proof. At \(239\)
+the difference of every repeated block is a repeated
+even block, giving the full kernel by dimension
+\(1+6=7\). A cycle complement changes the parity by
+\(n/d\bmod2\), and changing a repeated bit at \(239\)
+by \(17\bmod2\). When \(n/d\) is even, the parity is
+simply the sum of alternate bits of \(w\) on each cycle,
+since \(w=\partial b\) then pairs off all the bits of \(b\).
+
+At an odd prime with both invariants integral,
+\(\nu_\ell\Delta\) is even. For \(\ell=p\) this is the
+tangent character calculation of \Sec{16.1}. Otherwise
+an inertia element on the two good fibres has the same
+trace modulo \(p\), hence the same integral trace in \([-2,2]\).
+Its order is therefore the same, one of \(1,2,3,4,6\).
+It acts oddly on the three nonzero two-torsion points
+exactly for order four. Indeed \([-1]\) acts trivially,
+and in order four the difference from the identity has
+degree two and cannot kill all of \(E[2]\). Thus the product
+of the two discriminant characters of the cubics is
+unramified, also at three.
+
+A pole of order \(m\) contributes \(m\bmod2\) to the
+valuation by Tate uniformization, and a good end up to
+twist contributes zero. Hence by Lemma~\ref{vfour:lines}
+the odd single poles contribute \(\chi(X)+\chi(Y)\)
+to the unit character, since \(p\) is odd and neither
+product is even. At an odd matched place the contribution
+\(\chi(\ell)(m+k)\) is the central bit of \eqref{f:Q3}
+before projection, one precisely for a short edge.
+It is the parity of the corresponding primitive.
+Factoring the signed rational number \(\Delta\) proves
+\eqref{f:P36}, invariant under twists and model changes.
+\end{proof}
+
+Only the final test at \(239^+\) needs this sign restriction.
+For fixed signs it leaves \(64\) lifts. Take the union over
+all permitted signs, retaining the full \(128\) if necessary.
+At infinity use \(r=[\Delta<0]\) from \eqref{f:Q2a} and
+put \(d_2=\chi(2^{-\nu_2(\Delta)}\Delta)\) here.
+At two the ordinary model of
+Section~\ref{vfour:dyadic} gives $\Delta_E\equiv-b_0\bmod4$
+and $j_E\equiv-b_0\bmod4$. Hence $d_2=B_E+B_F$ in the ordinary
+case. With good supersingular special fibre, $a_1$ is even
+and $a_3$ odd. Then $\Delta_E\equiv-27a_3^4\bmod4$, giving
+$d_2=0$ for the pair. At a pair of Tate parameters
+$2^m e,2^n u$ we have $d_2=\chi(e)+\chi(u)$, since the
+discriminant differs from the parameter by a square.
+The two possible corrections from the unit classes modulo
+eight do not change this bit. Retain both the word and
+this bit at each assignment of units. In the remaining
+inertia cases allow both bits. Take the union over all
+sources of a given word, including both orientations of
+the Tate lists.
+% @source tate2.py parity25.py | Signed discriminant at two before taking the union of local sources

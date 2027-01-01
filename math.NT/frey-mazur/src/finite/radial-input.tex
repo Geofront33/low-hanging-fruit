@@ -1,0 +1,162 @@
+\subsection{Complete radial relations on the matched locus}
+\label{vfour:radialbasis}
+
+A rectangle can give a large order in one primitive direction.
+For the sum over all poles, we now use the positive transform
+of a radial function. This gives a lower bound proportional
+to \(\sqrt{mn}\) at every pole and, through the same function,
+a reserve at integral places. A pole must first replace the
+reserve at its own prime. We will keep the resulting net
+contribution positive, even if the two orders are far apart.
+
+Assume that there are no single poles, that the common poles
+are matched and that both orders at each of them are prime
+to $p$. Keep the scalar line determined by $\varphi$ and its
+trace-orthogonal hyperplane. For the first family below the auxiliary modulus in \Sec{6}
+is one. The narrow relation later uses the second parity pair
+of \Eq{offkernel}. In this section we use the complete radial identity of
+Sections~\ref{s:6}--\ref{s:8}, in particular \Eq{8.9}, the vertical term
+of Section~\ref{s:15} and the positive transform of Proposition~\ref{prop:positive}.
+In applying \Eq{8.9} we first take the lower limit for a fixed
+finite set of places and a fixed finite set of terms, then
+allow these sets to increase. The coefficients of a finite
+graph from Section~\ref{vfour:frame} do not enter this
+identity.
+
+\subsubsection{A lower bound for the total height}
+
+Use
+\[
+ \begin{gathered}
+ (k,z_k)=(9/2,5/2),\ (5,5/2),\ (11/2,53/20),\\
+ T=k\sqrt p,\quad A=pT,\quad B=p/T,\quad q=k^2,\quad s=1+q.
+ \end{gathered}
+\]
+Each pair gives a separate inequality. The operator
+$d^\circ=(1.06105,0,-.0249,0,.00273)$ of Section~\ref{s:6.3}
+has equal parity kernels
+\[
+ W(y)=e^{-y}(1+.0948y+.0048y^2-.0182y^3+.00182y^4).
+\]
+Use the weights $24W(2\pi h/A)$ and $24qW(2\pi h/B)$
+on the scalar and trace-zero parts respectively. This is \Eq{offkernel} with $c=d^\circ$ and $b=d=0$.
+A scalar degree prime to $p$ has character $\eps$.
+The full relation also includes matrices reducing to zero,
+which belong to both subspaces. Dropping such terms from a
+lower bound does not change the total degree used above. The kernel is
+positive on the half-line and decreasing on $[0,7]$, with
+nonnegative radial Fourier transform as in Sections~\ref{s:6.3} and \ref{s:planes:parity}. The moments are
+\[
+ \begin{gathered}
+ E=\int_0^\infty W=1.03888,\qquad
+ J=\pi^{-1/2}\int_0^\infty W(y)y^{-1/2}\,dy=823055/800000,\\
+ H_*=-.0249\cdot4+.00273(8+4/3)=-.07412.
+ \end{gathered}
+\]
+They follow by integration of the five monomials. Set
+\[
+ \begin{gathered}
+ \delta=6TE/(\pi p),\quad \alpha=s-\delta,\quad
+ C=12TJ/(\pi\sqrt{2B}),\\
+ K=3(1-q)\log p+6(q-1)\log k+(1.5+6H_*)s .
+ \end{gathered}
+\]
+With the vertical deduction $12q\log p$ included once, the
+full comparison gives, writing $G_\ell$ for the
+horizontal contribution,
+\begin{equation}
+               \sum_\ell G_\ell\log\ell
+                         \le K+\alpha(H'+4). \label{f:BR1}
+\end{equation}
+Indeed, $K$ is $K_W-12q\log p$ in \Eq{cost:green}.
+The real estimate \Eq{8.1} before replacing the depths uses
+$2\pi(y-1)_+$ at each standard ordinate $y$. Up to $1.3$
+this is below $2$. At larger $y$ use the bounds on $E_4$
+and $\Delta$ in Section~\ref{s:wave:disc}. For
+$u=e^{-2\pi\cdot1.3}$ put
+$e=240u(1+4u+u^2)/(1-u)^5$, $b=24u/(1-u)^2$. Then
+$e<1$ and $2\pi(y-1)\le d+\log 1728-2\pi+b-3\log(1-e)<d+2$.
+This step uses no lower bound from a level disk.
+
+Consider a nonpolar prime $5\le\ell<p^2/16$, $\ell\ne p$.
+With trivial projective inertia the common trace gives
+a plane of area at most $\sqrt\ell$ and depth at least one.
+Imposing the scalar line on it costs at most a factor $p$
+in the area. Put $x_*=k\sqrt{p/\ell}$. At area $V$ the
+origin term of Poisson summation gives $6EA/V-12$, with
+$A/V\ge x_*$. Also use the following three-vector bound
+$\mathcal V(x_*)$. Take the triple in \eqref{eq:shape}, steps \(1/56,1/28\)
+in \(u,c\) and round the squared lengths up to
+multiples of \(2^{-18}\).
+For $x_*<1$ take $\mathcal V=0$. Otherwise use
+$x'=\min(4,\lfloor128 x_*\rfloor/128)$. At an upper squared
+length $L$ take $24W(6.2831854 L/x')$ with argument rounded
+up to multiples of $1/4096$. Omit terms with argument above
+$7$ or $L\ge16$. Sum and minimize over cells. A sorted
+triple dominated coordinatewise by a larger triple can be
+omitted in this minimum.
+
+For cyclic projective inertia of order two or three the
+Gaussian or Eisenstein ring contributes at depth at least
+$1/2$ or $1/3$. Use its scalar sublattice of index $p$ in
+the parallel case, and the whole trace-zero ring in the
+opposite case. Their areas are $1,\sqrt3/2$ before the
+index restriction. Thus with
+$M(x)=\max(0,6Ex-12,\mathcal V(x))$ we may use the following
+nonpolar reserve after division by $\alpha$,
+\[
+ Y_\ell=\min\left(z_k,M(x_*)/\alpha,(3TE-6q)/\alpha,
+                          (4TE/\sqrt3-4q)/\alpha\right).
+\]
+Here $q\ge1$, so the deduction at the origin also covers the
+scalar case. Define
+\[
+ T_k=\left(\sum_{5\le\ell<p^2/16,\ \ell\ne p}Y_\ell^-\log\ell
+                     -K/\alpha-4\right)_{10^{-7},-}.
+\]
+% @source transport.py check61.py | Lower bound from integral primes and radial weights
+The sum is over primes. Round the kernel and area bounds down
+to $10^{-11}$, their ratios down to $10^{-10}$ and each
+logarithmic payment down to $10^{-11}$.
+
+At a matched pole fix the direction $\lambda=n/m\bmod p$.
+Proposition~\ref{prop:positive} gives
+$\Gamma_\lambda(m,n)\ge C\sqrt{mn}-\delta(m+n)$.
+For a fixed direction its defining sum of minima is
+nondecreasing in each order, so also use its value at
+$(1,1)$ without changing $\lambda$. Round $C/\alpha$
+down and $s/\alpha$ up to $10^{-8}$, obtaining $c,b$.
+At the levels used one checks $c-2(b-1)>z_k$. The charge
+of a pole can pay the entire omitted reserve. Substitution
+in \eqref{f:BR1} therefore gives
+\begin{equation}
+ H'\ge T_k+\sum_{\rm matched} B_\ell\log\ell,\qquad
+ B_\ell=\max\{c-2(b-1),c\sqrt{mn}-(b-1)(m+n)\}
+                -z_k[\ell\ge5]>0 . \label{f:E2}
+\end{equation}
+Here the root expression is the lower bound after division
+by $\alpha$, since $\delta/\alpha=s/\alpha-1$.
+The term $c-2(b-1)$ uses the same direction at $(1,1)$. In particular $T_{11/2}$ alone suffices for
+the short-end test above $250$.
+
+At width $9/2$ write $(m,n)=g(u,v)$ primitively and let
+$Z_{uv}$ be the maximum of
+\[
+  \Gamma_{v/u}^{\rm trunc}(u,v)/\alpha,\qquad
+  c\lfloor\sqrt{uv}\rfloor_{10^{-9}}-(b-1)(u+v),\qquad
+  c-2(b-1).
+\]
+Use degrees up to $44000,35$, respectively, rounding the
+normalized scalar weights and $p$ times the normalized
+trace-zero weights down to $10^{-6}$. The second set is
+divided back by $p$. For $\ell<211$ retain the equality
+unit term $I_\ell(uv)$ with the same scalar weights and drop
+it in the tail. This gives the stronger inequality
+% @source atomrate.py | Primitive directions and the equality term at width 9/2
+\begin{equation}
+ T_{9/2}+\sum_{\rm poles}
+    (gZ_{uv}+I_\ell(uv)-z_k[\ell\ge5])\log\ell\le H'. \label{f:BR2}
+\end{equation}
+Subtracting the cap is safe even at primes where no reserve
+was used. The same orders, depths, and marking are used in
+the other comparisons on this distribution.

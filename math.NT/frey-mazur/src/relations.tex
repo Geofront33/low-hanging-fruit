@@ -1,0 +1,451 @@
+\section{A positive relation for isogeny correspondences}\slabel{6}
+
+We now turn from an upper bound on the height to a source of
+lower bounds at finite places. The construction is common to
+\Sec{single:large} and \Sec{core:orders}. We work on a product of
+full-level modular curves and prescribe the zero divisor by
+specifying which isogenies are to count, and with what
+multiplicities. A divisor obtained this way need not be principal
+even after its two degrees have been removed. The first step is
+to make its action on first cohomology vanish.
+
+The choice of multiplicities has two stages. Poisson summation
+gives a relation with exponentially decreasing weights.
+Extraction of coefficients in a generating function gives
+positive radial weights adapted to the two applications. Finally
+we approximate the resulting relation by finite rational relations
+with exact cancellation. Only these finite relations will be used
+to construct functions.
+
+\subsection{Markings and degrees}\slabel{6.1}
+Fix \(\zeta_p\) and the compact full-level modular curve
+\(C_p=X(p)\) with this pairing. A symplectic basis is considered
+up to simultaneous sign. Over \(\C\) the open curve is
+\(\Gamma(p)\backslash\HH\) and we adjoin the cusps. Choose
+the pairing convention for the basis \((1/p,-z/p)\). Put
+\[
+        G=\PSL_2(\Fp),\qquad d_p=|G|=p(p^2-1)/2
+                         =\deg(j:C_p\longrightarrow\PP^1).
+\]
+We take the image of \(\Gamma(p)\) in the projective group.
+See \cite[\S2]{Runge} and \cite[\S2]{BP} for the full-level
+description. Algebraically one may take the two \(p\)-torsion
+points on a Weierstrass equation with the specified pairing.
+An automorphism fixing the basis is trivial. Over \(j=0,1728\)
+orders of evaluation will always use local coordinates on
+the full-level curve.
+
+For the adjugate \(X^\#\) set
+\[
+       \mathfrak B(X,Y)=\tr(XY^\#)=\det(X+Y)-\det X-\det Y .
+\]
+We now use \(V\) for a subspace of \(M_2(\Fp)\), of dimension
+\(\delta\), and \(V^\perp\) for its orthogonal complement under
+\(\mathfrak B\). Off the diagonal the bases give a matrix
+\(\psi\) for \(\vp:E[p]\to F[p]\). On the diagonal both copies
+of \(E[p]\) have the same basis and we use the operator \(J\)
+of \Eq{1.2}. The two choices are
+\[
+ \begin{array}{c|c|c|c}
+ &V&V^\perp&\delta\\ \hline
+ \text{off diagonal}&S=\Fp\psi&
+           Z=\{X:\tr(X\psi^\#)=0\}&1\\
+ \text{diagonal}&\mathfrak T=\{X:XJ=-JX\}&
+            \mathfrak C=\{X:XJ=JX\}&2
+ \end{array}
+\]
+Here \(\mathfrak C\) consists of the multiplications by
+\(\F_{p^2}\). The elements of \(\mathfrak T\) are multiplications
+composed with the nontrivial field involution, since \(J\) has
+trace zero. Both spaces have invertible nonzero elements only.
+The former is closed under adjugates,
+\(\mathfrak T\mathfrak C\subset\mathfrak T\), and \(\mathfrak T\)
+is traceless. This proves orthogonality. On changing the two
+bases, transport both spaces by the same left and right actions,
+which scale the pairing by a common nonzero scalar. Neither a
+nonzero rescaling of \(\psi\) nor changing \(J\) to \(-J\)
+changes the spaces.
+
+For \(U=V,V^\perp\) and \(k>0\) an integer, let \(D(k,U)\) be
+the sum on \(C_p^2\) of the closures of the following graphs,
+modulo sign and the two actions of \(\Gamma(p)\),
+\[
+ X=\begin{pmatrix}i&b\\c&h\end{pmatrix}\in M_2(\Z),\qquad
+     \det X=k,\quad X\bmod p\in U,\qquad
+                       w=Xz=\frac{iz+b}{cz+h}.
+\]
+For generic \(z\) sum over left cosets. Indeed equality on an open
+set forces the matrices to differ by a left basis change and a
+rational scalar, hence at fixed degree only by sign after that
+change. The complex multiplier \(i-cw=k/(cz+h)\) sends \((1,-z)\) to
+\((i-cw,b-hw)\), giving the matrix \(X\) in our convention.
+Reversal uses \(X^\#\).
+
+The content of the matrix is the gcd of the four entries. The
+isogeny factors as multiplication by this content followed by
+a cyclic isogeny. Content, kernel and level marking define the
+graphs over \(\Q(\zeta_p)\), including \(p\mid k\) and even
+\(p\mid X\). In the interior one can use a finite cover with
+level \(kp\) to list all kernels and target bases and take the
+reduced image of the branches satisfying the congruence. Galois
+preserving the pairing preserves this condition. Both projections
+are finite, and cusps correspond only to cusps.
+
+\smallskip\noindent
+\emph{Counting the two fibres.}
+The two degrees agree and are bounded by \(d_p\sigma_1(k)\),
+where \(\sigma_1(k)=\sum_{h\mid k}h\). Level-one left cosets
+have triangular representatives \(i,h>0,\ ih=k,\ 0\le b<h\),
+each with \(d_p\) full-level left cosets. The fraction admitted
+on changing the target basis depends only on \(k\) and the rank
+modulo \(p\), and is the same on changing the source basis.
+Here are the counts.
+
+For an invertible residue, the determinant fibre has \(p(p^2-1)\)
+members before quotient by sign. Of these \(1+\chi_p(\mu k)\)
+belong to \(S\), and \(p(p+\chi_p(-\mu k))\) to \(Z\).
+For the second count take a traceless matrix times \(\psi\)
+and count \(x^2+yz=-k/\mu\). For each \(x\) one gets \(p-1\)
+solutions unless \(x^2=-k/\mu\), when one gets \(2p-1\).
+For \(\mathfrak C,\mathfrak T\) there are \(p+1\) each by
+the norm map.
+
+At rank one only \(Z\) is possible. With \(X=uv^{\mathsf t}\)
+the test \(v^{\mathsf t}\psi^\#u=0\) admits a fraction \(1/(p+1)\)
+on varying either end. Rank zero is admitted throughout and
+corresponds on either side to dividing by \(p\) and taking degree
+\(k/p^2\).
+
+
+\subsection{An auxiliary finite transform}\slabel{6.aux}
+We use a second modulus \(m\) prime to \(p\). For the off-diagonal
+spaces we need the following two choices of real functions
+\(a_+,a_-\) on \(M_2(\Z/m)\), the same on both sides,
+\[
+       m=1,\ a_\pm=1,\qquad
+       m=2,\ a_\pm(X)=\tfrac12(-1)^{\det X}.
+\]
+For the diagonal spaces take \(m=2\) or \(12\) and
+\begin{equation}
+ a_\pm(X)=\sum_{\substack{h\mid m\\h\mid X}}\frac1{m/h}
+          [\det(X/h)\equiv\pm1\bmod (m/h)] .                       \eqn{filter}
+\end{equation}
+Divisibility of a matrix means divisibility of all entries.
+All these functions are invariant under the two special linear
+actions, adjugation and multiplication by a unit modulo \(m\).
+For the last assertion use \(u^2=1\) for every such unit.
+In all cases, with \(e(t)=\exp(2\pi\ii t)\),
+\begin{equation}
+ \sum_{X\bmod m}a_+(X)e(-\mathfrak B(X,Y)/m)=m^2a_-(Y).              \eqn{fintrans}
+\end{equation}
+For the parity sign this follows twice from
+\(\sum_{r,s\bmod2}(-1)^{rs+rv+su}=2(-1)^{uv}\).
+For \Eq{filter} set \(d=m/h,\ X=hZ\). By additive characters
+the part of the left side belonging to \(h\) is
+\[
+ \frac1{d^2}\sum_{b\bmod d}e(-b/d)
+             \sum_{Z\bmod d}e((b\det Z-\mathfrak B(Z,Y))/d).
+\]
+Write \(t=(b,d),\ c=d/t\). Translating by \(c\) times a matrix
+forces \(t\mid Y\). There are then \(t^4\) lifts from modulus
+\(c\), where completing the determinant by translation by
+\((b/t)^{-1}Y/t\) leaves two bilinear sums of product \(c^2\).
+Thus the term is \(t^2 e(-(b/t)(1+\det(Y/t))/c)\), using that
+\(b/t\) is its own inverse modulo \(c\), with trivial character
+when \(c=1\). For fixed \(t\mid(m,Y)\), the reduced fractions
+with denominator \(c\mid m/t\) run once through all characters
+modulo \(m/t\). Their total with the factor \(t^2\) is
+\(mt[\det(Y/t)\equiv-1\bmod m/t]\). This is \Eq{fintrans}.
+
+Put \(M=mp\), and write
+\[
+ b_+(X)=a_+(X)[X\bmod p\in V],\qquad
+ b_-(X)=a_-(X)[X\bmod p\in V^\perp],\qquad
+ \rho=m^{-2}p^{\delta-4}.
+\]
+The Chinese remainder theorem, unit invariance and orthogonality
+of characters modulo \(p\) now give, for Schwartz \(f\),
+\begin{equation}
+ \sum_{X\in M_2(\Z)} b_+(X)f(X)=
+       \rho\sum_{Y\in M_2(\Z)}b_-(Y)\wh f(Y/M),                     \eqn{transfer}
+\end{equation}
+where the Fourier transform uses the pairing \(\mathfrak B\)
+and Lebesgue measure on the four entries.
+
+\subsection{Cancellation on the mixed cohomology}\slabel{6.2}
+Fix \(A>0,\ B=p^2/A,\ q=A^2p^{\delta-4}\). At this stage
+\(q\) is a real coefficient. Let \(L_\pm(s)\) be the sum of the
+graphs in \Sec{6.1} with weights \(b_\pm(X)\exp(-2\pi s\det X)\)
+for positive determinant, counted up to sign. They act on first
+cohomology by pullback along the target and trace along the source.
+On the normalization, pullback scales the Hodge norm by the square
+root of the projection degree and trace is its adjoint. Thus these
+series converge absolutely for \(s>0\).
+
+\begin{lemma}\label{lem:cancel}
+On \(H^1(C_p,\C)\) we have
+\begin{equation}\eqn{6.1}
+                    L_+(1/(mA))+q L_-(1/(mB))=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We compute the Fourier transform with respect to the determinant
+pairing and then identify its two sides by integration against
+holomorphic differentials.
+
+\smallskip\noindent
+\emph{The Fourier transform.}
+For a real matrix \(X\) as in \Sec{6.1} and \(v=\Im z,\ y=\Im w\)
+define
+\[
+ D_X=\frac{|iz+b-(cz+h)w|^2}{vy},\qquad
+ R_X=D_X+2\det X,\qquad P_X=\frac{(iz+b-(cz+h)\bar w)^2}{4vy}.
+\]
+Here \(i\) is the top left entry, with \(\ii\) reserved for the
+imaginary unit. Take \(g_z=\twoby{\sqrt v}{\Re z/\sqrt v}0{1/\sqrt v}\)
+and similarly \(g_w\). The transformation \(LX=g_w^{-1}Xg_z\)
+preserves volume, determinant and \(\mathfrak B\).
+Since \(g_z(\ii,1)^{\mathsf t}=(z,1)^{\mathsf t}/\sqrt v\), we have
+\[
+             R_X=\|LX\|^2,\qquad P_X=(l^{\mathsf t}LX)^2/4,\qquad
+                       l=(\ii,1,-1,\ii)^{\mathsf t}
+\]
+on vectorizing in order \((i,b,c,h)\). Thus \(R_X\ge2|\det X|\).
+
+In \(\mathfrak B(X,Y)=X\cdot(Y^\#)^{\mathsf t}\) the Euclidean
+dual uses the \emph{transpose} of the adjugate. This orthogonal
+involution fixes \(l\) and \(l^{\mathsf t}l=0\).
+After changing to \(LX\) the Euclidean dual variable is
+\(((LY)^\#)^{\mathsf t}\). With Fourier kernel
+\(\e^{-2\pi\ii\mathfrak B(X,Y)}\) the Gaussian transforms to
+\(s^{-2}\e^{-\pi R_Y/s}\). Multiplication by \(P_X\) acts there
+as \(-(l^{\mathsf t}\nabla)^2/(16\pi^2)\). The constant term
+cancels and we get \(-s^{-4}P_Y\e^{-\pi R_Y/s}\).
+Put
+\[
+ \Theta_\pm(s)=\sum_{X\in M_2(\Z)}b_\pm(X)P_X\e^{-\pi sR_X},
+                                    \qquad s'=1/(M^2s).
+\]
+Both signs of a matrix occur. By \Eq{transfer} and homogeneity,
+\begin{equation}\eqn{6.2}
+             \Theta_+(s)=-\rho M^{-2}s^{-4}\Theta_-(s').
+\end{equation}
+
+\smallskip\noindent
+\emph{The integral.}
+Let \(f,g\) be weight-two cusp forms for \(\Gamma(p)\).
+Use hyperbolic area \(d\mu\) on each copy of the upper half-plane
+and integrate on the product of the two modular curves against
+\(v f(z)y\ov{g(w)}\,d\mu(z)d\mu(w)\).
+Under basis changes \(\alpha,\beta\) the matrix becomes
+\(\beta X\alpha^{-1}\) and \(P_X\) acquires the phase
+\[
+        \frac{\ov{j_\alpha(z)}j_\beta(w)}
+                    {j_\alpha(z)\ov{j_\beta(w)}},\qquad
+                     j_\alpha(z)=c_\alpha z+h_\alpha .
+\]
+This cancels the remaining phases. The unfolding is absolutely
+convergent. On translating to level-one fundamental regions use
+the full integral lattice for an absolute majorant. We have
+\(|P_X|\le R_X/2,\ \|L^{-1}\|\ll\sqrt{vy}\), so a Gaussian
+sum is bounded by a polynomial in \(v,y\). The finitely many
+translated cusp forms decay exponentially at the cusps.
+
+\smallskip\noindent
+\emph{Unfolding by rank and sign.}
+Fix \(z\) and unfold in \(w\). For \(k=\det X\ne0\) the left
+action is free and we integrate over \(\HH\). Write \(w_0=Xz\)
+if \(k>0\), \(w_0=X\bar z\) if \(k<0\), \(y_0=\Im w_0\). Then
+\[
+                  R_X=2|k|+|k|\frac{|w-w_0|^2}{yy_0}.
+\]
+In the disc \(\xi=(w-w_0)/(w-\bar w_0)\) the factor
+\(P_Xy\ov{g(w)}\) is antiholomorphic. Its circle mean is zero
+for \(k<0\), while for \(k>0\) the mean is
+\[
+ -\frac{(cz+h)^2y_0^2}{v}\ov{g(w_0)}
+       =-kv\,\ov{(g|_2 X)(z)},\qquad
+                  (g|_2 X)(z)=\frac{k\,g(w_0)}{(cz+h)^2}.
+\]
+The radial integral is
+\[
+   8\pi\int_0^1\e^{-\pi sk(2+4u^2/(1-u^2))}
+                        \frac{u\,du}{(1-u^2)^2}
+                         =\frac{\e^{-2\pi sk}}{sk}.
+\]
+For rank one move the image cusp to infinity. The new bottom
+row is zero and the stabilizer gives a strip of width \(p\).
+The factors \(P_X,R_X\) are independent of the horizontal
+coordinate, so vanishing of the transformed cusp form's constant
+term kills the integral. The zero matrix has \(P_X=0\).
+
+The integral is therefore
+\(-2s^{-1}\langle f,L_\pm(s)g\rangle\), with the factor two because
+the graphs count one sign. In \Eq{6.2} the coefficient becomes
+\(\rho M^{-2}s^{-3}/s'=\rho s^{-2}\). At \(s=1/(mA)\) this is
+\(q\), giving \Eq{6.1}. Complex conjugation gives the other Hodge
+summand.
+\end{proof}
+
+\subsection{Producing positive coefficients}\slabel{6.3}
+Write
+\[
+ P_j(y)=\e^{-y}L_j^{(1)}(2y),\qquad
+ P_c(y)=\sum_j c_j P_j(y),\qquad c_j^*=(-1)^jc_j .
+\]
+The subscript distinguishes a single index from a coefficient
+vector. For a finite vector \(c\) apply
+\[
+       \cD_c f(A)=\sum_j c_j [u^j]\frac{f(A(1-u)/(1+u))}{(1-u)^2}.
+\]
+Both \(B\) and \(q\) vary with \(A\). By the Laguerre generating
+function this replaces \(\e^{-y/A}\) by \(P_c(y/A)\), and
+\(q\e^{-y/B}\) by \(qP_{c^*}(y/B)\), the latter by changing
+\(u\) to \(-u\). In a complex neighborhood of any given \(A>0\)
+the real parts of the two inverse scales have a positive lower
+bound, so coefficient extraction in \Eq{6.1} is justified.
+We apply these operations only to identities.
+
+\boxnote{Diagonal coefficients}
+Use \(A=pr,\ B=p/r,\ q=r^2\), and put
+\[
+   d^\circ=(1.06105,0,-.0249,0,.00273),\qquad W=P_{d^\circ}.
+\]
+Then \(\cD_{d^\circ}1=1,\ \cD_{d^\circ}q=q,\ 
+\cD_{d^\circ}A=\eta A\), where \(\eta=1.03888=\int_0^\infty W(x)\,\dd x\).
+We have
+\begin{equation}
+           W(x)=\e^{-x}P(x),\qquad
+ P(x)=1+.0948x+.0048x^2-.0182x^3+.00182x^4.                        \eqn{6.3}
+\end{equation}
+We have \(P>0\) on \([0,\infty)\), \(P\ge1\) on \([0,2]\),
+and \(W\) is decreasing and convex on \([0,7]\).
+For an exact check, the polynomials
+\[
+                     P,\quad(P-1)/x,\quad P'-P,\quad P''-2P'+P
+\]
+have zero real roots on the respective intervals by Sturm division.
+At zero their signs are \(+,+,-,+\).
+Dropping the negative term and using
+\(x^j\e^{-x/2}\le(2j)^j\) for \(j\ge1\) gives
+\(W(x)\le10\e^{-x/2}\) for \(x\ge0\). Our uses of monotonicity
+will be restricted to its verified range.
+
+Apply \(\cD_{d^\circ}\) with \Eq{filter}, and in the term with
+\(h\mid X\) replace \(X\) by \(hX'\). This preserves the mod \(p\)
+conditions, gives a bijection of the relevant left cosets and does
+not change the map on periods or its derivative. With \(d=m/h\)
+and \(k=\det X'\), the resulting weights on the original graph
+labels are
+\begin{equation}
+ \begin{aligned}
+ c_{k,\mT}&=\sum_{d\mid m}d^{-1}[k\equiv1\bmod d]\,
+                                  W(2\pi mk/(d^2 A)),\\
+ c_{k,\mC}&=q\sum_{d\mid m}d^{-1}[k\equiv-1\bmod d]\,
+                                  W(2\pi mk/(d^2 B)).
+ \end{aligned}                                                     \eqn{diagonal:weights}
+\end{equation}
+The summand at \(d=1\) is always present.
+
+\boxnote{Off-diagonal coefficients}
+Use \(A=\kappa p\sqrt p,\ B=\sqrt p/\kappa,\ q=\kappa^2\).
+Here we need two kernels, each indexed by the parity \(\nu\)
+of the degree. In each pair write
+\begin{equation}
+ W_\nu(y)=P_c(y)+4P_{b^*}(2y)+P_b(y/2)+(-1)^\nu P_d(y/2)/2.         \eqn{offkernel}
+\end{equation}
+The first pair has the following coefficients, all multiplied
+by \(10^{15}\) in the table. Indices start at zero.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+ \(j\)&\(10^{15}c_j\)&\(10^{15}b_j\)&\(10^{15}d_j\)\\
+\midrule
+0 & \(2999999999999995\) & \(1362664659613766\) & \(-98258964507988\) \\
+1 & \(0\) & \(-1734765136434620\) & \(0\) \\
+2 & \(-3000000000000000\) & \(-2364598145897933\) & \(2805286938411\) \\
+3 & \(0\) & \(58789238176730\) & \(0\) \\
+4 & \(3000000000000000\) & \(342979033822053\) & \(-405095909043\) \\
+5 & \(0\) & \(141031873774796\) & \(0\) \\
+6 & \(518861211654167\) & \(32984935131846\) & \(60153083254\) \\
+7 & \(0\) & \(4787637411313\) & \(0\) \\
+8 & \(30515614860940\) & \(359514741904\) & \(-14676071244\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+For the second pair replace the three vectors by
+\[
+      \frac89c,\qquad \frac89b+\frac1{36}d^\circ,\qquad
+                    \frac89d-\frac1{18}d^\circ,
+\]
+padding \(d^\circ\) with zeros. In either case \(c,d\) have only
+even indices. The weights are
+\begin{equation}
+        c_{k,S}=W_{k\bmod2}(2\pi k/A),\qquad
+        c_{k,Z}=qW_{k\bmod2}(2\pi k/B).                             \eqn{off:weights}
+\end{equation}
+To get the first three terms in \Eq{offkernel}, use \(m=1\)
+in \Eq{6.1} at widths \(A,A/2,2A\), with the respective
+operators \(\cD_c,4\cD_{b^*},\cD_b\). The rescaling of \(q\)
+interchanges the latter two terms on the dual side. For the last
+term use \(m=2\) with the parity sign and \(\cD_d\) at \(A\).
+Thus the entire relation holds before any inequality is applied.
+The checks in \Sec{planes:parity} give \(W_1\ge W_0>0,\ W_0(0)=1\).
+In particular neither intermediate signed terms nor their
+derivatives have been used as effective divisors.
+
+\subsection{Finite relations and the order of limits}\slabel{6.4}
+Fix \(p\), the marking and the width. In a rational basis of
+\(H^1(C_p,\Q)\) vectorize the correspondence operators as rational
+columns \(T_i,\ i=(k,U)\). Choose a finite subset \(I\) of columns
+forming a basis of their span, possibly empty. Exhaust the indices
+by nested finite sets \(I_n\supset I\). On \(I_n\setminus I\)
+choose positive rational \(c_{i,n}\) with relative error at most
+\(1/n\) from \(c_i\). Solve exactly on \(I\)
+\[
+              \sum_{i\in I} c_{i,n}T_i
+                       =-\sum_{i\in I_n\setminus I}c_{i,n}T_i.
+\]
+Absolute convergence of \(\sum c_i\|T_i\|\) and the relation
+just obtained show that the coefficients on the fixed basis
+converge to \(c_i\). Discarding finitely many \(n\), all chosen
+weights are positive, with maximum relative error tending to zero.
+Zero columns retain their divisor weights as well.
+
+Choose a common denominator \(M_n\), let \(w_{i,n}=M_nc_{i,n}\)
+and put \(w_{i,n}=0\) off \(I_n\). Define
+\[
+ \mathcal H_n=\sum_i w_{i,n}D(i),\qquad
+ D_n=\deg_1\mathcal H_n=\deg_2\mathcal H_n,\qquad N_n=d_p M_n/24 .
+\]
+We may multiply all integer weights and \(M_n\) by a further common
+positive integer to kill torsion, arrange descent, clear powers
+below and make \(N_n\) integers tending to infinity. In particular
+\(D_n/N_n\) has a limit. We will compute in \Sec{8} that it is
+\begin{equation}\eqn{6.4}
+                       \alpha=1+q-\frac{6A}{\pi p^2}
+          \begin{cases}
+              E_0,&\delta=1,\\
+              \eta/m,&\delta=2,
+          \end{cases}
+   \qquad E_0=\int_0^\infty W_0(y)\,\dd y .
+\end{equation}
+Degrees, degrees multiplied by \(\log k\), scalar multiplicities
+and orders at fixed cusps are dominated by a polynomial times
+the exponential decay of the weights.
+
+\smallskip\noindent
+\emph{Order of limits.}
+At each \(n\) we use a single nonzero algebraic value
+for the finite relation, with compatible markings at all places
+and averaging over all conjugates. We apply the product formula
+and divide by \(N_n\) before taking lower limits at finitely many
+specified places for the fixed curves. At all other finite places
+the contribution after allowing for poles is nonnegative.
+For nonnegative local contributions we can retain a finite
+subset of factors first and then exhaust them. If several scalar
+multiples of the isomorphism are used, each is fixed globally,
+and the resulting product formulas are combined with nonnegative
+weights. This order also applies to the leading coefficient on
+the diagonal. No algebraic value is assigned to an infinite sum
+of real-weighted divisors.

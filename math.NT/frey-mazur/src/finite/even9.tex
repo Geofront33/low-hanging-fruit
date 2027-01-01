@@ -1,0 +1,50 @@
+\subsection{Two occupied ends with only even multiplicities at 239}
+\label{vfour:evennine}
+
+For \(rr\), \(x\ge y\), \(x\ge 2\log223\),
+\(y\ge2\log211\) by coprimality. Both single words vanish,
+also at the level prime, and \(w_i(478)=0\) on every chart.
+Thus in \eqref{f:PS2} the rates are
+\(a=p(c-A-\lambda), b=p(d-A-\lambda)\).
+For \(a,a+b\ge0\), \S\ref{vfour:productsnine} gives
+\begin{equation}
+ ax+by\ge2(a+\min(0,b))\log223+2\max(0,b)\log211 .
+ \label{f:EV1}
+\end{equation}
+The same bound applies after a positive combination in a
+common orientation.
+
+We give the exact finite criterion used to test this case.
+Use the notation $z,t$ of Section~\ref{vfour:orderedseven} for
+the two local words at two and at infinity. The set of $z$
+is formed from every local source, retaining the least cost
+among all occurrences under the current comparison. By
+Section~\ref{vfour:syndrome} impose $\kappa z=0$. For every
+real letter use its actual projection $t$ in the full word.
+The remaining odd letters must sum to $z+t$. If this is zero,
+allow the empty sum.
+
+For each row use the upper allowance on real cell $c$ and
+letter $t$ less the downward rounding of \eqref{f:EV1}. Subtract the
+lower excess price for $z$. Test whether a lower bound on
+the price of $z+t$, computed by the full cycle recurrence of
+Section~\ref{vfour:commonprices}, is strictly greater than
+this remainder. In the first pass, the cells assigned to a row
+can be tested together by giving the recurrence the largest
+remainder over those cells as its stopping bound. If the recurrence
+stops early, all of those inequalities hold. Otherwise retain
+every compatible triple $(c,z,t)$ on which the returned lower
+bound is insufficient. A second row can discharge any of these
+triples for which it is defined. Extra prices and capacity
+constraints on the named odd primes use the same rules as in
+the full cycle recurrence. In particular any added price is
+returned in full on the allowance side. The initial groups
+must cover every cell and the set of triples at the end must
+be empty. No catalogue of large single primes is needed.
+% @source even9.py | The 33 comparisons for two doubled poles, entry even
+
+There are \(33\) comparisons.
+The $18$ initial groups of cells test $165896$ pairs of
+local words against the $576$ cells with their assigned
+comparisons. They leave $4308$ triples. The $21$ additional
+tests leave none.

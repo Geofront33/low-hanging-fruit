@@ -1,0 +1,128 @@
+\subsection{Degree twelve at two and on the inner interval}
+
+We give the calculation since this refinement is used only on
+the ordinary unit case and on actual poles at two. Write
+$n=-\nu_2j\ge0$, $m=n+6$, $\rho=n\bmod 2$. Use the four
+Legendre flags of Section~\ref{s:3.1}. The parameters here are
+\[
+\begin{array}{c|ccccc}
+ L&e_L&\lambda_L&r_L&c_L&\delta_L\\\hline
+ a&4&1.018&8&(m+2)/4&2+\rho\\
+ b&2&.983&4&m/2&1+\rho .
+\end{array}
+\]
+In this table $r_L$ is a multiplicity. The depths are as
+in Section~\ref{s:3.2} prior to decreasing the depth at an axis.
+For the losses, let $y$ denote the cross ratio of positive
+depth $(m+2)/2\ge4$ in the orbit of a given parameter.
+Write $f=1-y+y^2$. Applying \Eq{2.5} to the unit terms
+in $j=256 f^3/(y^2(1-y)^2)$ gives, for the logarithmic
+operator of that equation,
+\[
+ \left(3(-y+2y^2)/f-2+2y/(1-y)\right)Dy
+             \equiv Dj-D(256)\pmod{\mathcal O}.
+\]
+The coefficient has valuation one. The right hand side
+is integral for even $n$ and has valuation at least $-1$
+for odd $n$. At the eight axes take the square root of
+$y$, giving the stated loss. At a sign flag write
+$z=\sigma+s$, $\sigma=\pm1$, so $y=-s(2\sigma+s)$.
+The coefficient of $Ds$ in $Dy$ is
+$1+s/(2\sigma+s)$, a unit. The other term is
+$2\sigma D(2\sigma)/(2\sigma+s)$ modulo integral terms and
+has valuation at least $-1$. This proves the second loss.
+
+Put $B=1/.88-1/1.12$, and define
+\[
+ J_L(h)=\int_{.88}^{1.12}
+        \min(\lambda_L u,2-\lambda_L u,1-h)\frac{du}{u^2}.
+\]
+Let $K_a,K_b,D$ be as in \Eq{3.1} with $P_0=311$.
+Relative to the allowance $Km-36B$ for all twelve roots
+the additional lower bound, in discount units, is
+\begin{equation}
+ D^{-1}\left(4K_a+36B+
+   \sum_{L=a,b} r_L c_L
+     \big(J_L(\delta_L/c_L)-J_L(e_L/311)\big)\right).
+ \label{f:ED1}
+\end{equation}
+In fact the main row is $(z,1)$. On a double interval
+keep both flag coordinates and the mixed lower bound from
+\Eq{2.4}, retaining even a negative cap.
+The first-layer integral and flag charge are proportional
+to $c_L$. Since $8c_a=2m+4$ and $4c_b=2m$, the excess
+in the unaltered terms is $4K_a$. For an unstable row
+the original bound by $I_L(\infty)/\lambda_L$ per unit
+flag weight still applies, with the actual depth on both
+sides of the wedge estimate in Section~\ref{s:3.3}.
+This uses the established height range.
+
+For fixed parity this discount is nondecreasing. Pointwise
+in the integral, the two possible slopes after subtracting
+the reference term are nonnegative, since that term is
+at most each of $\lambda_Lu,2-\lambda_Lu,1$.
+Thus one can stop at $98$ for even orders and $99$ for
+odd ones. The lower values at $n=0,1,2$ respectively are
+\(42.626999,28.721575,43.214772\).
+% @source legprice9.py | Discount at two for the three small orders
+For the ordinary unit case the old $14.19$ is subtracted
+before using this improvement. In particular the content
+at two is not included a second time. The extra amount
+is applied to the ordinary unmarked price and every mark
+of that type. For a polar column use the true order on
+its indicated side. No change is made on the other types.
+
+\paragraph{An occupied end on the inner interval.}
+For either sign and \(p\ge211\), suppose
+\(1-e^{1/2}\le t<1\) and \(X>1\) on this end.
+By Lemma~\ref{vfour:lines}, every prime factor of \(X\)
+is at least \((\sqrt{211}-1)^2>182\), hence at least
+\(191\). In chart \(0\) of \eqref{f:PS2} we may replace
+\(140\) by
+\begin{equation}
+        154.233-4.21\log X<133. \label{f:ED2}
+\end{equation}
+All other entries can be kept, including \eqref{f:ED1}.
+In particular \(126\) suffices for \(X\ge1000\).
+
+In \Sec{3.1} take \(0\le i\le13\), \(\eta=.114\),
+\((\lambda_a,\lambda_b)=(1.012,.988)\), \(P_0=311\).
+Use the same flags, polynomials and disjoint bands with
+the new endpoints. The odd-prime gain is unchanged in form
+since the high band in any odd overlap has order one.
+Use stars for the resulting quantities, including \(J_L\)
+in \eqref{f:ED1} with the new limits. The formulas of
+\Secs{3.1}{3.3} give
+\[
+ D^*>.1991518,\quad \Phi^*-G^*<-.6638076,\quad
+ A^*-2L^*\kappa^*>1.54.
+\]
+For every \(i\) the constant coefficient still dominates
+the sum of the other absolute coefficients by at least one.
+Use the resulting lower bound from \S\ref{vfour:spectral}
+for \(P\) in \Sec{3.3}, now with \(H\ge p\log X\ge211\log191>1000\).
+The stability margin exceeds \(120\). The same \(1/1024\)
+mesh on \([3/8,2]\) with \(d\le1/2\) gives
+\(q C^*<154.233\) for \(q=1.0201\).
+
+Apply Lemma~\ref{lem:transfer} with \(\delta=0\).
+The scaled \(6qB^*/D^*\) lies between \(7.09946\) and
+\(7.09947\). Thus the three numerator charges fit and
+the discounts \(14.19,42.59,28.39\) remain available.
+Also \(2qA^*/D^*>40\). At two, \(q\) times the new
+\eqref{f:ED1} exceeds the old rounded discount by more
+than \(2.48\) at each \(0\le n\le99\), sufficient by
+the fixed-parity argument above.
+At \(\ell\ge5\) insert \Eq{3.2} for \(1\le m\le311\).
+Against the original upward table one finds
+\[
+ q(m-w^*(m))-(m-w(m))>
+ \begin{cases}.0032&m<211,\\4.21&m\ge211.\end{cases}
+\]
+Beyond this range or when both charges are suppressed by
+divisibility the difference is \((q-1)m\). Thus \(\Delta=4.21\) works
+for every \(pr\), since \(211(q-1)>4.21\) and \(r>1\)
+implies \(pr>311\). Dropping the other nonnegative gains
+in \eqref{f:WB2} proves \eqref{f:ED2}.
+% @source shortgain.py | Inner interval, all pole orders, local rates and stability
+

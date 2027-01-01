@@ -1,0 +1,245 @@
+\subsection{A finite reduction valid for both multipliers}\label{vfour:coarse}
+
+Put \(t_i=j_i/1728\) for the two curves. Write \(N_i,b_i\) for
+the positive reduced denominators of \(t_i,j_i\), respectively, and put
+\[
+ d_i=\log\max(1,|t_i|,|1-t_i|),\quad H_i=d_i+\log N_i,\quad
+ \mathcal H=H_1+H_2 .
+\]
+In particular \(\mathcal H\ge d_1+d_2+\sum(m+n)\log\ell\).
+We apply \eqref{f:G3} with both height coefficients equal to one.
+A coarse version suffices to bound all orders at once. The
+important feature is that the bound on the smaller order at
+a matched pole will be strictly less than \(p\).
+
+\paragraph{Comparison inputs.}
+Use the following schedule at each end, choosing once on a common
+boundary. Let \(D_i\) denote the left endpoint of the chosen interval
+and \(i\) also its label when used as a subscript of a schedule entry.
+\[
+\begin{array}{c|c|r|r|r|r}
+ &d&\text{degree}&C&Y&\beta\\\hline
+ s &[0,7/2]&12&198&.866&8.02\\
+ b &[7/2,32]&24&208.009&1.7&7.49\\
+ u &[32,\infty)&120&217.405&6.25&7.49
+\end{array}
+\]
+These are the bounds of Section~\ref{vfour:spectral}
+and the real estimates of Sections~\ref{s:wave:disc}
+and~\ref{part:boxes}. Formula \eqref{f:S3} bounds \(H_i\) by \(C_i\) plus numerator and
+pole charges less local discounts, all local terms being multiplied
+by \(\log\ell\).
+% @source inputs/height.json | Spectral charges used in the first finite bound
+Write \(u,v,j_*\) for the three maximal
+numerator charges, \(w_i(a)\) for the pole charge and
+\(w(a)=\max_i w_i(a)\). The product formula of Section~\ref{vfour:comparison}
+bounds the sum of nonnegative geometric contributions by
+\begin{equation}
+ \alpha\sum_{k=1}^2(d_k+\log b_k)+G_{ij},
+ \quad \alpha_-\le\alpha\le\alpha_+<1 .
+ \label{f:C1}
+\end{equation}
+Here \(G_{ij}\) bounds the archimedean remainder using \(Y_i,Y_j\)
+and \(\beta_i+\beta_j\). The contributions come from one effective
+rational graph with zero mixed class. Write \(W_h,Z_h\) for lower
+bounds on the scalar and trace-zero coefficients, extended by zero,
+with \(h\le44000,35\), respectively. All determinants in the support
+are prime to \(p\).
+
+We spell out the specializations of \eqref{f:C1} and \eqref{f:G3}.
+For integral places we use Section~\ref{vfour:smallplaces},
+and for poles Lemma~\ref{vfour:lines} and the calculation
+of Section~\ref{vfour:comparison}.
+Use \(S_b,A_b,R_b\) of
+Section~\ref{vfour:horizontal277}, with the lower
+coefficients just specified.
+The input at integral places away from \(2,3,p\) pays the numerator
+charges provided
+\begin{equation}
+ A_2,R_2\ge2u,\qquad A_3\ge2v,\qquad R_3\ge v+j_*.
+ \label{f:C2}
+\end{equation}
+At the level allow one deficit at most
+\(\Delta_p=\max(0,2u-(1-2/p)S_2,2v-(1-2/p)S_3)\).
+At a double pole the local input is the binomial contribution of
+upper triangular matrices of diagonal \(i,j>0\) and upper entry
+\(a\bmod p\), each worth at least \(\min(im,jn)/p\) times its
+coefficient. The scalar condition on the reduction is membership in
+\(\mathbf F_p\vp\), the other condition is
+\(\operatorname{tr}(X\operatorname{adj}\vp)=0\).
+
+\paragraph{Uniform treatment of the orders.}
+At a matched pole the two tests select one \(a\) for
+\(i\equiv\delta j\) and all \(a\) for \(i\equiv-\delta j\),
+respectively, with no choices otherwise. At an unmatched double
+pole the lower left entry of \(\vp\) is nonzero, so the trace test
+selects exactly one \(a\). The resulting lower bounds are
+\begin{align*}
+ \Gamma_\delta(m,n)
+ &=\sum_{i,j\ge1}\Big(
+   p^{-1}W_{ij}\mathbf1_{i\equiv\delta j}
+       +Z_{ij}\mathbf1_{i\equiv-\delta j}\Big)\min(im,jn),\\
+ Z(r,s)&=\sum_{i,j\ge1} Z_{ij}\min(ir,js),
+       \qquad (m,n)=(pr,ps).
+\end{align*}
+Subscripts \(ij\) denote products. In the first line
+\(\chi_p(\delta)=\eps\). In particular one cannot change \(\delta\)
+between terms of this sum.
+
+For each such \(\delta\) let \(P_\delta\) consist of the pairs
+\((a,[\delta a]_p)\) with \(1\le a<p\) whose second entry is strictly
+smaller than all previous ones, using positive representatives.
+Every pair of positive orders with this ratio and prime to \(p\)
+dominates a member of \(P_\delta\) coordinatewise. Indeed, reduce
+both orders modulo \(p\), then take a minimum on the prefix ending
+at the first residue. Since \(w\) is nonincreasing, it suffices to
+check
+\begin{equation}
+ \Gamma_\delta(a,b)\ge w(a)+w(b)
+                  \quad ((a,b)\in P_\delta).
+ \label{f:C3}
+\end{equation}
+Let \(T=\min_\delta\Gamma_\delta(1,1)\),
+\(B=\min_{\delta,(a,b)\in P_\delta}\Gamma_\delta(a,b)\) and
+\(B_0=\min(B,pT)\). If \(pT\ge2w(p)\), \eqref{f:C3} pays all matched
+pole charges, including orders divisible by \(p\), for which the
+ratio need not be determined by the orders. At every matched pole
+we have both lower bounds \(B_0\) and \(T\min(m,n)\).
+
+\paragraph{The small primes.}
+The local input here is a bound for the net contribution, including
+the term \(\alpha\sum v_\ell(N_i/b_i)\).
+For \(\ell=2,3\), let \(s_\ell,f_\ell\) be the minimal ordinary and
+projectively trivial supersingular discounts in the three tables,
+with the latter discounts at degree twelve taken to be \(25,28.39\).
+Use the finite ray sum of \eqref{eq:finite-ray}.
+Let \(I_\ell\) be the minimum of the following three quantities,
+restricting \(D\) throughout to \(\chi_p(D)=\eps\).
+An empty minimum is \(+\infty\).
+\begin{itemize}
+\item For wild cyclic inertia use \(2(A_2+R_2)\) at two and
+\(A_3+R_3\) at three.
+\item For tame cyclic inertia use the minimum of
+\(\mathcal R_{\ell,5-\ell}(D)\) over \(D=1,2,3,6\).
+\item For noncyclic inertia use the minimum of
+\(\mathcal R_{\ell,e}(D)\) over \(D=1,\ell\), with \(e=12,6\), respectively.
+\end{itemize}
+These three bounds and the discounts are required only at integral
+places of the corresponding type. By Lemma~\ref{vfour:lines} a pole
+here is matched, incurs no pole charge at these primes, and gives
+both denominator differences in full. Thus with
+\(D'_\ell=2v_\ell(1728)\) a common lower bound is
+\[
+ h_\ell=\min\big(I_\ell,2f_\ell,
+          D'_\ell\alpha_-+\min(2s_\ell,B_0)\big).
+\]
+
+\medskip
+\begin{proposition}[Bounds on the heights and orders]\label{vfour:coarseproof}
+For a graph as above satisfying \eqref{f:C2}, \eqref{f:C3}, \(pT\ge2w(p)\) and
+\(\rho=1-\alpha_+>w(p)/p\), let \(U_1,U_2\) be the single and
+unmatched double poles, respectively, \(U=U_1\cup U_2\),
+\(K=\sum_{\ell\in U}(m+n)/p\), and set
+\[
+ c=\max(2w(1),h_2-12\alpha_-,h_3-6\alpha_-),\qquad
+ B_{ij}=C_i+C_j+G_{ij}+\Delta_p\log p-h_2\log2-h_3\log3 .
+\]
+Write \(I_\ell^p\) for the set of ends of order exactly \(p\)
+and \(\omega_k=w_k(p)\). Then
+\begin{align}
+ \rho\mathcal H
+ &+\sum_{\rm matched}(T\min(m,n)-c)_+\log\ell
+     +\sum_{\ell\in U_2}Z(m/p,n/p)\log\ell\notag\\
+ &\hspace{20mm} -\sum_{\ell\in U}\sum_{k\in I_\ell^p}
+           \omega_k\log\ell\le B_{ij}.
+ \label{vfour:c4}
+\end{align}
+\end{proposition}
+\begin{proof}
+Add the two one-curve inequalities and subtract the local
+contributions using \eqref{f:C1}. The coefficient of \(\mathcal H\) on
+the left is at least \(\rho\). Retain the denominator differences
+at two and three. At a matched pole away from two and three the
+surplus is nonnegative by \eqref{f:C3} and at least
+\(T\min(m,n)-2w(1)\). At two and three it is at least
+\(T\min(m,n)+D'_\ell\alpha_--h_\ell\) after the guaranteed
+contribution is removed. At a single pole there is no numerator
+charge by Lemma~\ref{vfour:lines}. Since \(w(a)=0\) for \(a\ge311\)
+and \(2p>311\), the only charges left on \(U\) have order exactly
+\(p\). Include the trace contribution at unmatched poles.
+\end{proof}
+
+Let \(L\) be the smallest prime satisfying
+\(L+1+\lfloor2\sqrt L\rfloor\ge p\).
+Writing \(q=\rho-\max(\omega_i,\omega_j)/p\) and
+\(D=D_i+D_j\), \eqref{vfour:c4} gives
+\[
+ \mathcal H\le\frac{B_{ij}-(\rho-q)D}{q},\qquad
+ K\le\frac{B_{ij}-\rho D}{qp\log L},\qquad
+ \min(m,n)\le\frac{B_{ij}/\log2+c}{T+2\rho}
+       \quad\text{at matched poles}.
+\]
+For the last bound use the two actual orders and let the part of the
+height supported on \(U\) pay for its own charges. If \(K=0\) then
+\(\mathcal H\le B_{ij}/\rho\).
+For the integer bound on \(K\), each unit outside \([L,2p-1)\)
+costs at least \(qp\log(2p-1)\) against \(B_{ij}-\rho D\).
+Inside that interval the base is single, with
+\(\min_{a\in\mathbf Z}|\ell+1-ap|\le2\sqrt\ell\)
+by the Frobenius argument (also true at \(p\)).
+At most one unit at that base may cost only \(qp\log\ell\).
+All others cost at least \(\rho p\log L\). Consequently one may
+first take the cheapest available single units below the smaller of
+the two general lower bounds, then charge that smaller bound.
+Rounding costs down and the budget up preserves an upper bound.
+
+For unmatched bases let \(P_1<P_2\) be the first two primes congruent
+to \(\pm1\bmod p\). At \(1\le r\le s\) put
+\[
+ A_{ij}(r,s)=\rho p(r+s)+Z(r,s)-
+ \begin{cases}
+ \omega_i+\omega_j&s=1,\\
+ \max(\omega_i,\omega_j)&r=1<s,\\
+ 0&r\ge2.
+ \end{cases}
+\]
+This increases in both arguments. Comparing \(A_{ij}(2,2)\log P_1\)
+and \(A_{ij}(1,1)\log(P_1P_2)\) separately with \(B_{ij}-\rho D\)
+can therefore force at most one unmatched base with smaller order
+\(p\). Then the first \(k\) with
+\(A_{ij}(1,k)\log P_1>B_{ij}-\rho D\) excludes all larger orders
+as well. Taking all six pairs of real ranges suffices since the graphs
+are symmetric under interchange. Bounds from distinct graphs are
+intersected only after completing the whole inequality for each.
+
+\begin{corollary}\label{vfour:coarsetable}
+At the seven primes below \(251\) in the finite range, for
+either sign, every matched pair has both orders prime to \(p\).
+Furthermore
+\[
+ \begin{array}{c|ccc}
+     &\mathcal H&\mathcal H\ \text{if } K=0&K\\\hline
+ \text{except }239^+ & <48p &\le10531&\le8\\
+ 239^+ &\le20391&\le17309&\le15 .
+ \end{array}
+\]
+\end{corollary}
+\begin{proof}
+Use the six pairs of intervals above at each signed level.
+For the bound on the smaller order allow a second graph
+and take the better complete bound. In evaluating a sum
+of minima, order the factor pairs \(ij=h\) by \(i/j\)
+and split at the query slope. Ties can be assigned to
+either side. Thus two partial sums suffice, with the order
+certified by cross multiplication or by truncation at
+\(2^{-32}\) when all denominators are below \(2^{16}\).
+Over the thirteen nonexceptional levels the largest ratio
+of the resulting height bound to \(p\) is \(11522/241\).
+The smallest difference between \(p\) and the bound on
+the smaller matched order is \(2\), attained at \(233^+\).
+This last check includes \(239^+\). Now apply
+Lemma~\ref{vfour:lines}. The individual integer ceilings
+are retained for the subsequent comparisons.
+\end{proof}
+% @source verify/coarse.py verify/flagbounds.py | All signed inputs, general and smaller-order graphs
+% @source check_compact.py | Maxima in the corollary and all fourteen integer bounds

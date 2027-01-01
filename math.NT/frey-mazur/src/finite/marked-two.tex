@@ -1,0 +1,195 @@
+\subsection{Charging the marked maps at two}\label{vfour:markedtwo}
+
+Here we combine the actual characteristic-two marking used for
+the local symbol with a choice of lifting lattices. We do this
+separately for each source of a word. The construction applies
+without a sign restriction on the multiplier. We retain the
+original prices of the tame, noncyclic and Tate cases.
+
+\subsubsection{The four other sources}
+
+Write $\Phi$ for the Frobenius of the indicated special fibre.
+For an integral place of trivial projective inertia use the
+common twist of Sections~\ref{s:10.4} and \ref{s:small:stack}. Up to a common
+unramified sign the possible traces are $0,1,2$. In the
+basis $P,\Phi P$ the mark is $a+b\Phi$ modulo $p$, with
+the norm prescribed by the same $D$ as in the local symbol.
+For trace two put $I=\Phi-1$. For cyclic wild projective
+inertia use the order-four unit $I$ fixed in the computation of
+that symbol. The mark is then $a+b I$ by the alignment in
+Sections~\ref{s:small:quadratic}--\ref{s:small:wild}. The following table specifies an
+integral plane $x+yU$ and the coordinates $(a',b')$ of the
+mark in it. The norm form is $N=x^2+txy+ly^2$.
+\[
+\begin{array}{c|c|cc|c|c}
+ \text{source}&U&t&l&(a',b')&\text{second plane}\\\hline
+ G_0&\Phi&0&2&(a,b)& \iota\,\mathbf Z[\Phi]\\
+ G_1&\Phi&1&2&(a,b)& -\\
+ G_2&I&0&1&(a+b,b)& \iota\,\mathbf Z[I]\\
+ W&I&0&1&(a,b)& \iota\,\mathbf Z[I]
+\end{array}
+\]
+In the first row take the automorphism satisfying
+$\iota\Phi=-\Phi\iota$, checked on the special model in
+Section~\ref{vfour:dyadic}. In the Gaussian rows take an
+automorphism conjugating $I$ to $-I$. The second plane,
+when used, meets the first only at zero and is entirely in
+the polar trace-zero space, since conjugation by the
+trace-zero generator changes its sign. It has the same norm.
+
+For every nonzero vector modulo overall sign put on the
+first plane the weight
+\[
+ W_N[\,b'x=a'y\bmod p\,]+
+ Z_N[\,a'(2x+ty)+b'(tx+2ly)=0\bmod p\,].
+\]
+Use just $Z_N$ on the second. These are the scalar and
+trace-zero tests obtained by polarizing the norm. The two
+tests on the first plane are disjoint on the support, since
+the mark has nonzero norm and $0<N\le44000<p^2$.
+The identification of a subscript uses the line of the
+actual mark. When a comparison is reversed, the adjugate
+conjugates that line. Conjugating all the vectors preserves
+the answer, including the minimum over lifting lattices.
+We also check this involution explicitly on the arrays.
+
+\subsubsection{Simultaneous lifting of all vectors}
+
+For all four sources give each vector the guaranteed integral depth
+\[
+                 g(x,y)=1+\nu_2(\gcd(x,y)).
+\]
+The first layer of both Gaussian planes for $W$ is justified
+by Section~\ref{s:small:wild}, where the deformations agree modulo
+$\varpi^2$ in absolute depth one. For $G_1$ the first plane
+is defined over the residue field. Multiplication by two
+increases a lift of depth at least one by at least one
+by Section~\ref{s:10.6}. The first layer of the two unramified
+supersingular cases is the reduction layer. A valuation
+of one in the degree does not by itself give a second layer.
+In particular the depth formula for $\delta=1/e_0$ in
+Section~\ref{s:small:ss} is not applied here with $e_0=1$.
+
+In the first three rows every map of the first plane is
+defined over the prime field. For $G_0$ the same is true in
+the second plane upon twisting the target by the unramified
+quadratic character. Over the unramified models the successive
+obstruction to lifting any of these maps lies in a
+one-dimensional space over $\mathbf F_2$ and is additive by
+Section~\ref{s:small:stack}. We can apply this to the entire plane
+before imposing either test on the mark. Thus among maps
+lifting to depth $j+1$ there is a nested sequence of
+sublattices $L_j$, with $L_0=\mathbf Z^2$ and
+$[L_j:L_{j+1}]=2$. Indeed restrict the next obstruction to
+the chosen $L_j$ and, if it is zero, take any sublattice of
+index two. This choice uses no assumption of independence
+of maps or of the two tests on one plane.
+
+For a weight function $w$ above first charge
+$\sum_v g(v)w(v)$. Add the value at $j=0,L_0$ of the
+following recursion, ending with $B_6=0$,
+\[
+ B_j(L)=\sum_{\substack{v\in L/\{\pm1\},\ v\ne0\\g(v)\le j}}
+                 w(v)
+       +\min_{\substack{M\subset L\\{}[L:M]=2}} B_{j+1}(M).
+\]
+Indeed each layer is charged once, either by $g$ or by the
+indicator for $L_j$. The latter can charge only a layer to
+which the actual map lifts. In coordinates
+$L=\langle(a,0),(b,c)\rangle$, $a,c>0$ and $0\le b<a$,
+the three triples of the children are
+\[
+ (2a,b,c),\qquad(2a,a+b,c),\qquad(a,2b\bmod a,2c).
+\]
+They are the kernels of the three nonzero linear forms
+modulo two in this basis. Use a separate minimum on each
+of the two planes of $G_0$. For $W$ and the second plane
+of $G_2$ use just the charge given by $g$.
+
+% @source mark2.py | Norms at each marked line in the two planes
+First round each graph coefficient down to a multiple of
+\(10^{-8}\). All norms in its support are
+enumerated by
+\[
+ (2x+ty)^2+(4l-t^2)y^2=4N,\quad y\ge0,\quad x>0
+                  \text{ if }y=0 .
+\]
+An entry for a vector can be stored directly in the line
+$(x:y)$ for $W_N$ and in the line
+$(-tx-2ly:2x+ty)$ for $Z_N$. For the second plane use a
+separate sum. After scaling by the graph coefficient, add $12+[s_2]$
+on $G_1$, $[d_2]$ on $G_0,G_2$, and $[a_2]$ on $W$.
+Take the better of this payment and the previous lower
+bound, using the same logarithmic mesh.
+Linear combinations of comparisons are made before
+minimizing over all sources of the word.
+
+\subsubsection{Two optional refinements of a marked payment}
+\label{vfour:initialkernel}
+
+In the trace-zero case let $B_E,B_F\in\mathbf F_2$ be the
+two parameters used to form the word on the good model, and
+put $b_*=B_E+B_F$. The first index-two lattice $L_1$ in
+the two recursions can be prescribed as follows.
+\[
+\begin{array}{c|cc}
+ b_*&\mathbf Z[\Phi]&\iota\mathbf Z[\Phi]\\\hline
+ 0&y\equiv0&x\equiv y\\
+ 1&x\equiv y&y\equiv0
+\end{array}
+\qquad(\bmod\ 2).
+\]
+Indeed, in the pointed slice $y^2+Sxy+y=x^3$ for the
+supersingular curve, $S\equiv 2B\pmod4$. One may make the
+change of equation reducing to the identity, by the smooth
+slice calculation of Section~\ref{s:small:ss}. In the change formula
+$a_1'=(a_1+2s)/u$, $s\equiv0$ and $u\equiv1$ modulo two,
+so the bit here is the one used in the unit formula.
+Equivalently, the slice is obtained by solving for the four
+changes of coordinates which set $a_2,a_3-1,a_4,a_6$ to zero.
+The linear terms in their reductions at the identity are
+respectively the horizontal translation, the change of scale,
+the shear and the vertical translation, giving an invertible
+linearization. Thus a lift of the identity exists modulo four
+exactly when $b_*=0$. For $\iota=I_0$ of
+Section~\ref{vfour:dyadic}, the same coordinate formula has
+$\bar s=\bar u=1$ and sends $S$ to $S+2$ modulo four.
+It therefore lifts exactly when $b_*=1$. These equivalences
+can be checked over the unramified closure, since lifts with
+fixed reduction are unique by rigidity and descend on the
+indicated twist.
+
+Neither $\Phi$ nor $\iota\Phi$ lifts modulo four between
+any two such models. Otherwise its dual would also lift.
+On tangent spaces both maps reduce to zero since a supersingular
+curve in characteristic two has no separable isogeny of degree
+two. The composite would act by zero modulo four, whereas
+multiplication by two acts by two. The obstruction space over
+the prime field has just one nonzero element on each plane,
+so the table follows by additivity. In using this refinement
+keep every pair consisting of a mark line and $b_*$ producing
+the observed word. Take a minimum over those pairs after
+combining the graphs, and also allow every other source as
+before.
+
+In the wild cyclic case $W$ there is a different optional
+improvement. Write $d=\nu_2(\gcd(x,y))$. On either plane
+one may replace $g$ by
+\[
+  1+d+\tfrac12[\,2^{-d}x,2^{-d}y\text{ both odd}\,].
+\]
+Indeed, for the ramified slice of Section~\ref{vfour:dyadic}
+one has $\pi^2=2d_0$ with $d_0$ an odd unit and $S/\pi$
+of residue one. The displayed action of $I_0$ there gives
+$h_{I_0}(S)-S\equiv2-S^2\equiv0\pmod{\pi^3}$. Thus
+$I_0$ lifts as an automorphism of the source to that precision.
+For a map $f$ lifting modulo $\pi^2$, the obstruction to the
+next layer of $f I_0$ is that for $f$ pulled back by $I_0$
+on $H^1(\mathcal O)$. This follows by precomposing local lifts
+with the lifted automorphism. On this one-dimensional space
+an automorphism of order dividing four acts trivially in
+characteristic two. Thus $f+f I_0$ lifts modulo $\pi^3$.
+Primitive Gaussian coordinates both odd are divisible by
+$1+I_0$ and this argument applies also on the left translate
+of the plane. Apply the multiplication estimate $d$ times.
+Only the additional half is charged, with downward rounding.

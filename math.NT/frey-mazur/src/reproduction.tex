@@ -1,0 +1,83 @@
+\section{Verification of the numerical arguments}\label{sec:verification}
+The supplement supplies the coefficients and the finite
+certificates. From its root, with the dependencies specified
+in the accompanying guide, run
+\begin{center}
+\verb|python3 -B replay.py fresh all|
+\end{center}
+where \path{fresh} must not exist. This runs the three
+parts in succession, starting with no generated tables.
+A list of the individual bounds, a concordance between
+this paper and the programs, and instructions for repeating
+a smaller calculation are in \path{docs/}. Paths to programs
+and coefficients in the paper are relative to
+\path{verification/}. The assertions to verify are as follows.
+
+\paragraph{One curve.}\slabel{descent:verify}
+The parts \path{descent/} and \path{eleven/} verify the
+height and diagonal estimates, the finite-field argument
+at each of the \(39\) primes from \(19\) to \(199\),
+and the arithmetic at \(11\). The finite-field calculation
+uses \(279\) fields. It requires both the forced coincidences
+and the bounds on their individual contributions. The
+separate test at eleven uses all four abscissas from
+Appendix~\ref{sec:cut-eleven}.
+
+\paragraph{The half-line.}
+The part \path{comparison/} first reconstructs the
+spectral data, including the integer coefficients, masses
+and local costs. For the half-line the inputs are the
+\(150\) weights and the two parameters for each of ten
+lists. Check the rank conditions, both signs in the mass
+bound, every ordered depth pair up to the stated exchanges
+and the four knots for every row of Table~\ref{tab:jet-choices}.
+For each knot, the local calculation covers the \(884\)
+short directions and the large-order alternatives, including
+the possibility of coincident designated places.
+For a separate calculation, \path{check_affine.py} starts
+from the printed Laguerre coefficients, integrates by
+incomplete gamma functions and counts the contributions of
+individual multiples to the local orders. It uses the same
+height data and proposed weights.
+% @source check_affine.py check_example.py | Alternative calculation on the half-line starting with the displayed polynomials
+
+\paragraph{The bounded interval.}
+For a finite relation, a coefficient vector is a starting
+point. One needs the correction of
+Proposition~\ref{vfour:repair}, with all the estimates valid
+over the resulting intervals. The remaining checks are as
+follows.
+\begin{itemize}
+\item For the \(24\) signed levels beginning at \(251\),
+verify both subdivisions of \S\ref{vfour:hightrees},
+including the two orientations in the mixed case,
+and the occupied-end tests of \S\ref{vfour:highsingles}.
+\item For the \(14\) signed levels below \(251\), check
+\eqref{f:Ntest} on every one of the \(576\) parent cells,
+the empty-support comparisons of \S\ref{vfour:cells},
+and the product bounds in \Sec{core:support-close}
+and \S\ref{part:low239}. For the mean in \eqref{f:M9}
+the range of translates includes \(p\mid c\).
+\item At \(239^+\) exhaust the five ordered types in the
+two product intervals of \S\ref{vfour:stacks}. Each
+successive lift test starts with the entire inverse image
+in \Eq{core:lift}.
+\end{itemize}
+The checks use integers and rationals, enclosures of real
+numbers, and the explicit error bounds of
+\S\S\ref{part:analytic}--\ref{part:green}. All assertions
+must be enabled. The inequalities and the covers are both
+verified. Counts serve to locate differences between
+calculations. Integer ranges for the implementations
+of the catalogue and the support tests are given in
+\path{docs/arithmetic.md}, and operation counts for the
+circle estimates in \path{docs/rounding.md}. No optimization step or precomputed list
+of surviving candidates is required.
+
+\bookmarksetup{startatroot}
+\section*{Use of artificial intelligence}
+OpenAI Codex (GPT-6) was used extensively to develop and check
+the mathematical arguments, examine references, and write and
+test verification programs. It also generated and revised the
+English text and \LaTeX{} source. The arguments in this paper
+have not been formally verified.

@@ -1,0 +1,352 @@
+\section{Roots and costs at the primes dividing the exponent}\slabel{wild:roots}
+We retain the conventions of \Sec{wild}. In the computations
+of first-order valuations \(D\) before an argument denotes a
+logarithmic derivative, as in \Sec{2.4}. All estimates use the
+same weights for the spectral and stability comparisons.
+
+\subsection{Dyadic roots and first-order coefficients}\slabel{4.3}
+Write \(m=\nu_2 t,\ h=\nu_2(1-t)\). If \(y=a\) or \(1/a\) is
+an integral coordinate with \(\nu_2(Dy)\ge-L_0\), passage to
+\(z\) or \(1/z\) costs at most \(L_0+1\) in the logarithmic
+derivative since \(\nu_2 k=1\) and \(K_0\) is unramified here.
+At weight zero we can subtract the depth of the coordinate and
+take the positive part for the first-order loss.
+
+\smallskip\noindent
+\emph{The polar branches, \(m\le-6\).}
+For \(m<-6\) put \(n=-6-m\). The Newton polygon of
+\(G_0(a)^2-64(1-t)a\) has one root of depth \(n\) and three of
+depth \(-n/3\). On rescaling the two sides the equations for the
+nonzero residues are linear and separable cubic, respectively,
+so the roots are tame. With \(T=a,1/a\) respectively,
+\[
+ T^e=(64(1-t))^{-1}A(T)^2,\qquad
+ (e,A)=(1,G_0),\ (3,T^2+18T-27).
+\]
+By \Eq{log-slope} both give \(L_0=[2\nmid n]\).
+We may always keep \(1\). If \(m=-6\) the
+reduction is \(a^4+a+1\) and the roots are unramified units, so
+take \(L_0=0\).
+
+\smallskip\noindent
+\emph{The range \(-6<m<6\).}
+Every \(a\) is a unit reducing to one.
+Set \(\epsilon=a-1,\ y=8+9\epsilon\). By
+\(t=-\epsilon y^3/(64a)\) we have
+\[
+                    \nu_2(\epsilon)=\nu_2(y)=R=(6+m)/4<3 .
+\]
+Take a nearest \(k\)-th root of unity \(\omega\) and write
+\(Z=z/\omega=1+\delta\). The two roots of unity in that residue
+class are negatives of one another, with mutual depth one.
+Their two depths at \(z\) sum to \(R\). The larger one is
+\[
+                      c=\nu_2\delta=\max(R/2,R-1).
+\]
+In a tie choose one flag throughout. For both \(k\) we have
+\(\nu_2\binom{k}{j}+jc\ge R\) for \(1\le j\le k\), using
+\(1+c\ge R\) for \(j=1\) and \(2c\ge R\) otherwise.
+
+For \(m\ne0\) apply \Eq{log-slope} at \(\epsilon\)
+to \(\epsilon y^3/a=-64t\). Here \(q_a=0,\ q_y=(R-2)_+\)
+and \(J=G_0(a)/(ay)\) has depth \(3+h/2-R>0\). Thus
+\(\nu_2(\epsilon D\epsilon)\ge2R+E-3-h/2\), with
+\(E=\min(-[2\nmid m],2-R)\).
+Apply \Eq{2.5} to
+\(\epsilon=\sum_{j\ge1}\binom{k}{j}\delta^j\). The logarithmic
+derivatives of rational coefficients have valuation at least \(-1\),
+giving
+\[
+        \nu_2(k\delta Z^{k-1}D\delta)
+                       \ge\min(2R+E-3-h/2,R-1).
+\]
+Use \(ZDZ\equiv\delta D\delta\), and take the better of this bound
+and the one from \(\nu_2(Da)\ge\min(0,2R-4-h/2)\).
+
+For \(m=0\) we have \(h\ge1\), which can be arbitrarily large.
+Introduce
+\[
+     u=(3a-1)/2,\qquad v=G_0(a)/8,\qquad
+        3u^2-1=2v,\qquad v^2=a(1-t).
+\]
+Here \(u\) is a unit and \(\nu_2v=h/2\). Put \(b=\nu_2(Du)\).
+For \(b\ge-1\) we have \(Da\) integral. Otherwise
+\(a=(2u+1)/3\) gives \(\nu_2(Da)\ge1+b\), and the equation
+for \(v^2\) gives \(\nu_2(Dv)\ge\min(b,-2)\). By \Eq{2.5}
+on \(3u^2-1=2v\),
+\[
+                1+b\ge\min(0,1+h/2+\min(b,-2)).
+\]
+If \(b<-2\) the right side is strictly larger than \(1+b\).
+We deduce \(b\ge-2\), then \(b\ge-3/2\) by substitution, and
+\(\nu_2(Da)\ge-1/2\). This completes the following bounds on
+the loss \(d_m\) of the first-order coefficient of \(Z\) or \(\delta\).
+\[
+ \begin{array}{c|rrrrrrrrrrr}
+ m&-5&-4&-3&-2&-1&0&1&2&3&4&5\\ \hline
+ d_m&2&3/2&2&1&2&3/2&3/2&0&1/2&0&0
+ \end{array}
+\]
+
+\smallskip\noindent
+\emph{The range \(m\ge6\).}
+Put \(a=1+8u\). Then
+\[
+                u(1+9u)^3+2^{-6}t(1+8u)=0 .
+\]
+For \(m=6\) the reduced roots avoid one and the derivative
+is \((1+u)^2\), so all are unramified units. For \(m>6\) one
+root has depth \(m-6\). The other three are units with
+\(\nu_2(1+9u)=(m-6)/3\). Rescaling gives a separable cubic at
+its nonzero residues, hence all roots are tame. The integral
+polynomial \(((1+4S)^k-1)/8\) reduces to \(S\) at two. Equating
+it to \(u\) gives a solution in the same field with
+\(\nu_2 S=\nu_2 u\). All the \(z\)'s thus have the form
+\(\omega(1+4S)\) with contact \(c=2+\nu_2 S\) and first-order
+valuation at least \(c-1\). One \(a\) gives \(c=m-4\) and the
+other three \(c=2\), including at \(m=6\).
+
+
+\subsection{The roots at three}\slabel{4.4}
+Write \(m=\nu_3 t,\ h=\nu_3(1-t),\ b=1/a,\ H_0=b^2+18b-27\).
+Then
+\[
+                          H_0^2=64b^3(1-t).
+\]
+The coefficient valuations of this quartic, in ascending order,
+are \(6,5,3,\nu_3(36-64(1-t)),0\). The relative different has
+valuation \(1/2\) in both tables. After taking \(k\)-th roots,
+the net increase in the logarithmic loss for \(a\) or \(b\)
+is \(1/2\). We give the losses before taking roots.
+
+\smallskip\noindent
+\emph{Poles.}
+For \(m=-n<0\) one root has \(\nu_3(a)=n\), on a linear side,
+and lies in \(\Q_3\). The other three have \(\nu_3 b=2+n/3\).
+Put \(b=9\beta,\ J_0=3\beta^2+6\beta-1\).
+In \(\beta^3/J_0^2=(64(1-t))^{-1}\), the denominator
+is a unit and \(J=-3(\beta-1)^2/J_0\) has depth one.
+By \Eq{log-slope} the losses for \(a\) on the first
+branch and \(b\) on the other three are at most
+\([3\nmid n]\) and \(1+[3\nmid n]\) respectively,
+since \(\nu_3(D9)\ge-1\). This includes \(n=3\)
+when \(\nu_3 j=0\).
+
+\smallskip\noindent
+\emph{Unit fibres.}
+For \(m=h=0\) one root is a local rational unit and the
+others have \(\nu_3 b=2\). Then \(\beta\) is a unit
+distinct from one in the residue field by the formula
+for \(t\) below. The same bounds apply with \(n=0\),
+so we can keep \(0,2\).
+
+For \(m=0,\ h=1\) the depths \(r=\nu_3 b\) are one
+\(1\) and three \(5/3\). For \(h\ge2\) all are \(3/2\).
+In \(b^{-3}H_0^2=64(1-t)\) set \(s=\nu_3 H_0=(h+3r)/2\).
+Here \(J=(b-9)^2/H_0\), of depth \(2r-s\), and
+\(q_{H_0}=s-\min(2r,1+r,3)\). Thus the loss in
+\Eq{log-slope} is at most
+\((2r-s+\max(1,q_{H_0}))_+\). It is bounded by
+\(1,4/3\) for \(h=1\), by \(3/4\) for \(h=2\)
+and by \(1/2\) for \(h\ge3\).
+
+\smallskip\noindent
+\emph{Zeros.}
+For \(m>0\) one \(a\) is a local rational unit with
+\(\nu_3(a-1)=m\). The remaining three have \(\nu_3 b=2\).
+For \(b=9\beta\),
+\[
+                   t=\frac{(1-\beta)^3(9\beta-1)}{64\beta^3}.
+\]
+Thus \(\epsilon=\beta-1\) has valuation \(m/3\). The coefficient
+of \(D\epsilon\) is \(3/\beta+9\epsilon/(9\beta-1)\), of depth one.
+By \Eq{log-slope}, \(\nu_3(D\epsilon)\ge-2\), so
+\(\nu_3(Db)\ge\min(-1,m/3-2)\).
+
+\subsection{The simple branches at three and five}\slabel{4.5}
+Suppose \(\ell=3,5,\ \ell\mid k\), and \(m=\vord(t)>0\).
+The unique root near \(a=1\) lies in \(\Q_\ell\) with
+\(\vord(a-1)=m\). For \(m=1\), the nearest root of unity has
+depth \(1/\ell\) at \(z\). Indeed the \(\ell\) roots in the same
+residue class have mutual depth \(1/(\ell-1)\). If even one
+contact attained this value the sum would exceed one.
+Since \(Da\) is integral, the relative first-order loss is at
+most \(1/(\ell-1)\). For \(m\ge2\) subtract one on both sides
+of \((1+\ell^{m-1}S)^k=a\) and divide by \(\ell^m\).
+The reduction is linear of nonzero slope. We get a unit \(S\)
+over \(\Q_\ell\) and the other roots by multiplying by \(\omega\).
+The contact is \(c=m-1\), with relative first-order valuation
+at least \(c-1/(\ell-1)\) for the contact coordinate. For \(k=30\)
+the change of coordinates involving \(\omega,Q\) requires at most
+an unramified extension relative to \(K_0\). The observation at the
+end of \Sec{2.4} allows us to verify depths there while still
+evaluating in the original relative ring and flag basis.
+
+
+\subsection{Costs at two}\slabel{wild:two}
+Put \(T_2=6(F-A)/(4k)\). The estimates below include
+the 2-adic content term. We distinguish rows of an upper
+bound on the loss per root to extract the discounts. For
+\(m=-6\) use \(T_2+Z_2(1)\). At a pole
+\(n=-\nu_2 j>0\), thus \(m=-6-n\), use
+\begin{equation}\eqn{wild:dyadicpole}
+ T_2+
+ \begin{cases}
+ (X_2(1/6,2)+3X_2(1/18,2))/4&k=6,\\
+ Z_2(2)&k=30.
+ \end{cases}
+\end{equation}
+In degree 24 the two actual weighted axis contributions before
+the \(X_2\) losses average to \(n F/24\). In degree 120 the
+weight is zero. For \(n\ge993\) use instead \(T_2-V_2\).
+For \(k=30\) even the lesser depth \(n/90\) is at least two,
+so we can read all first layers and lose nothing on the second.
+For \(k=6\), at an axis of index \(e=6,18\) the depth is
+\(c=n/e\), and \(ce/P_0\ge2\). In an integral chart the two
+end coefficients are units at two, so for \(r>0\) the isolated
+first pivot is exactly the extracted quantity in \Sec{wild:positive}.
+By \Eq{wild:derivative} the isolated two-layer sum is at
+least \(\min(\lambda uc,2rc-\lambda uc,rc-2)\).
+Read the first layers on the common input with zero residual
+bounds, then use the isolated second pivot. This gives \(V_2\)
+in addition to the average axis terms. These polar rows
+are needed only for \Eq{2.1}.
+
+For \(-5\le m\le5\) retain \(R,c,d_m\) of \Sec{4.3} and
+write \(s=\min(2,R)\). At \(k=6\) use zero weight and extract
+\(is\) from each layer by \Eq{translate:val}. The second
+column after extraction has termwise depth at least
+\(b_i=E_i c-is\ge c\) by the contact factor. By
+\Eq{wild:derivative}, we can use the loss
+\begin{equation}\eqn{wild:2six}
+  \frac{Km_++(F-A)(-m)_+}{24}-Js-
+    \mathcal P_2\big(0,b_i,\min(b_i-1,2i(R-s)-d_m)\big).
+\end{equation}
+At \(k=30,\ -5\le m\le2\), use \(s=R\), so \(c=R/2\le1\).
+After extraction the second column has depth at least \(c\)
+termwise. Indeed in the expansion in \(Z^k-1\) the difference
+of the translated coefficients gains one power of two, and the
+factor \(Z^r-1\) has depth at least \(c\) termwise. Thus use
+\begin{equation}\eqn{wild:2thirty}
+                  \frac{K m_+-A(-m)_+}{120}-JR+Z_2(d_m,c).
+\end{equation}
+For \(3\le m\le5\) in both degrees take \(w=R-2,\ \epsilon=w+d_m\).
+Since \(m/4-w=1/2\) the loss is at most
+\[
+                        K^\circ/2-Y_2(w,\epsilon).
+\]
+At \(k=6\) take the better of this bound and \Eq{wild:2six}.
+When \(m\ge6\) use \(w=c-1\ge1\). The average of these
+weights is \((m-2)/4\), and the loss is at most
+\(K^\circ/2-Y_2(1)\).
+
+Let \(b_2\) bound the largest of the applicable losses.
+At \(\nu_2 j=0\) the relevant row is \(m=-6\), at
+\(\nu_2 j=6\) it is \(m=0\) and at \(\nu_2 j\ge12\)
+it is the last row. We retain these three distinctions,
+as well as the two polar rows in the application to a pair.
+
+\subsection{Simple zeros and the cost at three}\slabel{wild:three}
+We first give the simple-zero calculation also used at five.
+For \(m=1\) in \Sec{4.5} take zero weight. In the coordinate
+\(\delta\), all terms of \(Z^k-1\) have depth at least one,
+so by \Eq{translate:val} we can extract \(i\) per layer.
+For \(i=0\) retain depth \(1/\ell\) in the second column.
+The determinant bound after extraction is at least \(-\tau\)
+by \Eq{wild:derivative}. Relative to \(K^\circ\) the resulting
+loss is
+\[
+                       K^\circ-J+Z_\ell^0(\tau,1/\ell).
+\]
+For \(m\ge2\), \Sec{4.5} permits weight \(w=m-1-\tau\)
+and \(\epsilon=0\). The loss relative to \(mK^\circ\)
+is at most \((1+\tau)K^\circ-Y_\ell(w)\).
+We can replace \(w\) inside \(Y_\ell\) by any known positive
+lower bound.
+
+Now take \(\ell=3\). For \(k=6\), each axis root is given
+weight \(\lambda c\) at its actual depth \(c\). For \(m=-n<0\)
+the depths are \(n/6,(n+6)/18\), respectively, giving
+\[
+ \frac14\left(\frac n6 F_6+
+          3\frac{n+6}{18} F_{18}\right)=\frac{nF}{24}+\frac{F_{18}}4 .
+\]
+If \(m\ge0\), the sum of the depths of \(b=1/a\) on the
+outer branches is six before taking sixth roots. In particular
+for \(m=0<h\) \emph{all four} are outer branches. This gives
+the same extra \(F_{18}/4\). For \(k=30\) there is no axis
+weight. The ordinary first-order loss for an integral
+coordinate is bounded by the logarithmic loss less its
+depth, truncated below at zero.
+
+The table gives the two averages, with \(F_{18}/4\) still
+to be subtracted in degree 24. Use \(Z=Z_3,\ X=X_3,\ Y=Y_3\),
+\(q=1/30,\ L_1=K^\circ-J+Z_3^0(1/2,1/3)\) and
+\(L_2=3K^\circ/2-Y(1/2)\). The entries follow by applying
+\Sec{4.4} to the integral chart of each root, including the
+net logarithmic loss \(1/2\) in taking roots.
+\begin{equation}\eqn{wild:table3}
+\begin{array}{c|cc}
+ &k=6& k=30\\\hline
+ m<0&
+ \frac14(X(1/6,3/2)+3X(7/18,5/2))&
+ \frac14(Z(3/2-q)+3Z(5/2-7q/3))\\
+ m=h=0&
+ \frac14(Z(1/2)+3X(1/3,5/2))&
+ \frac14(Z(1/2)+3Z(5/2-2q))\\
+ h=1&
+ \frac14(X(1/6,3/2)+3X(5/18,11/6))&
+ \frac14(Z(3/2-q)+3Z(11/6-1/18))\\
+ h=2&X(1/4,5/4)&Z(5/4-1/20)\\
+ h\ge3&X(1/4,1)&Z(1-1/20)\\
+ m=1&\frac14(L_1+3X(1/3,13/6))&
+       \frac14(L_1+3Z(13/6-2q))\\
+ m\ge2&\frac14(L_2+3X(1/3,11/6))&
+       \frac14(L_2+3Z(11/6-2q))
+\end{array}
+\end{equation}
+The first row used \(n\ge1\) only for the remaining cost
+functions. At \(\nu_3j=0\), \(n=3\), so by the improvement
+in \Sec{4.4} we may replace the first row, for the two
+columns respectively, by
+\begin{equation}\eqn{wild:3unit}
+       \tfrac14(X(1/2,1/2)+3X(1/2,3/2)),\qquad
+       \tfrac14(Z(2/5)+3Z(7/5)).
+\end{equation}
+For descent use the maximum in \Eq{wild:table3}, and for a
+pair also compare \Eq{wild:3unit}. Subtract the common
+\(F_{18}/4\) at \(k=6\) to obtain \(b_3\). For \(r_3\) use
+the largest row at \(h\ge1\), and for \(d_3\) the row at
+\(h\ge3\).
+
+\subsection{Five in degree 120}\slabel{wild:five}
+For \(k=6\) five has already been treated and \(b_5=0\).
+Let \(k=30,\ \tau=1/4,\ b_*=Z_5(\tau)\). An unramified unit
+on the quartic has integral first-order coefficient. On a
+branch at tame depth \(v\) from an unramified unit centre
+the loss is at most \((1-v)_+\). Taking thirtieth roots adds
+one to the logarithmic loss and passage to the relative ring
+recovers \(3/4\). Thus by the Lipschitz bound in \Eq{wild:Z}
+the cost is at most \(b_*+B(1-v)_+\). For the double branches
+take \(v=\nu_5 U/2\), and for the triple branch \(v=\nu_5 V/3\)
+when the respective orders are positive. The parts proportional
+to \(B\) are covered by \Eq{4.5}. At a pole of order \(n>0\)
+the tame quartic roots have logarithmic loss at most one.
+The integral chart at depth \(c=n/30,n/90\) has cost at
+most \(b_*+B(1-c)_+\), the excess now covered by \Eq{4.6}.
+
+For the simple branch at \(m=1,2\), \Eq{4.5} has allowed
+\(m(K^\circ-K_m^\circ)\) per root. Use the calculation of
+\Sec{wild:three}, with weight at least \(3/4\) at \(m=2\)
+and \(7/4\) at \(m\ge3\). The following four entries cover
+\(m\le0,\ m=1,\ m=2,\ m\ge3\), respectively,
+\begin{equation}\eqn{wild:5}
+\begin{aligned}
+ b_5=\max\{&b_*,\ \tfrac14(K_1^\circ-J+Z_5^0(1/4,1/5)+3b_*),\\
+           &\tfrac14(5K^\circ/4-2(K^\circ-K_2^\circ)-Y_5(3/4)+3b_*),\\
+           &\tfrac14(5K^\circ/4-Y_5(7/4)+3b_*)\}.
+\end{aligned}
+\end{equation}
+When \(\nu_5 V=0\) the first entry suffices, including at a
+pole. This proves the claimed separation of the ordinary
+charges at five from the discount \(s_5\).

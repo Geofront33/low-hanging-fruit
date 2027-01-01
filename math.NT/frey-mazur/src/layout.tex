@@ -1,0 +1,133 @@
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,booktabs,array,longtable}
+\usepackage[a4paper,textwidth=162mm,textheight=243mm,headheight=14pt,headsep=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{inklink}{RGB}{19,67,103}
+\usepackage[unicode,colorlinks,linkcolor=inklink,citecolor=inklink,urlcolor=inklink,
+  bookmarksnumbered,bookmarksdepth=3,bookmarksopen=false,pdfdisplaydoctitle=true]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={A Frey--Mazur bound over \unichar{8474} via Arithmetic Tensor Geometry},
+  pdfauthor={Ruixin Wang},pdfsubject={Elliptic curves and Galois representations},
+  pdfkeywords={Frey-Mazur, isogenies, arithmetic tensor geometry, spectral heights}}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\@settitle}{%
+  \begin{center}\parbox{.68\textwidth}{\centering\Large\bfseries\@title\par}\end{center}}
+\makeatother
+\clubpenalty=9000
+\widowpenalty=6000
+\displaywidowpenalty=6000
+\numberwithin{equation}{section}
+\newtheorem{mainthm}{Theorem}
+\newtheorem{maincor}[mainthm]{Corollary}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newcommand{\legendre}[1]{\left(\frac{#1}{p}\right)}
+\newcommand{\nC}{\mathcal N}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\boxnote}[1]{\par\smallskip\noindent\emph{#1.}\enspace}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Qbar}{\overline{\mathbb Q}}
+\newcommand{\GQ}{G_{\mathbb Q}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\A}{\mathbb A}
+\newcommand{\HH}{\mathfrak H}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vp}{\varphi}
+\newcommand{\vord}{\nu_\ell}
+\newcommand{\al}{\alpha}
+\newcommand{\la}{\lambda}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\mS}{\mathfrak S}
+\newcommand{\mT}{\mathfrak T}
+\newcommand{\mC}{\mathfrak C}
+\newcommand{\mR}{\mathfrak R}
+\newcommand{\mB}{\mathfrak B}
+\newcommand{\mD}{\mathfrak D}
+\newcommand{\fm}{\mathfrak m}
+\DeclareMathOperator{\area}{area}
+\DeclareMathOperator{\coker}{coker}
+\newcommand{\wt}{\widetilde}
+\newcommand{\wh}{\widehat}
+\newcommand{\ov}{\overline}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\mf}{\mathsf F}
+\newcommand{\Del}{\Delta^*}
+\newcommand{\eqn}[1]{\label{eq:#1}}
+\newcommand{\Eq}[1]{\eqref{eq:#1}}
+\newcommand{\Sec}[1]{\S\ref{s:#1}}
+\newcommand{\Secs}[2]{\S\S\ref{s:#1}--\ref{s:#2}}
+\providecommand{\slabel}[1]{\label{s:#1}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\twoby}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SLg}{SL}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\NS}{NS}
+\DeclareMathOperator{\ch}{ch}
+\DeclareMathOperator{\Fr}{Fr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\covol}{covol}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.2em}
+\setlength{\arraycolsep}{4.6pt}
+\raggedbottom
+\newcommand{\cS}{\mathcal S}
+
+\newcommand{\bookdivision}[2]{%
+  \par\clearpage
+  \bookmark[level=0,bold,dest=part.#1]{#2}%
+  \addtocontents{toc}{\protect\par\protect\addvspace{5pt}%
+  \protect\noindent\protect\hyperlink{part.#1}{\protect\textbf{#2}}\protect\par\protect\nobreak}%
+  \begingroup
+    \centering\large\bfseries
+    \hypertarget{part.#1}{#2}\par
+  \endgroup\nobreak}

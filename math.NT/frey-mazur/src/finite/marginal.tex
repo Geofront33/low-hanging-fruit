@@ -1,0 +1,129 @@
+\subsection{A lower bound for the product of the two Poisson remainders}
+\label{vfour:marginal}
+
+The nonnegative remainder discarded in \eqref{f:A2} has two prescribed
+marginals, up to nonnegative terms of known mass. This gives
+another saving even when both arguments on the inner circles
+are arbitrary. In all formulas the marking \(k\) stays fixed.
+
+On the two outer circles, with normalized angular measure, set
+\[
+ H=N_0^{-1}\log |F|+L+14.92\alpha,\quad
+ D=B-H,\quad
+ M=B-14.92\alpha-C_k+r\sum b_{ij}\min(i,j).
+\]
+Here \(B\) is the same bound as in \eqref{f:A2}, so \(D\ge0\).
+By Jensen's formula and the boundary mean of each binomial,
+\[
+ \int D(\theta,\eta)\,d\eta
+     =M-A_k(R e^{i\theta})-J_1(\theta),
+ \qquad J_1\ge0.
+\]
+There is a corresponding identity with the two variables
+interchanged. Both \(J_i\) have the same integral \(J\), since
+the axial series have zero mean. This integral is bounded above
+by the sum in \eqref{f:A3} with \(\tau=0\), for this very marking.
+In particular \(\int D=M-J\). Logarithmic singularities cause no
+problem, as the finite zero counts with the integrals \eqref{f:A3} give
+locally integrable logarithms.
+
+In passing to \eqref{f:A2}, the only use of the outer pointwise
+bound in the remaining double integral permits us to subtract
+\begin{equation}
+             \int (P_x-u)(P_y-v) D. \label{f:A5}
+\end{equation}
+This is done before bounding the restored triangular functions.
+Put \(r_1=1-u^2,r_2=1-v^2\) and
+\(a=(1+\cos(\theta-\arg x))/2\),
+\(b=(1+\cos(\eta-\arg y))/2\). Then
+\[
+ (P_x-u)(P_y-v)=u v r_1r_2
+          \frac{ab}{(1-r_1a)(1-r_2 b)}.
+\]
+The reciprocal product is log-convex and positive, hence convex.
+We use two affine minorants \(A+Ca+Eb\). The first is
+the constant \(1\), so \(C=E=0\). The second is the tangent
+at \((1/3,1/3)\). Writing \(G=1/((1-r_1/3)(1-r_2/3))\),
+its three nonnegative coefficients are
+\[
+ C=G r_1/(1-r_1/3),\quad E=G r_2/(1-r_2/3),\quad
+ A=G-(C+E)/3>0.
+\]
+
+Define
+\[
+ g(t)=t-t^2/2,\quad h(t)=t^2-2t^3/3,\quad
+ j(t)=t-t^2+t^3/3,\quad c=A/2+(C+E)/3,
+\]
+\[
+ g_1=Ag+Ch+Ej,\qquad g_2=Ag+Eh+Cj .
+\]
+These functions increase from 0 to \(c\). We have
+\begin{equation}
+           ab(A+Ca+Eb)\ge g_1(a)+g_2(b)-c . \label{f:A6}
+\end{equation}
+Indeed equality holds on \(a+b=1\), by differentiation and
+evaluation at one endpoint. For fixed \(b\), the derivative
+of the left side with respect to \(a\) is increasing in \(b\)
+and equals \(g'_1(a)\) when \(b=1-a\). This proves \eqref{f:A6}.
+
+At \(t=(1+\cos\theta)/2\) the coefficients of
+\(1,\cos\theta,\cos2\theta,\cos3\theta\) are respectively
+\[
+ \begin{array}{c|rrrr}
+ &1&\cos\theta&\cos2\theta&\cos3\theta\\ \hline
+ g&5/16&1/4&-1/16&0\\
+ h&1/6&3/16&0&-1/48\\
+ j&11/48&5/32&-1/16&1/96 .
+ \end{array}
+\]
+Set \(x_1=|c_1|R\), \(x_2=|c_1+c_2/2|R^2\),
+\(x_3=|c_1+c_3/3|R^3\) in the notation following \eqref{f:A1}.
+They bound the corresponding moments of either axial series
+against phase-shifted cosines. Integrating \eqref{f:A6} against \(D\),
+each unknown integral against \(J_i\) costs at most \(cJ\),
+and the constant \(-c\) returns \(cJ\). Thus \eqref{f:A5} is at least
+\begin{equation}
+ u v r_1r_2\left[
+ A\left(\frac M8-\frac J2-\frac{x_1}2-\frac{x_2}8\right)
+ +(C+E)\left(\frac M{16}-\frac J3-\frac{11x_1}{32}
+                        -\frac{x_2}{16}-\frac{x_3}{32}\right)
+ \right]. \label{f:A7}
+\end{equation}
+Use the maximum of zero and the two bounds. They apply to
+the original function at every pair of arguments. Hence they
+may also be subtracted from the vertex estimates before
+interpolating the modified function of
+Section~\ref{vfour:signedaxes}. No distribution assumption on
+the two angles, on the zeros, or on the signs is required.
+
+\paragraph{A separate refinement of the first deficit.}
+In \eqref{f:A4} one can also use the following upper bound for the
+first term in the braces. Fix the inner height \(W\) and a
+degree group \(l<T\le h\) with \(l>Y^2\). Write
+\[
+ V(t)=f_a\left(\frac{2\pi}{p}
+             \left(\frac{hW}{t^2+W^2}-Y\right)_+\right).
+\]
+This is nonincreasing for \(t\ge0\) and vanishes identically
+for sufficiently large \(t\). For each residue pair the
+absolute distances in its progression, with repetitions,
+are
+\[
+       u+np,\quad p-u+np\quad(n\ge0)
+\]
+for some \(0\le u\le p/2\). The endpoints allow ties.
+Thus we may include in the minimum
+\begin{equation}
+ \frac1{J_0(l)}
+ \max_{0\le j<4}\sum_{n\ge0}
+       \left[V(jp/8+np)+V(p-(j+1)p/8+np)\right]. \label{f:A8}
+\end{equation}
+Indeed every residue pair contributes at least \(J_0(l)\)
+to the unweighted Jensen sum for its degree, and at most the
+numerator to the pointwise deficit. This applies to all source
+arguments, including those at which a zero is on the circle.
+In the interval evaluation, stop a progression only after
+proving the argument of the positive part strictly negative.
+The second deficit in \eqref{f:A4} is unchanged. The estimate \eqref{f:A7}
+and the refinement \eqref{f:A8} concern different terms of \eqref{f:A2}.

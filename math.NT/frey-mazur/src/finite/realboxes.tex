@@ -1,0 +1,364 @@
+\subsection{Real boxes for a fixed marking}\label{vfour:boxreal}
+
+At the real place we can use the full boundary of a disk,
+one circle with the other point fixed, or the actual pair of
+points. A bound on actual real points alone need not bound a
+circle. We distinguish these domains because we will interpolate
+bounds on the first two and use the third for individual terms
+of the wave estimate. Complex conjugation gives two eigenlines
+on each torsion plane. The marking matches the lines in the
+same order or in the opposite order in the chosen period bases.
+We call these the \emph{aligned} and \emph{opposite} positions.
+
+\paragraph{Convexity after clearing the poles.}
+Here we use the holomorphic version of the comparison function.
+Fix the graph, a rational choice of its weights, a marking and
+the exponent used to clear denominators. In the two cusp
+coordinates let \(F\) denote the function with the axial poles
+cleared and with all its zeros retained. In particular any
+binomials removed when computing axis limits have to be restored
+in the upper bound for this function. Define
+\[
+ M(s,t)=\log\max_{|x|\le e^{-(s+7.4)/p},\ |y|\le e^{-(t+7.4)/p}}
+                |F(x,y)|.
+\]
+The logarithm of this maximum is jointly convex wherever these
+closed disks lie in the domain of holomorphy. Indeed on a strip
+\(0\le\Re z\le1\), substitute
+\[
+ x=\xi\exp(-((1-z)s_0+zs_1+7.4)/p),\qquad
+ y=\eta\exp(-((1-z)t_0+zt_1+7.4)/p)
+\]
+with \(|\xi|,|\eta|\le1\). The three-lines theorem and a supremum
+over \(\xi,\eta\) give the assertion. With the second point fixed,
+the corresponding assertion holds in the first variable alone.
+Dividing by the positive clearing exponent, adding a fixed
+vertical correction and a common upper bound for the two
+discriminant errors, and maximizing over admissible markings
+all preserve convexity. For the bounds below it suffices to
+interpolate for each fixed marking and each fixed choice of
+weights separately.
+
+Suppose \(d_1\ge d_2\ge200\). Alignment is impossible
+by \eqref{f:TR5} below, even in the presence of single poles.
+For the opposite position the
+two-circle estimate, with the binomials restored, bounds the
+full maximum on each distinguished boundary. Add
+\(c C_i(s)+d C_j(t)\) to the vertex estimate, using the
+notation of \eqref{f:L3}. If \(d_1,d_2\in[a,b]\), it is enough to
+find a plane \(T-\nu_1 s-\nu_2 t\) above the three values
+at \((a,a),(b,a),(b,b)\). On an unrestricted rectangle use
+all four corners. The numerical majorants at the vertices
+may come from different estimates of the same maximum.
+Only the maximum to be bounded, together with the true
+continuous upper intercepts, has to be convex. There is no
+convexity requirement on the numerical formula used at the
+vertices. Substitute the plane for the full real expense in
+\eqref{f:L3}. Its first slope gives \(-\nu_1 R\) in the local entry,
+so it affects precisely the same poles as the depth bound.
+Checking the plane at the corners after rounding both slopes
+is sufficient.
+
+For \(d_1\ge200\), \(5\le t\le d_2\le v\le200\), alignment
+admits the saving \(\min_\delta\Gamma_\delta(\lfloor d_1\rfloor+1,
+\lfloor d_2\rfloor+1)\) on the full smaller disks. Use
+Lemma~\ref{lem:two-radii} at outer height .866 with
+\(p s_i=\lfloor d_i\rfloor+1\), since \(7.4-1>2\pi\cdot.866\).
+When the
+marking is reversed and the second point is retained on its
+real locus, use a one-circle bound uniform on \([t,v]\) at
+each endpoint for the first coordinate. Interpolate only in
+that coordinate for the holomorphic factor, with the second
+point held fixed. The second intercept has its own secant
+on \([t,v]\). This distinction is required for bounds on a
+restricted range of arguments.
+
+\paragraph{A Gaussian estimate and its local contributions.}
+Suppose \(s\le d_1\le h\), \(s\ge200\), and \(t\le d_2\le v\).
+In a real basis where the first component has real part
+\(0\) or \(p/2\), put \(V(x)=(x+7.4)/(2\pi)\).
+An upper bound for the second imaginary part before interchange
+is \(W=\max(13.2,v+7.48)/(2\pi)\). A point on the unit arc
+may first be moved to real part \(1/2\) by \(-1/(\tau-1)\).
+The second coordinate can be interchanged with its other real
+eigenline by \(-1/\tau\) or
+\((p\tau-(p^2+1)/2)/(2\tau-p)\). Both transformations have
+determinant one. Their automorphy factors in absolute value are
+at least one. In these diagonalizing bases the imaginary parts
+are at least \(V(d_1),w\) with \(w=1/(4W)\). If alignment was
+already given and \(5\le t\le200\), we may use
+\(w=(t+7.4)/(2\pi)\). In either case \(w\le V(s)\).
+
+Choose a positive odd \(a<p\) and put \(N=pa\), with second
+side 1. The nonzero-wall test for side 1 works after
+interchanging the names of the sides. In these real bases
+write \(\delta\) for the \emph{second} diagonal entry divided
+by the first. Rescale the given isomorphism to have diagonal
+\((1/a,\delta/a)\bmod p\). Thus the row in \Eq{13.3} reads
+\(ai+j=r\bmod N\), by combining the congruences modulo
+\(p\) and \(a\). We may take \(K/D=\delta\bmod p\) with
+coprime positive \(p\)-units \(K,D\). The only possible
+obstruction is \(1+\delta/a^2=0\bmod p\). If \(\chi_p(-1)\ne\eps\) this
+is impossible. Otherwise choose two distinct odd candidates
+below \(p\), and use lower bounds valid for both.
+
+Write
+\[
+ H=V(x)+a^2w,\qquad L(x)=V(x)w/H,\qquad J(x)=\sqrt{N/(2H)}.
+\]
+Completing the square in the two Gaussian sums of the
+rectangular evaluation at zero gives the row-norm square bound
+\[
+ (1+J(x))\sum_{k,l\in\mathbb Z}
+ e^{-\pi N(V(x)k^2+wl^2)/2}
+ \sum_{j\in\mathbb Z}
+ e^{-2\pi L(x)(r+Nj+(ak+l)N/2)^2/N}.
+\]
+Indeed with translated coordinates \(i',j'\) the quadratic
+form splits into \(L(ai'+j')^2+H(i'-aw(ai'+j')/H)^2\).
+Use the maximum plus integral bound in the free coordinate.
+For \(k=l=0\) extract the centered term
+\(e^{-2\pi Lr^2/N}\), with \(|r|\le(N-1)/2\).
+For \(j\ge1\), put \(m=r+(N-1)/2\). Then
+\[
+ ((r+Nj)^2-r^2)/N
+    =Nj(j-1)+j(2m+1)\ge 2N(j-1)+2m+1 .
+\]
+Using \(\log(1+t)\le t\) and reflecting for \(j<0\),
+the mean logarithmic error is at most
+\(2N^{-1}\sum_{n\ge0}e^{-2\pi L(2n+1)}
+=1/(N\sinh(2\pi L))\le1/(\pi NL)\).
+For the other translates use the upper bound
+\(1+(2NL)^{-1/2}\) for the inner sum and
+\(e^{\pi NL/2}\) for the reciprocal of the centered term.
+The other pairs
+\((k,l)\) are grouped by \(|k|+|l|\), with \(4j\) pairs at
+positive level \(j\). Thus a common upper bound on the entire
+interval is
+\[
+ E=\frac1{\pi NL(s)}
+   +\frac{4(1+(2NL(s))^{-1/2})
+                 e^{-\pi N(w-L(h))/2}}{(1-e^{-\pi Nw/2})^2}.
+\]
+The theta constants of real parts 0 or \(p/2\) have modulus
+at least one, by separating even and odd indices. The
+discriminant loss is at most \(7.46+8.02\), including the
+possible move from the arc. Hadamard's inequality and
+\(\sum r^2=N(N^2-1)/12\) give the real income
+\[
+ 2\pi(N+1)L(x)-\frac{12N}{N-1}\big(\log(1+J(s))+E\big)-15.48 .
+\]
+This is concave in \(x\). Take the lower secant using the
+minimum among the candidates at each endpoint, obtaining
+\(A+Bx\), with \(B\ge0\). The same determinant has the
+unconditional pure cusp lower bound \(\xi S\), where
+\(\xi=(a^2-1)/(pa-1)\). Take the smaller \(\xi\) among
+the candidates. For matched poles the lower bound is at
+least \(\max(\xi S,\sigma)\). On substituting \eqref{f:L1} we obtain
+the additional row
+\begin{equation}
+ A+(B-1)(q+pz)-B d_2+
+ \sum\big(\max(0,\xi S-\sigma)-BR\big)\log\ell\le0 .    \label{f:RB4}
+\end{equation}
+One global scalar suffices for each row. The disjunction
+between the two odd integers is resolved before forming \eqref{f:RB4}.
+
+\paragraph{A common test for alignment.}
+The pointwise argument allows any fixed lower ordinates
+\(V\ge w>0\) in the same bases, with the displayed
+discriminant loss. Use these constants in \(H,L,J,E\)
+before completing the square. Keeping just \(\sigma\)
+at the matched primes and zero elsewhere gives
+\begin{equation}
+ \frac{H'}p\ge z+\frac qp
+ \ge 2\pi(a+1/p)L-\frac{12a}{pa-1}
+       \big(\log(1+J)+E\big)-\frac{15.48}p . \label{f:MCp}
+\end{equation}
+Here \(\sigma>0\) by \eqref{f:R3} and the height bound.
+Neither support is prescribed.
+
+\begin{lemma}\label{lem:aligned}
+At every signed level in the finite range,
+\begin{equation}
+ \min(d_1,d_2)\ge165\quad\Longrightarrow\quad
+ \text{opposite position}. \label{f:TR5}
+\end{equation}
+If the larger depth is at least \(165\) and the smaller at
+least \(5\), alignment requires \(z>21\) for \(q\le34\).
+\end{lemma}
+\begin{proof}
+Take the larger depth first. Under alignment the lower
+ordinates \(V=27.4\) and \(w=27.4\) or \(1.9\), respectively,
+are valid by \Sec{wave:disc}, since
+\(2\pi V<165+7.4\), \(2\pi\cdot1.9<5+7.4\).
+Use \(a=1,3\) in the first case and \(3,5\) in the second,
+choosing an admissible value globally.
+For all four choices \(L>.69,\ w-L>.7,\ J<4,\ E<.003\).
+Thus the last two costs of \eqref{f:MCp} sum to less than
+\(1/4\). For \(w=27.4\) we get \(H'/p>51\), whereas
+\eqref{f:HS1} and Corollary~\ref{vfour:coarsetable} give
+\(H'/p<48\) except at \(239^+\). There
+\(\chi_{239}(-1)=-1\), so \(a=1\) is admissible and
+\(H'/p>27.4\pi-1/4>85.5>20391/239\).
+% @source check_boundary.py | Both alignments and the four admissible-side bounds
+For \(w=1.9\) both choices give \(aL>3.47\), so
+\(z>2\pi\cdot3.47-1/4-34/211>21\).
+\end{proof}
+
+\paragraph{Refinements of \eqref{f:RB4}.}
+If the shallow point lies outside
+\(1-e^{1/2}\le j/1728\le1\) and \(d_2\le 5\), it is on one
+of the vertical lines of the usual fundamental region.
+One can use \(w=.866\) in the aligned case. For the other
+case the bound \(1/(4W)\) is unchanged. The factor 15.48
+in the preceding estimate is \(7.46+8.02\). The half-axis
+reached from the unit circle has ordinate \(u\) between
+\(1/2\) and \(\sqrt3/2\). There
+\[
+ -\log|\Delta|\le 2\pi u+
+   24e^{-2\pi u}/(1-e^{-2\pi u})^2 <8.02 ,
+\]
+as is seen by bounding the two terms separately.
+For the theta constants at zero, real part zero gives a
+positive series beginning with one. At real part \(p/2\)
+the even terms are positive and the odd terms purely imaginary,
+since \(N\) is odd.
+
+For \(t\ge5.72\) one may improve the secant
+without changing any Gaussian error bound. Put \(A_0=s+7.4\).
+For each candidate \(a\) put
+\[
+ k_a=\begin{cases}
+ (pa+1)\big(A_0/(A_0+a^2(v+7.4))\big)^2&
+          \text{if using the aligned estimate},\\
+ (pa+1)\big(\pi A_0/(A_0(v+7.48)+a^2\pi^2)\big)^2&
+          \text{otherwise}.
+ \end{cases}
+\]
+Take a common nonnegative lower bound \(k\) for these numbers.
+In the aligned case add \(k(d_2-t)\) to the left side of \eqref{f:RB4}.
+In the other case add \(k(v-d_2)\). Indeed, let \(X=x+7.4\).
+Replacing the lower ordinate by its estimate in terms of
+\(d_2\) makes the first term of the real income respectively
+\[
+ (pa+1)\frac{X(d_2+7.4)}{X+a^2(d_2+7.4)},\qquad
+ (pa+1)\frac{X\pi^2}{X(d_2+7.48)+a^2\pi^2}.
+\]
+The first increases and the second decreases in \(d_2\).
+The magnitude of either derivative is bounded below by \(k_a\).
+The Gaussian error estimates used the lower ordinate valid
+throughout the rectangle and remain valid.
+
+Finally at a matched pole take the larger of the original
+finite lower bound and the lower bound \eqref{f:R10}, first minimizing
+over the same allowed candidates. These refinements may be
+made simultaneously in one row. They also apply with single
+poles, with only the pure cusp term at a single pole.
+
+\paragraph{The innermost shallow interval.}
+For \(1-\sqrt e\le j_2/1728\le1\), one can take
+\(\Re\tau_2=p/2\) and \(1/2\le w=\Im\tau_2\le1.2\), before
+the interchange of eigenlines. On the negative half of the
+range we have \(|j_2|\le1121.1\). At ordinate \(1.2\) on the
+half-integer line, set \(r=\exp(-2.4\pi)<.000532\). Then
+\[
+ |j|\ge r^{-1}(1-250r)^3\exp(-24r/(1-r)^2)>1200,
+\]
+by the series of \(E_4\) and the product of \(\Delta\).
+The segment from the order-three point to that height therefore
+suffices. For the remaining range write \(\tau=x+iy\) on the unit
+arc, with \(0\le x\le1/2\). The transformation
+\(-1/(\tau-1)\) has imaginary part
+\(w=\tfrac12\sqrt{(1+x)/(1-x)}\) and real part \(1/2\).
+Translate by \((p-1)/2\). Thus the Gaussian bound can use
+\(w_0=1/2\) for the diagonal case and \(w_0=5/24\)
+regardless of position.
+
+For reversed axes, the one-circle bound allows the shallow
+coordinate \(-\exp(-2\pi w/p)\).
+On the arc the factor \(|\tau-1|\ge1\) gives
+\(-\log|\Delta(-1/(\tau-1))|\le-\log|\Delta(\tau)|\).
+At the outer circle one bounds the invariant expression using the
+original representative in the fundamental region, whose ordinate
+is in \([.866,1]\) on the arc. In detail, for a subinterval
+\([r_0,r_1]\subset[1/2,1.2]\) use
+\([.866,\max(1,r_1)]\) if \(r_0<.866\). Above this cut
+use \([r_0,r_1]\) at the transformed point itself, which already
+satisfies the spectral ordinate condition. The restored
+discriminant errors are at most \(7.50+8.02\).
+For the zeros, the axis values and the positions of the marks
+one uses the transformed interval throughout. These two
+evaluations are compatible since the change of basis also
+transports the marking and the spectral bound is uniform in it.
+All nontriangular event sums still have \(c<p\) since
+\(6(1/2)p^2>44000\).
+
+\paragraph{A saving from the interchanged basis.}
+Suppose instead that \(5\le t\le d_2\le v\le200\), and the
+real axes are reversed. In \eqref{f:RB4} one may replace \(15.48\) by
+\begin{equation}
+ \begin{gathered}
+ 14.94-12\log w_0-
+ \min\{12\log2,\ D(w_0),\ D(W)\},\qquad w_0=\frac{t+7.4}{2\pi},\\
+ D(r)=2\pi(N+1)\frac{3V(s)^2r}{(4V(s)r+a^2)(V(s)r+a^2)} .
+ \end{gathered} \label{f:RB5}
+\end{equation}
+Indeed the original ordinate \(r\in[w_0,W]\) is on a vertical
+line. The two discriminant errors before changing basis are at
+most \(7.46\) and \(7.48\). The weight-twelve transformation
+of the shallow discriminant gives a saving of
+\(12\log(2r)\) on the half-integer line. On the imaginary
+axis it gives \(12\log r\), but the transformed ordinate is now
+\(1/r\) instead of \(1/(4r)\). In the leading term we gain
+at least \(D(r)\), since the difference
+\[
+  \frac{V}{Vr+a^2}-\frac{V}{4Vr+a^2}
+\]
+increases with \(V\). As a function of \(r\) this difference
+has its minimum at an endpoint of any compact interval. The error
+terms of the Gaussian estimate use the common lower ordinate
+\(1/(4W)\). Indeed the initial Gaussian can be enlarged to
+any smaller positive ordinate, and the bounds for \(J\), for
+the translated central terms and for
+\(\exp(-\pi N(w-L)/2)\) then only increase. This proves \eqref{f:RB5}
+with the lower secant and the shallow derivative retained.
+
+One may also replace \(1+J\) in the logarithm by
+\[
+ \min\{1+J, J(1+2/(\exp(\pi J^2)-1))\}.
+\]
+The free Gaussian is bounded by the centred sum by Poisson
+summation. This centred sum increases with \(J\) and at the
+upper endpoint for \(J\) the nonzero Poisson modes are
+bounded by two geometric sums. Both improvements apply to
+each candidate separately before taking the two endpoint minima.
+
+\paragraph{Retaining the pure order on a fixed rectangle.}
+A different refinement applies to the same rectangle at all
+places, without any diagonalization at infinity.
+Let \(D\ge5\) be a lower bound for the depth of one end and
+\(\xi=(a^2+b^2-2)/(N-1)\). For \(1\le Y\le
+\min(33,(D+7.4)/(2\pi))\), its contribution to the saving
+\(q\) in \eqref{f:R2} can be increased to the larger of the old
+bound and
+\begin{equation}
+ \xi(D+7.4-2\pi Y)-7.48
+  -12\log(1.0003/\sqrt{2Y})+\frac{24\log(.85)}{N-1}.
+ \label{f:RB6}
+\end{equation}
+Indeed remove the pure order of Lemma~\ref{lem:pure} from the
+theta factor in \Eq{13.6}, using a common root of the cusp
+parameters to make all exponents integral. The remaining
+factor is holomorphic in the disk since the theta constant
+at zero does not vanish there. Bound its numerator on the
+circle of height \(Y\) by the norm argument of \Sec{13.4}
+and its theta denominator there by the lower bound \(.85\).
+Restoring the removed power on the smaller disk saves at
+least \(\xi(D+7.4-2\pi Y)\) in the normalized logarithm.
+The discriminant is still evaluated at the actual point,
+with error at most \(7.48\). The same argument in two
+variables adds the two savings.
+% @source gauss4.py | Improved real saving from the pure order
+Take the upper endpoint for \(Y\), reduced for \(\xi>0\) to
+at most \(\max(1,3/(\pi\xi))\), rounding down to four
+decimal places. Round \eqref{f:RB6} down to millionths.

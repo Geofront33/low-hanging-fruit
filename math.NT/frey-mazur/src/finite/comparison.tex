@@ -1,0 +1,194 @@
+\subsection{The normalized comparison for a finite positive relation}
+\label{vfour:comparison}
+
+Write \(W_h,Z_h\) for the rational coefficients of the
+operators \(\mathsf S_h,\mathsf Z_h\) after the correction of
+\S\ref{vfour:frame}, taking \(W_h=0\) if the scalar mark is
+absent. They vanish for \(p\mid h\). Put
+\[
+ d_h=W_h+z_h Z_h,\quad \alpha=D^{-1}\sum_h d_h\sigma_1(h),
+ \qquad o=\sum_h Z_h\sigma_1(h)-p\alpha .
+\]
+Each Hermite representative gives one term per mark in either
+direction. Both degrees are therefore \(D\alpha\).
+All three quantities scale linearly with the coefficients.
+
+\paragraph{Vertical term.}\label{vfour:matching276}
+Use \Secs{7.1}{7.5} with \(c_{h,S}=W_h/24,\ c_{h,Z}=Z_h/24\)
+and scale \(N=d_p M/24\). Thus \(D=d_p\) here, and \(N\alpha\)
+plays the role of \(D\) in \Eq{7.1}. After increasing \(M\)
+as there, the graph exponents are \(NW_h,NZ_h\), each cusp pole
+has order \(pN\alpha\), and the exponents \(m_{h,c}\) in \Eq{7.2}
+are \(Nd_h\), independently of content. Transport this same
+normalization to all conjugate markings. The value is nonzero by
+geometric nonisogeny.
+
+Since \(p\mid h\) has zero weight, \eqref{eq:line-order} gives
+\(\omega=o\). As in \Secs{15.3}{15.4} extract
+\(e/N-12po/(p^2-1)\) at \(p\) before counting horizontal orders.
+Indeed Lemma~\ref{vfour:lines} matches the lines at a pole.
+At integral ends the finite flat identification over ramification
+index \(12<p-1\) respects the ordinary connected lines or gives
+\Eq{15.2} in the supersingular case. Lemma~\ref{lem:vertical}
+then applies even where all components meet. Subtracting the
+extracted amount from the cost \((e/N)\log p\) leaves
+\begin{equation}
+                  L=\frac{12p\log p}{p^2-1}o . \label{f:G1}
+\end{equation}
+Thus an upper bound uses lower \(\alpha\) in \(o\).
+Rectangular determinants use \Eq{15.4} separately.
+
+\subsubsection{The mean on the modular curve}
+
+Put $\Delta^*(z)=(\Im z)^6|\Delta(z)|$ and
+\[
+ F(z,w)=N^{-1}\log|R(z,w)|+
+            \alpha\log(\Delta^*(z)\Delta^*(w)).
+\]
+At fixed interior $z$ each cusp growth in $w$ is
+$6\alpha\log(\Im w)+O_z(1)$ in cusp coordinates, by the
+unit leading coefficient. With the positive hyperbolic
+Laplacian,
+\[
+ \mathcal L_w F=6\alpha-2\pi\mu_z,\qquad
+ \mu_z(Y(p))=D\alpha,
+\]
+where the point measure counts the horizontal zeros including
+multiplicity. The same formula holds in the first variable.
+The area average in one variable is at most
+\begin{equation}
+ M_0=\frac6D\sum_h d_h\sum_{ij=h,\ i<j}
+                       (j-i)\log(j/i). \label{f:G2}
+\end{equation}
+
+Here are details to justify the average. First average over
+the target marks. For $w'=(iw+b)/j$ use the product identity
+$\prod_{ij=h,\ 0\le b<j}|\Delta(w')|=|\Delta(w)|^{\sigma_1(h)}$.
+The quotient before taking absolute values is invariant up to
+constant factors of modulus one by permutation of the Hermite
+representatives and the weight transformation. The order at the cusp
+vanishes since $\sum_{ij=h}i=\sigma_1(h)$, and the leading
+coefficient has modulus one. There are no interior zeros or poles.
+The remaining expression is a weighted sum of
+\[
+ F_0(z,w')=\log|j(z)-j(w')|+\log(\Delta^*(z)\Delta^*(w'))
+\]
+and $6\log(j/i)$. The normalized Hecke sum preserves the integral
+by equal projection degrees and local isometry. Pairing $i,j$
+and $j,i$ gives \eqref{f:G2} once the mean of $F_0$ is nonpositive.
+
+That mean is harmonic in $z$ by the distributional equation and
+level-one area $\pi/3$, integrating in local uniformizers with
+the stabilizer factors. The cusp growth at fixed $z$ is uniform
+over compact subsets in $z$, and the interior singularities are
+locally integrable. To determine its limit take $v=\Im z\to\infty$.
+For $Y=\Im w\ge1$, horizontal Jensen integration gives
+$-2\pi\min(v,Y)+6\log(vY)+O(e^{-2\pi v})$. Indeed the $q$-disk
+of radius $e^{-2\pi}$ has just the pole at zero and the zero
+at $q_z$ for $j(w)-j(z)$ when $v$ is large. Boundary zeros
+are handled by continuity. On the compact remainder one obtains
+$6\log v+\log\Delta^*(w)+o(1)$. Integration cancels the $\log v$
+term and gives the limit
+\[
+ \frac3\pi\left(6-2\pi+
+    \int_{Y<1}\log\Delta^*(w)\frac{dx\,dY}{Y^2}\right)<0
+\]
+on the usual fundamental domain, since $\Delta^*<1$ on this
+compact part by its product. The cusp singularity of the mean is
+removable, so the mean is constant.
+
+\subsubsection{The common inequality}
+
+Use the notation of Section~\ref{vfour:spectral}, with end
+indices $a=1,2$. Call $P_\ell$ a lower bound on the horizontal
+payment at $\ell$ in the graph product formula, in units of
+$\log\ell$. Write $G$ for the upper bound on the archimedean terms
+including \eqref{f:G1}, the restoration of the two discriminant factors
+and the removal of $\alpha(d_1+d_2)$. Take the bound on all
+conjugates. Then
+\[
+      \sum_\ell P_\ell\log\ell\le
+        \alpha(H'_1+H'_2)+G
+\]
+by the preceding construction, \Eq{7.5}--\Eq{7.7} and the
+product formula. We allow $P_p$ to be increased to the indicated
+numerator payment when the separate deficit $\delta_p^*$ below
+is added to the right. Take $c_1=1+s$, $c_2=1-s$, $|s|\le1$,
+and denote spectral discounts by $b_{\ell,a}^*$, leaving
+$b_a$ for the denominator of $j_a$. Apply
+Proposition~\ref{prop:master} before expanding the heights,
+with $A=\alpha$ and one spectral weight $\eta_a=c_a$ at
+each end. This gives
+\begin{equation}
+ \sum_a c_a H_a-\alpha\sum_a H'_a+
+ \sum_\ell\left(P_\ell+\sum_a c_a(b_{\ell,a}^*-f_{\ell,a})\right)
+      \log\ell
+ \le \sum_a c_a C_a+G+\delta_p^*\log p . \label{f:G3}
+\end{equation}
+For $\alpha_-\le\alpha\le\alpha_+$ we can write its first
+difference in either of the forms
+\[
+ \sum_a(c_a-\alpha)H_a+
+    \alpha\sum_{\ell,a}\delta_{\ell,a}\log\ell
+ =\sum_a(c_a-\alpha)H'_a+
+    \sum_{\ell,a}c_a\delta_{\ell,a}\log\ell .
+\]
+One may use $\alpha_+$ in the subtractions and $\alpha_-$ in
+the positive term. With negative $c_a-\alpha_+$ the corresponding
+height or depth requires an upper bound. In particular the two
+denominator credits are alternatives.
+
+\subsubsection{Specialization of a finite relation}\label{vfour:horizontal277}
+At two integral ends and \(\ell\ne p\), take good models over
+a common extension. For a positive degree \(h\) map \(f\) between
+their special fibres, \Eq{allH} divided by \(N\) gives a contribution
+to \(P_\ell\) of at least the lift depth \(\delta(f)\)
+(in units \(\nu_\ell(\ell)=1\)) times
+\begin{equation}
+ W_h[f[p]\in\mathbf F_p\varphi]
+    +Z_h[\operatorname{tr}(\varphi^{-1}f[p])=0].
+ \label{f:P1}
+\end{equation}
+Sum over any maps modulo sign, also for \(\ell\mid h\), using
+lower coefficients in the correction box if desired. Common
+factors at different degrees have additive multiplicities by
+the proof of \Eq{allH}.
+
+For \(b=2,3\) use the degree form
+\(Q_b(x,y)=x^2+(b-2)xy+y^2\) on the quadratic order at an
+elliptic centre, choosing the sign of the second basis vector
+accordingly. For each line \(L\subset\Fp^2\) on which
+the norm has character \(\eps\), put
+\[
+ W(L)=\frac1b\sum_{v\bmod p\in L}W_{Q_b(v)},\qquad
+ Z(L^\perp)=\frac1b\sum_{v\bmod p\in L^\perp} Z_{Q_b(v)} ,
+\]
+summing over nonzero integral vectors modulo sign.
+Orthogonality uses the polarization of \(Q_b\). Define
+\[
+ S_b=\min_L W(L),\quad A_b=\min_L\{W(L)+Z(L^\perp)\},
+ \qquad R_b=\frac1b\sum_{v\ne0\,/\,\pm} Z_{Q_b(v)}.
+\]
+The depth \(1/b\) is included in all three quantities.
+In \(A_b\) the two sums must use the same line.
+With the
+two spectral labels $i,j$ write
+\[
+ U=c_1u_i+c_2u_j,\quad V=c_1v_i+c_2v_j,\quad
+ J=\max(c_1v_i+c_2j^*_j,c_1j^*_i+c_2v_j).
+\]
+In the directed comparison require
+$\min(A_2,R_2)\ge U,\ A_3\ge V,\ R_3\ge J$. Indeed at a
+genuinely additive centre outside $2,3,p$ the orientation in
+Section~\ref{s:17.2} either selects a common scalar line and
+its orthogonal trace-zero line, or puts the full ring in the
+trace-zero set. In the latter cubic case the valuation classes
+are interchanged. Other integral places there have nonnegative
+net payment. At $p$ the two integral ends use only the scalar
+part of Lemma~\ref{lem:level-prime},
+with one deficit
+\[
+ \delta_p^*=\max(0,U-(1-2/p)S_2,V-(1-2/p)S_3).
+\]
+The centres are mutually exclusive. At a pole use the pole
+comparison, retaining any unused allowance on the right.

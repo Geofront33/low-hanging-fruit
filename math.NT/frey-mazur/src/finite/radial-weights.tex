@@ -1,0 +1,100 @@
+\subsection{Free spectral weights in a radial comparison}
+\label{vfour:radial-weights}
+
+When both curves are deep at infinity we can use their order
+to advantage. Retain the hypotheses of \S\ref{vfour:radialbasis}
+and suppose that \(d_1\ge d_2\ge200\). The real bound then
+saves a multiple of \(d_2\). We give the two spectral bounds
+different weights to exploit that saving. Write \(R_0\)
+for the real constant and \(A\) for an upper bound on the
+degree coefficient of the narrower relation. We use
+\(k=5/4\), \(T=k\sqrt p\), \(B=p/T\), and the same full parity
+kernels in all the rows below. With their moments \(E,J,H_*\), put
+\[
+ \delta=6kE/(\pi\sqrt p),\quad A=1+k^2-\delta_-,\qquad
+ K=3(1-k^2)\log p+6(k^2-1)\log k+
+                    (6H_*-11.5)(1+k^2).
+\]
+On numerical constants in this subsection minus and plus
+denote rounding down and up on the \(10^{-11}\) mesh.
+Use the smaller of
+\[
+ \left(\frac{12TJ}{\pi\sqrt{2B}}-2\delta\right)_-,\qquad
+ \frac{24k^2}{p}\sum_{ij\le84}\min(i,j)
+       W^-_{ij\bmod 2}(2\pi ij/B)
+\]
+for \(\gamma\). Only the second bound is needed by
+\eqref{f:TR5}. The first simply caps the coefficient used
+in selecting the weights. Put
+\[
+ R_0=\big(K+2(1+k^2)(7.46-6\log 6)+24\pi\delta
+                         +\gamma(12\pi-7.4)\big)_+ .
+\]
+The precise analytic input before the spectral comparison is
+\begin{equation}
+ \sum_{\ell}\big(G_\ell-A(m+n)\big)\log\ell
+             \le R_0+A d_1+(A-\gamma)d_2 . \label{f:NW1}
+\end{equation}
+Here \(G_\ell\) is the horizontal term of the full radial graph and
+the two orders are set to zero at integral places. In particular
+the constant \(R_0\) is independent of the forthcoming height
+multipliers.
+
+Choose nonnegative weights \(a,b\) on the two curves in their
+actual order. Write \(f_i\) for the order of the denominator
+plus the discount minus the local spectral charge of the
+degree-120 comparison. It gives
+\(d_i+\sum f_i(\ell)\log\ell\le C_{120}(200)\).
+With \(u=a-A\), \(v=b-A+\gamma\), summing these two inequalities
+with \eqref{f:NW1} gives
+\begin{align}
+ 0\ge{}&-R_0-(a+b)C_{120}(200)+u d_1+v d_2\notag\\
+ &+\sum_\ell\big(G_\ell-A(m+n)+a f_1(\ell)+b f_2(\ell)\big)\log\ell .
+ \label{f:NW2}
+\end{align}
+This addition is valid even if \(u\) and \(v\) have opposite
+signs. Round both down since the depths are nonnegative.
+Then \eqref{f:L1} gives, with \(q_{\rm box}\) its real saving,
+\[
+ u d_1+v d_2=u(q_{\rm box}+pz)+(v-u)d_2-u\sum R\log\ell .
+\]
+The end carrying \(a\) is the same throughout the formula.
+At an integral place we use a bound valid for both orders of
+the weights. At a matched place the two values of \(f_i\) are
+used in their given order. In particular the same columns
+can be used throughout a combination of rows with different
+weights.
+
+\paragraph{Choice and checking of the weights.}
+Compute the lower bounds \(g_4=(3TS_4)_-\),
+\(g_6=(4TS_3/\sqrt3)_-\). Let \(a_0\ge b_0\) be the sorted
+weights, \(c=a_0+b_0\). In addition to \((A,A-\gamma)\) take
+\[
+ \begin{split}
+ c&=\lfloor (1-2/p)(g_6-4.004)/V-.001\rfloor_{10^{-6}},\\
+ m_*&=\min\{c,(g_6-4k^2-cJ_2-.001)/(V-J_2)\},\\
+ a_0&=c/2+\lfloor r(m_*-c/2)\rfloor_{10^{-6}},\quad
+ b_0=c-a_0,\qquad r\in\{0,19/20\}.
+ \end{split}
+\]
+Here \(U=7.143043, V=9.447996, J_2=4.609907\). The particular
+selection of weights is immaterial once the following tests
+hold. First require strict positivity of
+\[
+ g_4-6k^2-cU,\quad g_4-6-cU,\quad
+ g_6-4-cV,\quad g_6-4k^2-a_0 V-b_0 J_2
+\]
+and then the two level inequalities
+\((1-2/p)(g_i-e_i\cdot1.001)>cV_i\), with
+\((e_4,V_4)=(6,U)\) and \((e_6,V_6)=(4,V)\).
+Recompute every nonpolar term with these weights.
+Only the nonnegative horizontal sums at poles reuse the
+prefix sums on primitive directions, for the very same radial
+kernel. In the lower sums keep degrees up to \(14000\)
+and \(84\).
+% @source ledger77.py narrow4.py | The free multipliers and their local sums
+Round the basic weights down to \(10^{-11}\), with a further
+downward rounding to \(10^{-6}\) allowed for prefix sums.
+The equality-unit
+sum keeps the first rounding. No truncated weights enter the
+constants of \eqref{f:NW1}.

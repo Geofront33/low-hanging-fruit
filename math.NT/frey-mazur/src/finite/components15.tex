@@ -1,0 +1,93 @@
+\subsection{What the projected support determines}
+\label{vfour:components15}
+The next observation works for every projection in
+\S\ref{part:common-prices}. Write \(D=\pi\partial\),
+\(v(e)=P_0 w_e,\ w_e=Db_e\). Choose one primitive
+\(u_v=b_{e_v}\) above each nonzero image, put \(u_0=0\)
+and \(r_v=Du_v\). Form
+\[
+          H=\langle b_e+u_{v(e)}:e\text{ an edge}\rangle .
+\]
+Take coordinates \(L\) on \(DH\), extended linearly to all
+words. Append unit coordinates \(a_v\) for nonzero images
+with multiple edges, using \(a_v=0\) otherwise and extending
+\(L\) by zero there. Set
+\begin{equation}
+ z_e=L(w_e+r_{v(e)})+a_{v(e)},\qquad
+ z(w,S)=L(w)+\sum_{v\in S}(L(r_v)+a_v). \label{f:P28}
+\end{equation}
+
+\begin{lemma}\label{lem:observed}
+The primitive sums with prescribed support \(S\), before
+costs or capacities, form \(\sum_{v\in S}u_v+H\).
+Fixing \(w\) cuts this to the empty set or one coset
+of \(H\cap\ker D\). In particular \(w,S\) determine
+the primitive whenever feasible if and only if a binary
+linear map \(C\) satisfies
+\begin{equation}
+            b_e=Cz_e+u_{v(e)}\quad\text{for every edge}. \label{f:P34}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Starting with the representatives, toggling a pair of
+edges of the same image, or an edge of image zero, gives
+exactly the indicated variations. Sum \eqref{f:P28}
+over occurrences to get \(z(w,S)\). Hence \eqref{f:P34}
+forces \(b=Cz(w,S)+\sum_{v\in S}u_v\). Conversely uniqueness
+at \(w=0,S=\varnothing\) gives \(H\cap\ker D=0\).
+Invert \(LD\) on \(H\), sending the appended coordinates
+to zero.
+\end{proof}
+
+\paragraph{Prices on separate blocks.}
+Let \(c_e\ge0\) be a normalized price, possibly adjusted
+by \eqref{f:P11}, or a single row's minimum over slots.
+Precharge \(m_v=\min_{v(e)=v}c_e\) for \(v\in S\).
+A unique edge of nonzero image has \(z_e=0\) and this
+precharge pays for its prescribed parity. Group coordinates
+into blocks so each nonzero \(z_e\) lies in just one, merging
+any coordinates that occur together. The common \(a_v\)
+places all edges of a multiple nonzero image in the same
+block. For each block $B$ initialize $D(0)=0$ and
+$D(u)=+\infty$ elsewhere. For every edge with nonzero vector
+in that block take the simultaneous update
+\begin{equation}
+             D_{\rm new}(u)=
+           \min\{D(u),D(u+z_e)+c_e\}. \label{f:P29}
+\end{equation}
+By \Eq{core:convolution} the resulting \(D_B\) gives the
+minimum for that block after dropping capacities and
+cancelling equal pairs. The costs add across blocks.
+Subtract the precharge only on its own parity coordinate, giving
+\[
+ D'_B(u)=D_B(u)-\sum_{\substack{a_v\in B\\u_{a_v}=1}}m_v
+       \ \ge0 .
+\]
+Here the sum uses just the added coordinates. Thus the
+odd price is at least
+\begin{equation}
+         \sum_{v\in S}m_v+\sum_B D'_B(z(w,S)|_B). \label{f:P30}
+\end{equation}
+All real and dyadic representatives are retained.
+
+\paragraph{Use of the bounds.}
+For \(k=|S|\) and again for \(k=0\), apply
+\eqref{f:P30} with common normalized prices and require
+that some individual normalized row of that cover also
+pass. Always precharge the actual \(S\). Then work cell
+by cell with the original rows, minimizing each edge
+over slots. In \eqref{f:P7} charge the original dyadic
+price, the corner and
+\(\lfloor\lfloor10^6x\rfloor A/10^6\rfloor+
+\lfloor\lfloor10^6y\rfloor B/10^6\rfloor\).
+Delete a cell only by strict excess in an available row
+over the greatest allowance for the original real word.
+
+Check the block condition, widths at most \(17\), total
+at most \(128\), and disjoint exhaustive partitions of
+the second marks by initial cubic bits. In \eqref{f:P29}
+subtract precharges before capping at \(60001,10^{14}\),
+respectively. The latter cap also serves as allowance
+for absent rows.
+% @source components15.py components15.hpp | Decomposition of the residual vectors into disjoint blocks
+% @source detail16.py detail16.hpp matrix17.py matrix17.hpp | Exact sums on the separate blocks and original labels

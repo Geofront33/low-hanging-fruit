@@ -1,0 +1,61 @@
+\subsection{One catalogue for bounded products}\label{vfour:productten}
+
+For \(211\le p<251,\ 1\le X<B\le\min(P^3,2^{19})\) use Lemma~\ref{lem:prime-product}.
+For a prime \(q\) let \(D_q\) contain the words from
+\S\ref{vfour:catalogue}, one per rational line. With \(R\)
+the rotation of the \(n=(p-1)/2\) positions use the lists
+\[
+ \begin{array}{c|c|l}
+ X&\text{type}&\text{words before rotation}\\\hline
+ 1&&\{0\}\\
+ q&s&D_q\\
+ q^2&r&\{0\}\\
+ qu,\ q<u\text{ prime}&d&
+        \{R^a v+w:v\in D_q,\ w\in D_u,\ 0\le a<n\}.
+ \end{array}
+\]
+Indeed \(R^iv+R^jw=R^j(R^{i-j}v+w)\), and the adjoint
+conjugates \(R\) to \(R^{-1}\). Thus a final rotation on
+each side includes all possibilities. A square has one
+order \(2p\), with zero binary word and full logarithm.
+Do not discard a product because its word coincides with
+another. For \(X\in[a,b)\), take all primes below \(b\)
+for \(s\), through \(\lfloor\sqrt{b-1}\rfloor\) for \(r\),
+and through \(\lfloor(b-1)/P\rfloor\) for \(d\), pairing
+\(q\) with every available \(u>q\) in
+\([\lceil a/q\rceil,\lceil b/q\rceil)\).
+For each required catalogue segment verify every prime header
+from the trace test, the two masses, length and final position.
+% @source products10.py | Product intervals, segment lengths and rotations
+
+\paragraph{Checking a cover after certifying both cutoffs.}
+At \(239^+\) suppose the closed regions $X\ge B$ and $XY\ge C$
+have been excluded with $X\ge Y$, $Y\ge211$.
+Use separate increasing lists for the three patterns.
+A rectangle in the certificate names a nonempty set of allowed
+patterns on each axis. Fix a pair of patterns in the required
+domain. In the first list cut at the insertion point of
+each of the corresponding first-coordinate endpoints, using
+the first index at which the endpoint is reached or exceeded.
+Include the two ends of the list. On a nonempty block with
+least and greatest entries $a,b$, the relevant rectangles are
+constant and the second coordinate need only be covered through
+\[
+               \min\{b-1,\lfloor(C-1)/a\rfloor\}.
+\]
+Indeed the left condition is strict by disjointness of the
+factors. Sort the corresponding second intervals by their left
+endpoints and advance the index of the least uncovered entry
+in the second list. An interval whose right endpoint equals
+that entry cannot advance the index. An interval with a
+larger left endpoint exposes a gap. This checks the whole
+domain, even if the actual two conditions are never sharp at
+the same integer in a block. Including two products that
+share a prime at this step is harmless.
+
+Use the two actual integers in the logarithm test
+of \S\ref{vfour:prefix}, rounding once per product.
+After projection restore the labels, words and assigned cells.
+An omitted list for a pair of
+patterns is permissible only after an independent exclusion
+of that pair of patterns.

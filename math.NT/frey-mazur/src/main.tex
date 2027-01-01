@@ -1,0 +1,110 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[a4paper,11pt,reqno]{amsart}
+\input{layout}
+\title[A Frey--Mazur bound over \(\mathbb Q\)]{A Frey--Mazur bound over \(\mathbb Q\)\\via Arithmetic Tensor Geometry}
+\author{Ruixin Wang}
+\date{}
+\subjclass[2020]{Primary 11G05. Secondary 11F80, 11G50, 11G18}
+\keywords{Elliptic curves, Galois representations, isogenies, arithmetic tensor geometry,
+spectral heights, modular curves}
+\begin{document}
+% Some versions of amsmath assign \slabel at the beginning of the document.
+\renewcommand{\slabel}[1]{\label{s:#1}}
+\setlength{\emergencystretch}{6em}
+\input{abstract}
+\maketitle
+\input{introduction}
+\clearpage
+\begingroup
+\pdfbookmark[0]{Contents}{contents}
+\tableofcontents
+\clearpage
+\input{notation}
+\endgroup
+\bookdivision{section.1}{I. Proof of the main results}
+\input{reduction}
+\input{single-argument}
+\input{master}
+\input{compatibility}
+\input{pair-argument}
+\bookdivision{section.6}{II. Local restrictions and spectral heights}
+\input{local-inertia}
+\input{spectral}
+\input{elimination}
+\input{common-kernel}
+\input{rows}
+\input{height-goals}
+\input{legendre}
+\input{quartic}
+\input{height-small}
+\input{composite}
+\input{wild-roots}
+\input{height-finish}
+\input{height-edges}
+\bookdivision{section.18}{III. Correspondences on modular curves}
+\input{relations}
+\input{planes-parity}
+\input{functions}
+\input{green}
+\bookdivision{section.22}{IV. Excluding a nonsplit Cartan structure}
+\input{normal}
+\input{deformation}
+\input{endo}
+\input{projection}
+\input{diagonal-comparison}
+\bookdivision{section.27}{V. Extending descent to the small primes}
+\input{finite-det}
+\input{finite-arch}
+\input{finite-units}
+\input{finite-fields}
+\input{finite-close}
+\bookdivision{section.32}{VI. Orders on a marked product}
+\input{theta-surface}
+\input{theta}
+\input{poles}
+\input{positive}
+\input{components}
+\input{discs}
+\input{jets}
+\input{jet-orders}
+\addtocontents{toc}{\protect\newpage}
+\bookdivision{section.40}{VII. The comparison on a half-line}
+\input{product-parameters}
+\input{integral}
+\input{small-integral}
+\input{reflections}
+\input{boundary}
+\input{product-balance}
+\input{balance-integral}
+\input{balance-end}
+\bookdivision{section.48}{VIII. Finite relations and bounds on the poles}
+\input{group-entry}
+\input{group-graphs}
+\input{group-local}
+\input{group-wave}
+\input{group-bounds}
+\input{group-radial}
+\input{group-boxes}
+\input{group-real-estimates}
+\bookdivision{section.56}{IX. The two products at the nineteen primes}
+\input{group-exceptional}
+\input{group-matched}
+\input{group-middle}
+\input{group-analytic}
+\input{group-green}
+\bookdivision{section.61}{X. Reciprocity and the remaining supports}
+\input{group-reciprocity}
+\input{group-two}
+\input{group-common-prices}
+\input{group-additional}
+\input{group-low239}
+\input{group-end}
+\bookdivision{appendix.A}{Appendices}
+\appendix
+\input{eleven-cover}
+\input{eleven-heights}
+\clearpage
+\input{reproduction}
+\bookmarksetup{startatroot}
+\input{references}
+\end{document}

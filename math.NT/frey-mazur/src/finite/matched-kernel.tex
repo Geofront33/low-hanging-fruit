@@ -1,0 +1,98 @@
+\subsection{The common system}\label{vfour:matchedkernel}
+
+Suppose \(X=Y=1\). Keep both orientations in the lists
+of \S\ref{vfour:rect}, taking \(K=0\) when using \eqref{f:L2}.
+For an actual pair write \(e=(\ell,m,n)\) for its ordered
+column and \(\langle B\rangle=\sum_e B_e\log\ell\).
+Use the following affine forms throughout:
+\begin{equation}\label{eq:pair-D}
+ D_1(u)=q+pz-\langle R\rangle-u,\qquad
+ D_1(d_2)=d_1,\qquad H'=q+pz+\langle\sigma\rangle .
+\end{equation}
+The two equalities follow from \eqref{f:L1}. Work on
+\([s,h]\times[t,v]\), putting a deep end first
+(depth at least \(200\) throughout) and ordering two such
+ends by \(d_1\ge d_2\). Use \eqref{f:R2} as follows.
+\[
+\begin{array}{c|cccc}
+ &\text{neither deep}&\text{first only},\ t<34.5&
+ \text{first only},\ t\ge34.5&\text{both deep}\\ \hline
+ q&-10&12&24&34
+\end{array}
+\]
+A child keeping its parent's \(q\) keeps its coordinate \(z\).
+
+\paragraph{Substitution in a graph comparison.}
+Give the two spectral charts weights \(c=1+\eta,d=1-\eta\)
+with \(|\eta|\le1\). For each graph \(g\) satisfying the
+centre conditions put
+\[
+ \rho=c-\alpha_{g,+},\qquad C_g=cC_i(d_1)+dC_j(d_2)+G_g,\qquad
+ B_g=\sum b_\ell\log\ell-\Delta\log p .
+\]
+Here \(b_\ell\) reserves a nonpolar payment, zero outside the
+specified list. At a pole replace this payment, using the
+corrections of \eqref{f:PS1}. Explicitly the change apart from the
+height terms is
+\[
+ \begin{split}
+ V_{g,e}={}&\Gamma_{n/m}(m,n)+U_\ell(uv)-b_\ell+
+              c l_{i,\ell}(m)+d l_{j,\ell}(n)\\
+ &+12[\ell=2]+6[\ell=3]+(cs_{5,i}+ds_{5,j})[\ell=5].
+ \end{split}
+\]
+Here \(u,v\) in the unit term are the primitive orders.
+Omit that term at \(\ell\ge211\). Put \(\lambda=\rho\) in \eqref{f:PS2}. Since \(x=y=0\) and there is no shared factor,
+writing \(y\) now for a second depth, we obtain
+\begin{equation}
+ \mathcal G_g(y)= B_g-C_g+\rho(q+pz)-2\eta y+
+       \sum_e (V_{g,e}+\rho\sigma_e-2\eta n)\log\ell\le0. \label{f:L3}
+\end{equation}
+Use \(y=d_2\), or its upper bound \(v\) when \(\eta\ge0\). The term in \(n\)
+persists at \(\eta=1\). When forming the row for \(\eta<0\)
+from its reverse, interchange the local arguments and correct
+the local coefficient by \(2\eta(\sigma_e-m-n)=-2\eta R_e\).
+Use the signed \(\eta\) in the affine part. A gain \(c\nu(d_1-a)\)
+from a secant adds \(c\nu(q+pz-y-a)\) with \(y=d_2\) and subtracts
+\(c\nu R_e\) from each local coefficient. A gain at the second
+end enters directly. Thus both depth bounds on \(d_1\), its order
+relative to \(d_2\) if imposed, and the graph rows are affine in
+\(z,d_2\) and the column indicators. If several charts are valid
+throughout a box, all their rows hold with these same variables.
+
+\paragraph{One deletion test.}
+At each node use \Eq{entry:budget} with the second
+rounding rule. First discard a column whose lower bound
+\(z_e\) in \eqref{f:R7}, rounded down if necessary, exceeds
+the upper endpoint. Use separate lists below \(211\), with
+a nonpolar alternative unless the pole is required, and one
+tail as in \S\ref{vfour:rect}. Minimize a nonzero nonnegative
+integer combination of the affine parts over the endpoint
+bounds and round down. Use millionths for local entries,
+including the logarithm below \(211\).
+An empty required list or \(B<0\) closes the node. For
+a single candidate define
+\[
+ \delta(e)=
+ \begin{cases}
+ c_\ell(e) & \ell<211,\\
+ (107/20)c_*(e) & \ell\ge211,
+ \end{cases}
+ \qquad
+ \delta(e)+A_+(z_e-z_0)_+> B
+       \ \Longrightarrow\ \text{delete }e .
+\]
+Here \(A_+\) is the positive part of the combined slope in
+\(z\), \(z_0\) the current lower endpoint. Indeed
+\(\log211>107/20\), and choosing \(e\) raises the affine
+minimum by at least the second summand when \(z\) is
+minimized on its interval. Use zero for this summand at a
+nonpolar choice. It may be reduced or omitted, but it cannot
+be summed across columns. For a required pole one can also
+raise \(z_0\) to the minimum of its remaining \(z_e\).
+Keep the old minima throughout one pass.
+Check each integer matrix product by bounding the weighted
+sum of absolute row bounds by \(2^{62}-1\), so differences
+fit in signed 64 bits. Use unbounded integers or rationals
+for totals and final tests. Cuts include both closed children
+and exclude empty intersections only by strict inequalities.

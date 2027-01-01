@@ -1,0 +1,138 @@
+\subsection{A CM member at eleven}\slabel{eleven:sign}
+
+There remains the mixed case at \(11\). At this prime
+a non-CM curve can have exactly the extra symmetry that was
+excluded at larger primes. The remaining information is the action of
+Galois on that symmetry.
+
+\begin{theorem}\label{thm:cut-eleven}
+If \(E/\Q\) has CM and \(E[11]\simeq F[11]\) as
+\(\F_{11}[\GQ]\)-modules, then \(F\) has CM.
+\end{theorem}
+
+\begin{proof}
+Suppose \(F\) is non-CM. The marking identifies the two
+centralizers of squares \emph{with} their Galois actions. By
+Lemmas~\ref{lem:cm} and~\ref{lem:square-extra} the algebra must
+be a quadratic field over \(\F_{11}\). Thus \(11\) is inert in
+the CM field \(K\) of \(E\), and the normalizer sign of \(F\)
+cuts out precisely \(K\). The rational CM list in \Sec{finite:cm}
+gives
+\[
+             K=\Q(\sqrt{-d}),\qquad d\in\{1,3,67,163\}.
+\]
+This argument requires neither a choice of generator of the CM
+order nor any lift of the marking to level \(121\). For earlier
+mixed cases, including split and ramified primes, see
+\cite[Corollary~3.8 and Remark~3.9]{PM}.
+
+Use the model of Dose, Fern\'andez, Gonz\'alez and Schoof
+\cite[\S1, Remark~1 and Proposition~1]{CutDFGS}
+\begin{equation}\eqn{eleven:model}
+ \begin{aligned}
+ B=X_{\rm ns}^+(11):\quad Y^2+Y&=X^3-X^2-7X+10,\\
+ f(X)&=4X^3-4X^2-28X+41=(2Y+1)^2,\\
+ g(X)&=4X^3+7X^2-6X+19.
+ \end{aligned}
+\end{equation}
+Here \(B(\Q)=\Z P\) with \(P=(4,-6)\) and origin \(O\)
+at infinity \cite[\S1]{CutDFGS}. The double cover by
+\(X_{\rm ns}(11)\) adjoins \(\sqrt{-g(X)}\). For the non-CM
+point corresponding to \(F\) the field of a lift is the field
+of the normalizer sign. Indeed the lift remembers a Cartan orbit
+inside a normalizer orbit, and both geometric automorphisms
+\(1,-1\) are in the Cartan. Thus \(g(X)/d\) must be a square.
+At \(O\) its square class is read using \(g/f\), which has
+value one.
+
+This square condition cuts the infinite group \(B(\Q)\)
+down to eleven points, by Theorem~\ref{thm:cut-four} in
+Appendix~\ref{sec:cut-eleven}. The key there is that \(X\)
+has to be the abscissa of rational points on \emph{two}
+elliptic curves, \(B\) and \(z^2=d\,g(X)\), both of rank
+at most one. Each gives a quadratic height identity at \(23\).
+Their difference depends only on \(X\) and the component
+at eleven, since the unknown scale of the abscissa is
+common. Its simple zeros in the allowed residue classes
+give the list.
+
+Only the unordered pairs above each abscissa are needed.
+For \(2\le n\le5\) let \(Q_n\) be the
+point with the coordinates in the table below, and write
+\(Q_n^*=(X(Q_n),-1-Y(Q_n))\). Thus
+\(\{Q_n,Q_n^*\}=\{nP,-nP\}\). Put \(j_n=j(Q_n)\).
+The formula in \cite[p.~97]{CutDFGS} gives
+\[
+\begin{aligned}
+ (j(O),j(P),j(-P))&=(66^3,-12288000,54000),\\
+ (j(Q_2^*),j(Q_3^*),j(Q_4^*),j(Q_5^*))
+   &=(-5280^3,1728,0,-640320^3).
+\end{aligned}
+\]
+In particular the values for \(P=(4,-6)\) and \(-P\)
+in this convention occur in the opposite order in
+\cite[p.~99]{CutDFGS}. All evaluations here use the
+coordinates and the formula on p.~97.
+These seven values are CM by \Sec{finite:cm}. The four
+\(j_n\) have nontrivial denominators, so none is CM.
+The marking specifies a field for each remaining point, since
+\[
+ g(X(Q_n))=d_n h_n^2,\quad
+ (d_n,h_n)=(67,1),\ (1,11/2),\ (3,3),\ (163,11/27)
+\]
+in order, forcing \(K=\Q(\sqrt{-d_n})\).
+
+One prime \(s=1021\) splits in all four fields and distinguishes
+the two representations in every row. We give the coordinates
+of \(Q_n\) and the data for the comparison.
+\[
+\begin{array}{c|r r|r|r|r|l}
+n&X&Y&\operatorname{den}(j_n)&j_n\bmod s&|a_s(F')|&
+ \text{possible }|a_s(E')|\\\hline
+2&2&-1&23^{11}&407&11&59\\
+3&5/4&-15/8&43^{11}&1011&40&22,60\\
+4&-2&-4&67^{11}&457&40&14,47,61\\
+5&-8/9&91/27&397^{11}&362&22&3
+\end{array}
+\]
+% @source eleven/sign_invariants.py check_eleven.py | Rational values at the eleven points by norms and Taylor series, and the two trace columns
+For clarity, at infinity the leading terms of \(X,Y\) are
+\(T^{-2},-T^{-3}\) for \(T=-X/Y\). The numerator and denominator
+in the cited formula both have pole order \(87\).
+At an affine point \((x,y)\) put \(T=X-x\), \(R(X)=X^3-X^2-7X+10\).
+In \(Y=\sum y_iT^i\) take \(y_0=y\) and
+\[
+ (2y+1)y_i=[T^i]R(x+T)-\sum_{k=1}^{i-1}y_k y_{i-k}
+ \quad(i\ge1).
+\]
+Here \(2y+1\ne0\). In the denominator the vanishing orders
+at \(P,-P,Q_4=(-2,-4)\) are \(11,8,13\), respectively, and
+zero at all other affine points in the list. Taking numerator
+and denominator coefficients at the corresponding order
+therefore suffices for every entry.
+
+Here a common quadratic twist puts \(F\) into the model
+\(F'\colon y^2=x^3+3cx+2c\), \(c=j_n/(1728-j_n)\).
+This is possible since \(j_n\ne0,1728\), and the marking
+survives the twist. The residues in the table avoid both
+exceptional invariants, so \(F'\) is good at \(s\). The
+penultimate column is the absolute value of
+\(-\sum_{x\bmod s}(\frac{x^3+3cx+2c}{s})\).
+
+The same twist \(E'\) of \(E\) is also good at \(s\). It has
+potentially good reduction, hence finite inertia on the
+eleven-adic Tate module. Inertia is trivial modulo eleven,
+and \(1+11M_2(\Z_{11})\) is torsion free. Apply the
+N\'eron--Ogg--Shafarevich criterion. At the split prime \(s\)
+the Frobenius endomorphism commutes with the specialized CM
+field, hence belongs to it. Indeed the centralizer of a
+quadratic field in the endomorphism algebra of an elliptic curve
+over a finite field, even in the quaternionic case, is that
+field. Its norm is \(s\), so its trace \(t\) satisfies
+\(4s=t^2+|\Delta_K|w^2\) for some \(w\in\Z\), with \(\Delta_K\)
+the field discriminant. This gives the last column by taking
+\(0\le |t|\le63\). The squared traces of \(F'\) reduce to
+\(0,5,5,0\) modulo eleven. The possibilities for \(E'\) reduce to
+\(\{5\},\{0,3\},\{3,9\},\{9\}\), respectively. Each row contradicts
+the marking.
+\end{proof}

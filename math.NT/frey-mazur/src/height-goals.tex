@@ -1,0 +1,143 @@
+\section{Three uses of the height inequality}\slabel{height:goals}
+
+We state the height bounds together. Two will be used for
+Proposition~\ref{prop:exclude}. The third applies to either
+member of a pair without a Cartan hypothesis. In each case a
+small real depth calls for the Legendre cover. At larger real
+depth the main positive term comes from the numerator, through
+the simple point over zero on a quartic cover. The good
+coefficient of the pole order in the first method and the
+small cost of the numerator in the second have to be obtained
+with their respective constant terms.
+
+\subsection{For descent}\slabel{height:descent}
+Suppose \(E\) is non-CM with image in the nonsplit normalizer
+and retain \Eq{invariants} and \Eq{inertia-charges}.
+
+\begin{proposition}\label{prop:descentheight}
+For \(19\le p<211\) we have
+\begin{equation}\eqn{finiteheight}
+       h\le C_*+u_*S,\qquad
+       (C_*,u_*)=
+       \begin{cases}
+         (781,12.17)&p=19,\\
+         (8+315/(1-\delta_p),\,7.144/(1-\delta_p))&p\ge23,
+       \end{cases}
+\end{equation}
+where for \(p\ge23\)
+\begin{equation}\eqn{finite:delta}
+ \delta_p=\max\left\{\frac{205}{p^2},
+     \frac{3.572}{p}\big((1-p/30)_++3(1-p/90)_+\big)\right\}<\frac25 .
+\end{equation}
+Only \(19\) needs separate bands, with \(d_*=28,\ P_0=19\)
+and \(\eta=.26\) in degree twelve, and \(k=7\) on the
+quartic cover. For \(23\le p<211\) we use two of the
+large-level estimates below, retaining the cost of a pole.
+
+For \(p\ge211\), let \(\iota_\ell\) be one if the projective
+inertia image is trivial and Frobenius is outside the Cartan,
+and zero otherwise. Put \(h^\dagger=\log b+\max(22,h_\infty)\).
+Then
+\begin{equation}\eqn{largeheight}
+ h^\dagger\le C_0+\log1728+U_*W_\circ
+               -25\iota_2\log2-17.5\iota_3\log3,
+ \qquad
+ (C_0,U_*)=
+ \begin{cases}
+   (156.31,7.144)&b=1,\\
+   (119,7.78)&b>1.
+ \end{cases}
+\end{equation}
+\end{proposition}
+
+The special terms here have a geometric origin. By \Sec{1.5}
+the invariant \(j\) is integral at two and three. If
+\(\iota_\ell=1\) at either of these places, the curve has a
+local quadratic twist with good reduction. Indeed its inertia
+image on the \(p\)-adic Tate module is finite and consists
+modulo \(p\) of scalars of determinant one. The kernel of
+reduction in \(\mathrm{GL}_2(\Z_p)\) is torsion free by binomial
+expansion. Thus the same signs describe inertia on the Tate
+module. They extend to the decomposition group by giving
+a Frobenius lift value one. Its powers split the procyclic
+quotient, and the signs are conjugation invariant. Apply
+N\'eron--Ogg--Shafarevich after twisting. The coset is
+unchanged, so the trace of good Frobenius vanishes modulo
+\(p\), hence also over \(\Z\) by the Hasse bound. The reduction
+is supersingular.
+
+For a good equation at two, \(a_1\) is then even, since otherwise
+there is a nonidentity geometric point of order two. Thus
+\(4\mid b_2,\ 2\mid b_4,\ 16\mid c_4=b_2^2-24b_4\).
+At three, on completing the square, the Hasse invariant is
+the reduction of the quadratic coefficient \(b_2/4\).
+Thus \(3\mid b_2\) and
+\(27\mid c_6=-b_2^3+36b_2b_4-216b_6\).
+The discriminant being a unit, this proves
+\begin{equation}\eqn{sign:deep}
+ \iota_2=1\ \Longrightarrow\ \nu_2 j\ge12,\qquad
+ \iota_3=1\ \Longrightarrow\ \nu_3 t=0,\quad\nu_3(1-t)\ge3.
+\end{equation}
+We will first prove the bounds with discounts for the conditions
+on the right. At other primes the only reduction to the inertia
+sums will be by \Sec{inertia-cost}.
+
+\subsection{For a general pair}\slabel{height:pair}
+We use covers of degrees \(12,24,120\). The default ranges
+of real depth for these three estimates are
+\([0,7/2],[7/2,69/2],[69/2,\infty)\), respectively.
+At a shared endpoint either choice is valid. In
+\Sec{height:edges} we vary the endpoints, keeping the
+finite terms for each degree fixed. For each, a triple
+\(u_0,v_0,j_2\) and a function \(w\) with \(w(0)=0\) specify
+the charges for \(\ell\ge5\),
+\begin{equation}\eqn{charges:ordinary}
+ \phi_\ell=u_0[\vord U=1]+v_0[\vord V=1]+j_2[\vord V=2]
+                     +w((-\vord j)_+).
+\end{equation}
+The terms are mutually exclusive. In particular, \(j_2\) in
+this notation is a coefficient. We give the charges at full
+precision by integral formulas. We will have \(v_0\ge2j_2\ge0\)
+and \(w(m)\) nonnegative and nonincreasing for positive integers
+\(m\), zero for \(m\ge311\).
+
+\begin{proposition}\label{prop:pairheight}
+For a rational \(j\) one has
+\begin{equation}\eqn{2.1}
+ H\le C(d)+\sum_{\ell\ge5}\phi_\ell\log\ell
+                     -\sum_{\ell=2,3,5}c_\ell\log\ell
+\end{equation}
+with the charges, discounts and affine upper bounds specified
+in \Sec{height:tables}.
+\end{proposition}
+
+For ease of reference we describe the arguments of the
+discounts. The following rows at a fixed prime are disjoint.
+All unlisted discounts are zero.
+\[
+\begin{array}{cc|l}
+ \ell& c_\ell&\text{condition}\\\hline
+ 2&s_2&\nu_2 j=0\\
+  &p_2&m=-\nu_2j,\quad 0<m<993\\
+  &l_2&-\nu_2j\ge993\\
+  &a_2&\nu_2j=6\\
+  &d_2&\nu_2j\ge12\\\hline
+ 3&s_3&\nu_3 j=0\\
+  &p_3&m=-\nu_3j>0\\
+  &r_3&\nu_3t=0,\quad 1\le\nu_3(1-t)<3\\
+  &d_3&\nu_3t=0,\quad \nu_3(1-t)\ge3\\\hline
+ 5&s_5&\nu_5 V=0
+\end{array}
+\]
+At five both
+sums of \Eq{2.1} may occur. We explain below how much of a
+local loss is already included in \(\phi_5\).
+
+We prove the propositions in the next sections. In deriving
+them we can assume \(H\ge80\) in the finite range, by
+\Eq{invariants}. We can suppose \(H\ge110\) for the proof of
+\Eq{2.1} provided we check the direct bound with all possible
+discounts when \(H<110\). This check is included in
+\Sec{height:tables}. Thus the use of rational arguments
+\(j=0,1728\) in this proposition requires no separability of
+the special fibres.

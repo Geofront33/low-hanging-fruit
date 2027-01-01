@@ -1,0 +1,266 @@
+\section{Functions with prescribed zeros and integral cusp expansions}\slabel{7}
+
+For each finite relation we construct a function \(R\), determine
+its constant up to a root of unity, and find the power of \(p\)
+needed to make its cusp expansions integral. The resulting function
+\(\wt R\) has two properties which will be used separately.
+Equation \Eq{7.6} controls its value at every finite place, even
+when only one invariant has a pole. Equation \Eq{7.7} lists
+simultaneously the factors available at a pair of poles.
+
+\subsection{From cohomology to a principal divisor}\slabel{7.1}
+For one finite relation of \Sec{6.4} omit \(n\), writing
+\(\cH,D,M,N_0\) for \(\cH_n,D_n,M_n,N_n\). Let \(I_j=j^*(\infty)\), with multiplicity
+\(p\) at every full-level cusp. Consider
+\[
+            \cL=d_p\cH-D(\operatorname{pr}_1^*I_j+
+                                      \operatorname{pr}_2^*I_j).
+\]
+Both degrees are zero, as is the action on mixed cohomology.
+Restriction of the line bundle to the second curve defines a
+map from the first into \(\Pic^0(C_p)\). After subtraction of the
+value at a base point it factors through a homomorphism of
+Jacobians. The induced map on first cohomology is computed by
+pullback and trace along the graphs, with zero contribution from
+the fibre classes. Indeed one can track the intersection points
+with the graphs along a closed loop of the first curve. The sum of
+their paths in the second curve gives exactly the corresponding
+period. Thus the homomorphism vanishes and the restriction class
+is constant. The same holds with the factors reversed.
+
+Choose a cusp on each side as base point. After subtracting the
+pullbacks of the two restrictions the bundle is trivial by the
+seesaw principle. Explicitly, a bundle trivial on every second
+fibre pushes forward to a line bundle on the first curve by base
+change, since the fibre section dimension is one. Evaluation is
+an isomorphism on each fibre and the other restriction trivializes
+this line bundle.
+
+The remaining degree-zero classes are supported at cusps. Indeed
+graphs meet a cusp fibre only at cusps and a fibre's own pullback
+restricts trivially there. For level \(p\) the principal divisors
+of the Siegel units span a group of rank the number of cusps minus
+one \cite[Propositions 4.2 and 4.3]{BP}. Both classes are therefore
+torsion. Absorbing a common multiple into \(M\) gives
+\begin{equation}\eqn{7.1}
+             (R)=d_p\cH-D(\operatorname{pr}_1^*I_j+
+                                             \operatorname{pr}_2^*I_j)
+\end{equation}
+over \(\Qbar\). Indeed the divisor is algebraic and formation of
+the section space commutes with extension of scalars to \(\C\).
+This argument for both markings uses only cuspidal torsion and
+the cancellation in \Sec{6}.
+
+\subsection{Normalization by the norm in the target variable}\slabel{7.2}
+Let \(\cA_{k,c}\) consist of the triples
+\(i,h>0,\ ih=k,\ 0\le b<h,\ \gcd(i,b,h)=c\).
+We normalize \(R\) by
+\begin{equation}\eqn{7.2}
+ \begin{aligned}
+ \prod_{g\in G}R(P,gQ)
+   &=\prod_{k,c}\left(\prod_{(i,b,h)\in\cA_{k,c}}
+          \big[j(P)-j((iz_Q+b)/h)\big]\right)^{m_{k,c}},\\
+             \sum_{k,c}m_{k,c}|\cA_{k,c}|&=d_p D .
+ \end{aligned}
+\end{equation}
+Here \(z_Q\) represents \(Q\) on \(\HH\). We verify the asserted
+normalization, including the nonnegative integer exponents.
+
+For \(c^2\mid k\), choose any matrix \(X\) of content \(c\) and
+determinant \(k\), and set
+\[
+ n_{k,c,U}=\#\{g\in G:\wt g X\bmod p\in U\},\qquad
+          m_{k,c}=d_p\sum_U w_{k,U} n_{k,c,U}
+\]
+with \(\wt g\) any determinant-one lift. Either sign gives the
+same condition. In rank two \(n_{k,c,U}\) is half the count of
+admitted elements in \Sec{6.1}. In rank one it is \(d_p/(p+1)\)
+for \(U=Z\) and zero otherwise. In rank zero it is \(d_p\)
+for every space. Thus these counts are determined by degree and
+content, since rank zero means \(p\mid c\).
+
+It follows that the divisor of the left side of \Eq{7.2} is
+invariant under \(G^2\). So is the function, since its transformation
+constants give a character of \(G^2\), and \(G\) has no nontrivial
+characters. Indeed the elementary upper and lower unipotents
+generate and are commutators with diagonal elements. The function
+descends to level one, regular in the interior, so is a polynomial
+in the two \(j\)'s.
+
+\smallskip\noindent
+\emph{The equations at level one.}
+By Smith normal form each content group is one double coset,
+so the corresponding level-one zero curve is irreducible. The
+reverse correspondence has the same content by adjugation. The
+generic roots are distinct. Thus the inner product on the right
+is its equation monic in \(j(P)\), of degree \(|\cA_{k,c}|\)
+in either variable. The coefficients belong to \(\Z[j(Q)]\).
+In the expansions of \(j\) the coefficients are integral.
+Cyclotomic conjugation permutes each content group and translation
+leaves only integral exponents. Successively removing negative
+powers by subtracting powers of \(j(Q)\) proves the assertion.
+Groups giving the same curve may be recorded separately. The
+scalar term at \(k=c^2\) is \(j(P)-j(Q)\).
+
+At a generic point of this curve the level maps are unramified.
+For a fixed full-level lift and content \(c\), only one isogeny
+up to sign gives this generic branch. It occurs \(n_{k,c,U}\)
+times in the norm, each with multiplicity \(d_p w_{k,U}\)
+in \Eq{7.1}. This proves the exponent formula. The identity at
+special points follows on the whole surface as an identity of
+rational functions, with all intersection and tangency orders
+preserved. Comparing poles in the first variable gives the degree
+sum in \Eq{7.2}, and at fixed \(k\) gives \(d_p\) times the
+corresponding contribution to \(D\).
+
+\smallskip\noindent
+\emph{The field of definition.}
+The normalization exists by scaling over \(\Qbar\), leaving
+ambiguity by a \(d_p\)-th root of unity. An automorphism fixing
+\(\Q(\zeta_p)\) preserves both \Eq{7.1} and \Eq{7.2}. Taking the
+\(d_p\)-th power and scaling \(M\) accordingly gives a function
+over the pairing field. For the other conjugates use basis changes
+of equal determinant on the two sides to return to the original
+pairing component. Transport the marking by the same left and
+right actions. Contents, multiplicities and the monic normalization
+on the right remain unchanged. The conjugate markings are exactly
+those of \(\vp\) or \(\pm J\) by equivariance and \Eq{1.2}.
+The sign does not affect the two planes. We shall bound the complex
+values for all these transported markings.
+
+
+\subsection{The first coefficient at a cusp}\slabel{7.3}
+At each cusp choose the basis change giving coordinates
+\(Q_i=\exp(2\pi\ii z_i/p)\). Write \(A_0=pD\), fix the first
+cusp and put \(U=(Q_1^{A_0}R)|_{Q_1=0}\). By \Eq{7.1} it is
+a nonzero modular unit on the second curve, and \Eq{7.2} gives
+\begin{equation}\eqn{7.3}
+                            \prod_{g\in G}U(gQ)=1 .
+\end{equation}
+Represent a second cusp by a nonzero column \(v\bmod p\) up to
+sign, the first column of a change of basis. Write \(o(v)\)
+for \(\ord_v U\), \(\bar o(v)\) for its average on the nonzero
+multiples of \(v\), and \(l(v)\) for its leading coefficient. Then
+at every finite valuation
+\begin{equation}\eqn{7.4}
+              \vord(l(v))=[\ell=p]\,\frac{12\bar o(v)}{p^2-1}.
+\end{equation}
+
+Indeed use the Siegel units \(u_b=g_{b/p}^{12p}\) for nonzero
+rows \(b\bmod p\) and their product expansions \cite[\S4]{BP}.
+The order is \(6p^2 B_2(\{bv/p\})\), with
+\(B_2(X)=X^2-X+1/6\). If \(bv\ne0\bmod p\) its average along
+the line is \(-p\), by summing over the nonzero residues, and
+the leading coefficient is a root of unity. For \(bv=0\bmod p\)
+the order is \(p^2\) and the leading coefficient is a root of
+unity times \((1-\zeta_p^i)^{12p}\), \(i\ne0\bmod p\).
+The average-order difference is \(p^2+p\), and the valuation
+difference is \(12p/(p-1)\) at \(p\) and zero elsewhere.
+By the rank assertion, a positive power of \(U\) is a product
+of integral powers of these units times a constant. Thus the
+difference between the two sides of \Eq{7.4} is independent of
+\(v\). Both averages over all cusps are zero by \Eq{7.3}, proving
+equality. Changes of parameter by roots of unity preserve valuations.
+
+\subsection{Gauss valuations and the bound at an arbitrary point}\slabel{7.4}
+Let \(f=(Q_1Q_2)^{A_0}R\). To pass from one coefficient to the
+minimum over the double series we first need bounded denominators.
+We verify this at any pair of cusps. Take
+\(K=\Q(\zeta_p)\) and
+\[
+          \mathfrak R=\Z[\zeta_p][[Q]]\otimes_{\Z[\zeta_p]}K.
+\]
+Use the Tate morphism \(\Spec\mathfrak R\to C_p\)
+of \cite[\S3.1, (3.1)]{Runge}. After inverting \(Q\) its
+\(j\)-value is \(j(Q^p)\in\mathfrak R[1/Q]\), since the maps to
+\(\PP^1\) agree at the generic point. Thus after this inversion
+the morphism lands in the affine curve off the cusps, and regular
+functions there have bounded denominators in the expansion.
+All cusps are obtained by changes of basis. On the product of
+the two affine opens \(R\) is regular, hence is a finite sum of
+products of functions in separate variables by the tensor product
+description of the coordinate ring. By \Eq{7.1} the indicated
+powers remove all negative exponents.
+
+Over a fixed number field the Gauss valuation of a bounded-denominator
+series is its minimum coefficient valuation. It is additive on
+products, since after extracting the minimum the power series ring
+over the residue field is a domain. Multiply \Eq{7.2} by
+\((Q_1Q_2)^{d_p A_0}\). The right side is integral and has
+successive leading coefficient one on reading \(Q_1\) first and
+\(Q_2\) second. On the left each factor has Gauss valuation at
+most the valuation of its corresponding \(l(v)\), and the latter
+valuations sum to zero. Equality follows term by term, giving
+\begin{equation}\eqn{7.5}
+    \nu_\ell^{\rm Gauss}(f)=[\ell=p]\frac{12\bar o(v)}{p^2-1}
+                        \ge-[\ell=p]\frac{12pD}{p^2-1},
+\end{equation}
+since \(o(v)\ge-A_0\). Put
+\[
+ e=\max\left(0,\max_{\text{cusp pairs}}-\frac{12\bar o(v)}{p^2-1}\right),
+                       \qquad \wt R=p^e R .
+\]
+Scale all the weights to make \(e\) integral.
+
+\smallskip\noindent
+\emph{Evaluation away from the cusps.}
+Take the monic orbit polynomial over all \(G^2\)-translates of
+\(\wt R\). Its \(s\)-th elementary symmetric coefficient is a
+polynomial in the two \(j\)'s of individual degrees at most \(sD\),
+with algebraic integer coefficients. Indeed regularity in the
+interior gives polynomiality. The cusp expansions give the degree
+bounds, then integrality by successive elimination of the highest
+negative powers in each variable. Applying this monic equation at
+any interior point gives
+\begin{equation}\eqn{7.6}
+                  \vord(\wt R)\ge
+         -D\big(\max(0,-\vord(j_1))+\max(0,-\vord(j_2))\big).
+\end{equation}
+We call the excess over this bound divided by \(N_0\) the
+finite-place gain of the positive relation.
+
+
+\subsection{Simultaneous cusp factors}\slabel{7.5}
+In the selected coordinates use the transported spaces and put
+\[
+ w(i,b,h)=\sum_{U=V,V^\perp}w_{ih,U}
+        \left[\begin{pmatrix}i&b\\0&h\end{pmatrix}\bmod p\in U\right].
+\]
+Writing \(\ov{\Z}\) for the algebraic integers, we have
+\begin{equation}\eqn{7.7}
+ \begin{aligned}
+ (Q_1Q_2)^{A_0}\wt R&=
+       \prod_{\substack{i,h>0\\ b\bmod p}}
+             (Q_2^h-\zeta_p^b Q_1^i)^{d_p w(i,b,h)}\,\mathcal U(Q_1,Q_2),\\
+ \mathcal U&\in\ov{\Z}[[Q_1,Q_2]],\qquad \mathcal U(0,0)\ne0.
+ \end{aligned}
+\end{equation}
+The valuation of \(\mathcal U(0,0)\) equals the middle expression of
+\Eq{7.5} plus \([\ell=p]e\).
+
+To verify the multiplicities at fixed degree, if the bottom left
+entry \(c\ne0\), then \(\Im Xz\le k/\Im z\), so both heights
+cannot tend to infinity in the selected coordinates. We are left
+with triangular representatives of positive diagonal entries.
+For fixed \(i,h\) the target cusp has width \(p\) and \(b\) is
+taken modulo \(ph\). The \(h\) branches at a given \(b\bmod p\)
+give exactly the roots of the displayed binomial, possibly permuted
+on going around the first cusp. Their product is the local analytic
+equation. For a generic first variable they are distinct at fixed
+degree. Coincidence across degrees adds multiplicities as in
+\Eq{7.1}. There are no other zero divisors here and no residual
+fibre components. Thus the analytic quotient has nonzero constant
+term.
+
+The explicit product is monic in \(Q_2\) and all lower terms
+contain \(Q_1\). Dividing successively in \(Q_1\) requires at
+each step only division by a fixed power of \(Q_2\).
+Analytic divisibility forces the remainders to vanish, giving
+integral coefficients. The product has Gauss valuation zero
+and successive leading coefficient one. In particular division
+remains possible after extracting any common coefficient factor
+from the left side locally. This proves the valuation assertion.
+At a pair of poles the \(Q_i\) are \(p\)-th roots of the Tate
+parameters with roots of unity chosen according to the given
+level bases. We can therefore count \emph{all} the binomials in
+the same function, including at \(\ell=p\).

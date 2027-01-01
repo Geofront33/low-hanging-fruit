@@ -1,0 +1,165 @@
+\subsection{Two products and a projected odd sum}\label{vfour:orderedseven}
+
+Take \(X>Y>1\), with word sum \(w=w_X+w_Y+z+t\)
+as in \eqref{f:P7}. Use half-open product rectangles
+\([L,U)\times[M',V)\) with the coverage test of
+\S\ref{vfour:tailsnine}. For \(211^\pm,241^+\) every
+rectangle requiring a catalogue has both upper endpoints
+at most \(34816<P^2\). For \(239^+\) use instead
+\S\ref{vfour:productten}.
+
+For each comparison \(i\), let \(z_i^0=\min_z z_i(z)\).
+Exclude any assigned cell \(J\) with \(\max_t R_{iJ}(t)<z_i^0\).
+Every cell must be assigned, and on an unbounded rectangle
+all cells must be excluded this way.
+On remaining assignments put
+\[
+ c_i=\max\{1,\max_{J\ {\rm assigned},t}R_{iJ}(t)-z_i^0\},
+ \qquad K=60000 .
+\]
+For a binary linear map \(P_2\), compute
+\[
+ D_i(q)=\min\left\{\sum_\ell e_{i\ell}(w_\ell):
+                  \sum_\ell P_2w_\ell=q\right\}
+\]
+by the projected convolution of Lemma~\ref{lem:slot},
+with the zero option and every named capacity retained.
+Keep costs up to \(c_i\).
+
+\paragraph{Five prices.}
+Use \Eq{core:cover} with scales \(K/d_i\), integers
+\(d_i\ge c_i\), and subtract \(z_i^0\) from the two sides
+of each row. One choice is
+\(d_i=\lfloor\min(5c_i/4,x_i/u,y_i/v)\rfloor\), where
+\(u=\min_i x_i/c_i,\ v=\min_i y_i/c_i\), omitting quotients
+by zero. This preserves both minimum rates.
+Write \([w]_i=\lfloor Kw/d_i\rfloor\). At \(J,t\) allow
+only valid rows with \(R_{iJ}(t)-z_i^0\le c_i\).
+All assigned rows qualify. Set
+\begin{equation}
+\begin{aligned}
+ f(X)&=\min_i[x_i A]_i,&g(Y)&=\min_i[y_i B]_i,\\
+ h(z)&=\min_i[z_i(z)-z_i^0]_i,&j(q)&=\min_i[D_i(q)]_i,\\
+ \tau(t)&=\min_J\max_i(K+[z_i^0-R_{iJ}(t)]_i).
+\end{aligned} \label{f:P8}
+\end{equation}
+The maximum has the stated restriction. In particular
+\(D_i\) was truncated at \(c_i\), not at \(d_i\).
+At an actual point its maximizing row must include the
+required projected price before scaling. Consequently
+\begin{equation}
+ f(X)+g(Y)+h(z)+\tau(t)+j(P_2w)\le K . \label{f:P9}
+\end{equation}
+A second test uses shifts \(b_{i\ell}\ge0\) on named odd
+primes and \(B_i=\sum b_{i\ell}\). Put
+\[
+ L=\min_i\left\lfloor\frac{K d_i}{d_i+B_i}\right\rfloor,\qquad
+ C(e)=\min_{i,\ell}\left\lfloor\frac{K(e_{i\ell}(e)+b_{i\ell})}{d_i+B_i}\right\rfloor .
+\]
+For \(z_*=f+g+h+\tau\) require
+\(\lfloor Lz_*/K\rfloor+M_C(w)\le K\), using the cyclic
+minimum \eqref{f:PR2}. Indeed in the same maximizing row
+the unscaled non-odd cost, plus \(d_i\) less its allowance,
+is at least \(d_i z_*/K\), and all added charges total at
+most \(B_i\). Multiply by \(K/(d_i+B_i)\) and round down.
+Here \(Lz_*\le60000^2<2^{32}\) after \eqref{f:P9}.
+
+\paragraph{Joining the five lists.}
+Write \(P_2=(P_1,P')\) and first use the price
+\(j_0(q)=\min_{q'}j(q,q')\) at \(P_1w\). Group the real
+and dyadic labels by full \(P_2\) image. Apply
+\eqref{f:cut} with a single rank, any entry of the odd,
+dyadic or real list of price \(u\). Pair off the other
+four lists with prices \(a,b\). Choose \(\xi=a,\gamma=0\)
+and any threshold \(-1\le c\le K-u\) per pivot entry.
+If \(a\le c\) the pivot goes left and \(b\le K-u\).
+Otherwise it goes right and \(b\le K-u-c-1\). Check the
+full sum \(a+b+u\le K\) and equality on \(P_1\) in both cases.
+% @source join7.cpp | Complete joins of the two pairs and the pivot
+
+Apply the exhaustion rule of \S\ref{vfour:commonprices}
+also on the first six bits (all if fewer).
+The sum of the four actual \(P'\) images determines the
+index in the fibre of \(j_0\). Replace \(j_0\) by this
+entry, restore every real and dyadic label with its price
+and require \(X>Y\). Use the original words in the cyclic test.
+
+One can also keep each assigned row separately. With
+\(R_i(t)\) the maximum on its cells, take
+\[
+ x_i A,\quad y_i B,\quad z_i(z)-z_i^0,\quad d_i+z_i^0-R_i(t),
+ \quad e_{i\ell}(e)+b_{i\ell}.
+\]
+All are nonnegative. Scale by \(K/(d_i+B_i)\), round down
+and cap at \(K+1\). Use the minimum per edge in
+\eqref{f:PR2}. At least one row must pass with total at
+most \(K\). Use the labelled arrays before grouping,
+including all rotations at their original prime cost.
+Finally restore the original cells, labels and rows as in
+\S\ref{vfour:commonprices}, with neither \(P_1\) nor \(P_2\)
+but retaining the intrinsic \(\pi\) at \(239\). Overflow
+of any list invalidates the check.
+
+\subsubsection{Restriction by cycle parity}
+
+By \eqref{eq:odd-cokernel} classify the dyadic and real
+lists by one common image. If \(f\) residues satisfy
+\(2r=-v\bmod d\), there are at most
+\((d-f)/2+[f>0]\) images, by the orbits of \(r\mapsto-v-r\).
+At \(241^+\), \(d=10,\ v=0\) and \(r=0,5\) give zero.
+With bit \(r\) for residue \(r\), run the tests separately for
+\[
+                  0,\quad80,\quad136,\quad260,\quad514 .
+\]
+% @source law4.py | Numbering the cycles by their initial index modulo ten
+Only images present on both lists are needed, but the
+rectangle test must cover the entire region on \emph{each}
+such image. In particular the use of a sector in the two
+lists does not require a bound on the single primes.
+
+\paragraph{The covers.}
+At \(211^\pm\) both signs use the same staircase. For
+successive intervals \([a,c)\) cut out by
+\(191,320,640,1300,3000\), let \(b\) be respectively
+\(18800,17500,12500,6000\). The unbounded rectangles
+\([b,\infty)\times[a,\infty)\) and \([3000,\infty)^2\)
+are excluded by prices alone. Since \(X>Y\), the four
+rectangles \([a,b)\times[a,c)\) suffice for the lists.
+At \(241^+\) use the common refinement of the cuts in
+each of the five sectors as in \S\ref{vfour:tailsnine}.
+Again every unbounded rectangle is excluded before using
+a catalogue. In the bounded ones the five lists and
+\S\ref{vfour:primedual} exclude all original labels.
+% @source sector8.py sector8241p.json | Five sector covers, with compatible entries at full prices
+% @source pair7211p.json pair7211n.json check_domains.py | Shared staircase at 211
+
+\subsubsection{Using a finite endpoint before the price test}
+
+In a rectangle with $P\le Y<X$ and $Y<H<\infty$, write
+$\xi=\log(X/P)$, $\eta=\log(Y/P)$. A comparison allowing
+$\alpha\xi+\beta\eta$ on the left with $\beta<0$ and
+$\alpha+\beta>0$ also allows
+\[
+       (\alpha+\beta+v)\xi
+           \quad\text{with the right side increased by}\quad
+       v\log(H/P),\qquad 0\le v\le-\beta .
+\]
+Indeed the excess over the old left side is
+$(\beta+v)(\xi-\eta)+v\eta\le v\log(H/P)$. The constant
+already charged on the two bases is unchanged. Round the
+right side up in the base units before any further transfer.
+% @source box8.py | Transfer using the finite upper bound on the smaller product
+This also covers a
+rectangle with no upper bound on $X$.
+
+\paragraph{Choice of the six bits at \(239^+\).}
+Use bases of the two cubic components of
+Lemma~\ref{lem:cubics}, extending the map on even words
+by adding the parity times \(e_0\) before evaluation.
+When this map factors through \(P_1\), put the six
+coordinates first, completing from the other bits by
+elimination on the \(119\) unit vectors. Only linearity
+is needed for exclusion. The product lists use separate
+triples \((u,0),(0,v)\), and the real and odd prefixes
+vanish. Thus the dyadic prefix must be \((u,v)\).
+% @source prefix8.py | Basis choice retaining the two cubic components of the dyadic word

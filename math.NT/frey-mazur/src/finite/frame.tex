@@ -1,0 +1,313 @@
+\subsection{A scalar certificate for mixed cohomology}\label{vfour:frame}
+
+The limiting construction in \Sec{6.4} does not prescribe
+how many degrees will suffice for a given error. We need a finite
+positive relation with bounds on every coefficient. The scalar
+correspondences of degree below \(p^2/4\) perform two tasks.
+Pairing against them detects the remaining action on differentials.
+Adding small multiples of these same correspondences kills it.
+Both assertions follow from a lower bound for a sum of squares,
+so we need never invert a singular Gram matrix.
+
+Let \(p\ge211\) be prime. Write \(X=X(p)\) for the compact complex
+full-level curve with fixed pairing, \(G=\mathrm{PSL}_2(\mathbf F_p)\),
+\(D=|G|=p(p^2-1)/2\), and
+\[
+ V=H^0(X,\Omega^1),\qquad
+ \|f\|^2=\frac{i}{2\pi}\int_X f\wedge\overline f .
+\]
+Choose the two symplectic bases so that the given identification has
+matrix \(A=\mathrm{diag}(1,d)\), where \(d\ne0\) and
+\(\eps=\chi_p(d)\). For \(p\nmid h\) and \(\det B=h\bmod p\), let
+\(T_h(B)\) be the sum of pullbacks of differentials under integral
+matrices of determinant \(h\) reducing to \(\pm B\), modulo left
+\(\Gamma(p)\) and sign. The curves in the two factors are identified
+for this calculation. We allow all contents. Define
+\[
+ \mathsf S_h=T_h(tA)\quad(dt^2=h\bmod p),\qquad
+ \mathsf Z_h=\sum_C T_h(AC),
+ \quad \operatorname{tr} C=0,\quad \det C=h/d,
+\]
+where \(C\) runs modulo sign. The scalar column exists precisely when
+\(\chi_p(h)=\eps\). The number of summands for \(\mathsf Z_h\) is
+\(z_h=p(p+\eps\chi_p(-h))/2\), by counting the solutions to
+\(bc=-a^2-h/d\). Let \(R\) be any finite real linear combination of
+these columns and put
+\[
+ I=\{h\in\mathbf Z_{>0}:4h<p^2,\ \chi_p(h)=\eps\},\qquad
+ g_h=\operatorname{Tr}_V(\mathsf S_h^*R)\quad(h\in I).
+\]
+
+\begin{proposition}\label{vfour:repair}
+There are simultaneous real corrections \(x_h\) with
+\begin{equation}
+ R+\sum_{h\in I}x_h \mathsf S_h=0,\qquad
+ |x_h|\le\frac{9}{(p^2-1)\sqrt h}
+   \left(\sum_{k\in I}\frac{g_k^2}{k}\right)^{1/2}. \label{f:F1}
+\end{equation}
+If the input coefficients are rational, one may take rational
+corrections in any strictly enlarged open box. In particular, positive
+reserves exceeding these radii on \(I\), with nonnegative coefficients
+elsewhere, suffice for a nonnegative rational divisor with zero mixed
+cohomology.
+\end{proposition}
+
+\subsubsection{Detection by the first coefficient}
+
+Write \(a_j(f)\) for the coefficient of \(q_p^j\,dq_p/q_p\) at
+infinity, \(q_p=\exp(2\pi i z/p)\), and \(U:z\mapsto z+1\).
+For \(p\nmid m\),
+\[
+ a_1 T_m(\mathrm{diag}(1,m))=a_m.
+\]
+Indeed in each Hermite packet of diagonal \((i,j)\), \(ij=m\), take
+upper right entries \(pb\) for \(0\le b<j\). They give all residues
+modulo \(j\). Apply a common left change of basis for this packet
+to attain the prescribed mark. The sum of translations leaves only
+indices divisible by \(j\) before pullback and by \(i\) afterwards.
+For \(i=1\) no left change is required and the differential factor
+\(1/j\) cancels the number of translations.
+
+For clarity, the composition rule for fixed marks multiplies the
+matrices in the order of maps and sums
+\(rT_{hm/r^2}(B_2B_1/r)\) over \(r\mid(h,m)\). One can count
+intermediate subgroups prime by prime. For a quotient of type
+\((\ell^a,\ell^b)\), \(a\le b\), a subgroup of order \(\ell^z\)
+with projection of order \(\ell^s\) to the second factor has kernel
+of order \(\ell^{z-s}\). Its possible graphs number
+\(\ell^{\min(s,a-z+s)}\), with
+\(\max(0,z-a)\le s\le\min(b,z)\). The sum is
+\(\sum_{j=0}^{\min(a,z,a+b-z)}\ell^j\).
+The intermediate full-level basis is determined up to sign and
+removing content \(r\) divides the mark by \(r\).
+In particular \(R\) commutes with the diagonal operators above.
+For a deck transformation \(M\),
+\[
+ M^* R=R(AMA^{-1})^* .
+\]
+Both statements follow by conjugating the scalar or trace-zero
+condition. Thus \(a_1 R\) is supported on
+\(V_d=\{f:U^*f=\exp(2\pi i d/p)f\}\).
+If \(a_1 R=0\), every differential in the image has only indices
+divisible by \(p\) and is fixed by \(U\). The image is stable under
+all of \(G\). Conjugates of \(U\) generate \(G\), so its elements
+descend to \(X(1)\) and vanish.
+
+A horizontal cusp is represented by a column \((t,0)^t\) modulo
+sign. Choose a lift \(\gamma_t\) of
+\(\mathrm{diag}(t,t^{-1})\). For \(h\equiv dt^2\bmod p\) put
+\(A_h(f)=a_h(\gamma_t^*f)\). These are the only possible indices
+at that cusp on \(V_d\), by conjugating \(U\). The lift and its
+negative give the same coefficient. Left multiplication of the
+matrices by \(\gamma_t\) gives
+\begin{equation}
+                    a_1 \mathsf S_h=A_h . \label{f:F2}
+\end{equation}
+
+\subsubsection{Two estimates from cusp neighbourhoods}
+
+For \(a=\sqrt3/2,\ b=1/3,\ c=47/250\), set
+\(w(x)=\exp(-4\pi ax)-c\exp(-4\pi bx)\).
+We claim that for \(f\in V_d\)
+\begin{equation}
+ \frac{31}{125}\|f\|^2\le
+       \sum_{h\in I}\frac{|A_h(f)|^2}{h}. \label{f:F3}
+\end{equation}
+Let \(N_\tau(z)\) count the primitive integer pairs \((r,s)\)
+modulo sign such that \(p\operatorname{Im} z/|prz+s|^2>\tau\).
+They correspond to primitive directions of squared length below
+\(1/\tau\) in a lattice of covolume one. A shortest vector completed
+to a basis and with the other vector reduced along it has squared
+length at most \(2/\sqrt3\). Equality lies on a null set. Hence
+\(N_a\ge1\) almost everywhere. Two distinct directions counted by
+\(N_b\) have nonzero integral determinant of absolute value below
+three. Their reductions are distinct points of
+\(\mathbf P^1(\mathbf F_3)\), so \(N_b\le4\).
+
+For \(p\nmid s\) the bottom row \((pr,s)\) is primitive, and the
+test unfolds to height \(>\tau/p\). When \(p\mid s\), use the
+primitive row \((r,s/p)\) and height \(>p\tau\). These two sets
+partition the primitive bottom rows up to sign and hence the
+translation cosets of the modular group. Taking inverse matrices
+identifies the two kinds of strips with the horizontal and the other
+cusps, respectively. Each strip has width \(p\). The integral of
+\(N_\tau\) against the squared differential is therefore
+\[
+ \sum_{h\ge1,\ \chi_p(h)=\eps}
+       e^{-4\pi h\tau/p^2}\frac{|A_h(f)|^2}{h}
+ +\sum_{\mathfrak c\ \mathrm{other}}\sum_{j\ge1}
+       e^{-4\pi j\tau}\frac{|a_{j,\mathfrak c}(f)|^2}{j}.
+\]
+Here and below \(a_{j,\mathfrak c}\) uses a fixed lift of the cusp.
+This follows by integrating each square on the strip, with a factor
+\(e^{-4\pi jY/p}/j\) for lower height \(Y\).
+Take the difference with coefficients \(1,-c\).
+Since \(e^{-\pi(a-b)}<47/250\), we have \(w(x)<0\) for
+\(x\ge1/4\), while \(w(x)\le1\) everywhere. The lower bound
+\(1-4c=31/125\) proves \eqref{f:F3}.
+
+The second estimate uses \emph{all} cusps. The open horoballs of
+height greater than one at distinct lifts are disjoint modulo
+translations. Indeed if \(y>1\) and the lower left entry is nonzero,
+the transformed imaginary part is at most \(1/y\). Thus for any
+\(f\in V\)
+\[
+ e^{-4\pi/p}\sum_{\mathfrak c}|a_{1,\mathfrak c}(f)|^2\le\|f\|^2 .
+\]
+Apply this to the images under \(R\) of an orthonormal basis and sum.
+The norms of all coefficient functionals composed with \(R\)
+are equal by the twisted change of basis and unitarity. There are
+\((p^2-1)/2\) cusps, whence
+\begin{equation}
+ \|a_1R\|_*^2\le\frac{2e^{4\pi/p}}{p^2-1}\|R\|_{\rm HS}^2 .   \label{f:F4}
+\end{equation}
+
+\subsubsection{Proof of Proposition~\ref{vfour:repair}}
+
+On the image of \(f\mapsto(A_h(f)/\sqrt h)_{h\in I}\) consider
+the functional \(-a_1R\). Extend it by zero on the orthogonal
+complement. Detection and \eqref{f:F2}--\eqref{f:F3} show that the
+coefficients of this extension yield
+\[
+ R+\sum_{h\in I}x_h \mathsf S_h=0,\qquad
+ \sum_{h\in I}h|x_h|^2\le\frac{125}{31}\|a_1R\|_*^2
+ \le \frac{9}{p^2-1}\|R\|_{\rm HS}^2 .
+\]
+The last inequality uses \(p\ge211\) and \eqref{f:F4}.
+The real structure induced by \(z\mapsto-\bar z\) conjugates
+Fourier coefficients and takes marks to their conjugates by
+\(\mathrm{diag}(1,-1)\). It preserves each of the two families.
+Averaging with complex conjugation gives real corrections and
+\(g_h\in\mathbf R\). Pair the equality with \(R\) to obtain
+\[
+ \|R\|_{\rm HS}^2=-\sum_{h\in I}x_hg_h\le
+ \left(\sum h x_h^2\right)^{1/2}
+ \left(\sum g_h^2/h\right)^{1/2}.
+\]
+Combining the two inequalities gives \eqref{f:F1}, including the trivial
+case \(R=0\). Vanishing on \(V\) for real coefficients gives
+vanishing also on \(\bar V\). The corresponding operators on rational
+cohomology are rational, so the resulting consistent affine system
+with rational input has rational solutions dense in its real solution
+set. This proves the assertion on the open box.
+
+\subsubsection{Integer entries of the certificate}\label{vfour:classnum}
+
+Write \(\sigma(n)=\sum_{ij=n}i\).
+For \(d>0\) let \(H(d)\) count the proper classes of positive
+definite integral binary quadratic forms of discriminant \(-d\),
+including imprimitive forms, each with the reciprocal of its
+projective stabilizer order. For \(p\nmid n\) put
+\[
+ \begin{aligned}
+ c_\pm(n)&=\sum_{ij=n,\ i\equiv\pm j\bmod p}\min(i,j),\\
+ B_S(n)&=p [n\text{ square}]-6c_+(n)
+    -2p\!\sum_{0<t<2\sqrt n,\ p^2\mid4n-t^2}6H((4n-t^2)/p^2),\\
+ B_Z(n)&=-p\left(6c_-(n)+6H(4n)
+        +2\!\sum_{0<t<2\sqrt n,\ p\mid t}6H(4n-t^2)\right).
+ \end{aligned}
+\]
+The row indexed by \(h\in I\) paired with the column \(\mathsf C_k\) of
+type \(\mathsf C=\mathsf S,\mathsf Z\) is
+\begin{equation}
+ G_{h,\mathsf C_k}=\Tr_V(\mathsf S_h^* \mathsf C_k)
+ =z\sigma(h)\sigma(k)+\frac{p^2-1}{24}
+                \sum_{r\mid(h,k)} r B_C(hk/r^2), \label{f:F5}
+\end{equation}
+where \((C,z)=(S,1)\) or \((Z,z_k)\), respectively.
+
+Indeed, the adjoint has the adjugate mark. The composition law
+reduces the calculation to diagonal intersection with scalar or
+trace-zero marks independent of \(A\), since the scalar mark
+cancels the given identification. At degree \(n=hk/r^2\), the
+number of trace-zero marks is \(p(p+\chi_p(-n))/2=z_k\).
+The diagonal intersection equals the sum of the degrees less the
+trace on first cohomology, by the Künneth decomposition. Each
+degree is \(z\sigma(n)\), and the trace on first cohomology is
+twice the real trace on \(V\). At interior isolated fixed points
+a matrix \(\left(\begin{smallmatrix}a&b\\c&d'\end{smallmatrix}\right)\)
+of positive trace \(t\) gives the fixed point form
+\([c,d'-a,-b]\) of discriminant \(t^2-4n\).
+Division of the form by \(p\) is necessary and sufficient for a
+scalar mark. Conversely the three coefficients and trace recover
+the matrix, the parity condition following from the discriminant.
+A nonscalar elliptic matrix acts transversally to the diagonal at
+its fixed point. Both signs of definiteness occur for positive
+trace. Trace zero identifies them under sign, and can occur only in
+the second list. Each full modular conjugacy class contributes
+\(D\) divided by its projective stabilizer order, because
+\(\Gamma(p)\) acts without torsion.
+
+At a cusp, matrices with diagonal \((i,j)\) and a fixed upper
+right entry modulo \(p\) give \(Q_2^j=\xi Q_1^i\) with
+\(Q_s=q_{p,s}\) and \(\xi\) a \(p\)-th root of unity.
+This follows by taking the \(j\) choices of the upper right
+entry modulo \(pj\) with that residue. For the scalar condition
+one residue is allowed when \(i\equiv j\), and for trace zero
+all \(p\) residues are allowed when \(i\equiv-j\).
+Each contributes \(\min(i,j)\) at a diagonal cusp, except that
+for \(i=j\) the scalar identity branch must be removed. Its
+contribution in this count would have been one at each of the
+\(D/p\) cusps. Its actual self-intersection is
+\(2-2g(X)=D(1/p-1/6)\) by Riemann--Hurwitz. The correction to the
+intersection is therefore \(-D/6\). This accounts for the square
+term. Finally
+\(\sum_{r\mid(h,k)}r\sigma(hk/r^2)=\sigma(h)\sigma(k)\)
+by the prime-power identity, giving \eqref{f:F5}.
+
+For the scalar cusp term one may use directly
+\[
+ \sum_{r\mid(h,k)} r c_+(hk/r^2)
+  =\sum_{uv=h,\ ab=k,\ ua\equiv vb\bmod p}\min(ua,vb).
+\]
+Fix \(i=ua,j=vb\). The number of factorizations on the right
+is the number of divisors of \(\gcd(h,k,i,j)\), by choosing the
+valuation of \(u\) at each prime between
+\(\max(0,v(h)-v(j))\) and \(\min(v(h),v(i))\).
+On the left these are precisely the possible extracted contents.
+
+For an integer seed \(y\), put \(g=Gy\). A sufficient integer radius
+for each scalar coordinate, before dividing by any common denominator,
+is
+\begin{equation}
+ r_h=1+\left\lceil\sqrt{\frac{81}{h(p^2-1)^2}
+                   \sum_{k\in I}\left\lceil g_k^2/k\right\rceil}\right\rceil.
+ \label{f:F6}
+\end{equation}
+We require \(y_{\mathsf S_h}>r_h\) throughout \(I\) and fix
+all coordinates outside the correction. Thus one rational
+correspondence inside the open box serves in \emph{all} subsequent
+estimates. The endpoints need not satisfy a trace identity.
+
+\paragraph{Exact evaluation of the trace matrix.}
+% @source src/frame.cpp | Class numbers, cusp sums and the integral Gram matrix
+In these certificates $211\le p\le313$, the scalar test bound
+is $4h<p^2$ and the column bounds are $N=44000<p^2$ and $35$.
+For \(6H(d)\) enumerate \(d=4ac-b^2\) with
+\(0\le b\le a\le c,\ a>0\), so \(3a^2\le d\).
+This is reduction of \((-b+i\sqrt d)/(2a)\) in the
+standard fundamental domain, identifying signs on the
+walls. Count \(12\) off the walls and \(6\) when
+\(b=0,\ b=a\) or \(a=c\). At \(a=c\) with \(b=0,a\)
+count \(3,2\) respectively for the extra stabilizers.
+Include all contents.
+
+In the scalar elliptic term put $u=h/r$, $v=k/r$. It suffices
+to test the two roots of $4uv$ modulo $p^2$ in $(0,p^2)$,
+since $2\sqrt{uv}<p^2/r$. In particular for $r\ge2$ only
+the root in the lower half needs testing. The corresponding
+class-number argument is less than $N$. For trace zero the
+arguments are at most $4\lfloor p^2/4\rfloor\cdot35$.
+In the trace-zero cusp term take the smaller diagonal first
+and double the result, since equal diagonals are impossible.
+The absolute values of the resulting Gram entries are checked
+to be below $2^{45}$.
+The intermediate signed integer calculations are compiled
+with trapping overflow. Each nonnegative integer weight is
+split into unsigned base-$2^{64}$ digits. As fewer than
+$2^{16}$ entries are accumulated per digit, the absolute
+sum is below $2^{125}$ and signed $128$-bit addition suffices.
+After sign extension each product is reassembled in unbounded
+integers. The ceilings inside \eqref{f:F6}, the outer square root
+rounded up, and the final strict test use integer operations.
+This avoids an eigenvalue test or any use of a rounded inverse.

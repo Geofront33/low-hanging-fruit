@@ -1,0 +1,231 @@
+\section{The local calculation in degrees 24 and 120}\slabel{wild}
+We now take \(k=6,30\), for which the determinant of \(Q\)
+is a unit. The two applications differ in the cutoff defining
+\(F_e\), and in the possible poles at small primes.
+We compute a signed upper bound \(b_\ell\) on the average
+loss per root relative to \Eq{4.4}, net of the charges already
+allowed in \Eq{4.5} and \Eq{4.6}. A negative loss is a gain. We also
+include the 2-adic content of \Eq{4.7} here. In this section
+\(a=z^k\), \(m=\vord t,\ h=\vord(1-t)\), and \(\ell\mid k\).
+
+\subsection{Two-column integrals}\slabel{wild:columns}
+Put \(\tau=1/e_\ell\), equal to one at two and to
+\(1/(\ell-1)\) at the other primes here. Write
+\(\mathcal P_\ell(a_i,b_i,d_i)\) for the following operation.
+For each slot use the indicated bounds in ordinary units,
+divide all three by its frequency multiplier, apply \Eq{2.6}
+on each component and integrate as in \Sec{2.5}. For single
+slots omit the third entry. When the bounds depend on \(u\)
+we use the chords on the specified subdivisions. Indices in
+this notation may refer to the band index \(i\), since each
+slot has its own band. Write \(V_\ell\) for the corresponding
+integral with first layers only and both bounds zero.
+Use the functions
+\begin{equation}\eqn{wild:Z}
+ \begin{aligned}
+ Z_\ell(d)&=-\max\{\mathcal P_\ell(0,0,-\max(d,\tau)),\
+                                            V_\ell-Bd_+\},\\
+ Z_\ell(d,c)&=-\mathcal P_\ell(0,c,\min(c-\tau,-d)),\\
+ Z_\ell^0(d,c)&=-\mathcal P_\ell(0,b_i,\min(b_i-\tau,-d)),
+                                     \qquad b_i=c[i=0].
+ \end{aligned}
+\end{equation}
+The second alternative in \(Z_\ell(d)\) is used only in the
+original integral chart at zero weight with no row content
+removed. If the chart parameter has relative first-order
+valuation at least \(-d\), both polynomial coordinates have
+first-order valuations at least \(-d_+\). On reading all
+first values, the integral representatives give integral
+quotients by the kernel generator for the vanishing linear
+combination. Hence every second value on the remaining integral
+input still has valuation at least \(-d_+\) in ordinary units.
+This gives \(V_\ell-Bd_+\), without subtracting a lower
+bound on the first pivot. The function \(Z_\ell(d)\) is
+nondecreasing and \(B\)-Lipschitz. Each allocation has at
+most one such loss per double slot, and both extremum operations
+preserve the bound.
+
+\smallskip\noindent
+\emph{Coordinates and determinants.}
+Use an integral basis with the primitive flag as first row.
+For \(k=30\) this is a basis over the local real subfield.
+For computing depths we may adjoin the roots of unity, an
+unramified extension relative to this field. At a root of
+unity \(\omega\), put \(Z=z/\omega,\ \delta=Z-1\). Up to a
+unit the second column at \(\sigma_r\) is \(R(Z)-S(Z)\)
+by rotation, and the first is an integral combination of \(R,S\).
+This argument computes the coordinates for the conjugates of
+one flag basis on the common input. It does not require a
+different column operation for each slot.
+
+Use integral coefficients in the relative field or its
+unramified extensions. Their algebraic lifts are integral on
+each component. Their relative first-order valuations are
+at least zero for units and at least the valuation minus \(\tau\)
+in general, by uniformizer decomposition and \Sec{2.4}.
+If the two polynomial columns have respective termwise depth
+bounds \(a_i,b_i\), the error in computing the first-order
+determinant by formal differentiation has depth at least
+\(a_i+b_i-\tau\). Indeed the first-order terms of the
+parameter combine by the product rule, the coefficients
+lose at most \(\tau\) and the change from the sum of brackets
+to a bracket has depth at least the minimum term depth.
+The determinant-one shifts leave the determinant unchanged,
+and removing a bracket scalar of depth \(f\) per layer
+subtracts \(f,f,2f\) from the three bounds. For the derivative
+term, \Eq{Wronskian} gives the lower bound
+\begin{equation}\eqn{wild:derivative}
+        (|r|-1)\vord Z+2i\,\vord(Z^k-1)
+                   +\vord(\partial_{\rm rel} Z).
+\end{equation}
+For the translated chart use \(\partial_{\rm rel}\delta\) in
+the last summand. At the axes use the integral chart, exchanging
+coordinates in the reciprocal chart. We only need this formula
+on double slots, hence with \(r>0\).
+
+\subsection{Integral Taylor coefficients at the odd primes}\slabel{wild:taylor}
+For \(\ell\) odd, at a centre with \(\vord\delta=c\ge1\),
+write \(E=2i+1\) and take
+\begin{equation}\eqn{wild:coeffs}
+ \begin{aligned}
+ H(X)&=R(1+X)-S(1+X)=\sum_{n=E}^{ki+|r|} h_n X^n,\\
+ A_i^0&=\min_{0\le j\le i}
+              \{2j+\min(\vord C_j,\vord C_j^*)\},\\
+ B_i^0&=E\tau+\min_{0\le j\le\min(ki+|r|-E,\vord h_E)}
+                                    \{\vord h_{E+j}+j\}.
+ \end{aligned}
+\end{equation}
+Here \(C_j,C_j^*\) are as in \Eq{translate}. The notation
+allows dependence on \(r\). In the exceptional linear row
+take \(P=P^*=1\). The first column has termwise depth at
+least \(A_i^0\), since every term of \((1+\delta)^k-1\)
+has depth at least two. The second has termwise depth at
+least \(B_i^0+E(c-\tau)\). Indeed \(h_E\ne0\) by
+Lemma~\ref{lem:row} and for \(j>\vord h_E\) integrality
+alone makes the term worse for the minimum than \(j=0\).
+This is a finite integer calculation.
+
+\boxnote{A factorial formula for both columns}
+There is a useful shortcut, independent of the sizes of the
+bands. It applies also when we change the bands in
+Section~\ref{part:additional}. Let \(v(n)=\nu_\ell(n!)\) and
+let \(s_\ell(E)\) be the base-\(\ell\) digit sum of \(E\).
+Then
+\begin{equation}\eqn{wild:factorial}
+\begin{aligned}
+ A_i^0&=\min_{0\le b\le i}
+       \{2i-b+v(i+b)-v(i-b)-v(b)\},\\
+ B_i^0&= E\tau+
+    \min_{0\le j\le\lfloor (s_\ell(E)-1)/(\ell-2)\rfloor}
+       \{i+j+v(i+j)-v(j)-v(E+j)\}.
+\end{aligned}
+\end{equation}
+The first identity follows from \Eq{translate:val} with
+\(b=i-j\) and \(\nu_\ell k=1\).
+For \(r>0\), the coefficient ratio in Lemma~\ref{lem:row}
+and its reversal give
+\[
+ \big[\Theta(\Theta-r)-Z^k(\Theta-ki)(\Theta-ki-r)\big](R-S)=0,
+ \qquad\Theta=Z\,\dd/\dd Z .
+\]
+Both terms satisfy this equation separately. The initial
+coefficient is determined by
+\(E h_E P(1)=r c_0c_i k^{2i}\), by \Eq{Wronskian}.
+Thus \(\nu_\ell h_E=i+v(i)-v(E)\) by \Eq{translate:val}.
+
+Change variables formally to \(Y=Z^k-1\) at \(Z=1\).
+Write \(\rho=r/k\) and
+\[
+ (1+Y)^\rho P(1+Y)-P^*(1+Y)=\sum_{n\ge E}d_nY^n .
+\]
+In the preceding equation put \(\Theta=k(1+Y)\dd/\dd Y\),
+divide by \(k^2(1+Y)\) and take the coefficient of
+\(Y^{n-1}\). This gives \(d_E=h_E/k^E\) and, for \(n>E\),
+\[
+        n(E-n)d_n=(n-1-i)(n-1-i-\rho)d_{n-1}.
+\]
+As \(\nu_\ell(m-\rho)=-1\) for integral \(m\), it follows that
+\[
+ \nu_\ell(d_{E+j})+2(E+j)-E
+          = i+j+v(i+j)-v(j)-v(E+j).
+\]
+The difference of the right side from its value at zero is
+at least \(j-v(E+j)+v(E)\) by integrality of
+\(\binom{i+j}j\). This is at least
+\(((\ell-2)j+1-s_\ell(E))/(\ell-1)\), which proves convergence
+on \(\nu_\ell Y\ge2\) and gives the cutoff in \Eq{wild:factorial}.
+
+At Gauss valuation \(\nu_\ell X=1\), the term \(kX\) in
+\(Y=(1+X)^k-1\) is the unique term of least valuation \(2\).
+Indeed \(\ell\) is odd and divides the quadratic coefficient.
+After substituting \(X=\ell W\) and removing the common
+power of \(\ell\), the minimizing terms \(d_nY^n\) therefore
+give distinct powers of \(W\) on reduction. No cancellation
+is possible. Comparing the two Gauss valuations proves the
+second identity, including any improvement of the minimum
+over its first term. The exceptional row \(r=-1,i=0\)
+has \(H=-X\) and gives both answers directly.
+
+For an independent integer calculation one may instead put
+\(Z=1+X\) in the differential equation. The coefficient of
+\(h_n\) in degree \(n-1\) is \(-kn(n-E)\), so for \(n>E\)
+one can recover \(h_n\) by exact division from the preceding
+\(k+1\) coefficients.
+% @source large/taylor.py | Independent check of the contact orders by integer division
+Apply this test to the \(44\) and \(1302\) rows in
+\Sec{quartic:bands}. The largest \(\nu_\ell h_E\) at
+\(k=30\) are \(390\) and \(586\) at three and five respectively.
+Keeping only \(h_E\) would give incorrect minima on some rows.
+
+\subsection{Positive weights and axis weights}\slabel{wild:positive}
+At two, for \(c>1\) take \(A_i^0=2i,\ B_i^0=2i+1\).
+In the \(\delta=2T\) chart the expansion of \(Z^k-1\)
+has all coefficients divisible by four. Thus \Eq{translate:val}
+gives depth \(2i\) for the first column. For the second use
+\[
+     (Z^r-1)P(Z^k)+(P-P^*)(Z^k)
+\]
+when \(r>0\). The first summand gains a power of two from
+\(Z^r-1\), and the second by equality of the valuations
+in \Eq{translate:val}. The first \(E\) coefficients vanish
+by contact. This gives \(B_i^0+E(c-1)\), also immediate
+for the exceptional linear row.
+
+At any of these primes let \(w=c-\tau>0\). Assume
+\(\vord(\partial_{\rm rel}\delta)\ge w-\epsilon\).
+Since \(\vord(Z^k-1)=1+c\), we can extract
+\(f=\min(uw/2,Ew-uw/2)\) per layer, and, with
+\(\theta=(u-E)w\), use
+\begin{equation}\eqn{wild:Y}
+ \begin{aligned}
+ a_i&=A_i^0+\theta_+,\qquad b_i=B_i^0+(-\theta)_+,\\
+ d_i&=\min\{a_i+b_i-\tau,\ 2i(1+\tau)+|\theta|-\epsilon\},\\
+ Y_\ell(w,\epsilon)&=\mathcal P_\ell(a_i,b_i,d_i),
+                       \qquad Y_\ell(w)=Y_\ell(w,0).
+ \end{aligned}
+\end{equation}
+This follows by subtracting \(2f=Ew-|\theta|\)
+in \Eq{wild:derivative}. The extracted part after flag
+costs is at least \(wK^\circ\).
+Cut further at \(u=E\) in each slot and use \Eq{integral:chord}.
+With \(\epsilon=0\) all three bounds are nondecreasing in \(w\).
+The same is true of the integral of the chords on this fixed
+subdivision.
+
+For \(k=6\), at an axis with depth \(c>0\) let \(w=\lambda c\)
+and suppose the logarithmic loss is \(d\ge\tau\).
+Extract \(\min(\lambda uc/2,r_+c-\lambda uc/2)\) per layer.
+With \(\theta=(\lambda u-r)c\) the remaining bounds are
+\(\theta_+,(-\theta)_+,|\theta|-d\).
+Indeed at \(r>0\) the unshifted depths are at least \(0,rc\)
+and the determinant depth at least \(rc-d\). When \(r=-1\),
+the unshifted depths are \(c,0\), giving \(\theta,0\)
+after extraction, on just one layer. Put
+\begin{equation}\eqn{wild:X}
+ X_\ell(c,d)=-\mathcal P_\ell(\theta_+,(-\theta)_+,|\theta|-d)
+\end{equation}
+with cuts at \(\lambda u=r\). This function is nonincreasing
+in \(c\). We can request \(cF_e-X_\ell(c,d)\) since the
+extracted part is at least \(cF_e\). In using a lower bound
+for \(c\) inside \(X_\ell\) we keep the actual depth in
+\(cF_e\).

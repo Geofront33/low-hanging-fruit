@@ -1,0 +1,60 @@
+\subsection{A residue constraint in a rectangular determinant}
+\label{vfour:slices}
+
+Consider the rectangles of Section~\ref{vfour:rect} with side
+lengths \(a,1\), where \(1\le a<p\) is odd. Interchanging the
+roles of the two curves does not change the following estimate.
+Let \(m\le n\) be the two positive orders at a matched pole.
+Consider the same Gauss valuation \(\Xi\) as in \eqref{f:R3}, before
+adding any unit contribution. For any integer \(0\le t\le(p-1)/2\)
+put
+\[
+ D_t=\sum_{i\in\mathbb Z}(t^2-i^2)_+,\qquad
+ E_t=\sum_{i\in\mathbb Z}(t^2-i^2)_+^2 .
+\]
+Then
+\begin{equation}
+ \Xi\ \ge\ \frac{(a^2-1)n+(12m/p)(pt^2-D_t)
+                  -6m^2E_t/(npa^2)}{pa-1}. \label{f:R10}
+\end{equation}
+The bound is simultaneous with the archimedean estimate for
+this rectangle, for every admissible scalar multiple of the
+specified isomorphism.
+
+Indeed, in each permutation the \(pa\) integer pairs \((i,j)\)
+are distinct. The coordinate with charge \(n\), written as \(j\),
+has exactly \(p\) representatives of each class modulo \(a\).
+This follows by rows for one coordinate and by columns for
+the other. The rearrangement at \(p\) leaves these two projections
+unchanged. Fix the centered representative \(r\) of such a class.
+Give each pair in it the provisional cost \(mt^2+nr^2\).
+For \(j=r\) the total possible loss is at most \(mD_t\).
+For a fixed \(i\) and \(j=r+ka\), \(k\ne0\), the loss is bounded by
+\[
+ (L_i-na^2 k^2-2nakr)_+,\qquad L_i=m(t^2-i^2)_+ .
+\]
+For each \(k\) this is convex in \(r\). Hence its sum over centered
+representatives is bounded by the integral over \([-a/2,a/2]\),
+by the midpoint inequality on each unit interval. Combining
+\(k\) and \(-k\), for \(k>0\), gives
+\[
+ \frac{(L_i-na^2 k(k-1))_+^2-(L_i-na^2 k(k+1))_+^2}{2nak}.
+\]
+Each numerator is nonnegative. Removing the factor \(k\) in the
+denominator and telescoping gives at most \(L_i^2/(2na)\).
+The loss over all \(i\) for these off-center points is therefore
+at most \(m^2E_t/(2na)\). Subtract this and \(amD_t\) from
+\(pam t^2+pan(a^2-1)/12\), and multiply by \(12/(pa(pa-1))\).
+This proves \eqref{f:R10}.
+
+% @source slicepack4.cpp | Adjacent tests for the residue constraint
+To choose \(t\), start with \([0,(p-1)/2]\). At an interior
+integer midpoint replace the lower endpoint by \(t\) if
+\((p-2t)a^2n>mD_t\), and the upper endpoint otherwise.
+Use the two adjacent integers left at the end. Take the
+largest lower bound among these tests, \eqref{f:R3} and the
+pure order estimate \((a^2-1)(m+n)/(pa-1)\). If the real
+argument allows two side lengths, take the smaller of the
+two resulting bounds. Both tests are valid regardless of
+optimality. Round \eqref{f:R10} down on the mesh \(10^{-9}\)
+before applying the logarithmic factor.

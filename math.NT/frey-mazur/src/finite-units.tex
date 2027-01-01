@@ -1,0 +1,174 @@
+\section{Simultaneous reduction of a nonsplit Cartan structure}\slabel{finite:units}
+We now establish a lower bound for \(W\). For background on
+comparing modular units at several primes see
+\cite{Jaswal,Zheng}. We use a two-division function, and
+make the necessary condition on all the reductions explicit.
+We require no determination of rational points on another
+modular curve. The passage from equal reductions to the
+equality of rational points will use the determinant and the
+spectral height estimate.
+
+\subsection{Special values}
+Fix \(19\le p<211\) prime. Write \(L=\Q(\zeta_p)^+\),
+\(I=\Fp^\times/\{\pm1\}\), represented by \(1,\ldots,m\),
+\(m=(p-1)/2\). On a rational elliptic curve with invariant
+nonsplit Cartan structure choose an ordered basis with pairing
+\(\zeta_p\) in which the structure is represented by
+\(Q(X,Y)=X^2-\nu Y^2\), for a fixed nonsquare \(\nu\).
+Such a basis exists. Indeed the similitudes of the norm on
+\(\F_{p^2}\) are multiplications and multiplications followed
+by conjugation, as one sees by first fixing \(1\) and then
+its orthogonal complement. Their determinants exhaust
+\(\Fp^\times\), and their multipliers equal their determinants
+up to sign.
+
+For integers \(e_i\) of sum zero put, in a short model,
+\[
+ V_e=\prod_{i\in I}
+ \left(\prod_{\substack{[w]\in(\Fp^2-\{0\})/\{\pm1\}\\ [Q(w)]=i}}
+             4y(P_w)^2\right)^{e_i},
+\]
+where \(P_w\) has coordinates \(w\) in the basis. Each inner
+product has \(p+1\) factors. Its factors are nonzero, and
+a change of model cancels in the outer product. The allowable
+changes of basis with fixed pairing preserve every set of
+factors. Galois action with determinant \(d\) replaces \(e_i\)
+by \(e_{[i/d]}\), so \(V_e\in L^\times\).
+
+For a positive even \(k\) with \(2k<p-1\), lift
+\(e_i\equiv i^k\bmod p\) with sum zero, possible by the
+power sum identity. The class \([V_k]\) of \(V_e\) in
+\(L^\times/L^{\times p}\) is independent of the lift and
+has character \(d^{-k}\). We first show that all its valuations
+vanish modulo \(p\). If \(j\) is integral at \(\ell\ne p\),
+pass to good reduction \cite[VII, Proposition 5.5]{AEC}.
+On a general model use the square of \(2y+a_1x+a_3\).
+No nonzero \(p\)-torsion point specializes to the origin
+or a point of order two. Thus each factor is a unit in
+the good model, also at two and three.
+
+At a pole away from \(p\), pass by quadratic twist to the
+Tate curve, with parameter \(q_E=t^p\). The argument immediately
+preceding \Eq{1.3} in \Sec{1.5} shows that \(p\) divides the
+order of \(j\), so \(\nu_\ell t\) is integral. In the multiplicative coordinate
+\(u=t^a\zeta_p^b\), \(0\le a<p\), the two-division function
+is, up to a constant,
+\[
+ u\frac{\theta(u^2)}{\theta(u)^4},\qquad
+ \theta(u)=(1-u)\prod_{n\ge1}
+ \frac{(1-q_E^nu)(1-q_E^n/u)}{(1-q_E^n)^2}.
+\]
+Indeed \(\theta(q_Eu)=-u^{-1}\theta(u)\), and the displayed
+function is periodic with the required divisor, a triple
+pole at the origin and simple zeros at the other points of
+order two. The quotient by the two-division function is
+constant by its periodic Laurent expansion. Multiplication
+over opposite points gives the desired square up to sign,
+which cancels. For \(0<2a<p\) the leading term is
+\(t^a\zeta_p^b\), and for \(p<2a<2p\) it is
+\(-t^{p-a}\zeta_p^{-b}\). At \(a=0,\ b\ne0\) it is a unit.
+In the Tate basis the transported form \(Q'\) satisfies
+\[
+                   \sum_{b\in\Fp}Q'(a,b)^k=0\quad\text{in }\Fp
+\]
+for every \(a\), by the degree restriction. This proves the
+valuation assertion at poles. Finally the prime over \(p\)
+is unique, so its valuation vanishes modulo \(p\) by the
+nontrivial character.
+
+\subsection{An index calculation}\slabel{finite:index}
+% @source check_tables.py | All 2026 character pairs and the nineteen exceptions at the first prime
+Write
+\[
+ \eta_b=(1-\zeta_p^b)(1-\zeta_p^{-b}),\qquad
+ U_l=\prod_{b\in I}\eta_b^{b^l}\qquad(l=2,4,\ldots,p-3).
+\]
+The class of \(U_l\) has character \(d^{-l}\) and is generated
+by the classes of the units \(\eta_b/\eta_1\), since
+\(\sum b^l\equiv0\bmod p\). For each \(l\) the class is
+nonzero. Here are complete instructions for this small test.
+Use the first two primes \(q\) of \Sec{finite:places}, take
+the least integer \(w>1\) with \(w^p=1\bmod q\), and calculate
+\[
+ A_l(q)=\prod_{b=1}^{p-1}
+       \left((1-w^b)^{(q-1)/p}\right)^{[b^l]_p}\bmod q,
+\]
+where \([\,\cdot\,]_p\) denotes least nonnegative residue.
+Pairing \(b,-b\) gives the image of \(U_l\). Of the \(2026\)
+pairs \((p,l)\), only \(19\) give \(1\) at the first prime.
+All nineteen give nonidentity at the second prime.
+% @source code/units.py | The two unit tests for each of the 2026 character pairs
+Replacing \(w\) by \(w^a\), \(p\nmid a\), raises \(A_l(q)\)
+to the power \(a^{-l}\bmod p\), by reindexing \(b\).
+Thus we can also use the roots chosen in \Sec{finite:compare}.
+
+We explain why this suffices to check the class group
+condition as well. The \(m-1\) classes are independent since
+their characters are distinct. A unit which is a \(p\)-th
+power in \(L\) has a unit root. Dirichlet's unit theorem now
+shows that the ratios \(\eta_b/\eta_1\) generate a subgroup
+of index prime to \(p\) in the units. Put
+\(u_a=\zeta_p^{(1-a)/2}(1-\zeta_p^a)/(1-\zeta_p)\), with
+half exponents modulo \(p\), so \(u_a^2=\eta_a/\eta_1\).
+The index of the subgroup generated by the \(u_a\) and
+\(-1\) is the class number \(h_L\), as can be seen directly.
+For \(g(a)=\log|1-\zeta_p^a|\) the absolute determinant of
+\((g(ab))_{a,b\in I}\) is the product of the absolute Fourier
+sums \(\left|\sum_a\chi(a)g(a)\right|\), by inverting the
+column index. Subtract the first column from each other
+column and replace the first row by the sum of all rows.
+The only entry in that row is \(\frac12\log p\) in the
+first column, and the remaining minor is the regulator of
+the \(u_a\) up to sign. Thus only nontrivial characters enter
+this regulator. Expanding \(\log|1-r\zeta_p^a|\) and letting
+\(r\uparrow1\) gives by the Gauss sum identity
+\[
+       \Big|\sum_{a\in I}\chi(a)g(a)\Big|
+                =\frac{\sqrt p}{2}|L(1,\bar\chi)|\quad(\chi\ne1).
+\]
+The discriminant is \(p^{m-1}\) by total tame ramification.
+The analytic class number formula, with
+\(\zeta_L(s)=\zeta(s)\prod_{\chi\ne1}L(s,\chi)\), gives
+\(h_L R_L\) for the product, proving the index assertion.
+Consequently \(p\nmid h_L\).
+
+The fractional ideal whose \(p\)-th power is \((V_e)\)
+is therefore principal. Removing a \(p\)-th power leaves a
+unit, and the character space in the units is one-dimensional.
+We have proved
+\begin{equation}\eqn{finite:unit}
+                  [V_k]=[U_k]^{i_k}\qquad(i_k\in\Fp).
+\end{equation}
+It matters that \(i_k\) is independent of the place. No
+class number conjecture is involved.
+
+\subsection{The local images}\slabel{finite:images}
+Use primes \(q\equiv1\bmod p\) and fix the local image \(w\)
+of \(\zeta_p\). For \(v\in\Q_q^\times\) reduce
+\(vq^{-\nu_q v}\) and take the \((q-1)/p\)-th power. This
+kills \(p\)-th powers. For integral \(j\) one can reduce the
+products on a good model over an extension. The product
+with exponents \(e_i\) is already a unit in \(\Q_q\), since
+the scale cancels. Write \(X_k\) for its image. If we forget
+the pairing and use an arbitrary basis and representative
+of the form, the possible change of all coordinates is
+\begin{equation}\eqn{finite:scale}
+                (X_k)_k\longmapsto(X_k^{c^k})_k,\qquad c\in I .
+\end{equation}
+
+At a pole the local image after twisting to the Tate curve is
+unipotent because \(q\equiv1\bmod p\). It is trivial because
+the normalizer has order prime to \(p\), so we can take
+\(t\in\Q_q\). Its total exponent in the leading terms is
+divisible by \(p\). For \(a\ne0\) the root of unity factors
+also disappear, by summing \(bQ'(a,b)^k\) in \(b\), since
+\(2k+1<p-1\). Signs are \(p\)-th powers. For \(a=0\) one
+has \(Q'(0,b)=cb^2\) and the opposite terms contribute
+\(\eta_{2b}/\eta_b^4\). It follows by reindexing that all
+poles lie in the single orbit under \Eq{finite:scale} of
+\begin{equation}\eqn{finite:cusp}
+                         (A_{2k}(q)^{\,2^{-2k}-4})_k .
+\end{equation}
+These records will only be used as a necessary condition
+at cusps. In particular we never infer uniqueness of a
+marked point from uniqueness of a cusp record.

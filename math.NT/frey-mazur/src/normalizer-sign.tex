@@ -1,0 +1,166 @@
+\subsection{The sign of a geometric isogeny and its Weil multiplier}
+\slabel{sign-class}
+
+There are two different signs in this question. The character of a
+geometric isogeny measures its obstruction to descent. The square class
+of the multiplier of a marking records its effect on the Weil pairing.
+At eleven the first determines the second whenever descent fails.
+Here is the link between them.
+
+\boxnote{The invariant line on the diagonal}
+Suppose a non-CM curve \(E\) has an invariant nonsplit Cartan structure.
+With \(T,\nC\) as in \Sec{1.4}, let \(\chi\) be the character of
+\(\nC/T\) on \(\GQ\). Complex conjugation has eigenvalues \(1,-1\)
+by the Weil pairing, so it lies outside \(T\) and \(\chi\ne1\).
+Choose \(0\ne b\in\F_{p^2}\) with \(b^p=-b\). Multiplication by \(b\)
+gives
+\begin{equation}\eqn{1.2}
+ J(z)=bz,\qquad
+ \rho_E(g)J\rho_E(g)^{-1}=\chi(g)J,\qquad \Fp[J]=\F_{p^2}.
+\end{equation}
+The commuting and anticommuting planes of \(J\) consist respectively
+of \(z\mapsto az\) and \(z\mapsto az^p\). They are stable under
+conjugation by the image. The determinants are the norm of \(a\) and
+its negative, so neither plane contains a nonzero singular map.
+In particular \(\xi=b^2\in\Fp^\times\) is a nonsquare, since
+\(b\notin\Fp\), and in the basis \(1,b\)
+\[
+ J=\begin{pmatrix}0&\xi\\1&0\end{pmatrix},\qquad
+ \det J=-\xi .
+\]
+A different choice of \(b\) multiplies \(J\) by a nonzero scalar.
+In a split Cartan the corresponding matrix would be
+\(\diag(1,-1)\), with determinant \(-1\). The split normalizer
+has already been excluded for non-CM curves at every \(p>7\).
+
+\begin{proposition}[The obstruction for a marked pair]\label{prop:sign}
+Let \(p\ge11\), let \(E,F\) be non-CM and geometrically isogenous,
+and fix a marking \(\vp\). Let \(u\) generate \(\Hom_{\Qbar}(E,F)\).
+Then \(p\nmid\deg u\). Either \(u\) is rational and a multiple
+of \(u\) induces \(\vp\), or the following hold.
+\begin{enumerate}
+\item \(E[p]\) has an invariant nonsplit Cartan structure and
+\(g u=\chi(g)u\) with the nontrivial character in \Eq{1.2}.
+\item For a twist isomorphism \(\iota:E\to E^\chi\) one has
+\(u=v\iota\) with \(v:E^\chi\to F\) a rational cyclic isogeny.
+If \(d=\deg v\), the multiplier of \(\vp\) has class
+\[
+                 [\mu]=[d\det J]=[-d\xi]\quad
+                    \text{in }\Fp^\times/\Fp^{\times2}.
+\]
+There is no rational isogeny from \(E\) to \(F\).
+\end{enumerate}
+Conversely such a structure and a rational prime-to-\(p\)
+isogeny from the twist give a marking with this obstruction.
+\end{proposition}
+
+\begin{proof}
+The Galois action on the geometric Hom line is by a sign \(\delta\).
+By Lemma~\ref{lem:square-hom} the element \(X=\vp^{-1}u[p]\) is
+nonzero in \(C_2(V_E)\), even before the degree is known. By
+Lemma~\ref{lem:square-extra} this algebra is a field, so \(X\)
+is invertible. In the quadratic case its two character lines are
+\(\Fp\) and \(\Fp J\), of characters \(1\) and \(\chi\).
+Thus if \(\delta=1\), \(X\) is scalar and an integer representing
+its inverse gives the required multiple of \(u\). Otherwise
+\(X\in\Fp^\times J\) and \(\delta=\chi\), since \(p\) is odd.
+No nonzero multiple of \(u\) is then rational.
+
+Take \(g\iota=\chi(g)\iota\). The map \(v=u\iota^{-1}\) descends.
+Its geometric kernel is cyclic, since a noncyclic kernel would
+contain the full \(r\)-torsion for some prime \(r\) and make \(u\)
+divisible by \(r\) in the geometric Hom group. Now
+\(\vp=v[p]\iota[p]X^{-1}\). The first factor has multiplier \(d\)
+by functoriality of the pairing, the second has multiplier one, and
+\([\det X^{-1}]=[\det J]\). Conversely \(v[p]\iota[p]J\)
+is equivariant by \Eq{1.2}. The nonzero map \(v\iota\) exhibits
+the character on the rational vector space spanned by all geometric
+homomorphisms. Its invariants vanish.
+\end{proof}
+
+For the pure twist this recovers the construction of
+\cite[\S2.1]{CutHal}. In our nonsplit case the representation
+is absolutely irreducible. Indeed some square is nonscalar by
+Lemma~\ref{lem:square-extra} and its proof. Over \(\overline{\Fp}\)
+it has the two eigenlines of \(T\), which complex conjugation
+interchanges. This verifies both condition~(S) in
+\cite[Proposition~1.1 and Theorem~2.4]{CutCF} and the absolute irreducibility used
+in its converse and in the pairing criterion
+\cite[Theorem~2.8]{CutCF}. For the odd prime power criterion
+see \cite[Proposition~3.4]{CutFrengley}. For a general geometric
+isogeny we must still control the extra factor \(d\).
+
+\begin{lemma}\label{lem:no-cyclic-eleven}
+If a non-CM curve over \(\Q\) has an invariant nonsplit Cartan
+structure at eleven, it has no rational cyclic isogeny of degree
+greater than one.
+\end{lemma}
+\begin{proof}
+A prime divisor \(r\) of the degree would give a rational
+\(r\)-isogeny. By Mazur's classification in the non-CM case
+\cite[pp.~1--2]{CutGRSS},
+\[
+                     r\in\{2,3,5,7,11,13,17,37\}.
+\]
+For \(r\in\{2,3,5,7,13\}\), Lemos
+\cite[Proposition~2.1]{CutLemos} gives \(j\in\Z\), since the
+normalizer prime \(11\) is outside this set. At \(r=11\)
+a stable line contradicts the irreducibility just proved.
+For \(r=17,37\) a stable line rules out full image, and the
+same irreducibility argument at \(r\) rules out containment in
+a nonsplit normalizer. This leaves the two exceptional values
+at each prime in \cite[Theorems~1.10 and 1.11]{Zyw}.
+Both values at \(37\) are integral. But all seven integral points
+on \(X_{\rm ns}^+(11)\) are CM by \cite[Theorem~1.2 and the
+following paragraph]{CutST}, where the quotient is denoted by
+\(X_{\rm ns}(11)\). Both values at \(17\) have a pole at two,
+contrary to \cite[Proposition~2.2]{CutLemos}, since
+\(2\not\equiv\pm1\pmod{11}\).
+\end{proof}
+
+\begin{corollary}[The exception at eleven]\label{cor:eleven-twist}
+For a marked geometrically isogenous non-CM pair at \(11\),
+failure of descent occurs precisely when \(E\) has the structure
+above and \(F\simeq_{\Q}E^\chi\). Every marking of such a pair
+has square multiplier. There are infinitely many such \(j(E)\).
+\end{corollary}
+\begin{proof}
+Twisting preserves Galois stability of a cyclic kernel.
+Thus the primitive \(v\) in Proposition~\ref{prop:sign} has
+degree one. Any other nonzero rational isogeny from that twist
+is a multiple of \(v\) and adds only a square degree factor.
+Since \(11\equiv3\bmod4\), \(-1\) and \(\xi\) are both
+nonsquares, so \(-\xi\) is a square. The converse follows from
+the same proposition. Infinitude follows from
+\cite[Theorem~1.2 and Proposition~4.4]{CutFrengley}, or from the
+positive rank of \(X_{\rm ns}^+(11)\) in \Sec{eleven:sign} and
+finiteness of the fibres of \(j\).
+\end{proof}
+
+For instance the identity marking on a non-CM curve lifts, even
+if that curve occurs in this corollary. The square class alone
+does not imply failure. At \(13,17\) the arithmetic changes
+before one computes the determinant. The two nonsplit normalizer quotients
+have only CM points, so the obstruction cannot occur. At seven,
+in contrast, both types of nontrivial quadratic twist congruence
+occur for infinitely many invariants \cite[Theorem~1.2]{CutFrengley}.
+
+\begin{corollary}\label{cor:square-equivalence}
+For a fixed prime \(p\ge11\) the following are equivalent.
+\begin{enumerate}
+\item No non-CM curve over \(\Q\) admits an invariant nonsplit
+Cartan structure at \(p\).
+\item For every \(A/\Q\) one has \(C_2(V_A)=R_A/pR_A\).
+\item Every marking of a pair with a CM member or a geometric
+isogeny lifts to a rational isogeny.
+\item Every geometrically isogenous non-CM pair admitting a
+marking admits a rational isogeny.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Lemmas~\ref{lem:cm}, \ref{lem:square-extra} and
+\ref{lem:reduction} give the successive implications, the last
+one by forgetting the prescribed map. If the first assertion
+fails, take \(F=E^\chi\) in Proposition~\ref{prop:sign} to
+contradict the last.
+\end{proof}

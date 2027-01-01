@@ -1,0 +1,46 @@
+\section{The obstruction to lifting a marking}\slabel{1}
+
+\subsection{Markings and heights}\slabel{1.1}
+We work with a prime \(p\) and elliptic curves over \(\Q\).
+A marking is an isomorphism of the full \(\Fp[\GQ]\)-modules
+of \(p\)-torsion. To lift it means to give a rational isogeny
+whose restriction is precisely this map.
+For a marking \(\vp:E[p]\to F[p]\), define the multiplier and its sign by
+\[
+ e_p(\vp P,\vp Q)=e_p(P,Q)^\mu,\qquad
+ \mu\in\Fp^\times,\quad \eps=\chi_p(\mu),\quad
+ \chi_p(k)=\legendre{k}.
+\]
+In bases with the same prescribed primitive pairing, \(\mu\) is
+the determinant of the matrix of \(\vp\). Multiplication by
+\(c\in\Fp^\times\) replaces \(\mu\) by \(c^2\mu\), and reversal
+of the marking replaces \(\mu\) by \(\mu^{-1}\). These operations
+preserve \(\eps\). All automorphisms of elliptic curves in the
+proof preserve the origin.
+
+For either curve write
+\[
+ j=a/b,\qquad t=j/1728=V/N,\qquad U=N-V,
+ \qquad (a,b)=(V,N)=1,\qquad b,N>0.
+\]
+Set
+\begin{equation}\eqn{invariants}
+ \begin{aligned}
+ h&=\log\max(|a|,b)=h_\infty+\log b,&
+ h_\infty&=\log\max(1,|j|),\\
+ H&=\log\max(|U|,|V|,N)=d+\log N,&
+ d&=\log\max(1,|t|,|1-t|).
+ \end{aligned}
+\end{equation}
+We call \(d\) the real depth. Then \(b\mid N\mid1728b\),
+\(h\le H+\log1728\), and \(H\le\log b+\log1728+d\).
+At \(0,1728\) we have \(d=H=0\). Subscripts distinguish the curves.
+The logarithms are natural. We use \(\ell\) for a prime of evaluation,
+allowing \(\ell=p\), and normalize \(\vord(\ell)=1\) in all
+extensions, with \(\vord(0)=+\infty\). The order of a pole is
+\((-\vord j)_+\), where \(x_+=\max(x,0)\). Brackets around a
+condition denote its indicator. Decimals in parameters or bounds
+are exact rational numbers.
+
+\input{square-recognition}
+\input{normalizer-sign}

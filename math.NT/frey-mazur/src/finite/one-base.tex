@@ -1,0 +1,30 @@
+\subsection{A cutoff from a single row}\label{vfour:onebase}
+
+There is a useful special case of \eqref{f:P7}. On each
+real cell use just one comparison, in either orientation.
+One may subdivide the original \(24^2\) cells and then
+take the maximum allowance \(D\) over the pieces using
+the same row. A negative allowance excludes those pieces.
+Otherwise, in millionths, the least rate \(s\) on the
+occupied ends gives the test
+\[
+     s>0,\qquad s\lfloor10^6\log(B_0/P)\rfloor>D
+     \quad\Longrightarrow\quad \max(X,Y)<B_0 .
+\]
+Indeed the row charges this much on any product at least
+\(B_0\), independently of its factorization. In all nine
+applications in \Sec{core:support-close} the test holds
+with \(B_0<P^2\). Thus each occupied end contributes just
+one prime by Lemma~\ref{lem:prime-product}.
+
+To test the words, use the cycle minimum \eqref{f:PR2}
+after Lemma~\ref{lem:word-cut}, without surcharges. The
+real maximum includes both phases, both relative positions
+and all marks, optionally retaining the real word.
+At two, absolute trace \(1\) gives the ordinary type and
+\(0,2\) the supersingular type. One may lower prices by
+pooling the latter with the cyclic wild type. Keep all
+Tate words of the actual orders. A tame cubic or noncyclic
+source can be omitted only when its cost after reserves
+exceeds \(D\). These tests exclude all affordable matches.
+% @source pair5.py pair5223n.json pair5227n.json capsole5.py cap5*.json | Full budget and projection tests

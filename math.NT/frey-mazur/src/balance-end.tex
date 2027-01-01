@@ -1,0 +1,163 @@
+\section{The designated places and the final comparison}\slabel{balance:end}
+
+\subsection{One place per end of type D}\slabel{balance:witness}
+For each end \(i\) of type \(\mathrm D\) select a place
+witnessing that condition, giving priority to the first
+alternative in \Sec{pair:types}. In the first alternative
+the place lies outside \(\cP(P)\). By \Sec{balance:poles}
+the contribution of that end alone is at least
+\begin{equation}\eqn{balance:large}
+                    \rho_i P(1+2t)\,2\log(X-1)
+\end{equation}
+after multiplication by \(\log\ell\), since \(r^2\ge1+2t\).
+
+Otherwise the pole is matched and has order at least \(kr^2\),
+where \(k=k_\ell\). Denote the other end by \(j\). Define
+\begin{equation}\eqn{balance:W}
+ W_i(k)=k(1+2t)\rho_i+
+ \min\left\{\begin{aligned}
+     &A(1,k;t)-(1-t)\gamma_j+\mf g_-(k),\\
+     &k Z_1-k\gamma_j,\\
+     &P Z_1-k\gamma_j
+ \end{aligned}\right\}.
+\end{equation}
+The first two terms in the minimum are for orders prime to
+\(p\). Use monotonicity of the original sum at fixed
+\(\delta\) to take the designated order down to \(kr^2\)
+and truncate the other one at the same bound, which
+does not reduce any negative charge. For the latter order on
+\([1,kr^2]\), concavity gives the two endpoints, with the
+packing bound \(\mf g(k)\) available throughout. At the
+second endpoint drop this positive term and take
+\(kr^2 Z_1\ge k Z_1\). For the opposite order in \(A(1,k;t)\)
+we use the symmetric origin estimate. The third term covers
+two multiples of \(p\) by \Eq{balance:multiples}.
+In this truncation the other end can have
+\(\gamma_j>0\) only when it is of type \(\mathrm B\),
+in which case its order was already below \(kr^2\).
+These estimates do not yet include the discounts,
+denominator differences, costs \(w\), or the subtraction of
+\(Y_\ell\).
+
+For \(a=2,3,5\) write \(k_a=1380,1000,530\), respectively.
+Take \(Y^*_a=Y_a\) at two and three, and
+\(Y_5^*=\max(\{0\}\cup\{Y_\ell:\ell\in\cP(P),\ \ell\ge5\})\)
+at each endpoint, interpolating as an upper bound for this
+maximum. From \Eq{balance:W} subtract
+\begin{equation}\eqn{balance:deduct}
+ \begin{aligned}
+ L_{i,2}&=Y_2^*-12\lambda-l_{2,i}-p_{2,j},\\
+ L_{i,3}&=Y_3^*-6\lambda-p_{3,i}-p_{3,j},\\
+ L_{i,5}&=Y_5^*+w_j(1).
+ \end{aligned}
+\end{equation}
+Indeed \(k_2\ge993\) gives the large-order discount at
+the designated end. At primes at least five the designated
+order incurs no charge, since \(k_5\ge311\). The charge at
+the other end is at most \(w_j(1)\).
+Verify \(W_i(k_a)-L_{i,a}\ge0\) before using
+\(\log\ell\ge\log a\). Take \(D_i\) to be the minimum of
+\Eq{balance:large} and the three numbers
+\((W_i(k_a)-L_{i,a})\log a\).
+
+With no designated ends take \(D_{\rm loc}=0\).
+For \(\mathrm{DB}\) take \(D_{\rm loc}=D_1\). For
+\(\mathrm{DD}\) and distinct places we can take \(D_1+D_2\).
+The same applies at a shared place in the first alternative,
+where each bound uses just its own \(\rho_i\)-term.
+By \Eq{14.2} and the priority rule the two alternatives
+cannot occur at the same designated place. When both are
+in the second alternative at the same place, the order pair
+is bounded below componentwise by \((kr^2,kr^2)\).
+Use the sum \(\Gamma_\delta\) just once there. Thus in
+\(\mathrm{DD}\) take the minimum of \(D_1+D_2\) and
+\begin{equation}\eqn{balance:joint}
+       \big\{k_a\big((1+2t)(\rho_1+\rho_2)+Z_1\big)
+                           -Y_a^*\big\}\log a,\qquad a=2,3,5 .
+\end{equation}
+Again check nonnegativity before reducing the logarithm.
+This proves the asserted lower bound for the extra contribution
+over the sum of the \(Y_\ell\log\ell\), with no double use
+of a local inequality.
+
+\subsection{Verification on the half-line}\slabel{balance:result}
+The ten choices in Table~\ref{tab:jet-choices} exhaust the
+ordered pairs in \(\mathrm{DB}\) and the unordered pairs
+in \(\mathrm{DD},\mathrm{BB}\). The last two columns give
+strict lower bounds. The global column bounds the right
+side of \Eq{balance:test}. The local column bounds the
+least of \Eq{balance:basic}, \Eq{balance:nonnegative} and
+the unreserved long-order terms with \(k=530\) and
+\(D_\ell=0\).
+
+\begin{table}[ht]
+\caption{Common determinant weights for the two Weil signs.
+Each row uses one list throughout its depth region.}
+\label{tab:jet-choices}
+\centering
+\begin{tabular}{cclrr}
+\toprule
+List & Types & Depths & Global & Local\\
+\midrule
+1 & DD & ss, sb & 77.25 & .0030\\
+2 & DD & su, sd & 72.81 & .0065\\
+3 & DD & bb & 31.94 & .0030\\
+4 & DD & bu, bd & 2.88 & .0204\\
+5 & DD & uu, ud, dd & 2.59 & .0096\\
+6 & DB & second end in s, b or u & 152.95 & .0566\\
+7 & DB & second end in d & 42.60 & .0029\\
+8 & BB & neither end in d & 181.00 & 4.98\\
+9 & BB & sd, bd, ud & 32.19 & 1.11\\
+10 & BB & dd & 286.02 & 1.35\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The certificate \path{comparison/upper/inputs/weights.json} supplies
+the two end parameters and the list of
+\((K,D,s_z,a,b,10^8 f_z)\) for each row. Divide the end
+parameters by \(10^8\) as well. One first checks the
+conditions of \Sec{jets:rank} and Lemma~\ref{lem:aggregate}.
+There are \(22\) distinct jet specifications. At each
+of the four knots form the charges at the two ends,
+using \Eq{height:caps}, and the real costs at the same
+depth endpoints as the intercepts. Enumerate
+\[
+          1\le m\le19,\quad m\le n\le\lfloor399/m\rfloor,
+                         \quad (m,n)=1.
+\]
+This gives \(884\) directions. Use both assignments to
+the ends before grouping by \(mn\) for the unit terms.
+Compute \(Y_\ell\), subtract the assigned values at
+designated places, and check nonnegativity before using
+any reduced logarithm in \Sec{balance:witness}.
+Also check \Eq{19.3} for the deep ends and the final
+zero in \Eq{balance:loss}. The three widths require the
+same grids for the kernels and for plane reduction.
+Use \(224\)-bit balls for the transcendental evaluations,
+rounding outward to multiples of \(10^{-28}\) unless a
+coarser grid is indicated. The interpolations, including
+those of the reservations, are rational. This gives the
+two columns by taking minima over \(36\cdot4\) tests.
+% @source upper/comparison.py | The entire half-line with reservations and designated places
+% @source check_halfline.py | Independent reading of the weights, the published margins and the six short character sums
+
+\subsection{One determinant at the lowest level}\slabel{balance:example}
+Consider \(p=317\), two ends of type \(\mathrm D\) in
+\(\mathrm u\), and the square sign. In list 5 we have
+\(\rho_i=.10608791,\ M=.37172862,\ \mf=M/2\).
+For orders \(m=n=1\), using only packing in
+\Eq{balance:nonnegative} would give
+\[
+ B_0=Z_{\rm line}(1,1;0)+\mf g_-(1)+2\rho_1-2w_1(1)
+                  \ \in(-26.44,-26.43).
+\]
+The jet with \((K,D;s_z,a,b)=(1,1;8,6,6)\) is available
+with weight \(.08283959\). For the lift \(A=B=1\) its two
+projections give \(18p/17\), so this one substitution gives
+\[
+    B_0+.08283959\big(18p/17-g_-(1)\big)>1.20 .
+\]
+It uses the weight already assigned, with no increase in
+the cost at either end.
+% @source check_example.py | Independent evaluation of the order-one comparison at 317

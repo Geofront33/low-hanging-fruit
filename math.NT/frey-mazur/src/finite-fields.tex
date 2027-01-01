@@ -1,0 +1,226 @@
+\section{Exhaustion of the possible reductions}\slabel{finite:fields}
+\subsection{Choice of places and coordinates}\slabel{finite:places}
+In increasing order take the first \(n\) primes \(q\equiv1\bmod p\)
+using the stopping rule of \Sec{finite:census}. For \(p\ge23\) impose
+also, before taking the first \(n\),
+\begin{equation}\eqn{finite:hasse}
+       [q+1-2\sqrt q,q+1+2\sqrt q]\cap p^2\Z=\varnothing .
+\end{equation}
+Use the first nine positive even \(k\) satisfying \(2k<p-1\)
+and \(2^{2k+2}\ne1\bmod p\), taking all if there are fewer.
+The second condition avoids the vanishing exponent in
+\Eq{finite:cusp}. At \(19\) only \(2,4,6\) remain. Here
+we retain the Weil pairing for the local comparison. This
+uses a basis on just one curve and puts no restriction on
+the multiplier in the descent theorem. We also admit primes
+at which the scalar test requires more than the Hasse bound.
+
+For each place we make a list of triples consisting of a
+residual \(j\), a weight, and a vector of local images. At
+a cusp record the symbol \(\infty\), weight one, and
+\Eq{finite:cusp}, with all scalings \Eq{finite:scale} listed
+separately at \(19\). For the finite part we give the full
+algorithm next. It works with a short model
+\(y^2=x^3+ax+b\) over \(\F_q\), and with the \(q\)-power
+Frobenius \(\pi\), of trace \(t\) and determinant one
+modulo \(p\).
+
+\subsection{Counting coarse points}\slabel{finite:coarse}
+Away from \(0,1728\) take one model per \(j\). A quadratic
+twist multiplies Frobenius by a sign and preserves the
+geometric data used here. To find a model, solve
+\[
+                   b^2=\frac{4a^3(1728-j)}{27j}
+\]
+with \(a=1\) or a fixed nonsquare. Exactly one works, and
+either sign of \(b\) suffices. Count each invariant structure
+with weight one. At \(0,1728\) use respectively all nonzero
+\(b\) modulo sixth powers with \(a=0\), or all nonzero \(a\)
+modulo fourth powers with \(b=0\). Count every invariant
+structure on each of these models with weight
+\(1/\gcd(e,q-1)\) for \(e=6,4\), respectively.
+
+Here is why the weights count the required points, even for
+a curve attaining good reduction only after extension. Its
+reduction over \(\overline{\F}_q\) gives a geometric curve
+of rational \(j\) and a structure up to geometric isomorphism.
+By the Galois invariance before reduction, Frobenius preserves
+the orbit of the structure under the geometric automorphism group
+\(A\) of order \(e\). On each stable orbit \(\mathcal O\),
+\[
+             \sum_{\alpha\in A}\#\operatorname{Fix}_{\mathcal O}
+                       (\alpha\pi)=e
+\]
+by the orbit-stabilizer formula. The operators for \(\alpha\)
+in a coset of \((\pi-1)A\) are conjugate by automorphisms.
+The cosets correspond to the twists above, since twisting
+amounts to choosing a scale up to the \(e\)-th roots of unity.
+Hence the sum of the weights on this orbit is one. Conversely
+a form fixed by any of these operators gives a stable orbit.
+The full orbit of images under \Eq{finite:scale}, or the
+pairing-corrected image at \(19\) below, is invariant under
+geometric isomorphisms. Thus the same count applies to any
+subset selected by those data. This is where it is essential
+to use the twists even if only a single coarse point is sought.
+
+For efficiency the traces for a fixed \(a\) are obtained by
+cyclically convolving the counts of \(-x^3-ax\) and of \(y^2\).
+At \(b\) this gives \(q-t\). Pack each array as the digits of
+an integer in a common base exceeding \(2q\), multiply, and
+fold the coefficients of indices \(\ge q\) back by \(q\).
+There is no carry since the first counts sum to \(q\) and
+each second count is at most two. Direct counting can be
+used throughout.
+
+\subsection{Frobenius and repeated roots}\slabel{finite:scalar}
+If \(t^2\ne4\bmod p\), use precisely \Eq{det:forms} in a
+cyclic basis. In the repeated-root case a nonscalar operator
+has projective order \(p\), hence fixes no structure. A scalar
+is \(sI\) for \(s=\pm1\), so \(p^2\mid q+1-st\) by taking
+the curve or its quadratic twist. This is impossible under
+\Eq{finite:hasse}. For \(p=19\), of the \(54\) places used,
+\(35\) have a multiple of \(p^2\) in the Hasse interval.
+At most one sign can satisfy the divisibility since
+\(2(q+1)\equiv4\bmod p\).
+
+When such a sign exists we compute
+\[
+                  d_x=\deg\gcd(\psi_{19},X^q-X)
+\]
+with the division polynomial of the model
+\cite[Lecture 5, Theorem 5.21 and Lemma 5.24]{Suth25}.
+We check degree \(180\), squarefreeness, and coprimality
+with the cubic, using the recursion for \(\psi_i\) at odd
+indices and \(\psi_i/(2y)\) at even indices. A rational
+abscissa means that the point is sent to itself or its
+negative. Only the repeated eigenvalue can occur. Thus the
+one-dimensional eigenspace gives \(d_x=9\), and the scalar
+case gives \(d_x=180\). In particular this criterion applies
+unchanged when \(p^3\mid q+1-st\). There are \(1113\) tests
+giving \(9\), and \(82\) giving \(180\). In the latter case
+use all \(171\) forms
+\[
+                  X^2+b'XY+c'Y^2,\qquad\chi_p(b'^2-4c')=-1.
+\]
+This procedure specifies the exact number of required entries
+on every model before the point data are read.
+
+\subsection{Checking the point data}\slabel{finite:witness}
+It suffices to supply, for each model requiring entries,
+a monic polynomial \(f\) of degree \(d\) and the abscissa
+\(x\) of a point \(P_*\) in \(K=\F_q[X]/f\), with the extra
+coordinates specified below in the scalar case. The check of
+\(X^{q^d}=X\bmod f\) and
+\(\gcd(X^{q^i}-X,f)=1\) for \(1\le i\le d/2\) proves that
+\(K\) is a field. Put \(R=x^3+ax+b\ne0\), and take a formal
+square root \(y\) of \(R\). Write \((v,u)\) for \((v,yu)\).
+In this notation,
+\[
+           P_*=(x,1),\qquad \pi P_*=(x^q,R^{(q-1)/2}).
+\]
+The slope divided by \(y\) is \(s=(u_2-u_1)/(v_2-v_1)\)
+for distinct abscissas and \(s=(3v_1^2+a)/(2Ru_1)\)
+for doubling. The new coordinates are
+\(v'=Rs^2-v_1-v_2,\ u'=s(v_1-v')-u_1\).
+Vertical lines give the origin.
+
+Normally set \(Q_*=\pi P_*\). For both points check by addition
+that the multiple by \((p+1)/2\) is the negative of that by
+\((p-1)/2\). Check that the abscissa of \(Q_*\) differs from
+all those of nonzero multiples of \(P_*\), and that
+\(\pi Q_*+P_*=[t]Q_*\). This proves the basis and matrix
+assertions. In the scalar case use instead \(d=1\) with the
+supplied \(x(Q_*)\) and \(y(Q_*)/y(P_*)\). Check the equation,
+orders and independence as before, and verify Frobenius on
+each point separately against the scalar.
+
+Partition the nonzero vectors modulo sign into Frobenius orbits.
+The verifier walks through all the vectors using the inverse
+matrix and checks that each orbit has length \(d\), and for
+each form each set \([Q(w)]=i\) consists of \((p+1)/d\)
+orbits. These checks justify using just the norm
+\[
+       N_{K/\F_q}(4Ru^2)=\operatorname{Res}(f,4R)
+                                 \operatorname{Res}(f,u)^2
+\]
+for a representative \((v,u)\) of each orbit. This works
+even when the ordinate is outside \(K\). Multiply within each
+set, take the \((q-1)/p\)-th power, and multiply the results
+to powers \(i^k\bmod p\). The sum-zero adjustment disappears
+in these powers. Each model is checked against the list
+obtained by counting, with its trace (up to sign for a
+quadratic twist), its required number of forms and its twist
+class. No listed model can be repeated or missing.
+
+These data need no prescribed point search. For example
+one can determine \(d\) first from the matrix, obtain the
+\(p\)-torsion over extensions by the division polynomial,
+and take a point off the eigenlines. To see the degree rule
+directly, in the nonsplit semisimple case Frobenius acts by
+a field multiplication whose order modulo sign is independent
+of the vector. In the remaining distinct-root case with a
+structure, Frobenius has trace zero and square \(-I\), and
+neither eigenvalue is \(\pm1\). Thus the order modulo sign
+is two on every vector. In the scalar case it is one.
+A generator supplied with the verification material can
+also recreate the witnesses without using the lists of
+images or of surviving reductions.
+
+\subsection{The pairing at nineteen}\slabel{finite:pairing}
+Use the least positive nonsquare \(\nu\). For each normalized
+form \(X^2+b'XY+c'Y^2\) choose
+\[
+ \delta^2(b'^2/4-c')=\nu,\qquad
+ M=\begin{pmatrix}1&-b'\delta/2\\0&\delta\end{pmatrix}.
+\]
+This changes the basis to one with standard norm and pairing
+\(h=e_p(P_*,Q_*)^\delta\). The old coordinates \(i,j\) become
+\(i+b'j/2,j/\delta\), whose standard norm is the old form
+value. Changing the sign of \(\delta\) inverts \(h\) and does
+not change the real embedding.
+
+To use one root \(w\) throughout a place, write \(A_k(h)\)
+for the image of \(U_k\) calculated at \(h\), and similarly
+for \(w\). If \(h=w^\alpha\), reindexing gives
+\(A_k(h)=A_k(w)^{\alpha^{-k}}\). Convert an image \(v\) taken
+at \(h\) by using the pairs
+\[
+                \{(A_k(h)^i,A_k(w)^i):0\le i<p\}.
+\]
+They give a bijection if the two unit images are nontrivial.
+If they are trivial require \(v=1\). The direction can be
+checked by making an arbitrary change of basis \(B\) from
+standard norm, with first column \((a_0,c_0)\). Normalizing
+the resulting form divides its values by
+\(\lambda=a_0^2-\nu c_0^2\). Its discriminant becomes
+\(4\nu(\det B/\lambda)^2\), so \(\det B\cdot\delta=\pm\lambda\).
+Thus the products are raised to \(\lambda^{-k}\) and the
+pairing to \(\pm\lambda\). The unit images transform by
+exactly the same power \(\lambda^{-k}\) as the products.
+This proves invariance after conversion, including the
+test when both unit images are trivial.
+% @source code/orientation.py | Basis changes and conversion to a fixed root at each of the 54 places
+One may also check all \(123120\) changes of basis and
+\(1539\) combinations of a form and a scale modulo sign.
+The \(54\) places involve \(53352\) conversions and \(108\)
+trivial coordinates.
+
+For clarity, the pairing is calculated using the convention
+\[
+ e_p(P_*,Q_*)=(-1)^p\, f_{p,P_*}(Q_*)/f_{p,Q_*}(P_*),
+ \qquad \operatorname{div}(f_{n,P})=n[P]-[nP]-(n-1)[O].
+\]
+Inverting the convention of \cite[Lecture 23, Theorem 23.30]{Suth25}
+does not affect our real embedding. For \(m+n\) multiply
+the two earlier functions and the line through \(mP,nP\)
+divided by the vertical through \((m+n)P\). For the last
+addition use just the vertical through \(mP,-mP\).
+The divisor formula follows by addition. Take the coefficient
+of \(y\) in the ordinary line and that of \(x\) in the
+vertical to be one, so the leading constants at the origin
+cancel between the two evaluations. Independence ensures
+that the required values are finite and nonzero. Splitting
+each index into two as equal as possible, each tree extracts
+the same \(17\) formal factors \(y\) from the nonvertical
+lines. The resulting signed quotient is checked to be a
+constant in \(\F_q\) of order \(19\).

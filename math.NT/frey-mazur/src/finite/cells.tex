@@ -1,0 +1,141 @@
+\subsection{Ordered poles on a common real box}\label{vfour:cells}
+
+
+For \(211\le p<251\), at least one matched pole occurs
+by \eqref{f:E4}. Use tail mass at most
+\(\lceil\widehat H_0/2\rceil\) and the following additions
+to \S\ref{vfour:matchedkernel}.
+
+\paragraph{Real boxes and simultaneous spectral readings.}
+Use the two shallow charts of Section~\ref{vfour:flatreduce}
+and the intervals
+\[
+ [5,25],\quad[25,133/4],\quad[133/4,200],\quad[200,\widehat H_0].
+\]
+The first two intervals use the degree-24 comparison and the
+last two use degree 120. On \([25,34.5]\) either one is valid.
+Require the two comparisons simultaneously on any such box
+where both are used. In \eqref{f:L3} reserve primes only
+through 43. Use \(\eta=\pm1\) on the one-sided graph,
+\(\eta=0,\pm.19\) on \(V\), and \(\eta=0\) on the two graphs
+of \S\ref{vfour:coarse}.
+% @source cells4.py | O,I use solo with s=1,-1. V,F,B use V190 with s=0,.19,-.19. X,M use any and floor with s=0.
+
+\paragraph{Additional radial rows.}
+When \(d_1\ge d_2\ge200\), use any of the three pairs of
+weights in \S\ref{vfour:radial-weights}, in either order.
+After excluding alignment we may also add \eqref{f:NW3}
+to \eqref{f:NW2} and retain both actual intercepts.
+% @source joint4.py | N,J,K specify the three radial choices. The plus sign gives the larger weight to the first end.
+More precisely, put
+\(C_*= \lceil C_{120}(200)\rceil_{10^{-11}}\), as charged in
+the base row, and \(\widehat C(t)=\lceil C_{120}(t)\rceil_{10^{-3}}\).
+At each vertex \((x,y)\) of the ordered polygon described below,
+add to \eqref{f:NW3} the amount
+\[
+ a(\widehat C(200)-\widehat C(x))
+       +b(\widehat C(200)-\widehat C(y)).
+\]
+Round the sum down to millionths. Fit a plane \(-t+v x+w y\)
+below these values, testing every vertex after choosing
+\(v,w\) on a \(10^{-5}\) mesh. Finally add the constant
+\((a+b)(C_*-\widehat C(200))\) once. This is a lower bound on
+the gain throughout the polygon, by concavity of \eqref{f:NW3}
+and convexity of the unrounded intercepts. On substituting
+\eqref{f:L1}, the \(v x\) term again entails a local entry
+\(-vR\log\ell\). No estimate of an unequal-depth gain is used
+in this step when single poles are present.
+
+\paragraph{Determinant rows.}
+Choose \(Z\) for a specified primitive direction as in
+\S\ref{vfour:rect}. Use \eqref{f:R6} with the projection
+bound \eqref{f:R4}, optionally increasing the real saving
+by \eqref{f:RB6}. With this improvement we may also include
+all the degrees of \eqref{f:R8}--\eqref{f:R9}.
+% @source angle4.py | The @ row specifies a primitive direction. The # row adds the real improvement and & also uses the full positive-degree sum.
+If the new saving is \(q'\),
+the left side of \eqref{f:R6} in the original coordinates
+is now \(pz-(q'-q)\). The same change increases the column
+threshold in \eqref{f:R7} by \((q'-q)/p\).
+% @source cells4.py | Gaussian choices G (unrestricted), D (aligned axes) and R (opposite axes)
+For the Gaussian rows use \eqref{f:RB4} and \eqref{f:R10}.
+One may leave the alignment free, impose alignment or
+impose opposite axes and use \eqref{f:RB5}. Thus even a
+test associated with one specific column is obtained from
+a determinant subject to all the original marking conditions.
+
+\paragraph{A required pole.}
+Since \(\log211>107/20\), include the row
+% @source walk4.py | Existence on the common boxes
+\[
+ 1-\#\{\text{chosen poles below }211\}
+ -\left\lceil 20/107\right\rceil_{10^{-6}}
+       \sum_{\text{chosen tail primes}}\log\ell\le0 .
+\]
+
+\paragraph{Local alternatives in a common inequality.}
+% @source walk4.py | Prefix ^ retains a common nonpolar event
+We can retain the type of nonpolar event at a prime.
+All rows must then use the same event.
+For \(5\le\ell<p-1\) in the stated range of the plane
+calculation we use the following partition.
+\begin{enumerate}
+\item In the case of projectively trivial inertia distinguish
+trace zero from nonzero trace.
+\item At each of the two elliptic centres use three alternatives.
+The orientations can agree with unit orders on both sides, agree
+with at most one unit order, or be opposite. The relevant
+conditions here are the ones for the local plane estimate,
+including its lower bounds at nonunit orders.
+\end{enumerate}
+At 2 and 3 use the common coarsening of the small-prime
+comparisons into ordinary, the remaining trivial or cyclic wild
+cases, the indicated cyclic case, and the noncyclic case.
+Taking a minimum within each of these classes only loses income.
+This use of a class requires that it describes the same event
+for each graph, including those obtained by transposition.
+Restrict to primes strictly below the lower bound for the
+base of a single pole. If the row already reserves
+a payment, credit only the positive part of the difference.
+For a nonpolar choice take the minimum of these additional
+amounts \emph{after} combining rows. The ordered polar
+column instead refunds the entire reservation.
+Use zero for any unavailable refinement.
+
+\paragraph{Cuts.}
+A split by relative position uses the two eigenline
+possibilities for the same real conjugation. A split on
+\((\ell,m,n)\), \(\ell<211\), prohibits this exact column
+in one child. In the other child it requires a pole at
+\(\ell\) and removes every competing column there.
+Finally, in a box with \(d_1\ge d_2\ge200\), compute lower
+and upper bounds \(r_-,r_+\) for \(\sum R\log\ell\) by taking
+minima and maxima at each prime, respecting forced primes
+and the total tail mass. Equation \eqref{f:L1} implies
+\[
+ q+p z_{\min}-r_+\ \le\ d_1+d_2\
+      \le\ q+p z_{\max}-r_- .
+\]
+Intersect with the old constraints, allowing outward rounding
+to multiples of 25. To bound a convex expression on this
+polygon it suffices to include the original corners and
+all pairwise intersections of box edges, the diagonal and the
+two sum boundaries that lie in the polygon. If a descendant
+loses one of these restrictions, this enlarges its domain.
+Even before such a step one has \(d_1+d_2\le q+p z_{\max}\)
+since every \(R\) is nonnegative. Rounding an upper bound
+from this inequality up to a multiple of 50 is allowed.
+All domain reductions preserve closed boundaries.
+
+Of the six bands (two shallow and the four intervals above),
+only the last counts as deep here. Thus each sign and prime
+gives \(15\) unordered bounded pairs, \(5\) mixed pairs and
+one double-deep pair.
+Check equality with this list of roots, starting each
+test with its entire domain. A branch can end before
+testing another row if a required prime has no choice
+left or if its least remaining \(z_e\) exceeds the upper
+endpoint for \(z\). Equality does not suffice. In all
+\(14\cdot21\) tests these rules and strict positivity of
+a combined lower bound exclude every leaf.
+% @source walk4.py review4.py check_trees.py | The closing tests and all leaves of the 294 root problems

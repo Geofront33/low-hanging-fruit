@@ -1,0 +1,256 @@
+\section{Tate parameters and the contributions at double poles}\slabel{14}
+
+For each prime \(\ell\) write
+\[
+                   m=\max(0,-\vord(j_E)),\qquad
+                   n=\max(0,-\vord(j_F)).
+\]
+Use the convention of Lemma~\ref{vfour:lines} for the Tate lines
+and the ratio \(\delta\) when both poles are matched. We need
+two different estimates of the order at this pair of cusps.
+The first counts explicit binomials and applies also when
+\(p\mid m,n\). The second uses the permutation in each term of
+a theta determinant. They enter the product formulas after the
+vertical calculation in \Sec{15}.
+
+\subsection{Both sets of binomial factors}\slabel{14.2}
+Use the off-diagonal spaces \(S,Z\) of \Sec{6.1} with
+\[
+ T=\kappa\sqrt p,\qquad A=pT,\qquad B=p/T,\qquad q=\kappa^2 .
+\]
+Here \(\kappa\) denotes the width, to distinguish it from the two
+auxiliary integers \(a,b\) in \Eq{rect}. Use \(W_{ij}\) for
+\(W_{ij\bmod2}\). At a matched double pole let \((u_0,v_0)\)
+be the diagonal of the given marking as in \Eq{14.1}. For \(i,j>0\), the reduction
+of \(\twoby ib0j\) belongs to \(S\) for exactly one \(b\bmod p\)
+if \(i\equiv\delta j\), and for none otherwise. It belongs to
+\(Z\) for all \(p\) choices if \(i\equiv-\delta j\), and for none
+otherwise. For \(Z\) this follows from \(\tr(X\vp^\#)=v_0i+u_0j\) in these bases.
+For \(S\) the two diagonal entries determine the scalar. These
+statements include \(p\mid i,j\), where \(b=0\) for \(S\) and
+all \(b\) work for \(Z\), since both spaces contain zero. Each
+binomial in \Eq{7.7} contributes at least \(\min(mi,nj)/p\).
+Consequently after the denominator and vertical terms we may use
+\begin{equation}
+ \begin{aligned}
+ \Gamma_\delta(m,n)
+  ={}&\frac{24}{p}\!
+   \sum_{\substack{i,j>0\\ i\equiv\delta j\ (p)}}
+            \min(mi,nj)W_{ij}(2\pi ij/A)\\
+   &+24q\!
+   \sum_{\substack{i,j>0\\ i\equiv-\delta j\ (p)}}
+            \min(mi,nj)W_{ij}(2\pi ij/B).
+ \end{aligned}                                                     \eqn{14.3}
+\end{equation}
+For fixed \(\delta\) this is nondecreasing, positively homogeneous
+and concave in positive real \(m,n\). The congruence
+\(n\equiv\delta m\bmod p\) is required only for the actual orders
+and for arguments using the central line. All simultaneous uses
+of sums of positive local terms can first be made for finite
+subsets and then passed to the limit.
+
+\smallskip\noindent
+\emph{Specialization in the given bases.}
+We justify the use of these two Tate parameters at the actual
+point of the full-level surface. On
+the affine moduli problem with equation and level basis, write a
+regular function as a rational expression with denominator nonzero
+at the specified point. Substitute the series for the coefficients,
+basis points and inverse discriminant. For the uniformization
+see \cite[Theorems 2.1 and 2.2]{Pap} and \cite[V \S\S1,3]{Adv}.
+Explicitly, put \(s_j=\sum_{n\ge1}n^jq^n/(1-q^n)\). The equation
+and coordinates are
+\[
+ \begin{aligned}
+ y^2+xy&=x^3-5s_3x-(5s_3+7s_5)/12,\\
+ X&=\sum_{n\in\Z}\frac{q^n u}{(1-q^n u)^2}-2s_1,\qquad
+ Y=\sum_{n\in\Z}\frac{(q^n u)^2}{(1-q^n u)^3}+s_1 .
+ \end{aligned}
+\]
+Here \(q=Q^p,\ u=\zeta_p^a Q^b,\ 0\le b<p\),
+\((a,b)\not\equiv(0,0)\bmod p\).
+Factor out negative powers in the terms with negative exponent.
+The two tails then have positive orders tending to infinity
+with \(|n|\), and zero exponents leave only fixed cyclotomic
+denominators. Apart from fixed denominators and finitely many
+negative powers all expansions converge for \(0<|Q|<1\).
+Cross-multiplying the complex identity gives a formal identity
+over algebraic numbers, hence permits finite-place evaluation
+there too. For the actual lower bounds we use the integral
+expansions of \Eq{7.7} and \Eq{13.6}.
+
+\smallskip\noindent
+\emph{An extra order from the units when \(\ell<p-1\).}
+If \(\ell<p-1\), then raising to the \(p\)-th
+power is an isomorphism on \(\Z_\ell^\times\). Use one common
+\(\ell^{1/p}\) to write each \(Q_i=q_i^{1/p}\) as
+\(\ell^{m_i/p}\) times a base-field unit. An arithmetic Frobenius
+lift fixing \(\ell^{1/p}\) exists by linear disjointness of the
+totally ramified and unramified extensions here. The two Frobenius
+matrices are \(\diag(\ell,1)\) times the same sign, by the traces.
+Thus the isomorphism in these bases is diagonal.
+
+Suppose \(p\nmid mn\). Write \(d=(m,n),\ m_0=m/d,\ n_0=n/d\),
+\(h=m_0n_0\). On \(i=n_0k,\ j=m_0k\) we have equality of the two
+valuations and \(b=0\) in \Eq{7.7}. After extraction of the
+common power of \(\ell\), the remaining expression is a difference
+of \(k\)-th powers of \emph{base-field units}. For \(\ell-1\mid k\) their quotient has \(k\)-th power congruent
+to one modulo \(\ell\). Raising to each successive \(\ell\)-th
+power increases the valuation of the difference from one by
+at least one. For \(\ell=2,\ 2\mid k\), an odd square is one
+modulo eight, giving one further order. Thus the extra valuation
+is at least \(1+\nu_\ell k+[\ell=2,\ 2\mid k]\). Define
+\begin{equation}
+ \begin{aligned}
+ R_D&=24\sum_{j\ge1} W_{Dj^2}(2\pi Dj^2/A),\\
+ U_\ell(h)&=\sum_{i\ge0}R_{h(\ell-1)^2\ell^{2i}}+[\ell=2]R_{4h}.
+ \end{aligned}                                                     \eqn{14.4}
+\end{equation}
+This full expression can be added to \Eq{14.3}. Indeed when
+\(p\mid k\), the triangular matrix with \(i=n_0k,\ j=m_0k\)
+and zero upper right entry belongs to \(S\) as well.
+Its binomial occurs in \Eq{14.3}, including its excess
+at the stated units. The extra order does
+not scale with \(d\).
+
+\subsection{Packing and projections for the auxiliary marking}\slabel{14.3}
+Fix \((K,D;a,b)\) as in \Sec{13}. Suppose \(p\nmid mn\) at a
+double pole. Write \(\Xi\) for a lower bound on the additional
+valuation of \(\mathfrak R_\psi\), measured after division
+of the valuation by \(N-1\), beyond \Eq{13.7} and the vertical
+scaling when \(\ell=p\). First we estimate the weighted Gauss
+valuation of the numerator, using the two orders. The determinant
+in \Eq{13.5} uses an upper triangular marking. With diagonal
+\(u,v\) of the rescaled marking \(\psi\), take \(D_0=\diag(u,v)\)
+in \Eq{13.3}.
+Only phases occur in \Eq{13.4}. In any expanded permutation
+the \(N\) index pairs \((i,j)\) are distinct integer points.
+Center a unit square on each. The integral of \(mX^2+nY^2\)
+over the union is the sum at the centers plus \(N(m+n)/12\).
+Among sets of area \(N\) it is least on the ellipse
+\(mX^2+nY^2\le N\sqrt{mn}/\pi\), by comparing values on the
+two set differences. That integral is \(N^2\sqrt{mn}/(2\pi)\).
+With the factor \(24/(2N(N-1))\) this proves
+\begin{equation}
+ \Xi\ge\frac{6N\sqrt{mn}/\pi-m-n}{N-1}.                            \eqn{14.6}
+\end{equation}
+This counts the entire permutation at once. It requires
+no choice of a short direction.
+
+Now remove a common factor from the orders, multiplying back
+all Gauss bounds at the end. For the primitive pair \(m,n\),
+choose coprime positive \(A_0,B_0\) prime to \(p\) with
+\(B_0^2/A_0^2=\lambda n/m\bmod p\). Up to simultaneous sign
+\(u=B_0/A_0,\ v=mB_0/(nA_0)\) by \Eq{14.1}.
+For the opposite sign replace the permutation coordinate \(j\)
+by \(-j\). This just relabels rows and columns in \Eq{13.3}
+and preserves every monomial weight. We keep the same global
+\(\psi\) throughout. Put
+\[
+ g_0=(mB_0,nA_0),\quad h_1=(b,B_0)(a,A_0),\quad
+ h_2=(a,nA_0/g_0)(b,mB_0/g_0)
+\]
+where parentheses denote gcd. In each permutation,
+\(L_1=A_0 i+B_0j\) is determined modulo \(ph_1\) by the row,
+and \(L_2=(mB_0i-nA_0j)/g_0\) modulo \(ph_2\) by the column.
+The two residues separately occur uniformly. For example modulo
+\((b,B_0)\) the first expression reads only \(i\), with invertible
+coefficient \(A_0\), and similarly for the other three auxiliary
+projections. The two coefficients of \(L_2\) are coprime.
+Use
+\[
+ m i^2+n j^2=\frac{mnL_1^2+g_0^2L_2^2}{mB_0^2+nA_0^2}
+\]
+and the mean square \((d^2-1)/12\) of centered representatives
+modulo an odd \(d\). Thus
+\begin{equation}
+ \Xi\ge z(p)=
+ \frac{mn((ph_1)^2-1)+g_0^2((ph_2)^2-1)}
+                {(pab-1)(mB_0^2+nA_0^2)} .                        \eqn{14.5}
+\end{equation}
+Packing and projection concern the same determinant.
+Either bound can be used at each prime.
+
+\subsection{A second Gauss bound and the extra orders}\slabel{14.4}
+Put \(w_h=\sum s\) over \Eq{rectord} of degree \(h\), zero in the
+absence of such triples. We first give a lower bound on the two
+pure cusp orders of \(R_\psi^\theta\).
+
+\begin{lemma}\label{lem:pure}
+Each pure order, measured in the corresponding level-one parameter,
+is at least \((a^2+b^2-2)/24\).
+\end{lemma}
+\begin{proof}
+For the second variable, in any expanded permutation of
+\Eq{13.3}, the actual index \(j\) is uniform modulo \(a\) by rows
+and modulo \(b\) by columns. This persists under the mod \(p\)
+change in \Eq{13.4}. Write \(j=R-S\) with \(R\in b\Z,\ S\in a\Z\).
+The two marginals modulo \(ab\) are uniform. We show
+\[
+              N^{-1}\sum j^2\ \ge\ (a^2+b^2-2)/12 .
+\]
+Define a periodic function \(U\) on \(b\Z\) by
+\[
+ U(R+b)-U(R)=(R+b-S_*)^2-(R-S_*)^2,
+\]
+where \(S_*\) is nearest to \(R+b/2\) among multiples of \(a\).
+In case of a tie take the average of the two choices, giving
+zero difference. The differences have period \(ab\) and sum
+to zero by reflection \(R\mapsto-R-b\). Set
+\(V(S)=\min_{R\in b\Z}((R-S)^2-U(R))\), also periodic.
+Successive differences in the minimum are \(2b(S_*-S)\),
+nondecreasing with \(R\). Therefore equality in
+\((R-S)^2\ge U(R)+V(S)\) holds if \(R,S\) are both nearest to
+a common integer \(x\) in their respective lattices. Indeed
+\(R-b/2<x<R+b/2\) and rounding to the nearest multiple of
+\(a\) is nondecreasing, including averaged ties.
+For uniform \(x\bmod ab\), the two errors \(x-R,x-S\) are
+independent centered residues by coprimality. The mean squared
+difference is \((a^2+b^2-2)/12\), and the means of \(U,V\)
+depend only on the marginals. This proves the inequality.
+Multiply by \(1/(2N)\) and use the unit theta denominators.
+For the other index exchange the two marginal roles.
+\end{proof}
+
+At a matched double pole with \(p\nmid mn\) we may now take
+\begin{equation}
+ \Xi\ge
+ \frac{(a^2+b^2-2)(m+n)}{N-1}+
+ \frac{24}{p(N-1)}
+     \sum_{\substack{i,j>0\\ mi\equiv nj\ (p)}}w_{ij}\min(mi,nj).
+                                                                    \eqn{auxmix}
+\end{equation}
+Indeed Proposition~\ref{prop:surford} and the local branch
+calculation of \Eq{7.7} give the indicated binomials. For each
+pair of positive diagonal entries with \(w_{ij}>0\), the marking
+condition is exactly \(mi\equiv nj\bmod p\), with one upper right
+entry modulo \(p\). The assertion includes all contents, and
+coincident divisors are counted with multiplicity. After the common
+power of \Sec{13.3}, clear the discriminant denominators and extract
+the pure orders of Lemma~\ref{lem:pure}, increasing the power if
+necessary. The remaining series is divisible by the product of
+these monic binomials over the integers of the coefficient field,
+by the successive division in \Eq{7.7}. At \(\ell=p\) first
+extract the full \(p^{12N}\), possible because the marking is
+upper triangular. This proves \Eq{auxmix} for the weighted Gauss
+valuation.
+
+At \(\ell<p-1\) we can in addition use
+\begin{equation}
+ \frac{24}{N-1}\sum_{\substack{k>0\\\ell-1\mid k}}
+   w_{hk^2}\big(1+\nu_\ell k+[\ell=2,\ 2\mid k]\big),
+ \qquad h=m_0n_0,\quad(m,n)=d(m_0,n_0),\quad(m_0,n_0)=1.           \eqn{auxunit}
+\end{equation}
+In fact the argument for \Eq{14.4} applies to every equality
+binomial. This extra order can be used also with the maximum of
+\Eq{14.6}, \Eq{14.5} and \Eq{auxmix}. To see this, use the
+Gauss valuation with weights \(m/p,n/p\) on the two full-level
+parameters. It is additive on products, by reducing the scaled
+initial forms in a polynomial ring over a field. The first two
+bounds hold termwise before cancellation. Subtract the Gauss
+valuation of the explicit binomials from any bound for the
+whole series. Evaluation of the quotient can only increase its
+valuation, and evaluation of the binomials restores that subtraction
+\emph{and} gives the excess \Eq{auxunit}. This also explains why
+two Gauss lower bounds for the same determinant cannot be added.
+

@@ -1,0 +1,119 @@
+\subsection{Using the same Tate unit twice in a comparison}
+\label{vfour:uniteight}
+
+We sharpen the equality-ray term of
+Section~\ref{vfour:smallplaces}. Let the two parameters
+be $\ell^m e,\ell^n u$, $g_0=\gcd(m,n)$, and put
+\[
+ b=e^{n/g_0}u^{-m/g_0},\qquad h=mn/g_0^2.
+\]
+The base unit of the equality ray, up to inversion,
+is $b^{1/p}$ at $\ell<211$. This follows by substituting
+the common uniformizer into the equality binomial as in
+Section~\ref{s:14.2}. For a term $W_{hk^2}$ the guaranteed
+additional order is $\nu_\ell((b^{1/p})^k-1)$.
+Taking a $p$-th power is bijective on base units and
+does not change the order of a principal unit here.
+We increase only orders above the ones already included
+in $U_\ell(h)$. When both orders are even we use no
+refinement.
+
+At an odd $\ell\equiv3\bmod4$ below 211, suppose just one of
+$m,n$ is odd. Test each nonzero odd word $w$ at this
+ordered pair. If \eqref{f:Q3} gives $w$ for both unit characters
+zero, it can give $w$ only when
+$n\vartheta_\ell(e)+m\vartheta_\ell(u)=0$ in $\mathbf F_2$.
+Indeed changing this sum changes the word by the long edge,
+whose image is nonzero. This implication is also tested
+directly on all four possibilities. Since $g_0$ is odd,
+$b$ is then a square modulo $\ell$. We add
+\[
+ \sum_{\substack{k\ge1\\ k/((\ell-1)/2)\ {\rm odd\ integer}}}
+                (1+\nu_\ell k) W_{hk^2}.
+\]
+The old valuation bound used only the even multiples of
+$(\ell-1)/2$. The new order follows by the same successive
+lifting argument.
+
+At two keep, with each word of a Tate source, the possible
+classes of $b$ modulo eight. If $g_0$ is odd, this class is
+$e^nu^m\bmod8$, since odd units modulo eight are their
+own inverses. In the construction in
+Section~\ref{vfour:dyadic} take $e,u$ initially in $\{1,3\}$.
+Changing the representatives to $e+4i,u+4j$ toggles the
+shifted $[L,L]$ precisely with coefficient $ni+mj\bmod2$.
+To verify this, a theta factor $1-e^a\pi^r$ with $r>0$
+changes by a factor congruent to one at order strictly
+larger than $2p$. The cyclotomic root formula depends only
+on the residue of the parameter unit. For the leading
+powers, a change by four leaves the character paired with
+$-1$ unchanged. In the base-field Hilbert formula it
+changes $(e^2-1)/8$ by one modulo two, giving exactly the
+displayed coefficient. The same bit toggles $b$ by four
+modulo eight. At least one of $m,n$ is odd, so both bit
+values occur in this enlarged local set. This proves the
+rule for the two masks attached before taking the union of
+words. It uses only the parities already retained for the
+large-order classes. Interchange replaces $b$ by its
+inverse, with no change to the mask.
+
+Write $A$ for the sum of $W_{hk^2}$ at odd $k$, $B$ for
+the sum at even $k$. A class $1,3,5,7$ respectively
+allows the further payment
+\[
+                   2A+B,\qquad 0,\qquad A,\qquad B .
+\]
+Indeed for $k$ odd use $\nu_2(b-1)$ and for $k$ even use
+$\nu_2(b-1)+\nu_2(b+1)+\nu_2(k)-1$, subtracting
+$1$ and $2+\nu_2(k)$ respectively. These valuations follow
+by factoring successive differences of squares.
+% @source units8.py | Combining the columns at a fixed unit class
+First combine the comparisons with fixed \(m,n\) and
+fixed unit class, and only then take the minimum over
+classes giving a word
+and over all possible sources. The old base charges may
+be retained unchanged. All these refinements are
+nonnegative.
+
+\subsubsection{A positive cost for the zero symbol}
+\label{vfour:zeroodd}
+
+The same argument gives a lower bound for a zero odd symbol.
+Suppose at least one of $m,n$ is odd, and the place is named.
+For $\ell\equiv3\pmod4$ and opposite parities the symbol
+cannot be zero, since it is one of the two nonzero short edges.
+In the other cases it vanishes only when
+$n\vartheta_\ell(e)+m\vartheta_\ell(u)=0$. Indeed, if both orders are odd,
+the sum of the two short edges is the long one, cancelling
+its constant coefficient in \eqref{f:Q3}. If $\ell\equiv1\pmod4$
+there is no constant coefficient. Both the short and
+the long edges have distinct endpoints, since the
+order of \(2\) in \(G\) exceeds two. Their images under
+\(\pi\) are nonzero. Indeed the only nontrivial kernel,
+at \(239\), consists of repetitions of an even block
+seventeen times, so every nonzero word in it has weight
+at least \(34\).
+% @source zerounit9.py | Zero symbol and the square-unit condition, routine zerochoices
+Since $g_0$ is odd, the same square-unit increment as above
+applies. At the zero symbol also allow the nonpolar sources.
+In particular, the minimum before splitting the symbols is
+not charged again when zero has a positive excess cost.
+
+Here is an exact variant of the projected odd-place recurrence.
+At each named place retain, for each image of a symbol, the
+minimum cost producing it. This includes the zero symbol and
+all nonzero symbols whose image is zero. Choose an image $a$
+of least cost $c$ at that place. Replace every pair $(b,d)$ by
+$(b+a,d-c)$ and accumulate $a$ and $c$ in two running sums.
+The zero transition is now free, and all other costs are
+nonnegative. For each named place use its own transition set
+once, reading the old table before writing new entries. At
+the pooled tail use zero for free and each distinct nonzero
+image at most once. Even repetitions can be removed in this
+enlargement. Subtract the sum of the $c$ from the budget
+before running the recurrence and restore both sums to the
+output. Every actual assignment below the budget has a
+representative of at most its cost. If the original finite
+sources were exact, the projected minima of this enlargement
+are exact as well.
+% @source masked9.py odd7.cpp | Translating each set of projected choices by a least-cost element

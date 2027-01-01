@@ -1,0 +1,43 @@
+\subsection{Charging a required occurrence}\label{vfour:incidence}
+
+Suppose at least \(k\) matched poles have columns in a set
+\(U\). Before local minimization subtract \(\tau\ge0\)
+on \(U\) at every named prime, and \(\tau/\log211\)
+from the rates on \(U\) in the tail. With \(L_0\) a
+lower bound after modification the original charge is
+at least
+\begin{equation}
+                       L_0+k\tau. \label{f:IN1}
+\end{equation}
+Each such occurrence restores at least \(\tau\), since
+the tail logarithms are at least \(\log211\). Round
+subtractions up and charges down, allowing a negative
+modified rate in the tail as in \Eq{entry:budget}.
+This works also after the change by \(\lambda\)
+in \eqref{f:PS3}. To reduce an order bound to \(t\),
+test \(U=\{\max(m,n)>t\}\) with \(k=1\). If the lower
+bound exceeds the upper one for all marks on a cell,
+use the reduced list in the next comparison. Start each
+chain with the full list, and end by excluding it as
+reduced, using \(k=\tau=0\). At two include the increase
+from the unrestricted minimum to the marked minimum once.
+
+\paragraph{Application at \(239^+\).}
+At \(239^+\), \(P=211\) and \(z\le(20391+10)/239<86\).
+For lower counts \(i,j\) of factors with multiplicity,
+\eqref{f:PS3} implies at each matched pole
+\[
+       R_\ell\log\ell\le86p-10-p(i+j)\log211 .
+\]
+For tail deletions one can use \(5<\log211\).
+When an end contributes zero to the word, apply the
+corresponding restriction of \S\ref{vfour:syndrome} to
+the dyadic choices. Delete an order pair only if every
+one of its words is excluded. A square contributes zero
+to the word while retaining its full logarithm.
+% @source long8.py group10.json | Incidence chains on all cells with one occupied end
+For \(x\ge2\log211,\ y=0\), the \(576\) cells are covered
+by \(28\) chains. Seventeen first test \(t=478\), one
+tests \(1195\), and ten use just the final comparison.
+The \(46\) comparisons exclude the whole ray, including
+a single prime at least \(44521\).

@@ -1,0 +1,310 @@
+\section*{Introduction}
+
+Can one recover the rational isogeny class of an elliptic curve
+from a single torsion representation? This is the Frey--Mazur
+question. We give an explicit bound over \(\Q\) and retain
+the map on torsion in the conclusion. Write
+\(\GQ=\Gal(\Qbar/\Q)\) and let \(E[p]\) be the \(\Fp\)-space
+of geometric \(p\)-torsion points with its \(\GQ\)-action.
+
+\begin{mainthm}[Frey--Mazur]\label{thm:main}
+Let \(E,F\) be elliptic curves over \(\Q\) and \(p\ge211\) a
+prime. If \(E[p]\simeq F[p]\) as \(\Fp[\GQ]\)-modules, then
+\(E\) and \(F\) are isogenous over \(\Q\). More precisely, given
+such an isomorphism \(\vp\), there is an isogeny \(u:E\to F\)
+over \(\Q\) with \(u[p]=\vp\) and \(p\nmid\deg u\).
+\end{mainthm}
+
+We call \(\vp\) a \emph{marking}. We use the full Galois
+modules and allow either square class of the multiplier
+\(\mu\in\Fp^\times\) defined by
+\[
+             e_{p,F}(\vp P,\vp Q)=e_{p,E}(P,Q)^\mu .
+\]
+An isogeny inducing this particular marking must have degree
+congruent to \(\mu\) modulo \(p\). There are two questions.
+Must a geometric isogeny exist? If it does, can we realize
+the marking over \(\Q\)? The second question has a different
+threshold and an explicit obstruction.
+
+\begin{mainthm}[Descent]\label{thm:descent}
+Let \(E,F/\Q\) be elliptic curves. Fix a marking
+at a prime \(p\ge11\).
+\begin{enumerate}
+\item If either curve has CM, both have CM and the marking lifts
+to a rational isogeny.
+\item If both curves are non-CM and geometrically isogenous,
+the marking lifts for \(p\ge13\), and at \(11\) for nonsquare
+multiplier.
+\end{enumerate}
+For geometrically isogenous non-CM curves at \(11\), lifting
+fails exactly when the image on \(E[11]\) lies in a nonsplit
+Cartan normalizer and \(F\) is isomorphic over \(\Q\) to the
+twist of \(E\) by the quotient character. On these pairs every marking
+has square multiplier and there is no rational isogeny.
+They occur for infinitely many \(j\)-invariants.
+\end{mainthm}
+
+\begin{maincor}[Strong Serre uniformity]\label{cor:serre}
+For every non-CM elliptic curve \(E/\Q\) and every prime
+\(p>37\), the image of \(\GQ\) on \(E[p]\) is \(\GL_2(\Fp)\).
+\end{maincor}
+
+\subsection*{One curve and two curves}
+
+The obstruction to descent acts on a single curve. Transport
+geometric homomorphisms modulo \(p\) back to \(E[p]\) by
+\(\vp^{-1}\). They commute with every square of a Galois
+matrix. Lifting the marking amounts to finding the identity
+in their image. For a CM curve the Galois action on the
+centralizer recovers the CM field. For a non-CM curve the
+centralizer consists of scalars unless the image normalizes
+a nonsplit Cartan.
+In the exceptional case the traceless line gives a quadratic
+self-twist. Its determinant accounts for the square sign at
+\(11\), once a possible degree factor has been removed.
+The same obstruction connects Theorem~\ref{thm:descent} with
+Serre's question \cite[\S8.4, Question~2]{Serre1981}.
+
+The principal task for Theorem~\ref{thm:main} is to rule out
+\(\Hom_{\Qbar}(E,F)=0\) when a marking is given. Consider the
+point on a product of full-level modular curves obtained by
+choosing bases of \(E[p]\) and \(F[p]\). Two subspaces of
+matrices are distinguished by \(\vp\),
+\[
+   \Fp\vp,\qquad \{M:\tr(\vp^{-1}M)=0\}.
+\]
+Isogenies whose restrictions belong to these spaces give
+correspondences on the product. We weight them so as to
+annihilate the mixed cohomology class. After removing the
+degrees along the factors we obtain a function. Our point
+lies on none of the isogeny divisors, so the value is nonzero.
+For the single-curve question we work on the diagonal, where
+this last argument fails. We determine the order forced by
+integer multiplications and take the first nonzero normal
+coefficient. These two constructions use the same positive
+relation in different dimensions.
+
+The product formula turns local intersections into a lower
+bound for a sum of heights. The spectral height theorem of
+\cite{SHT} supplies upper bounds on the individual heights.
+Each upper bound has a cost at certain primes. The critical
+point is that many of the same primes force intersections.
+For instance, away from the small primes and the level,
+a simple zero of \(j-1728\) incurs a height cost and forces
+projective inertia of order two. The
+marking transfers this inertia to the second curve. This
+restricts the possible homomorphisms of the two special
+fibres in exactly the matrix spaces used above. We compare
+the resulting order with the height cost at that very prime.
+
+At a double pole the ratio of the orders matters. For
+orders \(1,1\) the trace-zero condition misses the small degrees.
+A theta determinant on the product of the elliptic curves
+supplies the missing order. In the simplest example, keeping
+the row and column projections of each permutation
+replaces a lower bound tending to \(6/\pi\) by \(p+1\)
+(\Sec{core:short}). For a bound uniform in the level we
+interpolate on the graph itself. Prescribing all derivatives
+up to a fixed total order limits the number of Fourier indices
+that can lie on a few parallel lines. There are then two
+simultaneous projections, even after we average over
+translations. At \(317\) just one such determinant changes
+the sign of a local bound (\Sec{balance:example}).
+
+\subsection*{Why the global marking matters}
+
+There is a further restriction on the local intersections.
+The marking identifies the two finite \'etale algebras of
+nonzero torsion points modulo sign. Pairing values of division
+polynomials in this algebra and applying Hilbert reciprocity
+gives \((p-1)/2\) simultaneous parity conditions. Two local
+choices may each minimize a height cost and yet be impossible
+together. For instance, at \(239\) with square multiplier
+we have to consider two distinct primes, one supporting a
+pole of order \(239\) on the first curve alone, the other
+such a pole on the second. The two primes contribute to a
+single identity in \(\F_2^{119}\). Its other terms come
+from the real marking, the prime two and the common poles.
+Choosing new isomorphisms at different primes would lose
+that identity.
+
+We write \(+\) and \(-\) for square and nonsquare
+multiplier. A prime with one of these signs is a
+\emph{signed level}. Here is the division of the product
+argument. Both signs are included throughout.
+
+\begin{center}\small
+\begin{tabular}{@{}lp{117mm}@{}}
+\toprule
+Prime range & Form of the comparison\\
+\midrule
+\(p\ge317\)&One comparison on the half-line. A weighted character
+sum controls the cost of the available determinants.
+The lists of prospective weights are the same for both signs
+and all primes in this range.\\
+\(251\le p<317\)&Two products encode the poles outside the
+matched locus. When both products are trivial we use
+two common subdivisions. Otherwise we compare the height
+at the opposite end or use supporting inequalities.\\
+\(211\le p<251\)&The same two products, with reciprocity and
+the real position retained when needed.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Part~I gives the proofs of all three statements, with
+the estimates proved in the subsequent parts.
+For Theorem~\ref{thm:main} only the large-prime step
+of \Sec{core:single} is needed from the single-curve
+comparison. Conversely Theorem~\ref{thm:descent} and
+Corollary~\ref{cor:serre} require none of the two-curve
+exclusions.
+
+\subsection*{Related work and inputs}
+
+For the original congruences and the modular surface see
+\cite[pp.~44--45]{Maz}.
+A uniform bound already occurs in the Lean project of
+Alp\"oge, an anonymous collaborator and Claude \cite{AAC},
+in the edition described by Sutherland \cite{Suth}.
+The rational statement there has \(p>2^{2^{161}}\).
+We explain the comparison of conclusions. Its output is an
+equivariant homomorphism on geometric points with finite kernel
+and a rational formula for the abscissa off the kernel.
+The Zariski closure of its graph is a subgroup of \(E\times F\)
+defined over \(\Q\). It has dimension at most one by the equation
+between the abscissas after clearing denominators, apart from
+finitely many points over the kernel. Both projections are
+infinite. The identity component therefore maps isogenously
+to both curves, since there are only finitely many components.
+Composing one projection with the dual of the other gives a
+rational isogeny. The use of a line of matrices and its
+determinant-orthogonal complement here draws on the auxiliary
+functions of \cite{AAC}.
+
+For the CM case and the lifting of torsion maps see
+\cite[Theorem~3.1, Proposition~3.7 and Corollary~3.8]{PM}.
+At \(31\) the isogeny conclusion with one CM member is
+also the subject of \cite[Theorem~A]{PM31}. For the prior
+determination of the seven rational CM points as the full
+set of rational points of \(X_{\rm ns}^+(23)\), see
+\cite[Theorem~1.2]{HLLMP}. We include \(23\) and \(31\)
+in the same calculation as the other finite levels.
+There is also a direct alternative at \(19,23,29,31\) using
+\cite[Theorem~A]{BMV}, as explained in
+\hyperref[rem:four-levels]{the four-level remark} in \Sec{single:small}.
+
+Zhang and Yang \cite{ZY} obtain
+an explicit bound under an integer Jacobian inequality.
+Li \cite{Li} treats a varying family of CM curves. For geometric
+and function field results see \cite{BT,Goel,Sajadi}.
+For the image problem, when \(p>37\), Furio and Lombardo
+\cite[Theorem~1.5]{FL} reduce the alternatives for a non-CM
+curve to full image or the entire nonsplit normalizer. For
+Corollary~\ref{cor:serre} we need only Zywina's earlier
+result \cite[Theorem~1.11]{Zyw} giving containment in such a
+normalizer in the nonsurjective case. The diagonal comparison
+uses no lower bound on the order of an image in the normalizer
+beyond the local information proved below.
+
+\subsection*{From spectral height to an explicit bound}
+The main external inequality is the independent-orders theorem
+of \cite{SHT}, based on \cite{ATG,SAC}. We use it with the
+relative change of coefficient field. Our estimates use local
+results of \cite{EMW,Beal}, the Pad\'e and Frobenius methods
+of Ju \cite{Ju}, and a quartic map of Pineda Montoya
+\cite{Covers}. We use the mathematical statements of the
+preprints. In particular the scope note \cite{Scope} for the
+accompanying Lean project excludes the main spectral height
+result from its formalization.
+
+To explain the size of the bound, write \(j/1728=V/N\)
+in lowest terms. On a suitable cover of this line the
+cost of the polynomial degrees is proportional to a height
+\(H\). In the large real range the main local terms recover
+multiples of \(\log |V|\) and \(\log N\). Substitution gives
+a coefficient of \(H\) equal to a small difference of
+much larger numbers. Two features make the estimate useful.
+First, different frequencies on one component impose
+successive conditions on the same two inputs. We retain
+the kernel of earlier conditions, also when prescribing
+a second coefficient. Second, we separate the resulting
+error by place and by order. This allows, for instance,
+a cost at a simple pole which would be too large if it also
+had to be paid at every pole of high order.
+
+These two steps have analogues on the modular surface.
+The same marking restricts a whole family of correspondences,
+and the local order needed from the family is measured
+against the cost at that particular place. The comparison
+is stated in Proposition~\ref{prop:master}. Two reductions explain the division into prime ranges.
+
+\subsection*{What the computation has to decide}
+For \(p\ge317\) the question is how much a family of
+theta determinants costs in the height inequality. A
+determinant of type \(z\) is available if
+\(\chi_p(K_zD_z)=\eps\), where \(\chi_p\) is the Legendre
+symbol and \(\eps\) the Weil sign. Let \(f_z>0\) be
+its prospective weight. The larger cost in total weight
+over the two signs is exactly
+\[
+          \frac12\sum_z f_z+
+                \frac12\left|\sum_z f_z\chi_p(K_zD_z)\right|.
+\]
+This expression is useful because the gain at a short
+direction need only count determinants for which availability
+is forced by that direction. We can bound cost and gain
+separately without optimizing a different family for each
+prime. The character sum vanishes at \(317\) for each of
+our ten lists. At five further primes we bound its absolute
+value. From \(359\) on, the full weight of the list is
+affordable. Any unused mass goes to a determinant of the required
+sign for which only the universal packing estimate is used.
+With \(t=1-\sqrt{317/p}\) the final test then
+concerns four values of a continuous piecewise affine
+lower bound, the same for both signs.
+
+For \(211\le p<317\) one can instead retain more information
+about the denominators. At a common pole call the two Tate
+lines \emph{matched} if the marking identifies them. Outside
+the matched poles each positive pole order is divisible by
+\(p\). Form two products by using these orders divided by
+\(p\) as exponents. A prime in both products contributes
+an extra intersection for every trace-zero comparison.
+We exclude that possibility before using coprimality.
+The remaining alternatives depend on how many products
+exceed one.
+
+The order of the two extrema now matters. Fix a box for the
+real periods and write the necessary inequalities as
+\(L_i(e)\le0\), where \(e\) is a local choice. If
+\[
+                 \max_i\min_e L_i(e)>0 ,
+\]
+one inequality rules out the box. It can happen that every
+inequality admits a choice, but no choice satisfies them
+all. In that case one needs the stronger test
+\[
+                  \min_e\max_i L_i(e)>0 .
+\]
+For many places, listing the joint choices is expensive.
+A nonnegative linear combination of the inequalities can
+often detect incompatibility by a separate minimum at each
+place, provided one combines the entries belonging to the
+\emph{same} local choice first. This observation allows us to
+use just two subdivisions across all twelve primes from
+\(251\) to \(313\) when neither product exceeds one.
+Section~\ref{vfour:highsingles} illustrates the effect of
+keeping the choice at two when a product is nontrivial.
+
+At \(239^+\) even the case of two prime products requires
+the identity in \(\F_2^{119}\) above. The corresponding
+word, if admissible, has \(128\) lifts to the auxiliary
+binary vector of \Sec{final:lift}. Subdivision can change
+which inequality excludes a possibility. It cannot change
+the lift of the given point. This explains the inverse images
+in \Eq{core:lift}.
+Appendix~\ref{sec:verification} describes how to check both
+the inequalities and the coverage of their domains.
+

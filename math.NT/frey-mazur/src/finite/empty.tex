@@ -1,0 +1,59 @@
+\subsection{Forcing a matched pole in the finite lower range}
+\label{vfour:empty}
+
+Assume \(211\le p<251\) and the comparison inputs of
+Lemma~\ref{vfour:short}. Suppose all positive orders are
+multiples of \(p\). By the coarse and nonparallel reductions, no
+double pole remains. Thus any prime occurring as a denominator
+on one end is absent on the other end. The argument that follows
+uses no list of square classes of global discriminants.
+
+\paragraph{At least one denominator is nontrivial.}
+If both \(j\)-invariants are integral, then \(d_i=H'_i>110\)
+by Lemma~\ref{vfour:short}. Here is the precise narrow radial
+input needed in this case. Use width \(5/4\), the parity kernels,
+the multipliers \((a,b)=(A,A-\gamma)\) and the constant
+\(R=R_0\) of \eqref{f:NW1}, with \(y_\ell\) as in
+\S\ref{vfour:narrowledger}. These multipliers cancel both depth
+coefficients in \eqref{f:NW2}. The
+integral case requires
+\begin{equation}
+        \sum_{\ell<211} y_\ell\log\ell
+              \le R+(a+b)C_{120}(110). \label{f:E4}
+\end{equation}
+% @source verify/integral4.py | Full radial comparison at depth 110 on both curves
+To use both circles of imaginary part \(6\) we need
+\(2\pi\Im\tau_i>12\pi\) and
+\(7.4\le 2\pi\Im\tau_i-d_i\le7.46\).
+Since \(d_i\ge110\), \Sec{13.4} gives the first two lower
+bounds. For the upper bound use \(\log1728+800\e^{-12\pi}<7.46\)
+in the Fourier estimate for \(\lvert j\rvert/1728\).
+With the deeper end first, moving the points together saves
+\((a-b)(\min_i d_i+7.4-12\pi)\) with outward rounding.
+The degree-120 intercept is decreasing here. Substitute
+\(C_{120}(110)\le156.304\) at \emph{both} ends.
+At all seven primes, using only the integral local terms,
+the left side of \eqref{f:E4} strictly exceeds this upper
+bound for every allowed discriminant class.
+
+\paragraph{An occupied end.}
+Otherwise put an occupied end first, let \(s\) count the
+occupied ends and take \(c=1+.19[ s=1 ],d=2-c\).
+Use \eqref{f:PS2} with the graph \texttt{V190}, one
+chart per end and \(\mathcal M=\varnothing\). With
+the integral reserves through 31 and the level deficit
+included in \(B\), the necessary inequality is
+\begin{equation}
+ B-G+\sum_{i=1}^2((c_i-A)D_i-c_i C_i)
+            +\sum_{i=1}^s\xi_i\log P\le0 , \label{f:E5}
+\end{equation}
+where \(c_1=c,c_2=d\), and \(D_i\) are the lower depths.
+Indeed both depth coefficients and the slopes used are
+positive. Use the five basic bands of \S\ref{vfour:flatreduce}
+on occupied ends and the same wave times. On an unoccupied
+end \(d_i=H'_i>110\), so use chart 2 with
+\(D_i=110,C_i=156.31,Y_i=18.6,\beta_i=7.49\).
+Checking the \(5^s\) ordered choices with the same graph
+gives strict lower bounds \(96.89,54.04\) for \(s=1,2\).
+Thus a matched pole must occur.
+% @source pure4.py | The one-end and two-end tests with the same auxiliary graph

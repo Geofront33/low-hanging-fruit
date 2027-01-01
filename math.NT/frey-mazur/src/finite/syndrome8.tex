@@ -1,0 +1,84 @@
+\subsection{The quotient detected by the marking}\label{vfour:syndrome}
+
+Write \(\partial=1+R^h\), \(d=(h,n)\), and let \(\rho\)
+sum bits in the \(d\) residue classes modulo \(d\), the cycles
+of step \(h\). Take \(\kappa=0\) except at \(239\), where
+it is the even block of \S\ref{vfour:tate-words}.
+Each odd matched term in \eqref{f:Q3} is \(\pi\partial b_\ell\).
+Use zero for the empty letter, \(e_i\) for a short edge
+starting at \(i\), and \(e_{i-h}+e_i\) for a long one
+centred at \(i\).
+
+\begin{lemma}\label{lem:cubics}
+For all fourteen signed levels
+\begin{equation}\label{eq:odd-cokernel}
+ \operatorname{im}(\pi\partial)=\ker(\rho,\kappa),\qquad
+             \rho T_2=e_r+e_{-v-r}\quad(r\bmod d)
+\end{equation}
+for some \(r\), using \(d\)-dimensional vectors on the right.
+The second assertion assumes that all double poles are
+matched with orders prime to \(p\). It holds before bounding
+\(X,Y\). At \(239\), the spans \(U,V\) of
+\(\kappa R^i K,\ \kappa R^{-v}J R^iK\), respectively,
+give two complementary three-dimensional subspaces of the
+even blocks. The \(U,V\) components of \(\kappa T_2\) equal
+the sums from the single poles on \(E,F\), respectively.
+\end{lemma}
+\begin{proof}
+Partial sums around each cycle give
+\(\operatorname{im}\partial=\ker\rho\) and kernel the
+cycle constants. At \(239\), \(\pi\) removes only repeated
+even blocks, so preserves \(\rho\) and fixes \(\ker\kappa\)
+pointwise. This proves the image assertion. In \eqref{f:Q4}
+the factor \(\overline L\) is divisible by \(1+X^{-h}\).
+Thus each single term has zero cycle sums, also after
+reversal. Apply \(\rho\) to \eqref{f:Q1} and use
+\(i+j\equiv-v\bmod d\) in \eqref{f:Q2a}.
+
+For the last assertion take \(p=239\).
+In the ring of Lemma~\ref{lem:correlations}, the word \(K\)
+is given by
+\[
+ K=\overline L\,\overline c
+      =(1+X^{-h})c\overline c\,\overline B .
+\]
+By Lemma~\ref{lem:correlations}, \(c\) is a unit.
+The map \(\kappa\) keeps precisely the two factors
+\(X^3+X+1,\ X^3+X^2+1\). Indeed, summing in residue
+classes is reduction modulo \(X^7-1\), and the correction by
+the all-one block kills just the factor at \(1\).
+Since \(7\nmid h=66\), the first factor of \(K\) is nonzero
+on both cubic factors, and \(\overline B\) on just one.
+Thus rotations of \(K\) span one cubic field in this quotient.
+Reversal interchanges the two fields, and the extra rotation
+\(R^{-v}\) preserves each.
+
+By \eqref{f:Q4}, the single terms at the two ends lie in
+the respective subspaces after applying \(\kappa\), even
+if the single prime is \(p\). The real term and every odd
+matched term vanish under \(\kappa\) by \eqref{f:Q2} and
+\eqref{f:Q3}. Now apply \(\kappa\) to \eqref{f:Q1}.
+\end{proof}
+
+% @source syndrome8.py | Direct sum from the rotations of K and their reversals
+For a direct calculation, represent a block by the integer
+whose bit \(i\) is its \(i\)-th coordinate, starting at bit
+zero. The two subspaces, in some order, are
+\[
+ \{0,29,39,58,78,83,105,116\},
+ \qquad
+ \{0,23,46,57,75,92,101,114\}.
+\]
+These are the cyclic spans of
+\((1+X)(1+X+X^3)\) and \((1+X)(1+X^2+X^3)\).
+The first curve uses the span containing \(\kappa K\).
+Even multiplicities contribute zero.
+
+If the second end has no single pole of odd
+multiplicity, retain a pair of dyadic orders only if its
+full set of words has a member of image in \(U\).
+Use \(V\) on exchanging ends.
+If there are no odd multiplicities at either end both
+components must vanish. In all cases the other local
+conditions, including the original reciprocal equality where
+used, still refer to the same isomorphism.

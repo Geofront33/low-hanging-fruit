@@ -1,0 +1,205 @@
+\section{Comparison on the diagonal for all primes from 211}\slabel{diag:comparison}
+
+\subsection{The two weighted inequalities}\slabel{12.1}
+We prove the diagonal estimate of \Sec{single:large} for \(p\ge P=211\).
+We write \(\langle X\rangle\) for the weighted sum over the two
+rows for the appropriate case of \Sec{9}. Put
+\[
+ L_0=\langle Z-K\rangle,\quad K_*=\langle K\rangle,\qquad
+ L_0\le\Lambda(s)=\langle\lambda(s)\rangle
+                              \le L_0+K_*(s-1).
+\]
+Use the same curve, basis, operator \(J\) and local
+identifications on both rows. At each \(n\) take a common
+field and add the two product formulas, weighting at
+each embedding \emph{before} minimizing in
+\Sec{projection:boxes}. Taking lower limits of finite
+subsums gives the weighted \Eq{9.10} by nonnegativity.
+
+Recall the height bound \Eq{largeheight}, with
+\[
+ \begin{array}{c|rr}
+        & C_0&U_*\\\hline
+ j\in\Z &156.31&7.144\\
+ j\notin\Z &119&7.78
+ \end{array}
+ \qquad D=C_0+\log1728.
+\]
+It gives
+\[
+ h^\dagger\le D+U_*(S_-+S_{+,2}+\tfrac43 S_{+,3})
+                         -25\iota_2\log2-17.5\iota_3\log3.
+\]
+For nonintegral \(j\) the denominator accounts for the
+real floor of \(22\). Subtract the local costs after
+multiplication by \(\Lambda(s)\) from the gains of
+\Eq{9.10}. At \(\ell\ge5,\ \ell\ne p\), the cost for
+negative inertia, or positive projective inertia of
+order two, is \(U_*\Lambda(s)\), multiplied by \(4/3\)
+for positive projective inertia of order three.
+Here the sign is that of \(\chi\) on inertia. There
+is no cost at \(p\). At two and three add
+\(L_0c_\ell\), \(c_2=25,\ c_3=17.5\), only for trivial
+projective inertia with anticommuting Frobenius.
+
+We take the weighted sum of \Eq{gain:scalar} at \(s=1\), including
+in the weights just the terms with kernel argument at most seven
+there. Denote it by \(S_{\rm sc}\). For all \(s\ge1\) this
+contributes at least \(S_{\rm sc}/s^2\), since \(B=B_0s^4\)
+and \(q=R^2/s^2\). The following local estimates omit scalars.
+
+\subsection{Which special endomorphisms are available?}\slabel{diag:types}
+At a nonpole \(\ell\ne p\) let \(d_0\) denote the order of
+the intersection of projective inertia with the projective
+Cartan, and \(e=e_\ell\). This intersection is cyclic, and
+any nontrivial element lifts to a special automorphism with
+trace \(0\) or \(\pm1\), hence has projective order two or three.
+Consequently \(d_0\in\{1,2,3\}\) and \(e=d_0\) or \(2d_0\).
+For \(d_0>1\) we have a nonscalar commuting unit of trace
+\(d_0-2\) up to sign. If \(e=2d_0\), the other coset gives
+\(d_0\) anticommuting units up to sign. Their positive multiples
+are disjoint since proportional degree-one maps agree up to sign.
+
+When \(d_0=1,\ e=2\) let \(V\) represent the anticommuting unit.
+For a choice of Frobenius lift as in \Sec{10.4}, exactly one of
+\(\pi_\ell,V\pi_\ell\) commutes with \(J\) on \(p\)-torsion.
+Its degree \(\ell\) makes it nonscalar. We can use this plane
+and the line of \(V\). If \(e=1\), commuting Frobenius gives
+the plane spanned by itself and 1. Anticommuting Frobenius gives
+its own line and the additional plane of \Sec{projection}
+when \(\ell<P\). In each addition the lines and planes have
+different labels. Recall that \(\ell<P\) is always a nonpole,
+and \(4\ell<p^2\).
+
+We need a sharper condition when \(5\le\ell<P\) and inertia
+has negative sign. Then \(e=2\), the special invariant is \(1728\),
+and \(V\) has order four with \(V^2=-1\). Use ordinary
+\(\ell\)-power Frobenius \(\pi_0\) on \(y^2=x^3+x\).
+The chosen \(\pi_\ell\) differs from it by a power of \(V\),
+so exactly one of \(\pi_0,V\pi_0\) supplies a commuting map \(f\).
+If \(\ell\equiv1\bmod4\), \(V\) is defined over \(\F_\ell\)
+and commutes with \(f\). An element of \(\mC\) commuting
+with \(V[p]\) is scalar. Subtracting an integer lift and
+factoring through \([p]\) gives \(p^2\mid(\Tr f)^2-4\ell\),
+impossible since \(0<4\ell-(\Tr f)^2<p^2\).
+If \(\ell\equiv3\bmod4\), \(\pi_0 V=-V\pi_0\) and the same
+holds with \(f\) in place of \(\pi_0\). Hence \(f\) has trace
+zero. We need only this residue class and this trace in the
+specified range. No such restriction will be used for \(\ell\ge P\).
+
+\subsection{Uniform growth and the local minima}\slabel{diag:minima}
+In what follows \(X_\ell,Y_\ell,X_\infty\) denote the weighted
+values of \Secs{11.4}{diag:planes}. Put
+\[
+ \begin{aligned}
+ C_\ell(e)&=\min_{0\le t\le\lfloor2\sqrt\ell\rfloor}
+                                     X_\ell(e,\ell,t),\\
+ g_\ell&=[\ell\in\{5,7\}]\langle\gamma(\ell)\rangle,\qquad
+ G=\langle\gamma(1)\rangle/2-6,\\
+ N_-&=G-U_* L_0,\qquad N'_-=G+6-U_* K_* .
+ \end{aligned}
+\]
+The traces \(t\) in the minimum are integers by the characteristic
+equation, in that range up to sign by positivity of degree.
+For \(\ell<P\) seek a lower bound \(b_\ell+g_\ell(s-1)\)
+for the net local contribution in units of \(\log\ell\).
+We may use a common downward rounding of \(g_\ell\) throughout.
+Take \(b_\ell\) to be the minimum of the following applicable
+constants. All comparisons of constants stated below are checked
+for both cases of \(j\).
+
+\begin{enumerate}
+\item If \(e=1\) and Frobenius anticommutes, take
+\[
+ \Pi_\ell+
+ \begin{cases}
+ g_\ell-12&\ell=5,7,\\
+ Y_\ell(1,\ell)&\text{otherwise}
+ \end{cases}
+ \quad+\ [\ell=2,3]\,L_0c_\ell,
+\]
+where the last summand is included only at two and three.
+The growth at five and seven comes from \Eq{11.5}.
+\item If \(e=1\) and Frobenius commutes, use \(C_\ell(1)\)
+except at five and seven. At these two primes, take the weighted
+coefficients \(a,b\) of \Eq{diag:growing} with \(e=1\)
+and \(n\) bounded by \(\sqrt\ell\). We have \(2a>g_\ell\),
+so take \(a+b\).
+\item At two and three compare also with the following five
+possibilities, even if some cannot occur,
+\[
+ \begin{gathered}
+          C_\ell(2)+Y_\ell(2,1),\\
+ X_\ell(j_0,1,j_0-2),\qquad
+ X_\ell(2j_0,1,j_0-2)+j_0Y_\ell(2j_0,1)
+                            \qquad (j_0=2,3).
+ \end{gathered}
+\]
+Only case 1 includes a gain from the height estimate.
+\item For negative inertia at \(\ell\ge5\), the anticommuting
+unit with depth \(1/2\) gives, after costs,
+\(N_-+N'_-(s-1)\) by \Eq{11.5}. Both coefficients are positive
+and \(N'_->\max g_\ell\). At \(\ell<P\) include the constant
+\(N_-+X_\ell(2,\ell,0)\) only when \(\ell\equiv3\bmod4\).
+For \(\ell\ge P,\ \ell\ne p\) the unit alone covers the cost.
+\item For positive nontrivial inertia at \(\ell\ge5\), take
+\(e=2,3,\ t=e-2\), and respectively \(c=U_*,4U_*/3\).
+Use \(X=X_\ell(e,1,t)\) for \(1\le s\le3/2\). For \(s\ge3/2\)
+use the weighted \Eq{diag:growing} with \(n^2=1-t^2/4\),
+with coefficients \(a,b\). Since \(3a>g_\ell+cK_*\), we can
+take
+\[
+           \min(X,9a/4+b)-c(L_0+K_*/2)-g_\ell/2.
+\]
+Indeed for the first interval we deduct the largest required
+amount. On the second the difference
+\(as^2+b-c(L_0+K_*(s-1))-g_\ell(s-1)\) is nondecreasing.
+For \(\ell\ge P,\ \ell\ne p\) use the same test with \(X_\infty\)
+and \(g_\ell=0\). The two bounds are again positive.
+\end{enumerate}
+There is no requirement at a pole or at any other \(\ell\ge P\)
+away from \(p\). At \(p\) we retain \Eq{11.4}.
+
+\subsection{A finite comparison for the whole half-line}\slabel{diag:table}
+% @source work/verification/descent/graph/ledger.py | Both affine bounds from the directed local minima
+In both cases \Sec{projection:boxes} gives
+\(\max g_\ell<18<N'_-\), \(N_->.04\), and net
+bounds \(>14\) at \(\ell\ge P,\ \ell\ne p\) for positive
+projective inertia of order two or three. It remains to
+sum the \(46\) local minima below \(P\), rounded down to
+millionths, and include the term at \(p\). Set
+\[
+ \begin{aligned}
+ \mathcal B&=\sum_{\ell<P} b_\ell\log\ell,&
+ \beta&=\sum_{\ell<P}g_\ell\log\ell,\\
+ \mathcal E&=\langle K_0-12+M(\log P-3.44)+22K-\mu\log P\rangle,&
+ \kappa&=\langle24+3M-3\mu\rangle .
+ \end{aligned}
+\]
+Since \(\log p=\log P+3\log s\),
+\Eq{9.10} and the local estimates require
+\[
+ \mathcal B+\beta(s-1)+S_{\rm sc}/s^2
+                   \le\Lambda(s)D+\mathcal E+\kappa\log s .
+\]
+We check \(\kappa>0\) only after weighting. In fact the first
+row for integral \(j\) has negative logarithmic coefficient.
+Now use \(\log s\le s-1,\ s^{-2}\ge1-2(s-1)\) to obtain
+\begin{equation}
+ 0\ge\mathcal B+S_{\rm sc}-L_0D-\mathcal E+
+                (\beta-2S_{\rm sc}-K_*D-\kappa)(s-1).               \eqn{diag:final}
+\end{equation}
+Read the first three columns as lower bounds and the rest as
+upper bounds. For \(-2S_{\rm sc}\) use \(10^{-6}\) more than
+the entry for \(S_{\rm sc}\) before multiplication.
+\[
+\begin{array}{c|rrrrrrr}
+ &\mathcal B&\beta&S_{\rm sc}& L_0 & K_* &\mathcal E&\kappa\\\hline
+ {\rm I}&454.262797&55.962865&4.939239&2.689711&.102844&1.454653&7.592874\\
+ {\rm N}&445.366367&62.745599&6.328272&3.070866&.117890&9.278580&16.042175
+\end{array}
+\]
+This gives \Sec{single:large} for integral and nonintegral \(j\),
+respectively. Without the discounts at two and three the two
+constants in \Eq{diag:final} fall by more than \(74\) and \(97\).
+% @source check_tables.py check_compact.py | The two sets of coefficients, local minima and the split at 2,3 and 5,7 in docs/details/diagonal.tsv

@@ -1,0 +1,58 @@
+\subsection{One deep end}\label{vfour:secant}
+
+Throughout \(211\le p<317\), suppose \(s\le d_1\le h\) with
+\(s\ge200\), \(0\le d_2\le v\le200\), and take \(q=12\)
+or \(24\) as allowed in \eqref{f:L1}. For either multiplier,
+\begin{equation}
+ z> f(d_1),\qquad f(x)=
+ \frac{157}{100}\sqrt{\frac{\min(x,2600)+7.4}
+                             {\max(13.2,v+7.48)}}-\frac25. \label{f:MC1}
+\end{equation}
+In \eqref{f:MCp} take
+\(V=(\min(d_1,2600)+7.4)/(2\pi)\), \(w=1/(4W)\), where
+\(W=\max(13.2,v+7.48)/(2\pi)\). Thus \(33<V<416\),
+\(2.1<W<33.1\) and \(16<b=\sqrt{V/w}<235\).
+Take consecutive odd integers bracketing \(b\) if \(b<p-2\),
+taking \(b\) and its predecessor at equality with an odd integer.
+For \(b\ge p-2\) take \(p-4,p-2\).
+Their squares are distinct modulo \(p\) since their sum is even
+and below \(2p\), and their difference is 2. Choose the admissible
+\(a\) after fixing the actual marking and depths, using one scalar
+at all places as in \S\ref{vfour:boxreal}.
+
+We have \(a\ge15,\ 7/8<r=a/b<9/8,\ L=w/(1+r^2)\), and
+\[
+ \pi\sqrt{Vw}-2\pi aL
+   =\frac{\pi w(b-a)^2}{b(1+r^2)}<\frac1{16}.
+\]
+For the first pair use \(|b-a|\le2\). For the second,
+\(209\le b<235\), so \(a/b\ge207/235\) and the loss is at most
+\(\pi\cdot416(b-207)^2/(b^3(1+(7/8)^2))\), increasing up to
+\(235\) in this interval. Also
+\[
+ N\min(L,w-L)\ge
+ \frac{211\cdot15}{4\cdot33.1}\min(64/145,49/113)>10,
+ \qquad E\le\frac1{10\pi}+
+ \frac{4(1+1/\sqrt{20})e^{-5\pi}}{(1-e^{-5\pi})^2}<.033 .
+\]
+For \(t=p/211\), \(J^4\le p^2/(16Vw)<11^4t^2\). Hence
+\[
+ \frac{12a}{pa-1}\big(\log(1+J)+E\big)
+ \le\frac{12(2.6+\tfrac12\log t)}{211t-1/15}<.148 ,
+\]
+by monotonicity for \(t\ge1\). Now \((q+15.48)/p<.188\) and
+\(1/16+.148+.188<2/5\), proving \eqref{f:MC1}.
+
+For the two endpoint values of \(f\) round the square-root term,
+including its factor \(157/100\), down to a multiple of \(10^{-5}\)
+before subtracting \(2/5\), by comparing squares. The results
+\(a_0,a_1\) satisfy \(0<a_0<a_1\) in each use below.
+The function \(f\) is concave and nondecreasing, also across the
+cut at \(2600\). Set \(D=(h-s)/(a_1-a_0)\) with the actual
+endpoint \(h\). Since \(z\ge a_0\) and \(d_1\le s+D(z-a_0)\),
+\eqref{f:L1} gives both rows
+\begin{equation}
+ p(a_0-z)\le0,\qquad
+ Da_0-s+q-v+(p-D)z-\sum R\log\ell\le0. \label{f:MC2}
+\end{equation}
+% @source check_boundary.py archline.py chordcheck.py | Both side choices down to 211 and the endpoint rows from 251

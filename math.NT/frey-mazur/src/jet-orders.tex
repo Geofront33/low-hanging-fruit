@@ -1,0 +1,212 @@
+\section{Local orders and the cost of interpolation}\slabel{jets:orders}
+
+\begin{proposition}\label{prop:jet-orders}
+Keep the hypotheses and notation of \Sec{jets:rank}, and let
+\(p\ge317\). At a matched double pole of orders \(m,n\) with
+\(p\nmid mn\), put \(h=mn\). We may take either of the
+following contributions, the second when the indicated
+integers exist:
+\begin{equation}\eqn{jet:orders}
+ \Xi_*=\frac{6\sqrt{Lh}}{\pi\beta},\qquad
+ \Xi_{A,B}=\frac{pL(h+c^2)}{\beta(bmB^2+anA^2)},\qquad
+ \begin{gathered}
+ (A,B)=1,\quad p\nmid AB,\\
+ DmB^2=KnA^2,\quad c=(mB,nA).
+ \end{gathered}
+\end{equation}
+Choose independently at every such prime and use zero at
+all other places. Then
+\begin{equation}\eqn{jet:global}
+ \begin{aligned}
+ \sum_\ell\Xi_\ell\log\ell
+  &\le \sum_{i=1}^2\{H_i+\Theta(d_i)-\log(N_i/b_i)\}+C_s,\\
+ C_s&=6\log L-\frac{24}{\beta}
+       \left(\frac1L\sum_{k=0}^{s-1}(s-k)\log(k!)
+                        +\eta\log(2\pi)\right).
+ \end{aligned}
+\end{equation}
+In particular \(C_s<-3.42\) for \(4\le s\le10\).
+\end{proposition}
+
+\subsection{The integral expansion and the level prime}
+Normalize the orders of the symmetric function in
+\Sec{jets:average} by dividing by \(ws_R N\beta\).
+Expand the small determinant by multilinearity in its
+columns. Selecting a Fourier term in a column gives a choice
+of one row index \(\rho\) and exponents \(I,J\in\Z\).
+After removing scalars the column is supported on that row
+in every block, with entries \(I^kJ^l\).
+There must be exactly \(L\) columns of each row index.
+For one such group, division by
+\(\prod_{\mathcal I}k!l!\) gives an integer determinant:
+change the monomials to
+\(\binom I k\binom J l\) in order of total degree.
+This argument uses the whole determinant of the group.
+
+A single Fourier change in \Eq{13.4} suffices, so \(p^{N/2}\)
+clears all denominators of \(B_*\). At any pair of cusps
+the expansion of \(\mathcal D\), multiplied by
+\((q_1q_2)^{N\beta}\), is integral in fractional powers.
+The orbit polynomial argument of \Sec{7.4} now gives the
+normalized lower bound \(-(m+n)\) at every finite place,
+including a single pole and allowing either order to be zero.
+
+At a cusp pair with matching first lines there is no Fourier
+denominator. Furthermore \(I+uJ\equiv\rho\bmod p\) within
+each group. Replace \(I\) by \(I+\widetilde u J-\widetilde\rho\)
+for integral lifts. The triangular change of polynomial basis
+has determinant one. Extract \(p^k\) from each row of order
+\((k,l)\), then use the binomial basis on the resulting
+integral arguments. Thus the cleared expansion has the
+additional factor
+\[
+                 p^{12N+24N\eta}=p^{12N\beta}.
+\]
+By \Sec{15.3} this gives normalized order at least \(12\)
+at every matching component product, while all others have
+nonnegative order. At ordinary or cuspidal reduction the
+actual pair lies on a unique matching product. At a pair
+of supersingular points apply Lemma~\ref{lem:vertical}
+and \Eq{15.2} as in \Sec{15.4}. The functions are regular
+after the indicated clearing, and the correspondence of
+lines is unchanged by the scalar. This proves the same
+vertical bound there. At a double cusp the coefficient
+factor is extracted before taking the weighted order of the
+series, so that both bounds can be used at \(p\).
+
+\subsection{Packing and two simultaneous projections}\slabel{jets:proj}
+Use upper triangular bases at a matched pair. Each pair
+\((I,J)\) determines a unique column by \Eq{jet:indices},
+so a nonzero selection gives \(N\) distinct points. Put
+\(x=I+pa\alpha_1,\ y=J+pb\alpha_2\). The additional normalized
+order before taking the grid average is bounded below by the
+minimum over such selections of
+\begin{equation}\eqn{jet:energy}
+                  \frac{12}{p\beta}\operatorname{avg}
+                     \left(\frac{mx^2}a+\frac{ny^2}b\right).
+\end{equation}
+Here the average is over the \(N\) columns. The lower bound
+for a sum of products uses the smallest permitted sum over
+\(s_R\) distinct grid points. We can pass to uniform averages
+for the bounds below. Indeed the omitted fraction is
+\(O_{p,z}(R^{-2})\), and sums of a prescribed number of nearest
+squared distances are bounded continuous periodic functions
+of the shifts. For the two-dimensional bound the same holds
+by restricting to finitely many possible nearest points on
+a compact fundamental domain.
+
+If we only retain distinctness, fill the nearest \(N\) lattice
+sites in the quadratic norm in \Eq{jet:energy}. After averaging
+the shifts modulo one, the occupied measure has mass \(N\)
+and density at most one. Moving mass into a centred ellipse
+decreases its moment until that ellipse is full. Thus the
+mean is at least \(N\sqrt{mn/L}/(2\pi)\), giving \(\Xi_*\).
+
+For the second estimate, write \(u,v\) for the diagonal
+entries of the marking. By \Eq{14.1}, \(um=vn\) in \(\Fp\),
+and \(uv=K/D\). Changing the sign of \(B\) if needed gives
+\(u=B/A,\ v=mB/(nA)\) there. Set
+\[
+ g=(bmB,anA),\quad Z=Ax+By,\quad Y=(bmB x-anA y)/g .
+\]
+We have
+\begin{equation}\eqn{jet:split}
+ \frac{mx^2}a+\frac{ny^2}b
+     =\frac{mn Z^2+g^2Y^2/L}{bmB^2+anA^2}.
+\end{equation}
+
+Within one group \(\rho\), the \(Z\)'s lie on a translate
+of a residue class modulo \(p\), different for different
+groups. For \(1\le j\le s\), at most
+\(L-(s-j)(s-j+1)/2\) of the selected points of that group
+can lie on any \(j\) such lines. In fact the product of the
+line equations times the polynomials of degree \(<s-j\)
+lies in the kernel of evaluation on their union, and the
+selected columns are independent. Ordering the lines by
+distance from zero, these bounds on the initial sums give
+the smallest permitted second moment by placing
+\(s,s-1,\ldots,1\) points on the nearest \(s\) lines.
+Equivalently sum the squared distances of the nearest \(j\)
+lines for \(j=1,\ldots,s\).
+
+For each \(j\) this takes \(pj\) distinct points of one
+translate of \(\Z\) over all groups. The common shift is
+uniform modulo one in the limit. The sum of their squares
+therefore has mean at least \((pj)^3/12\), by filling a
+centred interval as in the ellipse argument. Since
+\(\sum_{j=1}^s j^3=L^2\), the resulting bound for
+\(12\operatorname{avg} Z^2\) is \(p^2L\), with grid
+averaging understood.
+
+The column determines \(Y\), up to the common shift, modulo
+\(pLc/g\). Here \(p\nmid g\) by \(p\nmid abmnAB\).
+Modulo \(p\) use the first entry of the column index multiplied
+by \(nA/g\), and the last two entries give the value modulo
+\(Lc/g\). For the latter claim write \(mB=cM,\ nA=cM'\).
+Then \(g/c=(bM,aM')\mid ab\), and changing \(I,J\) by
+multiples of \(a,b\) changes \(Y\) by multiples of \(Lc/g\).
+The two moduli are coprime. Since the coefficients of the
+integral linear form defining \(Y\) are primitive, the map
+from the group of columns is onto, hence equidistributed.
+Here too the shift is uniform modulo one. It follows that
+\(12\operatorname{avg}Y^2\ge(pLc/g)^2\) in the limit.
+Indeed there are \(g/c\) copies of each residue, and
+\(\int_{-d/2}^{d/2}x^2\,\dd x=d^3/12\) for \(d=pLc/g\).
+Both estimates hold for the \emph{same} selection. Adding
+them in \Eq{jet:split} proves \(\Xi_{A,B}\). The argument
+works equally for multiples of the two orders, with both
+bounds scaling by the common factor.
+
+\subsection{The mean squared norms}\slabel{jets:real}
+Let \(v_i=\Im\tau_i\) and \(\sigma_i^2=M_i/(4\pi v_i)\).
+By triangular row operations replace \(I^k\) by
+\(\sigma_1^k\mathrm{He}_k((I+M_1\alpha_1)/\sigma_1)\)
+and similarly for \(J^l\), using the monic Hermite polynomials
+for the standard normal distribution. After including the
+exponential correction, the mean squared norm of the
+degree \(M_i\) vector for derivative order \(k\) is
+\[
+ \int_\R \e^{-2\pi v_i x^2/M_i}
+         \sigma_i^{2k}\mathrm{He}_k(x/\sigma_i)^2\,\dd x
+       =\sqrt{\frac{M_i}{2v_i}}\,\sigma_i^{2k} k! .
+\]
+Indeed averaging \(\delta_i\) first kills the cross terms,
+and integrating the sum over \(I\) against \(\dd\alpha_i\)
+unfolds the real axis with multiplicity \(M_i\) and Jacobian
+\(1/M_i\). The squared norms are continuous periodic
+functions, so the full grid means converge to these integrals.
+
+For \((k,l)\) the sum of squared row norms over the \(p\)
+rows is the product of the two squared vector norms by
+unitarity. Apply Hadamard and the arithmetic-geometric mean
+inequality over the \(p\) rows and the \(s_R\) translates
+in any product. Completing the sums to the full grid costs
+a factor \(R^4/s_R\) tending to one. Thus for every nonzero
+product, uniformly in its subset, we have
+\[
+ \limsup_{R\to\infty}\frac{\operatorname{avg}\log|B_*|}{N}
+ \le \frac{\beta}{4}\log\frac{L}{4v_1v_2}
+       +\eta\log\frac{p}{2\pi}
+       -\frac1L\sum_{k=0}^{s-1}(s-k)\log(k!).
+\]
+The factorials occur with negative sign because each norm
+square restored only one copy of the factorial. Summation
+over subsets contributes at most
+\(\log\binom{R^4}{s_R}/(ws_R N\beta)=o(1)\) by the bound
+on \(R^4-s_R\).
+
+In \Eq{jet:function} the total real coefficient of
+\(\log p\) is \((12+24\eta)/\beta=12\), cancelled by the
+vertical order. The remaining contribution at either end
+uses
+\[
+ -\log|\Delta(\tau_i)|-6\log(2v_i)\le d_i+\Theta(d_i)
+\]
+by \Sec{13.4}. Apply the product formula at each \(R\) and
+pass to the limit. There are finitely many double poles,
+and every other uncounted finite gain is nonnegative.
+Using \(d_i+\log b_i=H_i-\log(N_i/b_i)\) gives
+\Eq{jet:global}. Substitution for \(s=4,\ldots,10\) gives
+the stated bound on \(C_s\).
+% @source upper/parameters.py | Rank conditions, factorials and the two projection orders
+\hfill\(\square\)

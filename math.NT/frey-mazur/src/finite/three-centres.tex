@@ -1,0 +1,127 @@
+\subsection{An upper bound retaining all three outer roots}
+\label{vfour:threecentres}
+
+We give an optional improvement of \eqref{f:S4} in
+Section~\ref{vfour:spectral}. It holds for \(d\ge16\). Use it
+on \([22,40]\) for the original bands.
+The same formula works for both quartic charts. The gain
+comes from taking the product before taking absolute values
+of polynomial coefficients. Write $b$ for the reciprocal
+of an outer root and $y$ for the common upper bound obtained
+by the four iterations there. The reciprocal equation is
+\[
+ b^3=-\frac{729}{64t}(1-b/9)^3(1-b).
+\]
+Write $u^3=-729/(64t)$ and take $f(b)=(1-b/9)(1-b)^{1/3}$
+with $f(0)=1$. For $|u|\le1/80$ the equation
+$b=u f(b)$ has one simple root inside $|b|<1/75$, by
+Rouch\'e's theorem on that circle. Indeed
+$(1+1/675)(1+1/75)^{1/3}<80/75$.
+This defines a holomorphic $b(u)$ on a neighbourhood of
+the closed disk. The bound $|u|\le y<1/80$ holds on the
+whole interval. The first inequality follows directly
+from the last iteration defining $y$ and
+$|t|\ge e^d-1$. For the second,
+\(e^{16}>8\cdot 10^6\), so at \(d\ge16\) the first
+iterate is below \(.016\) and the second below \(1/80\).
+The iteration decreases. If $\omega$ is a primitive cube
+root of unity, $b(u),b(\omega u),b(\omega^2 u)$ are distinct,
+since $u f(b)$ determines the chosen $u$ at any such root.
+They are therefore the three reciprocals in question.
+
+Let $P,Q$ be the signed row polynomial and its reversal.
+For degree 120 we divide both by the last coefficient,
+putting its logarithm back in the constant term as in \eqref{f:S4}.
+Put
+\[
+ U=P(b(u)),\qquad V=Q(b(u)),\qquad
+ D_G=G(\omega u)G(\omega^2u).
+\]
+Here $G$ denotes $U$ or $V$ as a function of $u$.
+In increasing order of $j=0,1,2,3$ set
+\[
+ F_j=V D_V,\quad U D_V,\quad V D_U,\quad U D_U.
+\]
+After expanding the product of the three squared row norms,
+replace each modulus in its prefactor by $y$. The result is
+\begin{equation}
+ \sum_{j=0}^3\binom 3j
+   y^{2(j r_++(3-j)(-r)_+)/k}
+     \frac13\sum_{a=0}^2|F_j(\omega^a u)|^2. \label{f:TC1}
+\end{equation}
+Indeed each choice of $j$ factors using $P$ gives a cyclic
+translate of $F_j$. For $j=1,2$ the three choices form
+one orbit. For $j=0,3$ the product is invariant. In every
+case we bound all translates by one common majorant.
+Let $H_j$ be the polynomial obtained by truncating $F_j$
+through degree $N$ in $u$ and replacing its coefficients
+by their absolute values. Use
+\begin{equation}
+ L_j(y)=H_j(y)+|P|_c(1/75)^j|Q|_c(1/75)^{3-j}
+                     \frac{(80y)^{N+1}}{1-80y}. \label{f:TC2}
+\end{equation}
+On $|u|=1/80$ the absolute coefficient polynomials at
+$1/75$ bound the corresponding factors. Cauchy's
+coefficient estimate proves \eqref{f:TC2} simultaneously for all
+three translates, since replacing $u$ by $\omega u$
+does not change the absolute coefficients. In particular
+there is no assumption on the relative sizes of individual
+row norms at the three roots.
+
+Here is a direct construction using only real arithmetic.
+For $n\ge1$ and $1\le j\le n$ use
+\[
+ [u^n]b(u)^j=\frac jn[z^{n-j}](1-z/9)^n(1-z)^{n/3}.
+\]
+This follows by taking the residue for the derivative
+of $b(u)^j$ and changing variables to $u=z/f(z)$.
+For the coefficients $p_h$ on the right, $p_{-1}=0$,
+$p_0=1$ and
+\[
+ 9(h+1)p_{h+1}=(10h-4n)p_h+(4n/3-h+1)p_{h-1}.
+\]
+This is the logarithmic derivative identity. For
+$G=G_0+G_1+G_2$ grouped by indices modulo three use
+$2D_G=3\sum G_i^2-G^2$ in the truncated power series ring.
+Thus all cancellations in each coefficient up to $N$
+are taken before the absolute coefficient estimate.
+
+For the inner root use
+$x^{2r_+/k}|P|_c(x)^2+x^{2(-r)_+/k}|Q|_c(x)^2$ inside the
+half-logarithm, in the same normalization as the outer roots.
+For the three outer terms together use one half of the
+logarithm of \eqref{f:TC1}, replacing each $|F_j(\omega^a u)|$
+by $L_j(y)$ from \eqref{f:TC2}.
+The resulting upper bound for \eqref{f:S4} is convex as a function
+of $d$. Indeed $x,y$ are log convex by iteration. Positive
+powers of them, products and nonnegative sums preserve
+log convexity. The geometric series in \eqref{f:TC2} has the same
+property by taking limits of the partial sums. The other
+terms have the convexity in Section~\ref{vfour:spectral}.
+% @source turn7.py | Product of the three outer roots and the truncation parameter
+Take $N=72$ for $k=6$. For $k=30$
+and row degree $i$ take the first $N$ in
+$28,46,72,108,156,212,288$ with $3N\ge54+i$.
+These choices stay fixed throughout the interval.
+
+\paragraph{Two endpoint gains.}
+On a real interval $[a,b]\subset[22,40]$ a comparison
+may have used the old upper charge $c C-\alpha d_0$,
+where $c\ge0$ and $d_0=a$ if $\alpha\ge0$, $d_0=b$
+otherwise. With the new convex upper bound $\widehat C$
+the saved amount is bounded below by
+\[
+ c(C-\widehat C(d))+\alpha(d-d_0).
+\]
+This is concave. Round the two endpoint values down,
+and use their affine interpolation throughout. If either
+is negative one may instead keep the old comparison at
+both ends. In a nonnegative combination of comparisons
+sum the endpoint values on the same curve, with
+their coefficients, before choosing the lesser of the
+two sums. Do this separately for each curve. Reversing
+a comparison also reverses the endpoint tables.
+Outside the specified intervals keep the original bound.
+% @source chord7.py cost6.py | Joint endpoint gains on each actual curve
+Use units of $10^{-6}$ and round the final saving down once
+more after taking the weighted sum.

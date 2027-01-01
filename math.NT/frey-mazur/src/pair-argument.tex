@@ -1,0 +1,207 @@
+\section{Exclusion of a geometrically nonisogenous pair}\slabel{core:end}
+
+\subsection{A comparison on a half-line}\slabel{core:affine}
+% @source check_halfline.py check_example.py | The common mass bound, endpoint inequalities and local example
+
+\begin{proposition}[Geometric isogeny]\label{prop:geometric}
+Let \(p\ge317\) be prime. For any pair \(E,F/\Q\) with
+a marking we have \(\Hom_{\Qbar}(E,F)\ne0\).
+\end{proposition}
+
+\begin{proof}
+Corollary~\ref{cor:large-descent} deals with a CM member.
+Suppose that we have a non-CM pair as in \Sec{core:pair}.
+Put \(P=317\) and \(t=1-\sqrt{P/p}\). Use the positive
+relation of \Eq{off:weights}, at scales
+\(\kappa p^{3/2},\,p^{1/2}/\kappa\) on \(S,Z\).
+Their product is \(p^2\), as required by \Eq{6.1}.
+The gain at ordinary integral places comes from lattices
+of special isogenies. At the cusps the radial sums
+\Eq{14.3} control the longer directions. On the short
+directions use the jet determinants of \Sec{jets:rank}.
+
+\smallskip\noindent
+\emph{The two signs.}
+Give each prospective determinant a nonnegative weight.
+Its multiplier \(K/D\) requires \(\chi_p(KD)=\eps\).
+If the product \(h\) of two pole orders is prime to \(p\),
+then \(\chi_p(h)=\eps\). Hence every determinant with
+\(KDh\) an integer square is available for this direction.
+We pay for the total available mass using one absolute
+character sum. This gives a common cost, piecewise affine
+in \(t\), for the two signs (\Sec{balance:weights}).
+The choice of list depends only on the end types and depth
+intervals below. Its cost is controlled by evaluating
+the sum at just six primes for each list.
+
+\smallskip\noindent
+\emph{The two ends.}
+Call an end of type \(\mathrm D\) if it has a positive
+order divisible by \(p\) at some \(\ell\ge(\sqrt p-1)^2\),
+or an order at least \(k_\ell p/P\), where \(k_\ell\) is
+\(1380,1000,530\) at \(2,3,\ell\ge5\), respectively.
+Otherwise call it \(\mathrm B\). Type \(\mathrm D\) permits
+the recovery of a specified amount at one such prime,
+after the basic lower bound there has been subtracted.
+The two designated primes may coincide.
+On each end use the four depth intervals
+\[
+             [0,7/2],\quad[7/2,33],\quad
+                         [33,200],\quad(200,\infty).
+\]
+An endpoint shared by two intervals can be assigned to
+either. For like types we can exchange the curves. We have
+\(10+16+10=36\) cases in all. The width depends only on
+the types. Table~\ref{tab:jet-choices} assigns one of ten
+weight vectors to each case.
+
+\smallskip\noindent
+\emph{The contradiction.}
+Apply Proposition~\ref{prop:master} to \Eq{19.4} with
+the spectral inequalities of Corollary~\ref{cor:common-caps}.
+For a marked pair \Eq{balance:necessary} would hold.
+But the right side of \Eq{balance:test} is bounded below
+by a piecewise affine function with values greater than
+\(2.59\) at \(0,3/100,3/50,1\), by \Sec{balance:result}.
+The local choices underlying this interpolation are fixed
+on each interval before evaluating endpoints
+(\Sec{balance:affine}). Thus \Eq{balance:test} fails
+everywhere, including on the interval reaching \(t=1\).
+\end{proof}
+
+\subsection{What remains finite}\slabel{core:finite}
+% @source check_compact.py | Check the coarse bounds against the new calculation for both signs
+
+\begin{proposition}\label{prop:finite-pair}
+Let \(211\le p<317\) be prime. If two non-CM elliptic curves
+over \(\Q\) admit a marking at \(p\), then they are geometrically
+isogenous.
+\end{proposition}
+
+Assume again that \(\Hom_{\Qbar}(E,F)=0\).
+We now keep the individual orders and the relative position
+of the two real periods. We use finite relations with a
+correction making the mixed class exactly zero
+(\S\ref{part:graphs}). Parts~VIII--X supply the estimates
+for this argument.
+
+The first objective is a bound on \(\cH\). Use the two
+height estimates with equal weights and a relation of
+upper degree coefficient \(\alpha_+<1\). After subtracting
+the charges at integral places, the cost at a single or
+nonparallel pole survives only for an order exactly \(p\).
+Indeed each positive order is divisible by \(p\), and
+the pole charges vanish from \(311\) on. For the bounds
+used here the largest charge \(w(p)\) satisfies
+\[
+                 \rho=1-\alpha_+>w(p)/p .
+\]
+Hence the pole part of \(\rho\cH\) absorbs these remaining
+charges. The matched poles have separate lower bounds
+in terms of \(\min(m,n)\). This is the argument of
+Proposition~\ref{vfour:coarseproof}. Its numerical
+consequences in \eqref{f:HS1} and
+Corollary~\ref{vfour:coarsetable} are
+\[
+ \begin{array}{c|c|c}
+  & H'\le\cH &\text{at each matched pole}\\\hline
+ 251\le p<317&\cH<5150,\quad\cH+10<19p&\min(m,n)<p\\
+ 211\le p<251&\cH\le20391&\min(m,n)<p .
+ \end{array}
+\]
+By \Eq{14.1} both orders at a matched pole are then prime to
+\(p\). Lemma~\ref{vfour:before-sides} bounds their product,
+giving \(mn<3600\) in the upper range. Thus the list of order
+pairs is finite. We need not list the primes themselves.
+Since \(\sum_{\mathrm{matched}}\log\ell\le H'/2\), we may use
+Lemma~\ref{lem:separation} outside a specified set of primes.
+
+Once the nonparallel poles are excluded put
+\begin{equation}\eqn{core:products}
+           X=\prod_{m>0,\ n=0}\ell^{m/p},\qquad
+           Y=\prod_{n>0,\ m=0}\ell^{n/p}.
+\end{equation}
+They are coprime integers by Lemma~\ref{vfour:lines}.
+To see how the different comparisons interact, write
+\(\sigma_\ell\) for the packing bound of \eqref{f:R3}
+common to all rectangles and \(q\) for a fixed real
+saving as in \eqref{f:R2}. In sums over matched poles set
+\[
+ pz=H'-q-\sum_\ell\sigma_\ell\log\ell
+    =d_1+d_2-q+p\log(XY)
+             +\sum_\ell(m+n-\sigma_\ell)\log\ell .
+\]
+By \eqref{f:R6} each rectangle can improve on packing by
+at most \(pz\) in total. Thus tightening the height bound
+restricts all rectangles simultaneously. The radial estimates
+of \S\ref{part:radial} further constrain the same data,
+especially when both real depths are large.
+
+\subsection{The nineteen primes}\slabel{core:nineteen}
+% @source src/replay9.py verify/check.py low9.py | Common lists, subdivisions and all ordered products
+
+\begin{proof}[Proof of Proposition~\ref{prop:finite-pair}]
+We use the bounds just proved. Here is the list of levels.
+\[
+\begin{array}{c|l}
+251\le p<317 &251,257,263,269,271,277,281,283,293,307,311,313\\
+211\le p<251 &211,223,227,229,233,239,241
+\end{array}
+\]
+Each line includes both multiplier signs. In exchanging the
+two ends we reverse the entire marking and all local data.
+The normalized reverse marking \(D\vp_D^{-1}\)
+has multiplier \(D\) as well.
+
+
+Lemma~\ref{lem:parallel} excludes a shared prime of the
+two products formed from all poles outside the matched
+set. Hence every double pole is matched and the products
+are the coprime integers \(X,Y\) in \Eq{core:products}.
+Both ends satisfy \(H'_i>110\) by Lemma~\ref{vfour:short}.
+
+\emph{Empty single support.}
+If \(X=Y=1\), the common system \eqref{eq:pair-D} and
+\eqref{f:L3} applies with the same assignment in every row.
+Lemma~\ref{lem:common-only} excludes it for all nineteen
+primes, allowing empty support.
+
+\emph{Occupied support.}
+Otherwise orient the pair so that \(X>Y\ge1\).
+By \Eq{core:heights} a factor \(\ell^k\) contributes \(pk\log\ell\) to the height at its end,
+before the discount in \eqref{f:S1}. Where this alone does not
+suffice we also use its word in \eqref{f:Q1}. The two
+product words, together with those at two and infinity,
+must sum to the word of the odd matched poles. With
+these restrictions Lemma~\ref{lem:supports} leaves at
+most one of the \(38\) signed levels.
+
+\smallskip\noindent
+\emph{The square sign at \(239\).}
+Lemma~\ref{lem:239products} gives
+\[
+        1<Y<X<500000,\qquad XY<11902329807,
+                \qquad X\text{ or }Y\text{ prime}.
+\]
+Every prime factor is at least \(211\) by
+Lemma~\ref{vfour:lines}, since \((\sqrt{239}-1)^2>209\).
+As \(500000<211^3\), each product is a prime \(s\), a
+prime square \(r\), or a product \(d\) of two distinct
+primes. The primality condition leaves precisely
+\(ss,sd,ds,sr,rs\). In the case \(ss\) there is only one
+prime on each side. We retain the same lift of the reciprocal
+word as the real intervals are refined, using
+\(211\le X<104000\) and \(104000\le X<500000\).
+Proposition~\ref{prop:final-five} excludes all five types.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let \(p\ge211\) and fix the given marking \(\vp\).
+If either curve has CM, Corollary~\ref{cor:large-descent}
+lifts it. Otherwise Proposition~\ref{prop:geometric} for
+\(p\ge317\) and Proposition~\ref{prop:finite-pair} for
+\(211\le p<317\) show that \(\Hom_{\Qbar}(E,F)\ne0\).
+Apply Corollary~\ref{cor:large-descent} to the same
+\(\vp\). We obtain a rational isogeny inducing the
+prescribed map, necessarily of degree prime to \(p\).
+\end{proof}

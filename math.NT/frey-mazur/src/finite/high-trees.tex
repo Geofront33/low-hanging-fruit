@@ -1,0 +1,136 @@
+\subsection{Two subdivisions shared by the twenty-four signed levels}
+\label{vfour:hightrees}
+
+
+For \(251\le p<317\), \eqref{f:HS1} and \eqref{f:R6}
+give \(H'<5150,\ 0\le z<19\). Use graphs \(X,O\) with
+\(\eta=0,1\), respectively, reserving through \(31\).
+We may group two orientations by taking the lower
+coefficient within each row. In this subsection deletion
+in the tail is omitted.
+
+\paragraph{At least one bounded end.}
+Use \(0\le z\le19\) and tail mass at most
+\(1+\lfloor(34+19p)/2\rfloor\), since \(H'<19p\)
+and each pole contributes at least twice its logarithm.
+With \(A_e\) the coefficient of \eqref{f:BR2} (its fixed cap is \(5/2\)),
+the seven nonpositive expressions, in order, are
+\begin{equation}
+\begin{gathered}
+ T_{9/2}+\langle A\rangle-H',\quad
+ s-D_1(t),\quad D_1(v)-h,\quad
+ Q_1,\quad Q_2,\quad \mathcal G_X(v),\quad\mathcal G_O(v),\\
+ (Q_1,Q_2)=
+ \begin{cases}
+ (p(a_0-z),D_1(v)-s+D(a_0-z)) & s\ge200,\\
+ (-pz,-pz) & s<200 .
+ \end{cases}
+\end{gathered} \label{f:IT2}
+\end{equation}
+These are \eqref{f:BR2}, the two interval tests of
+\eqref{eq:pair-D}, \eqref{f:MC2} or nonnegativity of \(z\),
+and \eqref{f:L3}.
+
+At two bounded ends take the special inner chart numbered 0,
+and the four ordinary intervals cut at \(0,5,32,80,200\).
+Use chart numbers \(0,1,1,2,2\), corresponding to degrees
+\(12,24,24,120,120\). Order the interval indices, allowing their
+depths to overlap. For each pair of chart numbers the columns and
+the slopes are the same in all corresponding boxes. This is
+checked before replacing each constant by its minimum in that group.
+The fifteen boxes yield six tests. With one deep end take cuts
+\(200,600,800,1000,5150\) on it and the inner chart together with
+the cuts \(0,5,20,26,32,48,70,100,140,170,200\) at the bounded end.
+Each of the resulting 44 boxes retains its own constants. Use the
+largest permitted chart number in each interval.
+
+\paragraph{The mixed boxes and the one-circle test.}
+For \(s\ge600,\ t\ge5\) the optional improvement in \eqref{f:IT2}
+is the deep-target estimate \eqref{f:TR4} of
+Section~\ref{vfour:translations}. Keep the bounded point fixed,
+with ordinate in
+\[
+ \left[\left\lfloor\frac{t+7.4}{2\pi}\right\rfloor_{.01},
+       \left\lceil\frac{v+7.48}{2\pi}\right\rceil_{.01}\right],
+\]
+whose lower endpoint exceeds one. Move the
+deep target to the circle \(Y_0=33\) after clearing its pole.
+Keep both spectral intercepts on the original depth intervals.
+Use the allowance \(7.49\) at each end in the wave bound, and
+the same block times \((11/2,4)\) in \eqref{f:W2}
+and in the deduction \eqref{f:W4}.
+Use the better of the original upper bound and the new wave
+bound less the return in \eqref{f:TR4}. Take the smaller return
+over \(x=0,1/2\) and \emph{both} lower rows \((0,1),(1,-x)\),
+minimizing in the determinant class only after summation.
+This covers either relative position. The two graph bounds
+may use independent minima because each holds for every
+original marking. If the first tree leaves a
+box open, try \(Z=96\) on \(X\) alone, then on both graphs,
+then, for \(s=800,1000\), try \(Z=128,160\), respectively,
+on both. Each test starts anew with every column of the box.
+
+In these retries alignment is in any case excluded
+by Lemma~\ref{lem:aligned}, since \(z<19\).
+
+\paragraph{Two deep ends.}
+Alignment is impossible by \eqref{f:TR5}. Use the
+opposite-position estimate of \S\ref{vfour:circular}.
+On the full list for \(z\le19\) take the lower bound
+\[
+ B_X^-=B_X+\sum_{\ell<211}
+  \min\big(\{0\}\cup\{\,\lfloor V_{X,e}\log\ell\rfloor_{10^{-6}}
+                                             : e\mid\ell\,\}\big).
+\]
+Check that the tail coefficients are nonnegative. Use only
+\(\rho_X H'\) as the height term, without changing the above
+coefficients. With \(C_X(200,200)\) denoting the real and spectral
+upper cost, this gives
+% @source heightbox.py | Reduction from the bound 19 to the bound 8
+\begin{equation}
+ \frac{H'-34}{p}\le
+ \frac{(C_X(200,200)-B_X^-)/\rho_X-34}{p}\le8. \label{f:IT3}
+\end{equation}
+Consequently one can regenerate all columns with \(q=34\) and
+\(0\le z\le8\). Use \(B_g,V_{g,e}\) afresh in \eqref{f:L3}. The root
+box for \((z,d_1,d_2)\) is
+\([0,8]\times[200,2600]\times[200,1300]\), since \(34+8p<2600\).
+The total logarithmic mass at primes at least 211 is at most
+1300, as each double pole has \(m+n\ge2\).
+
+Write \(N\) for the right side of \eqref{f:NW2}, evaluated as in \S\ref{vfour:narrowledger}
+with \((a,b)=(A,A-\gamma)\). The seven rows now have left sides
+\begin{equation}
+\begin{gathered}
+ N,\quad \mathcal G_X(d_2),\quad \mathcal G_O(d_2),\quad
+ s-D_1(d_2),\quad D_1(d_2)-h,\\
+ d_2-D_1(d_2),\quad H'-34-8p .
+\end{gathered}\label{f:IT4}
+\end{equation}
+Use the current endpoints \(s,h\) and impose \(d_1\ge d_2\).
+The two graph costs use
+the degree-120 intercepts at lower depth endpoints and the
+two-circle bound, with all triangular factors restored.
+Only in these costs may the endpoints be rounded down to the
+preceding element of
+\[
+ 200,250,300,350,400,460,520,600,700,800,930,1100,
+ 1300,1600,2000,2600 .
+\]
+The affine coefficients of \(d_2\) in \eqref{f:IT4} retain that variable.
+
+\paragraph{Coverage.}
+% @source verify/check.py | Application of both subdivisions to every graph pair
+The first tree has \(113\) nodes and \(57\)
+leaves, the second \(157\) nodes and \(79\) leaves. Of the
+\(24(6+44)\) applications of the first tree, \(1093\)
+close with the initial real bound. The three successive
+strengthenings account for \(83,13,11\) more, respectively,
+only at \(251^\pm,257^\pm,263^+,271^+\). One application
+of the second tree at each signed level excludes the
+two-deep case. This also covers the empty distribution.
+
+The two subdivisions use the same two graphs \(X,O\)
+at each signed level, with the coefficients for that level.
+Lemma~\ref{lem:intermediate-single} reuses them, adding only \(P_{22},C_{21}\)
+at \(263^+\). There are \(2\cdot24+2=50\) graphs in all.

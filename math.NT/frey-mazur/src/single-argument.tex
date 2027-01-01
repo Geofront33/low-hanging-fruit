@@ -1,0 +1,193 @@
+\section{Descent and the image of Galois}\slabel{core:single}
+
+We first prove Proposition~\ref{prop:exclude}.
+Suppose that \(p\ge19\) and a non-CM curve \(E/\Q\) carries an invariant nonsplit
+Cartan structure. It determines both a line \(\Fp J\) on
+\(E[p]\), as in \Eq{1.2}, and a rational point \(P\) on
+\(X_{\rm ns}^+(p)\). We use the line for large \(p\) and the
+point for small \(p\). In each argument we will find more
+zeros than are allowed by the height of \(j(E)\). The way
+we control that height is common to both.
+
+\subsection{The diagonal comparison for \texorpdfstring{\(p\ge211\)}{primes from 211}}\slabel{single:large}
+% @source check_tables.py | Comparison of the four diagonal coefficients with the full table in the single-curve argument
+
+Put \(s=(p/211)^{1/3}\). For an endomorphism \(f\) of a
+special fibre, the conditions
+\[
+                     f[p]J=Jf[p],\qquad f[p]J=-Jf[p]
+\]
+specify the two planes of \Sec{sign-class}. At a prime of
+potentially good reduction away from \(p\), inertia acts
+through automorphisms of the special fibre. The action of a
+Frobenius lift is represented by an endomorphism of degree
+\(\ell\). All these maps have to satisfy one of the two
+conditions. This gives a supply of intersections on the
+diagonal even at primes where inertia is trivial.
+
+There is a difficulty in using these intersections in the
+product formula. Integer multiplications already satisfy
+the first condition in characteristic zero. We divide out
+the scalar branches, in \emph{both} planes for integers
+divisible by \(p\), and take the leading coefficient in a
+normal parameter. Since \(\End_{\Qbar} E=\Z\), this coefficient
+is nonzero. Normalizing its sixth power by a power of the
+modular discriminant gives a function of weight zero
+(\Eq{9.1}). For each of the two choices of weights in
+\Sec{9} appropriate to \(j(E)\), the product formula now gives
+\[
+ \sum_\ell G_\ell^{\rm diag}\log\ell
+        \le\lambda(s) h^\dagger + R(s),\qquad
+ h^\dagger=\log b+\max(22,h_\infty).
+\]
+Here the \(G_\ell^{\rm diag}\) are lower bounds on the orders
+after allowing for poles, and \(R(s)\) is the explicit
+remaining term in \Eq{9.10}.
+
+For the other direction use Proposition~\ref{prop:descentheight}.
+In \Eq{largeheight}, the cost at \(\ell\ge5,\ \ell\ne p\)
+is supported on nontrivial projective inertia at integral
+places. The coefficient of \(\log\ell\) is \(U_*\) or
+\(4U_*/3\) according to \Eq{inertia-charges}. The factor
+\(4/3\) occurs for inertia of order three in the projective
+Cartan. It is precisely in this case that a commuting unit of
+order three up to sign supplies a whole plane of special
+endomorphisms, by taking combinations with the identity.
+At two and three there is a saving in the height when
+projective inertia is trivial and Frobenius anticommutes
+with \(J\).
+
+Weight the two inequalities from the product formula before
+choosing the least possible local contributions. The resulting
+lower bounds on the left side minus the right side, after
+inserting the spectral height bound, are as follows
+(\Secs{9}{diag:comparison}, in particular \Eq{diag:final}).
+\[
+ \begin{array}{c|rr}
+     &\text{constant}&\text{coefficient of }s-1\\ \hline
+  j\in\Z    &17.267614&21.649292\\
+  j\notin\Z &54.090558&19.139131
+ \end{array}
+\]
+The constant uses all primes below \(211\). For growth it
+suffices to retain the extra contribution at five and seven.
+Both affine functions are positive throughout \(s\ge1\),
+a contradiction. This proves Proposition~\ref{prop:exclude}
+for \(p\ge211\). The savings at two and three are essential
+to these particular inequalities. Omitting them makes both
+constants negative, as shown in \Sec{diag:table}.
+
+\begin{corollary}\label{cor:large-descent}
+Suppose \(p\ge211\) is prime and \(\vp:E[p]\to F[p]\) is a
+marking. If one curve has CM or the curves are geometrically
+isogenous, then \(\vp\) is induced by an isogeny over \(\Q\).
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:reduction} with the case of
+Proposition~\ref{prop:exclude} just proved.
+\end{proof}
+
+\subsection{Coincidences with CM points for \texorpdfstring{\(19\le p<211\)}{the primes from 19 to 199}}
+\slabel{single:small}
+
+For the other \(39\) primes in Proposition~\ref{prop:exclude}
+we use a different way of producing intersections. Let \(-D\)
+range over the rational CM discriminants of \Sec{finite:cm}
+with \(\chi_p(-D)=-1\). Each gives a rational point \(P_D\)
+on the same modular curve, using the Cartan from the CM order.
+Write \(j_D=j(P_D)\). Count a prime \(q\ge5,\ q\ne p\) when
+\(P\) and \(P_D\) have the same geometric reduction as
+elliptic curves \emph{with the structure}, up to isomorphism.
+For \(j_D\ne0,1728\) require also \(q\nmid j_D(j_D-1728)\).
+For a finite set \(\mathcal T\) of such coincidences put
+\(W(\mathcal T)=\sum_{q\in\mathcal T}\log q\).
+
+\begin{enumerate}
+\item By Proposition~\ref{prop:upper}, for \emph{each} such
+\(D,\mathcal T\),
+\[
+        W(\mathcal T)\le\mathcal U(p,j_D)
+        =a_1+2\sqrt{a_0a_2}.
+\]
+Indeed \(P\ne P_D\), so Taylor coefficients at both points
+can be imposed independently on functions with sufficiently
+large poles. In the resulting determinant each coincidence
+gives a lower bound for the order. Taylor conditions at the
+unramified points over \(0,1728\) also give orders at primes
+occurring in the height estimate \Eq{finiteheight}. After
+eliminating the height, varying the proportion \(y>0\) of
+extra rows at \(P_D\) gives the minimum of
+\(a_0/y+a_1+a_2y\) in \Eq{det:quadratic}.
+\item By Proposition~\ref{prop:lower}, for \emph{some} such
+\(D,\mathcal T_D\),
+\[
+              W(\mathcal T_D)>\mathcal U(p,j_D)+3/10 .
+\]
+Here the values of modular units impose simultaneous
+conditions on the possible reductions of \(P\). After
+fixing a reduction at a first prime, the remaining
+possibilities force a sufficiently large set of agreements
+with one CM centre. The count uses the structures themselves,
+since equality of \(j\)-invariants alone would not give the
+first estimate. We stop adding primes when the sum over
+forced places exceeds the determinant bound by more than
+\(3/10\) for every centre. At \(19\) the test also keeps
+the Weil pairing.
+\end{enumerate}
+The two estimates apply to the same set for the same
+discriminant. This finishes the proof of
+Proposition~\ref{prop:exclude}.
+
+\begin{remark}[The first four levels]\phantomsection\label{rem:four-levels}
+There is an independent short proof of
+Proposition~\ref{prop:exclude} at \(19,23,29,31\).
+An invariant structure on a non-CM curve gives a rational
+noncuspidal point on \(X_{\rm ns}^+(p)\) with non-CM
+\(j\)-invariant, by the moduli interpretation in
+\Sec{det:curve}. This contradicts
+\cite[Theorem~A]{BMV}, which determines the rational points
+at the four levels. The numbers of points there are
+\(7,7,8,8\), all CM. A reader using this result can omit
+the height estimates at \(19\), including the \(k=7\) cover,
+and all computations at the four levels. This leaves \(35\)
+finite levels starting at \(37\), all with the same height
+formula, the Hasse test \Eq{finite:hasse} and the full
+scaling orbit \Eq{finite:scale}. We give the calculations
+at all \(39\) levels so that descent also follows independently
+of this result.
+\end{remark}
+
+\input{eleven-finish}
+
+\subsection{Lifting the marking}\slabel{descent-final}
+
+\begin{proof}[Proof of Theorem~\ref{thm:descent}]
+For two CM curves apply Lemma~\ref{lem:reduction} directly.
+At \(11\), Theorem~\ref{thm:cut-eleven} excludes a mixed
+pair and Corollary~\ref{cor:eleven-twist} classifies all
+failures for geometrically isogenous non-CM curves.
+For the remaining primes we have \(\mathrm{NC}(p)\),
+by \cite[Corollary~1.3]{CutBDMTV} at \(13\),
+\cite[Theorem~1.2]{CutBDM} at \(17\) and
+Proposition~\ref{prop:exclude} from \(19\) on.
+Lemma~\ref{lem:reduction} therefore applies to either case
+in the theorem. A rational isogeny preserves the geometric
+endomorphism algebra up to isomorphism, so in particular
+a mixed pair cannot occur.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:serre}]
+For \(p>37\), \cite[Theorem~1.11]{Zyw} places every
+nonsurjective image in the non-CM case in a nonsplit
+normalizer. The corresponding quadratic twist would give
+a geometrically isogenous marked pair without a rational
+isogeny, by Proposition~\ref{prop:sign}. This contradicts
+Theorem~\ref{thm:descent}.
+\end{proof}
+
+There are non-CM rational \(37\)-isogenies
+\cite[Theorem~1.10]{Zyw}. The restriction \(p>37\)
+in the image statement matters. Conversely, two
+geometrically nonisogenous curves with full image still
+pose the original question about congruences. We now turn
+to this part of the proof of Theorem~\ref{thm:main}.

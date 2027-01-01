@@ -1,0 +1,177 @@
+\subsection{Local values of the reciprocity sum}
+\label{vfour:tate-words}
+
+Use the normalization and notation of \Sec{words}. In
+particular \(G\) indexes the scalars modulo sign,
+\(R\) is translation by one and \([A,B]_i=\sum_j A_j B_{i+j}\).
+Here we specify \(c\) in Lemma~\ref{lem:marked-reciprocity}
+and evaluate the symbols at the common poles. We will use
+the same choice for the single poles in \S\ref{vfour:law}.
+
+\paragraph{Choosing the word.}
+The sign and valuation of a Tate factor are particularly
+simple. Write \(z=\zeta^i Q^j\), \(Q^p=q_E\). On the Tate
+model we have
+\[
+ \psi_g(z)=z^{g(g-1)/2}\theta(z^g)/\theta(z)^{g^2},\qquad
+ \theta(z)=(1-z)\prod_{k\ge1}
+       \frac{(1-q_E^k z)(1-q_E^k/z)}{(1-q_E^k)^2}.
+\]
+This follows from \(\theta(q_Ez)=-z^{-1}\theta(z)\) by
+comparing divisors and leading terms at the origin.
+See also \cite[(28)]{Stange}. For \(0<j<p\) put
+\(b=\lfloor gj/p\rfloor\). After removing principal units
+and squares the exponents of \(-1,q_E\) are
+\[
+ B(j)=b\bmod 2,\qquad
+ A(j)=(g(g-1)j/2-gbj+p b(b+1)/2)\bmod 2 .
+\]
+Indeed move \(z^g\) back into the fundamental annulus and
+use \(z^p=q_E^j\). Principal units are squares at odd places.
+Both expressions are invariant under \(j\mapsto p-j\), and
+\(A=B+R^h B\). To see the latter, use \(j/2\) when \(j\)
+is even and \((p-j)/2\) otherwise. The corresponding floors
+are \(\lfloor b/2\rfloor\) and
+\((g-1)/2-\lceil b/2\rceil\), respectively.
+
+In these formulas we have taken \(Q=q_E^{1/p}\)
+instead of the inverse root in Lemma~\ref{vfour:lines},
+simultaneously on both curves. This leaves both diagonal
+entries and the determinant unchanged.
+
+The root line \(j=0\) requires care. The Tate expression
+is a unit for \(\ell\ne p\). At \(\ell=p\) it has a unit
+\emph{representative modulo squares}. Both \(1-\zeta^{gi}\)
+and \(1-\zeta^i\) are uniformizers of the cyclotomic extension.
+The normalized valuation there is \(1-g^2\). On passing to
+\(\mathbf Q_p(\zeta+\zeta^{-1})\), the field of the point
+modulo sign, it becomes \((1-g^2)/2\), equal to \(-12\)
+or \(-24\). A change of model or twist adds an even valuation.
+
+\paragraph{Why a projection occurs at 239.}
+The two words \(S=D_cB,\ L=D_cA\) satisfy
+\(L=(1+R^h)S\). We choose \(c\) so that correlating
+\(S\) with itself gives a single coordinate, subject to
+a projection at one prime.
+
+Identify words with \(\mathcal R=\F_2[X]/(X^n-1)\) by
+\(e_i\mapsto X^i\), and let a bar denote \(X\mapsto X^{-1}\).
+Then \(R\) is multiplication by \(X\) and
+\([U,V]=\overline U V\). The only rank calculation needed here is
+\[
+\begin{array}{c|rrrrrrr}
+ p&211&223&227&229&233&239&241\\\hline
+ \deg\gcd(B,X^n-1)&0&0&0&0&0&3&0 .
+\end{array}
+\]
+It can be made by polynomial division with
+\(B=\sum_{j=0}^{n-1}\lfloor g[g^j]_p/p\rfloor X^j\) reduced
+modulo two, where the inner brackets give least positive
+residues. Equivalently, subtract the rank of the cyclic shifts
+of \(B\) from \(n\), since their span is the ideal \((B)\).
+% @source recip.py law4.py | Cyclic ranks, choice of the word c and the four correlations
+Except at \(239\) take \(\overline c=B^{-1}\) and \(\pi=1\).
+
+At \(239\), for any word \(W\), sum the coordinates in
+each residue class modulo seven and, if the resulting
+seven-bit block has odd weight, add the all-one block.
+Denote the even block by \(\kappa(W)\). Write \(\pi W\)
+for \(W\) plus the periodic repetition of \(\kappa(W)\).
+Thus \(\pi\) is multiplication by
+\[
+ e=1+(X+X^2+\cdots+X^6)\sum_{j=0}^{16}X^{7j}.
+\]
+It satisfies \(\overline e=e=e^2\). Its kernel consists of
+repetitions of even blocks and has dimension six. Put
+\(T=X^7-1\) and \(Q_7=(X^{119}-1)/T\). Define \(c\) by
+\[
+ c\equiv1+X^2+X^3+X^5+X^6\pmod T,\qquad
+ c\equiv (\overline B)^{-1}\pmod{Q_7}.
+\]
+% @source check_words.py recip.py | Chinese remaindering and the shift representation of the same word
+
+\begin{lemma}\label{lem:correlations}
+The word \(c\) is a unit. At all seven primes
+\begin{equation}
+ [U,V]=\pi[U_0,V_0],\qquad
+ (U,U_0),(V,V_0)\in\{(S,e_0),(L,e_0+e_h)\}. \label{f:Q2}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since \(L=(1+R^h)S\), all four identities follow from
+\(\overline S S=e\) at \(239\), or \(\overline S S=1\)
+elsewhere. The latter follows from \(S=1\). At \(239\)
+the two moduli are coprime since \(Q_7\equiv17\equiv1\bmod T\).
+Directly
+\[
+ B\equiv1+X^4+X^6,\qquad
+ \gcd(B,T)=1+X^2+X^3 .
+\]
+Here the congruence is modulo \(T\). This accounts for
+the entire common divisor of degree three. Hence \(B\)
+and \(\overline B\) are units modulo \(Q_7\), where
+\(S=e=1\). Modulo \(T\), the inverse of \(c\) is \(1+X+X^2\)
+and
+\[
+ \overline B B\equiv1+X+\cdots+X^6\equiv e .
+\]
+Multiplication of this last sum by a polynomial amounts to
+multiplication by its value at one. Since \(c(1)=1\),
+\(\overline S S=c\overline c\,\overline B B=e\) in the
+whole ring.
+\end{proof}
+
+Thus a rank defect of three leads to a six-dimensional
+kernel in the correlation. For an arbitrary word \(W\)
+we must keep \([L,W]\) itself, which need not equal its
+projection. This distinction will matter at a single pole.
+
+\paragraph{The real term and the odd matched terms.}
+At the real place only the two real eigenlines contribute.
+In a generator given by the corresponding primitive period
+the sign of \(\psi_g\) is \(B\). It starts positive and
+changes at the \(g-1\) nonzero points of order \(g\) on
+the circle. Use a negative twist for the second line.
+If \(i,j\) are the indices of the inverses of the two
+multipliers on these generators, \eqref{f:Q2} gives
+\begin{equation}
+ T_\infty=\pi(e_i+e_j),\qquad
+ i+j=-v+(b-a)h,\qquad a=[\Delta_E<0],\quad b=[\Delta_F<0].
+ \label{f:Q2a}
+\end{equation}
+Indeed the primitive horizontal and vertical periods span a
+sublattice of index one or two. Apply the Weil pairing on
+both sides to their \(p\)-division points. The two line
+multipliers have product \(D\) times the ratio of the
+indices, modulo sign. The indices are \(2^a,2^b\), since
+all of the two-torsion is real exactly in the rectangular
+case. In taking the union over the four choices retain zero
+whenever it occurs. On \(1-e^{1/2}\le t<1\) the corresponding
+bit must be one, by \(j-1728=c_6^2/\Delta\). One may therefore
+discard a projected real word if \emph{no} choice respecting
+the two intervals produces it in \eqref{f:Q2a}.
+% @source phase90.py | Compatibility of the projected real word with both real intervals
+
+At an odd matched pole of orders \(m,k\) prime to \(p\)
+write \(u\) for the multiplier on the Tate quotient. Then
+\(u^2=Dm/k\) by Lemma~\ref{vfour:lines}, and the multiplier
+on the root line is \(D/u\). Put \(i=\operatorname{ind}(1/u)\).
+Each nonzero quotient coordinate modulo sign gives one
+degree-\(p\) factor, since \(p\nmid m\). The symbol between
+base-field classes is unchanged over this odd-degree factor.
+Both root-line arguments have unit representatives and give
+zero. Write \(\vartheta_\ell\) for the residue character
+with values in \(\F_2\), so
+\((-1)^{\vartheta_\ell(x)}=(x/\ell)\) on units, also
+when \(\ell=p\). Let \(e,f\) be its values on
+\(q_E/\ell^m,q_F/\ell^k\) and \(s=\vartheta_\ell(-1)\). At a coordinate \(j\) the first square class is
+\((-1)^{S(j)}q_E^{L(j)}\), and the second uses \(auj\).
+In the odd symbol the correlations \([L,L],[S,L],[L,S]\)
+have coefficients \(smk+mf+ke,sk,sm\), respectively.
+Thus \eqref{f:Q2} gives
+\begin{equation}
+ T_\ell=\pi\big((smk+mf+ke)(e_{i-h}+e_{i+h})
+             +sk(e_i+e_{i+h})+sm(e_i+e_{i-h})\big). \label{f:Q3}
+\end{equation}
+This includes \(\ell=p\). For the two base-field classes
+the local degree includes the ramification index.

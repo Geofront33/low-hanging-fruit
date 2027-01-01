@@ -1,0 +1,122 @@
+\section{A single lower endpoint and the plane estimates}\slabel{pair:parameters}
+For the rest of Part~VII use \(P=317\) and the first pair
+of kernels in \Eq{offkernel} for all primes \(p\ge P\).
+The estimates will be valid for both square classes of
+the multiplier. The only test on a short interval of
+primes in this part will concern one character sum in
+\Sec{balance:weights}.
+
+We use the notation
+\begin{equation}\eqn{18.1}
+ \begin{gathered}
+ X=\sqrt P,\quad r=\sqrt{p/P},\quad t=1-1/r,\quad
+ T=\kappa\sqrt p,\quad A=pT,\quad B=\sqrt p/\kappa,\\
+ q=\kappa^2,\quad s=1+q,\quad
+ \delta_0=\frac{6\kappa E_0}{\pi X},\qquad
+ \alpha=s-\delta_0/r,\quad \alpha_0=s-\delta_0 .
+ \end{gathered}
+\end{equation}
+Here the three widths \(\kappa=1.145,1.2,1.44\) are assigned
+in \Sec{pair:types}. Use \(E_0,S_4,S_3,J_0\) from
+\Sec{planes:parity} for the chosen pair of kernels. The
+variable \(t\) will be used only for affine bounds, with
+the normalized invariant always written \(j/1728\) when
+both are in play.
+
+\subsection{Bounds as functions of the area}\slabel{pair:area}
+We need a lower bound for an \(S\)-lattice of area at most
+\(p v\) or a \(Z\)-lattice of area at most \(v\) in the
+degree norm. In the latter case include the factor \(q\)
+of \Eq{off:weights}. The parity type \(k=2,3\) specifies
+the number of nonzero classes modulo two of odd norm.
+Use \(k=0\) for an unrestricted estimate. The proof of
+\Sec{planes:lattice} uses only this parity information.
+For type 3 the even vectors form the double lattice.
+For type 2 they form the kernel of a nonzero linear form
+modulo two. Write
+\[
+  D_0=E_0,\quad D_2=S_4,\quad D_3=S_3,\qquad
+  x=\begin{cases}\kappa X/v&S,\\X/(\kappa v)&Z,\end{cases}
+  \quad w=\begin{cases}1&S,\\q&Z.\end{cases}
+\]
+In either case \Eq{10.5} gives the lower bound
+\begin{equation}
+           w(6D_k x r-12)_+\ \ge\ w(6D_k x(1+t)-12).              \eqn{pair:area}
+\end{equation}
+For constant bounds at two and three use the notation
+\[
+ G_k(v)=(6D_k\kappa X/v-12)_+,\qquad
+ H_k(v)=(6D_k\kappa X/v-12q)_+ .
+\]
+The subscripts on these functions indicate parity type,
+as distinguished from the prime on a horizontal order
+\(G_\ell\). We will also use the line \(R_D\) of \Eq{14.4}
+and the second sum there. For a constant lower bound on
+a term \(W_\nu(y)\) with \(y\le y_0\), round \(y_0\)
+up to a multiple \(z\) of \(1/4096\), use \(W_\nu(z)\)
+when \(z\le6+6\nu\), and use zero otherwise. This
+convention for positive arguments will be denoted by
+\(W_\nu^-(y_0)\). In \(R_D\) use \(A|_{r=1}\) to obtain
+\(y_0\), so the resulting sum \(R_D^-\) is finite.
+
+\subsection{A common bound from short vectors}\slabel{pair:triangle}
+Take a shortest vector \(e\), complete it to a basis \(e,f\),
+and reduce \(f\) along \(e\), reflecting if necessary. For
+actual area \(V\) put \(u=|e|^2/V\), \(c=\langle e,f\rangle/|e|^2\).
+Then
+\begin{equation}\label{eq:shape}
+ \frac{|me+nf|^2}{V}=u(m+cn)^2+n^2/u,\qquad
+ 0\le c\le1/2,\quad u^2(1-c^2)\le1 .
+\end{equation}
+The last inequality follows by comparing \(e,f\).
+On a rectangle of possible \((u,c)\) take the largest
+corner value by separate convexity. If \(u=0\) is
+allowed, discard vectors with \(n\ne0\). For lower
+bounds use any finite list modulo sign and the least
+sum over the rectangles, minimizing also over the
+assignments of the odd classes. The triple \(e,f,f-e\)
+represents the three nonzero classes. We use this triple
+for the affine estimates here and for \eqref{f:BR1},
+and a larger list for \eqref{f:NW1}.
+
+For \(1/2<x<7\) take the triple.
+Use the rectangles
+\[
+       i\le64u\le i+1,\qquad j\le64c\le j+1
+\]
+with \(0\le i\le\lfloor128/\sqrt3\rfloor,\ 0\le j<32\)
+and \(i^2(64^2-(j+1)^2)\le64^4\). There are \(2169\).
+Round the bounds
+up to multiples of \(10^{-6}\).
+
+For any such upper bound \(b\) the argument of the kernel
+is at most \(2\pi b(1-t)/x\). Round \(4096\cdot2\pi/x\)
+up to a multiple of \(10^{-4}\), multiply by \(b\), round
+up to an integer and divide by \(4096\), obtaining \(z\).
+Use zero beyond \(6+6\nu\) and otherwise use
+\begin{equation}
+            W_\nu(z)-z W'_\nu(z)t                                  \eqn{pair:tangent}
+\end{equation}
+by monotonicity and convexity. Round both coefficients down to
+multiples of \(10^{-10}\), also for the constant use of
+\(W_\nu^-\). For type zero one may use \(\nu=0\) throughout
+by \(W_1\ge W_0\). For type two allow each of the three
+positions for the sole even class. For type three all
+positions are odd. Sum the three bounds and multiply by
+\(24w\). At each of \(t=0,1\) take the least result over
+rectangles and allowed assignments. Their linear interpolation
+is a lower bound because any actual choice gives one affine
+function valid throughout.
+
+Write \(\mathcal G_k(v;t)\), \(\mathcal H_k(v;t)\) for a
+selected affine lower bound for the two spaces. Choose
+between the zero function, \Eq{pair:area} and, where
+available, the preceding three-vector bound, taking the
+lexicographically largest pair of endpoint values.
+For this choice, first round \(6D_k x\) down to a multiple
+of \(10^{-28}\) in \Eq{pair:area} and use the rounded
+coefficients of \Eq{pair:tangent} above. The common factor
+\(w>0\) may be restored after selection.
+This selects one whole line. Interpolating the pointwise
+maximum at the endpoints would in general be invalid.
+% @source upper/integral.py | Choice of a single lower line on each rectangle

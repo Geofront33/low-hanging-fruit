@@ -1,0 +1,248 @@
+\subsection{The local payments used in the comparison}
+\label{vfour:smallplaces}
+
+We specify the finite sums in \eqref{f:G3}, including the payments at
+$2,3$ and the use of the true orders of poles. Use Section~\ref{vfour:horizontal277} for horizontal
+multiplicities at integral places away from $p$, and Sections~\ref{s:7.5}, \ref{s:10}, \ref{s:14}--\ref{s:16}, \ref{s:17}--\ref{s:21} for the local comparisons. In particular the homomorphisms
+in \eqref{f:P1} are counted modulo simultaneous sign. All depths below
+are normalized by $\nu_\ell(\ell)=1$. Terms at degrees divisible
+by $p$ have weight zero. We use the notation of
+Section~\ref{vfour:comparison}, and write
+\[
+ [a]=c_1 a_i+c_2 a_j,\qquad c_* = \min(c_1,c_2,\alpha_-).
+\]
+For the moment use the $H'$ form on the right of the identity
+following \eqref{f:G3}.
+
+\subsubsection{Integral places above two and three}
+
+For an absolute discriminant $H$ put
+\[
+ O(H)=\min_{Q,L}\sum_{[v]_p=L} W_{Q(v)},\qquad
+ B(H)=\min_Q\sum_v Z_{Q(v)} .
+\]
+Use nonzero vectors modulo sign, all reduced forms of
+discriminant \(-H\) including imprimitive ones, and lines of
+norm character \(\eps\) as in \Sec{17.1}. Vectors zero
+modulo \(p\) have weight zero. The two minima need not
+come from the same form.
+
+Use the bounds of \Sec{21} with the following substitutions
+in \Eq{small:ordinary}, \Eq{small:trivial},
+\Eq{small:wild2} and \Eq{small:wild3}. Replace the weighted
+discounts by brackets, \(\alpha_0\) by \(c_*\), and
+\(\lambda\) by \(1\) in the ordinary case (\(\alpha_-\)
+in the \(H\) form), by \(c_*\) in the wild case.
+\[
+\begin{array}{c|l}
+ \text{term}&\text{finite sum}\\\hline
+ \mathcal B_\ell(\sqrt H/2,k)&
+      \displaystyle\sum_{j=0}^{5-\ell}O(\ell^{2j}H)\\
+ \mathcal B^\pm_\ell(\sqrt\ell,0)&O(4\ell)+B(4\ell)\\
+ V_2&2(A_2+R_2)\\
+ (g,h,j',k')&(3A_3,3R_3,O(27),B(27))
+\end{array}
+\]
+These are substitutions at the level of the lattices,
+before estimating their sums. In \Sec{small:stack} take
+a sublattice of index exactly \(\ell\) in the preceding one
+inside each obstruction kernel. The indices remain prime
+to \(p\), so the line test still applies. For zero trace
+use only the first layer of each plane. For the two rings
+in \Sec{small:quadratic} take the scalar and trace-orthogonal
+sums on the directed ring and the entire trace-zero sum
+on the opposite one. Use depth one, restoring the factor
+\(2\) or \(3\) in \(A_\ell,R_\ell\), and omit the doubles
+at two. In \Eq{small:wild3} drop \(j',k'\) in the first
+line. In the second the two ideals have discriminant
+\(-27\), and contribute just the additional \(2/3\) layer.
+
+For \Eq{small:tame} and \Eq{small:nc} make the same
+substitution for \(\alpha_0\), restricting \(D\) to
+\(\chi_p(D)=\eps\) with empty minimum infinite. Use
+\Eq{small:depth} at the indicated \(e_0\) and replace
+\Eq{small:ray}, \Eq{small:two-spaces} by
+\begin{equation}\label{eq:finite-ray}
+ \mathcal R_{\ell,e_0}(D)=
+ \frac{\sum_{t\ge1} W_{Dt^2}b_{\nu_\ell(Dt^2)}}{e_0},\qquad
+ \mathcal N_{\ell,e_0}(D)=\mathcal R_{\ell,e_0}(D)
+       +\frac{\sum_{1\le N\le35}r_{\ell,D}(N)Z_N b_{\nu_\ell N}}{2e_0}.
+\end{equation}
+Here \(r_{\ell,D}\) counts all triples in \Eq{small:orthogonal}
+including both signs. In particular the two sums use the
+same \(D\) and the same depth.
+
+At other integral places used for a small-prime reserve,
+apply Section~\ref{vfour:marked-planes}. Its first-layer
+version omits any later depth, uses merely the better of the
+scalar ray and the original plane on the same directed ring,
+and uses the entire opposite ring only when disjoint. At
+$5$ the $[s_5]$ term is allowed for ordinary reduction or
+the quadratic centre, since $j$ is a unit. Neither the
+trace-zero supersingular case nor the cubic centre requires it.
+In retaining a common local choice across graphs we take the
+same one of ordinary, supersingular or cyclic wild, tame, and
+noncyclic at $2,3$. Subcases merged within a choice can be
+minimized separately. This only decreases the payments.
+
+\subsubsection{Discounts at a pole above two or three}
+
+The following refinements are used once both heights are
+above $110$. The comparisons in this section use zero pole discount on chart $0$. We give
+details to specify exactly which of the alternatives in
+Sections~\ref{s:2.4}, \ref{s:2.5}, \ref{s:wild:columns}, \ref{s:4.3}--\ref{s:wild:three} and \ref{s:height:tables} can be used here.
+
+For the two-column elimination at zero weight put
+$\tau=1/(\ell-1)$. Order the inputs by $q_i$ increasing in
+one base-frequency component, and put $c_i=\tau/q_i$, with
+the next $c$ after the last zero. Write $M_i,N_i$ for the
+prefix occupancies of the two columns, and $\mathcal D$ for
+the two-layer positions. When the individual costs for a unit
+row are $0,0,-d$ with $d\ge\tau$, the objective in Lemma~\ref{lem:columns}, \Eq{2.6}
+is
+\[
+ \sum_i(c_i-c_{i+1})
+   \left(\binom{M_i}2+\binom{N_i}2\right)
+ -\sum_{i\in\mathcal D} c_i
+ -\sum_{i\in\mathcal D\text{ split}}(d-\tau)/q_i .
+\]
+Indeed a cross term uses $c_{\max(i,j)}$. The prefix sum
+includes the internal collision at every unsplit double
+position, which the subtractions remove. Split every double
+and alternate the singles. This minimizes the first sum
+at each prefix and realizes every permitted subtraction.
+Consequently the minimum after integration is affine for
+$d\ge\tau$, with slope minus the total double-band mass
+$B$. We may stop an improvement at $d=\tau$.
+
+% @source verify/axiscredit.py | Axis slopes on chart 2 and reference costs on chart 1
+On chart $2$ we have $120B/D_{30}>14.28$ by summing
+the double intervals
+about $2i+2/3,2i+4/3$, $0\le i\le8$, of half-width $.079$
+for $i=0$ and $.055$ otherwise. With $n=-\nu_\ell j>0$,
+the inner and outer roots of Sections~\ref{s:4.3}--\ref{s:4.4} enter with
+weights $1/4,3/4$. At two the losses start at $2$ and
+decrease by $n/30,n/90$ down to $1$. At three replace
+$3/2-1/30,5/2-7/90$ by
+$3/2-(n+3)/30,5/2-(n+9)/90$, stopping at $1/2$.
+Thus we use, respectively,
+\[
+ 1.69+\tfrac{14.28}{120}(\min(n,30)+\min(n,90)),\qquad
+ \tfrac{14.28}{120}(\min(n+2,29)+\min(n+2,173)).
+\]
+The base and long-pole discounts of Sections~\ref{s:wild:two} and \ref{s:height:tables} also
+allow $15.98$ at two from $n=90$, and $23.66$ from $180$.
+At three if $3\mid n$, the improved logarithmic derivative
+bounds $0,1$ on the inner and outer roots give the unit
+discount and, on the outer root, improve $7/5$ by $n/90$
+down to $1/2$. We may thus also use
+$14.40+14.28\min(n,81)/120$.
+
+On chart $1$ keep the actual axis depth in the $X_\ell(c,d)$
+of Sections~\ref{s:4} and \ref{s:wild}--\ref{s:5}. Use as upper costs at two and three
+\[
+ \frac{F_6-A_6+X_2(n/6,2)+3X_2(n/18,2)}4,\qquad
+ \frac{X_3((n+3)/6,3/2)+3X_3((n+9)/18,5/2)}4.
+\]
+For the latter comparison drop the identical $F_{18}/4$
+on both sides. The reference costs in the common units are
+$-1.8001161741,.4863427576$.
+Subtract the upper cost and multiply by $24/D_6$. To see why
+one can interpolate, at each spectral endpoint the sign of
+$(3u q/2-r)c$ is independent of $c>0$. The objective for
+$-X_\ell$ is the minimum of increasing affine functions in
+$c$, allowing constant slopes zero. The chord construction
+in $u$ and integration with $du/u^2$ preserve monotonicity
+and concavity in $c$. Round the discounts down to $10^{-4}$
+at
+\[
+ 1,5,12,18,27,36,50,70,100,160,240,400,650,900
+\]
+and interpolate by chords, continuing constantly after the
+last knot. At two one can also use $27.28$ from $993$ on,
+and at three $14.25$ for $3\mid n$ by the unit bound.
+
+For even $n$ at two the unit discount $15.11$ on chart $1$
+or $15.98$ on chart $2$ is available. Indeed the two losses before extracting roots are
+\(L_0=0\) by \Sec{4.3}. After extracting sixth or
+thirtieth roots the loss is at most one.
+For each chart take the
+maximum of the available lower bounds. Only a true order
+or an order with the required divisibility proved can
+activate a divisibility discount. Instability is unchanged
+since after extraction of the axis one column has zero
+remaining depth cost, so the original single-root estimate
+is available by assigning to that column.
+
+\subsubsection{A divisibility improvement at tame poles}
+\label{vfour:tamecredit}
+When \(\ell\ge5\) divides the actual pole order \(m\),
+replace \(w_i(m)\) by zero on charts \(0,1,2\), excluding
+chart \(2\) at five. In an axis coordinate \(T\) the covers
+give \(T^e A(T)/B(T)=\ell^m u\), with \(u\) an unramified
+unit and \(A,B\) unramified integral with unit constant
+terms. The respective indices \((4,4,2,2),(6,18),(30,90)\)
+are prime to \(\ell\). As \(\nu_\ell T=m/e>0\),
+\Eq{log-slope} gives integral \(DT\).
+The term $T^{E_j-1}\partial T$ in the wedge
+now has depth at least $E_jm/e$. The separate
+$\ell^j$ factor of \Sec{common} remains
+unchanged. In particular the old weights may be kept
+with no double-layer derivative loss. The instability
+estimate already uses the zero-loss upper bound.
+% @source tame6.py | Separate polar contributions before minimization
+Apply this improvement to the individual polar columns
+before taking any minimum over
+orders or places. No divisibility is inferred from a
+congruence modulo $p$.
+
+\subsubsection{Replacing the nonpolar reserve}
+
+Suppose the common poles are matched with orders $m,n$ prime
+to $p$. Put $\delta=n/m\bmod p$ and $h=mn/\gcd(m,n)^2$.
+Over and above $\Gamma_\delta(m,n)$ of
+Section~\ref{vfour:coarse} one may take
+\[
+ U_\ell(h)=\sum_{k\ge1,\ \ell-1\mid k}
+        (1+\nu_\ell k+[\ell=2,\ 2\mid k])W_{hk^2},
+ \qquad \ell<p-1 .
+\]
+Indeed \Eq{14.4} uses a Frobenius lift fixing the common
+$\ell^{1/p}$. Taking $p$-th roots is bijective on the base
+units, so the matrices are diagonal in those bases. The
+scalar entry on the equality ray has translation zero. The
+two units raised to the $k$th power agree modulo $\ell$ for
+$\ell-1\mid k$. Each further $\ell$-power increases the
+valuation by at least one, and at two an odd square is one
+modulo eight. There is no factor $\gcd(m,n)$ on this credit.
+It can always be omitted, in particular on the pooled tail
+with $\ell\ge211$.
+
+Write $z_\ell$ for the chosen lower payment in the nonpolar
+case, including its denominator and spectral credits. Use
+zero where no reserve is made. With $d_{i,\ell}(m)$ the
+pole discount above, set
+\[
+ l_{i,\ell}(m)=
+ \begin{cases}
+ d_{i,\ell}(m)&\ell=2,3,\\
+ -w_i(m)&\ell\ge5.
+ \end{cases}
+\]
+The replacement for this prime in \eqref{f:G3}, in addition to the
+initial reserve, is
+\begin{equation}
+ \Gamma_\delta(m,n)+U_\ell(h)
+ +12[\ell=2]+6[\ell=3]+[s_5][\ell=5]
+ +c_1 l_{i,\ell}(m)+c_2 l_{j,\ell}(n)-z_\ell . \label{f:G4}
+\end{equation}
+The $5$-discount here follows from $\nu_5 V=0$ at a pole.
+When no positive reserve at a single prime is used, its
+correction at the polar end $a$ is just $-c_a w_{i_a}(m)$.
+The integral end makes no numerator charge by the local
+single-pole criterion. Insert the order terms of $H'_a$
+separately, with their true coefficients. All the displayed
+local payments are multiplied by $\log\ell$. Thus taking an
+initial common minimum over types and replacing it by an
+actual type is equivalent to \eqref{f:G4}. This procedure never
+uses both payments at the same place.

@@ -1,0 +1,312 @@
+\section{Common inputs at unramified places}\slabel{common}
+Let the coefficient field be unramified at \(\ell\). On one
+component the input ring is \(\mathfrak A\) of \Sec{2.3}.
+At fixed base frequency list the active multipliers there in
+increasing order \(q_0<\cdots<q_b\). Only active slots count,
+even if there are gaps. For \(\xi_j=\ell-[\ell]_j\) we have
+\(\ker\theta_j=(\xi_j)\). The ring
+\(\overline{\mathfrak A}=\mathfrak A/\ell\) is a valuation
+domain. For its valuation \(v\), normalized by \(v(\overline{[\ell]})=1\)
+at shift zero, we have
+\begin{equation}
+ v(\bar\xi_j)=1/q_j,\qquad
+ \min(1,\vord(\theta_j z))=\min(1,q_j v(\bar z))
+                                         \quad(z\in\mathfrak A).
+                                                                    \eqn{tilt:cut}
+\end{equation}
+Indeed the first Witt digit suffices modulo \(\ell\).
+
+\subsection{A truncated gain from the preceding slots}\slabel{2.6}
+Write \(\wt L_j\) for the shifted row in its thickening, with
+a representative \(L_j\in\mathfrak A^2\) for the first value,
+so \(\theta_j L_j=\theta_j\wt L_j\). The representative need
+not be the algebraic lift. Let \(H_0\) be a nonnegative integer,
+\(h_j=\min(j,H_0)\). Assume
+\begin{equation}\eqn{2.8}
+       \sum_{r>i}n_r/q_r\le 1/q_i
+                                      \quad(0\le i<H_0,\ i<b).
+\end{equation}
+The orders retained here are \(n_j=1\) or 2. We may postpone
+the second layers and use the lemma with all \(n_j=1\).
+
+\begin{lemma}\label{lem:truncated}
+Suppose, with \(\delta_j\ge0\), that
+\begin{equation}\eqn{2.9}
+ \begin{aligned}
+ L_j\wedge L_i&\in\ell^{h_{i+1}}\mathfrak A&& (i<j),\\
+ \vord\left(\theta_j L_j\wedge
+          \theta_j\big((\wt L_j-L_j)/\xi_j\big)\right)
+                             &\ge h_j-\delta_j&& (n_j=2).
+ \end{aligned}
+\end{equation}
+Then the pivot sum on the common input is at least
+\begin{equation}\eqn{2.10}
+                  \sum_{j=0}^b
+                        \frac{n_jh_j-[n_j=2]\delta_j}{q_j}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first quantify the effect of restricting an input module \(P\)
+to \(P'\) when \(P/P'\) is a subquotient of a cyclic interval
+\(\overline{\mathfrak A}/(\tau)\) of valuation length \(\beta\)
+or less. For an interval between ideals in a valuation ring,
+length means the difference of their valuation endpoints.
+This gives
+\begin{equation}
+                   0\le V(P')-V(P)\le\beta,                         \eqn{restrict}
+\end{equation}
+where \(V\) here is the sum before frequency integration.
+For completeness, let \(P_a\) be the original kernel just
+before a reading and \(I_a,I'_a\) the images of \(P_a\) and
+\(P_a\cap P'\). The quotient \(P_a/(P_a\cap P')\) maps onto
+\(I_a/I'_a\), with kernel \(P_{a+1}/(P_{a+1}\cap P')\).
+All are interval modules. In fact the submodules of an interval
+are intervals, and the endpoint difference is intrinsic. It is
+the supremum, over elements of the module, of the infimum of
+valuations in the annihilator of that element. This description
+also handles open endpoints. The lengths add in this exact
+sequence by taking successive cuts in the same interval.
+The original kernel is free and the image \(I_a\) has a generator
+of least valuation. Divide by it. Since \(\ell I_a\subset I'_a\),
+the quotient is read in
+\(\OO_{\C_\ell}/\ell=\overline{\mathfrak A}/(\bar\xi_j)\)
+via \(\theta_j\). By \Eq{tilt:cut} its length is the increase
+in the ordinary pivot divided by \(q_j\), taking infima for
+the restricted input if necessary. Summing proves \Eq{restrict},
+without needing freeness of restricted kernels.
+
+If \(H_0=0\) or \(b=0\), isolate each slot. Its first pivot
+is nonnegative in ordinary units, and the two-layer sum is at
+least \(-\delta_j\). Indeed on elimination the integral first
+representative gives only integral errors, while the determinant
+in \Eq{2.9} pays for the other term after division by the first
+pivot coordinate. Previously imposed requests can only restrict
+the inputs. This proves the starting cases.
+
+Assume \(H_0,b>0\). The first rows modulo \(\ell\) have a common
+direction by the first part of \Eq{2.9}. If some row is nonzero,
+divide it by its coordinate of least valuation in the valuation
+domain to obtain a primitive direction. All rows are integral
+multiples of this direction. If all vanish any direction works.
+Lift an invertible change of columns to \(\mathfrak A\) so each
+\(L_j\) has shape \((a_j,\ell b_j)\). Apply the same change to
+the actual rows. The conditions \Eq{2.9} persist, since the
+change has unit determinant.
+
+Read slot zero first. In ordinary valuation units write \(x\)
+for the first pivot and \(y\) for the second if present. Then
+\(x\ge0,\ y\le x,\ x+y\ge-\delta_0\) in the two-layer case.
+The inequality \(y\le x\) follows by multiplying the pivot
+vector by \(\xi_0\). Let \(B\) be a matrix whose columns give
+the resulting kernel basis, and set \(z=x\) for a single layer,
+\(z=y\) for two. Every entry \(a\) in its first row satisfies
+\begin{equation}
+                 v(\bar a)\ge
+             (1-\min(1,z_+))/q_0 .                                  \eqn{first:row}
+\end{equation}
+To see this, if we pivot on \(a_0\) the first coordinate after
+one layer is \(\xi_0 X-hY\) with
+\(\vord(\theta_0h)\ge1-x\). At the second reading the \(X\)
+coefficient has depth \(x\), so on the second kernel
+\(\vord(\theta_0Y)\ge x-y\). If \(x>1\) also use integrality
+of \(h\). These bounds and \Eq{tilt:cut} prove \Eq{first:row}.
+If we pivot on \(\ell b_0\) then \(x\ge1\), and for a second
+reading the original first coordinate is exactly the variable
+\(Y\) just bounded. This proves the claim in both cases.
+
+Put
+\[
+          Q=\prod_{j>0}\xi_j^{n_j},\qquad
+          S=v(\bar Q)=\sum_{j>0}n_j/q_j\le1/q_0 .
+\]
+On the new inputs require the first coordinate of \(BY\)
+to lie in \((\ell,Q)\). The image of this condition in
+\(\overline{\mathfrak A}/(\bar Q)\) has length at most
+\(\min(1,z_+)/q_0\) by \Eq{first:row}. For these inputs,
+\[
+             \diag(1,\ell)BY\in
+                    \ell\mathfrak A^2+Q\mathfrak A^2 .
+\]
+Right multiply every later row and its representative by
+\(\diag(1,1/\ell)\). The first representatives stay integral.
+Both wedge conditions lose exactly one required power of
+\(\ell\), as needed after deleting the first slot and replacing
+\(H_0\) by \(H_0-1\). In every later thickening the term in
+\(Q\) vanishes. Hence the restricted later outputs are \(\ell\)
+times outputs of the new system on a common integral input,
+including the vanishing of all earlier readings. Their sum of
+pivots is at least that of the new system plus \(S\).
+On removing the restriction use \Eq{restrict}. A single
+pivot \(x\) pays its cost. In the two-layer case \(y\ge0\)
+gives \(x+y\ge2y\), and for \(y<0\) the cost is zero and we
+lose at most \(\delta_0/q_0\). Finally
+\(\min(j,H_0)-1=\min(j-1,H_0-1)\) for \(j>0\).
+The later length conditions are exactly those needed for
+induction. The term \(S\) restores the one deleted predecessor
+for each later layer. This proves \Eq{2.10}.
+\end{proof}
+
+\subsection{Polynomial congruences from degrees}\slabel{2.7}
+Use homogeneous integral polynomial rows \(P_j\) of degrees \(a_j\),
+with some unit coefficient in each pair. The coefficients are
+unramified here. Suppose there are centres \(\omega\) with
+distinct reductions, zero, infinity or Teichm\"uller units,
+with target lines at which the respective contacts have orders
+at least \(E_{j,\omega}\). Thus the wedge with a primitive
+representative of the target vanishes to this order. We require
+the following compatibility. For \(i<j,\ q=q_j/q_i\), transporting
+the coefficients of row \(i\) by the unramified Frobenius
+\(\sigma_q\) takes the target at \(\omega\) to the target of
+row \(j\) at \(\omega\), with the former centre transported to
+\(\omega^q\). In other words the transported low row at
+\(\omega^q\) and the high row at \(\omega\) have the same
+target. No condition is needed for a minimum order of zero.
+
+Assume nonnegative test parameters \(\lambda_\omega\), common to
+the rows, give throughout each open active interval
+\begin{equation}\eqn{2.11}
+ \sum_\omega\min\{\lambda_\omega u/2,
+                    E_{j,\omega}-\lambda_\omega u/2\}>a_j .
+\end{equation}
+One may check nonnegative margins at the endpoints and
+a positive margin at the midpoint, by concavity. The
+\(\lambda_\omega\) do not prescribe the actual flag weights.
+Adding the test at \(u=q_jx\) and \(q\) times that at
+\(u/q\), bounding one minimum by its first argument and the
+other by its second in either order, gives
+\begin{equation}\eqn{2.12}
+      \sum_\omega\min(E_{j,\omega},q E_{i,\omega})>a_j+q a_i .
+\end{equation}
+
+\begin{lemma}\label{lem:gaussdegree}
+In either standard affine chart, for Gauss valuation \(\nu_G\)
+in the variable \(T\), one has
+\begin{equation}
+ \nu_G(P_j'\wedge P_j)\ge j,\qquad
+ P_j(T)\wedge P_i^{\sigma_q}(T^q)\in\ell^{i+1}\OO[T]\quad(i<j).
+                                                                    \eqn{gauss:high}
+\end{equation}
+At a specified integral centre \(\omega\) the latter divisibility
+also holds with \(T^q\) replaced by
+\(\omega^q+(T-\omega)^q\), together with divisibility by
+\((T-\omega)^{\min(E_{j,\omega},qE_{i,\omega})}\).
+\end{lemma}
+
+\begin{proof}
+We use induction on \(j\), starting with integrality for
+the derivative bound at \(j=0\). For \(i<j\) take a coordinate of
+\(P_i^{\sigma_q}\) of Gauss valuation zero and let \(f\)
+be the quotient of the other coordinate by it. The induction
+hypothesis gives \(\nu_G(f')\ge i\). Expand \(f(Y+h)\) in \(h\)
+at \(Y=T^q\). The denominator has Gauss-unit constant term in
+this expansion. By expanding \(f'\), the coefficient of
+\(h^a\) for \(a>0\) has depth at least \(i-\vord(a)\).
+Consequently substituting any \(h\) of Gauss depth at least one
+changes the quotient by an element of depth at least \(i+1\).
+The row itself is thus unchanged modulo \(\ell^{i+1}\) up to
+a Gauss unit congruent to one modulo \(\ell\). This calculation
+does not require the chosen denominator to be a unit at a centre.
+
+Increase \(v\) from 1 to \(i+1\). Suppose the wedge with the
+unmodified \(T^q\) is divisible by \(\ell^{v-1}\).
+At any finite centre replace \(T^q\) by
+\(\omega^q+(T-\omega)^q\). The change has Gauss depth at
+least one, so the wedge is unchanged modulo \(\ell^v\) by
+the preceding paragraph. The new wedge has the required
+power of \(T-\omega\) by target compatibility. Work at infinity
+in the reciprocal chart. After division by \(\ell^{v-1}\)
+the reduction of the original homogeneous wedge therefore
+has all these vanishing orders. Since the centres remain distinct,
+\Eq{2.12} forces it to vanish. This proves the wedge assertion,
+including the translated form, in which the power of the monic
+local parameter and the power of \(\ell\) can both be divided out.
+
+Take \(i=j-1\). Both rows are nonzero on reduction over the
+rational function field and proportional there. Use the same
+coordinate as a Gauss-unit denominator in both. The resulting
+quotients agree modulo \(\ell^j\). Differentiation preserves
+Gauss integrality of rational functions, and the derivative of
+the composite low quotient gains a factor \(q\) in addition to
+its \(j-1\) powers. This proves the derivative assertion and
+closes the induction.
+\end{proof}
+
+\subsection{From the congruences to gains}\slabel{ordinary:gains}
+Choose the integral chart at a root, translating by an
+unramified centre if needed. Evaluate the row polynomials at
+brackets of the chart variable \(T\) in that slot to obtain
+integral first representatives. In this component constants
+in the unramified field lift algebraically with the appropriate
+Frobenius action. With compatible roots \([T]_i=[T]_j^q\).
+Thus in the wedge of high and low representatives the latter
+uses coefficients transported by \(\sigma_q\), and the argument
+\(T^q\), or \(\omega^q+(T-\omega)^q\) in the translated chart.
+The first assertion required in \Eq{2.9} follows from
+\Eq{gauss:high}. For a second layer, the difference between the
+actual row and the representative to first order is the derivative
+times \(\partial T\) in this chart. At weight zero, if
+\(\vord(\partial T)\ge-\delta\) with \(\delta\ge0\), the
+second condition holds with \(\delta_j=\delta\).
+
+At positive flag weight \(w\log\ell\), let the local parameter
+at the centre have depth at least \(c\), with first-order
+coefficient of depth at least \(c-\delta\).
+Write \(E_j\) for the contact order at this centre. Use a
+flag basis compatible across the component. The two
+diagonal shifts in this basis are the same at a given base
+frequency \(x\) for all the slots, even though their evaluated
+depths depend on \(q_j\). After the shifts remove from each
+row a bracket scalar of ordinary depth
+\[
+                   f_j=\min(u_jw/2,E_jc-u_jw/2),\qquad u_j=q_jx.
+\]
+The remaining first representative is integral since the
+second polynomial has the local parameter to power \(E_j\)
+as a factor. The shifts cancel in the wedge and
+\(f_j+qf_i\le c\min(E_j,qE_i)\). The translated divisibility in
+Lemma~\ref{lem:gaussdegree} therefore preserves the power of
+\(\ell\) after removing the two scalars. Indeed the local
+parameter power supplies a bracket of at least their combined
+base depth. For \(E_j>0\) the derivative wedge has both a
+factor \(\ell^j\) and the local parameter to power \(E_j-1\).
+After removal of two copies of the scalar this permits
+\(\delta_j=(2f_j-E_jc+\delta)_+\). We require \(E_j>0\)
+for this use of a double slot.
+
+For the full count at odd unramified primes take \(H_0=b\).
+Then \Eq{2.8} follows from \(2/(\ell-1)\le1\).
+Adding back the removed scalars gives the following summand
+of the lower bound, in ordinary units, to be divided by \(q_j\),
+\begin{equation}
+   n_j j+
+   \begin{cases}
+       f_j&n_j=1,\\
+       \min(u_jw,2E_j c-u_jw,E_j c-\delta)&n_j=2 .
+   \end{cases}                                                      \eqn{ordinary:full}
+\end{equation}
+For zero weight take \(c=w=0\) in this formula.
+Alternatively use all first layers alone. The length condition
+then follows at every prime from \(1/(\ell-1)\le1\).
+Even the first power of \(\ell\) in the wedge suffices for
+\(H_0=1\). At a double slot where \(f_j\) is the actual first
+pivot in isolation, add the isolated second pivot as in \Sec{2.4}.
+This gives the isolated totals plus the indicated first-layer
+gain.
+
+For a specified set of primes let the integrated extra gain be
+\begin{equation}\eqn{2.13}
+    G=\sum_{\ell}\log\ell\int_1^\ell
+       \sum_{\mathfrak c}\sum_{j=0}^{b(\mathfrak c)}
+                 \frac{\epsilon_j}{q_j}\,\frac{\dd x}{x^2} .
+\end{equation}
+The middle sum is over components. We use \(\epsilon_j=n_j j\)
+for \Eq{ordinary:full}, \(\epsilon_j=j\) for all preceding
+first layers, or \(\epsilon_j=[j>0]\) for one preceding layer.
+The band endpoints and component rules suffice to compute \(G\).
+The last case can also be computed by the union of intersections
+of each high band with all lower bands on that component enlarged
+by the corresponding frequency ratios. Count that union only once.
+In the other two cases count overlaps with multiplicity. These
+are gains in the pivot sum, leaving every scalar contact cost
+in \Sec{2.2} in force.

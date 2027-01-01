@@ -1,0 +1,102 @@
+\subsection{A common comparison on a union of cells}
+\label{vfour:commonprices}
+
+For each row \(i\) let \(R_i(t)\) be the maximum of
+\(R_{iJ}(t)\) on its assigned cells, optionally also over \(t\).
+Require these assignments to cover the region. In
+\Eq{core:cover} use \(K=0\), scale \(\beta_i>0\), shift
+\(d_i\) at two and nonnegative shifts \(f_{i\ell}\) at
+named odd primes, zero on the tail. This gives
+\begin{equation}
+\begin{aligned}
+ \widehat x&=\min_i\beta_i x_i,&\widehat y&=\min_i\beta_i y_i,\\
+ \widehat c(e)&=\min_{i,\ell}(\beta_i e_{i\ell}(e)+f_{i\ell}),&
+ \widehat z(z)&=\min_i(\beta_i z_i(z)+d_i),\\
+ \widehat t(t)&=\min_i(-\beta_i R_i(t)-d_i-\sum_\ell f_{i\ell}).
+\end{aligned} \label{f:H4}
+\end{equation}
+Thus, dropping unused nonnegative contributions and
+using \(A,B\ge0\),
+\begin{equation}
+ \widehat x A+\widehat y B+\widehat z(z)+\widehat t(t)
+                     +\sum_\ell \widehat c(w_\ell)\le0 . \label{f:H5}
+\end{equation}
+Round down, subtract the minima on the two marked lists
+and take the negative of their sum as budget \(D\).
+Missing entries cost infinity. At \(239\) use the real
+word of \eqref{f:Q2} and the full dyadic word.
+
+\begin{lemma}[Cut at the first failure]\label{lem:word-cut}
+A binary equality between lists can be written as
+\(v_L+v_R=\sum_{j=1}^k v_{s_j}\), with ordered ranks
+\(s_1<\cdots<s_k\). Suppose an integer \(\xi\) is determined
+by the left labels, and give the ranks increments
+\(\gamma_r\ge0\). For any table \(W(j,r)\) the equality
+is covered by the tests
+\begin{equation}
+ v_L+\sum_{j\le h}v_{s_j}=v_R+\sum_{j>h}v_{s_j},\qquad
+ \xi+\sum_{i\le j}\gamma_{s_i}\le W(j,s_j)\quad(1\le j\le h)
+ \label{f:cut}
+\end{equation}
+with \(0\le h\le k\), requiring strict failure at \(h+1\)
+when \(h<k\). The two parts keep their strict rank order.
+\end{lemma}
+\begin{proof}
+Take the longest initial segment on which every test holds,
+possibly empty. Moving it across preserves equality in
+characteristic two. The first failed test is strict even
+at an integer endpoint. This gives a unique split, including
+\(k=0\).
+\end{proof}
+
+For \eqref{f:H5} project all four words by one linear map.
+By Lemma~\ref{lem:sum}, take the distinct nonzero images
+of odd edges in any fixed order with minimum prices \(b_r\).
+The actual ranks are a subset of this list. One may quotient
+by the span of edges costing at most \(\lfloor D/m\rfloor\),
+leaving at most \(m-1\) nonzero terms. Pair the four labels
+arbitrarily with prices \(a,d\) and sums \(v_L,v_R\). In
+\eqref{f:cut} use \(\xi=a,\gamma_r=b_r,W=C\) constant.
+For prefix \(J\), suffix \(K\) of total prices \(B(J),B(K)\)
+require \(a+d+B(J)+B(K)\le D\). A nonempty prefix requires
+\(a+B(J)\le C\), a nonempty suffix requires
+\(d+C+1+B(K)-b_{\min K}\le D\). These bounds cover
+\(a>C\) as well. A prescribed split instead uses
+\(\xi=\gamma_r=0\) and thresholds zero before the split,
+\(-1\) thereafter.
+
+\paragraph{Exhaustion and restoration.}
+For any linear observation of the key let \(D_I\)
+be the set of sums of one observed entry per list in \(I\).
+Compute these sets from \(D_\varnothing=\{0\}\) by unions
+of translates. A partial sum must belong to \(D_I\cap D_{I^c}\)
+since the complementary sum is equal. Thus a shift \(b\)
+and target \(e\) require the class \(e+b\) on any subset
+of bits. Always test full equality on a match.
+
+With all other constraints fixed one may group equal
+keys at minimum price before \eqref{f:cut}. The total
+decreases weakly, though the split can change. Restore
+the full affordable fibres and product order without
+requiring this split again. For each part of a partition
+repeat the complement. Allow all \(n\) rotations, one for
+a dummy zero. A class of maximum credit \(u\) may reject
+prices \(\ge q(1+\lfloor u/q\rfloor)\), where
+\(q=1+\lfloor D/255\rfloor\).
+% @source four6.cpp split5.cpp ring5.cpp oneend5.hpp | Exhaustion of affordable prefixes and full fibres
+
+Release the \emph{entire} projected edge price and apply
+\eqref{f:PR2} to the original words. For a surviving tuple
+restore each applicable comparison of \eqref{f:P7}. At this
+stage we can undo the transfer in \eqref{f:H2} and
+recompute the full logarithms from the original labels.
+Return from the maximum \(R_i(t)\) to every assigned cell,
+retaining the same dyadic and real labels. One further
+valid row may then suffice on that cell. For a capacity
+test use \S\ref{vfour:restore}, either without surcharge
+or with \(f_{i\ell}/\beta_i\) rounded down individually,
+zero on the reserved slots.
+% @source restore6.py restore6.cpp | Original labels, signed comparisons and restrictions on individual primes
+
+A capacity cost may be capped at \(10^{14}\), above the
+budget.

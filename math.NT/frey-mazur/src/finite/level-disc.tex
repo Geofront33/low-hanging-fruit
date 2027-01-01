@@ -1,0 +1,31 @@
+\subsection{The possible deficit at the level prime}\label{vfour:leveldisc}
+
+With both invariants integral at \(p\), the two numerator
+charges can occur only at the centres \(b=2,3\) of
+\Sec{16}. At a fixed centre we have the following lower
+bound on the horizontal order of a finite relation, in
+units of \(\log p\),
+\begin{equation}
+ T_b=\begin{cases}
+ A_b,&p\equiv1\pmod{2b},\\
+ \displaystyle\frac{p-2}{pb}\min_{\substack{h\in\{1,b\}\\
+                \chi_p(h)=\eps}}\sum_{a\ge1}W_{ha^2},
+          &p\equiv-1\pmod{2b}.
+ \end{cases} \label{f:TP1}
+\end{equation}
+The minimum of an empty set is $+\infty$ and excludes the event.
+Indeed, in the split case minimize \Eq{local:split} over
+all norm lines with the prescribed sign, giving precisely
+\(A_b\). In the inert case use \Eq{local:inert}. The vertical
+order has already been extracted in \eqref{f:G1}.
+
+If we scale the graph by \(q_0>0\) and give the two
+spectral estimates weights \(c,d\), we can therefore omit
+the deficit \(\delta_p^*\log p\) in \eqref{f:G3} provided
+\[
+             q_0T_2\ge cu_i+du_j,\qquad
+             q_0T_3\ge cv_i+dv_j .
+\]
+In \eqref{f:S1} this allows \(E_0=0\). The conditions must
+hold separately for each use of this refinement.
+% @source disc6.py | Removing the deficit at the level prime by a horizontal contribution

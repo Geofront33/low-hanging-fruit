@@ -1,0 +1,260 @@
+\section{The marked theta function and its normalization}\slabel{13}
+
+From now on let \(p\ge211\). Suppose that \(E,F\) are
+non-CM curves with \(\Hom_{\Qbar}(E,F)=0\) and fix a
+\(\GQ\)-isomorphism \(\vp:E[p]\longrightarrow F[p]\).
+We first normalize the rectangular
+determinant used in Section~\ref{vfour:rect}. The translation
+and descent arguments will also be used for jets in
+\Sec{jets:rank}.
+Recall that \(\eps=\chi_p(\det\vp)\).
+For any \(z_0=(K,D;a,b)\) as in \Eq{rect} or
+Corollary~\ref{cor:admissible} with \(\chi_p(KD)=\eps\),
+fix \(\psi=c_0\vp\) of determinant \((b/a)^2K/D\).
+Thus each rectangle determines \(\psi\) up to sign. We use it
+at every place. Changing its sign amounts to applying
+\([-1]\) on the second factor.
+
+\subsection{An equation on the product}\slabel{13.2}
+For the theta calculation take bases \((1/p,\tau/p)\) and
+\((1/p,\tau'/p)\). If the bases have negative second vector, conjugate
+the matrix on both sides by \(\diag(1,-1)\). This preserves the two
+diagonal entries, the determinant and upper triangularity.
+Write \(q=e(\tau)\) with \(e(t)=\exp(2\pi\ii t)\), and use
+\[
+ f_i(\tau,z)=\sum_{r\equiv i\ (N)}q^{r^2/(2N)}e(rz),
+ \qquad \theta(\tau,z)=\sum_{r\in\Z}q^{r^2/2}e(rz).
+\]
+The functions \(f_i\) are periodic under translation by one, have
+multiplier \(q^{-N/2}e(-Nz)\) under translation by \(\tau\), and
+have disjoint Fourier supports. They form a basis in degree \(N\).
+On a translation by \((s+t\tau)/p\), apart from a common scalar
+the vector transforms in the mod \(p\) factor by
+\begin{equation}
+ (T_c(s,t)w)_i=\xi^{cs(i+ct/2)}w_{i+ct},\qquad
+  c=ab,\quad \xi=\zeta_p^{1/c},\quad\zeta_p=e(1/p).                 \eqn{13.2}
+\end{equation}
+Here exponents of \(\zeta_p\) are in \(\Fp\). This follows by shifting
+the summation index by \(ct\). We view an index modulo \(N\) as
+three indices modulo \(p,b,a\), respectively.
+
+First take a diagonal marking \(D_0=\diag(u,v)\) and rearrange the
+tensor \(f_i(\tau,z)f_j(\tau',z')\) as a matrix \(M_\psi\) of order
+\(N\), with row and column
+\begin{equation}
+ \begin{array}{c|ccc}
+     &p& b &a\\ \hline
+  \text{row} &i+uj&i&j\\
+  \text{column} &vi-j&j&i .
+ \end{array}                                                       \eqn{13.3}
+\end{equation}
+This is a bijection by \(1+uv\ne0\). Translations by \(E[b]\)
+and \(F[a]\) give the full shifts and characters on the last
+two row factors. A graph translation \((s,t),(us,vt)\) has phase
+\(\zeta_p^{s(i+uj+c(1+uv)t/2)}\) and adds \(c(1+uv)t\) to the
+first row factor, keeping the column fixed. These operations span
+the full left matrix algebra.
+
+For a general \(\psi\) take \(D_0\) of the same determinant,
+put \(g=D_0\psi^{-1}\) and use \(f,W_g f'\) before rearranging
+as in \Eq{13.3}. The unitary operator \(W_g\) acts only on the
+second vector's mod \(p\) index and conjugates \(T_c(s,t)\) to
+\(T_c(g(s,t)^t)\), the two output coordinates being the arguments.
+Indeed direct substitution gives the generators
+\begin{equation}
+ \begin{array}{c|c}
+ g &(W_g w)_j\\ \hline
+ \twoby1t01&\xi^{-t j^2/2} w_j\\
+ \diag(d,d^{-1})&w_{dj}\\
+ \twoby0{-1}10&p^{-1/2}\sum_k\xi^{jk} w_k .
+ \end{array}                                                       \eqn{13.4}
+\end{equation}
+At most one Fourier transform is needed, by factoring a matrix
+outside the upper triangular group as an upper triangular matrix,
+the last generator, and another upper triangular matrix. Two choices
+differ by a scalar since the commutant of all shifts and characters
+on this factor consists of scalars. That scalar is a root of unity,
+since each generator has determinant a root of unity, the last
+one by its fourth power. Thus in general the graph and auxiliary
+translations still span the left algebra.
+
+A translation by \(1/N\) or \(\tau/N\) on either curve acts up to
+the common exponential by shifts and characters of the two matrix
+indices. Indeed the full shifts and characters factor over the three
+indices. In the mod \(p\) component use the symmetric phases
+in \Eq{13.2} before conjugation. Any residual root of unity has
+order dividing \(N\), and all the separate shift and character
+determinants are one since \(N\) is odd. In the second translation
+the common exponential is \(q^{-1/(2N)}e(-z)\). The two determinant
+multipliers are therefore \(1\) and \(q^{-1/2}e(-Nz)\).
+Comparing Fourier coefficients as in \Eq{surfacefactor} gives
+\begin{equation}
+ \det M_\psi(z,z')=R_\psi^\theta(\tau,\tau')\,
+                              \theta(\tau,Nz)\theta(\tau',Nz').     \eqn{13.5}
+\end{equation}
+The evaluation determinant of \Sec{ord:statement} is
+\((\det M_\psi)^N\) times a unit by the matrix-unit calculation.
+Consequently \(R_\psi^\theta\) has precisely the divisor of
+Proposition~\ref{prop:surford} in the interior and is nonzero at
+the given pair. We can now set \(z=z'=0\), as the theta constants
+do not vanish by the Jacobi product.
+
+\subsection{Algebraicity and denominators}\slabel{13.3}
+For \(g_1,g_2\in\SLg_2(\Fp)\) put \(\psi_1=g_2\psi g_1^{-1}\).
+Applying \(W_{g_1},W_{g_2}\) and rearranging with marking \(\psi_1\)
+carries the full left algebra to the new full left algebra.
+This is a unitary transformation for the Frobenius inner product
+and has the form \(M\mapsto UMV\) with \(U,V\) unitary. Indeed
+the images of the left matrix units give a unitary basis change
+implementing the induced star automorphism, and after removing
+it the operator lies in the commutant. The full determinant is
+a root of unity by \Eq{13.4} and the index permutations. Thus
+\((\det U\det V)^N\), and hence \(\det U\det V\), is a root of unity.
+The same argument applies on changing \(D_0\).
+
+Under \(\tau\mapsto\tau+1\), \(f_i\) becomes
+\(\zeta_N^{i^2/2} f_i(\tau,z+1/2)\), with \(1/2\) taken modulo \(N\)
+in the exponent. The coordinate change on torsion is the upper
+unipotent of entry \(-1\). Under
+\((\tau,z)\mapsto(-1/\tau,z/\tau)\), Poisson summation gives
+\[
+ (-\ii\tau)^{1/2}\e^{\pi\ii Nz^2/\tau}
+                  N^{-1/2}\sum_j\zeta_N^{-ij}f_j(\tau,z).
+\]
+By the Chinese remainder theorem the finite matrices factor.
+The first factor uses \(\xi\) as in \Eq{13.4}, with inverse Fourier
+action for this change of periods. The other factors act separately
+on a row or a column with determinant a root of unity, including
+for composite \(a,b\). In \Eq{13.5} the exponential factors cancel,
+and \(Nz+N/2\) differs from \(Nz+1/2\) by an integer. Thus
+\(R_\psi^\theta\) has weight \((N-1)/2\) in each variable, up to
+the marking change and a root of unity. Use
+\begin{equation}
+ \mathfrak R_\psi=p^{12N}
+       \frac{(R_\psi^\theta)^{24}}{(\Delta(\tau)\Delta(\tau'))^{N-1}}.
+                                                                    \eqn{13.6}
+\end{equation}
+As with the correspondence functions, we take a sufficiently
+divisible common positive power before taking algebraic values,
+and divide the logarithms, degrees and valuations by this power.
+For fixed \(N\) the markings, chosen decompositions and phases
+for the generators form finite lists. An even common multiple
+kills these phases, giving a function on the product at full
+level \(p\) with fixed pairing. No marking at the auxiliary
+levels is needed.
+
+At any cusp pair the denominators in \Eq{13.5} at zero have
+constant term one, and \(p^{N/2}\) clears the denominators of
+the determinant by \Eq{13.4}. Thus
+\(q_1^{N-1}q_2^{N-1}\mathfrak R_\psi\) has integral expansion,
+first in \(2N\)-th roots of the level-one parameters \(q_i\).
+After powering, periodicity leaves only powers of \(q_i^{1/p}\).
+For matched first lines the matrix is upper triangular, hence
+no Fourier transform is needed, and the same expansion retains
+the factor \(p^{12N}\) with our power convention.
+
+The function is meromorphic on the compactified product by the
+bounded cusp orders and therefore rational. Its powered expansion
+has coefficients in \(\Q(\zeta_p)\), using even powers to remove
+\(\sqrt p\). Indeed in the standard markings the only nonrational
+entries in \Eq{13.4} belong to \(\Q(\zeta_p,\sqrt p)\), with
+a single common factor \(p^{-1/2}\) when the Fourier matrix
+is needed. The cusp and its formal parameter are defined over
+\(\Q(\zeta_p)\) by the Tate construction in \Sec{7.4}.
+An automorphism of \(\C\) over this field fixes the expansion
+and hence the function, by injectivity of expansion. This
+gives descent to the pairing field. For \(\zeta_p\mapsto\zeta_p^d\) divide the first
+basis vector on both conjugate curves by \(d\). This changes the
+matrix to \(D_d\psi D_d^{-1}\), \(D_d=\diag(d,1)\). On \Eq{13.4}
+conjugation acts by \(g\mapsto D_dgD_d^{-1}\), since the upper
+entry becomes \(dt\), the diagonal stays fixed and the Fourier
+row uses output index \(dj\), up to a sign on \(\sqrt p\).
+Since \(D_d\) commutes with \(D_0\), the expansion gives this
+same conjugation law for the marking. At every embedding we may
+use the chosen multiple of the rational isomorphism.
+The monic orbit polynomial of \Sec{7.4} consequently has
+coefficients in \(\ov\Z[j_1,j_2]\) with the \(i\)-th elementary
+symmetric coefficient of degree at most \(i(N-1)\) in each
+variable, scaled by the power. In particular for pole orders
+\(m,n\), allowed to be zero,
+\begin{equation}
+                 \vord(\mathfrak R_\psi)/(N-1)\ge-(m+n).            \eqn{13.7}
+\end{equation}
+
+\subsection{Archimedean cost at a specified depth}\slabel{13.4}
+Take a reduced parameter with \(v=\Im\tau\ge v_0=\sqrt3/2\),
+\(u=\e^{-2\pi v}\) and \(d=\log\max(1,|j|/1728,|1-j/1728|)\).
+Define
+\begin{equation}
+ \begin{aligned}
+ y(x)&=(x+7.4)/(2\pi),\\
+ \Theta(x)&=\begin{cases}
+       5,&0\le x<7/2,\\
+       7.50+12\log(1.00001/\sqrt{2y(x)}),&7/2\le x\le200,\\
+       \Theta(200),&x>200 .
+ \end{cases}
+ \end{aligned}                                                     \eqn{theta-cost}
+\end{equation}
+At a shared endpoint either adjacent bound may be used. By
+\Sec{8.6}, \(u<.00434,\ e(u)\le250u,\ 3e(u)+b(u)<800u\), whence
+\[
+          d\le\log(1+\exp(2\pi v-\log1728+800u)).
+\]
+We have \(-\log|\Delta|-d<8\). For \(v\le1.25\) use
+\(2\pi\cdot1.25+b(.00434)<8\), and for \(v\ge1.25\) use
+\(\log1728-3\log(1-e(.00039))<8\).
+For \(d\ge7/2\) the displayed bound excludes \(v\le1.7\)
+by convexity of the inner exponent and evaluation at \(v_0,1.7\).
+Hence \(u<.000024\) and
+\[
+ \log1728-800u+\log(1-\e^{-7/2})>7.4,\qquad
+ \log1728-3\log(1-e(u))<7.473.
+\]
+It follows that \(v\ge y(d)\) and \(-\log|\Delta|-d<7.473\), since
+\(\log1728-3\log(1-250\cdot.000024)<7.473\).
+For \(v\ge20\) we also have
+\[
+ d\le2\pi(v-20)+119,\qquad -\log|\Delta|-d<7.46 ,
+\]
+using the decreasing upper bound for \(d-2\pi v\) above.
+In particular \(d>200\) implies \(v>20\). For \(d\le200\)
+one has \(v\le34\), by the lower bound from \(|j|/1728\)
+for \(v\ge34\).
+
+For \(v\ge h\ge v_0\), expand the sum of squares at zero,
+complete the square for two indices differing by \(lN\), and
+bound each shifted Gaussian sum by the unshifted one using
+Poisson summation. This gives
+\[
+ \begin{aligned}
+ N^{-1/2}\sum_i |f_i(\tau,0)|^2
+ &\le N^{-1/2}\left(\sum_{n\in\Z}\e^{-2\pi h n^2/N}\right)
+                    \left(\sum_{l\in\Z}\e^{-\pi Nh l^2/2}\right)\\
+ &=\frac1{\sqrt{2h}}\left(\sum_{m\in\Z}\e^{-\pi N m^2/(2h)}\right)
+                    \left(\sum_{l\in\Z}\e^{-\pi Nh l^2/2}\right).
+ \end{aligned}
+\]
+For all \(p\ge211\), \(h\le34\) and \(N\ge p\), the product
+in parentheses is at most
+\((1+2z/(1-z))^2<1.0003\), \(z=\exp(-211\pi/68)\).
+Use \(h=v_0\) in the first range, otherwise
+\(h=y(\min(d,200))\). By unitarity the Frobenius norm of \(M_\psi\)
+is the product of the two vector norms. The arithmetic mean bound
+on squared singular values gives
+\(|\det M_\psi|^2\le(\|M_\psi\|_{\rm F}^2/N)^N\).
+Since \(|\theta(\tau,0)|\ge1-2\e^{-\pi v}/(1-\e^{-\pi v})>.85\),
+the cost per curve after removing the scaling and \(d\) is at most
+\[
+ -\log|\Delta|-d+
+     \frac{12N}{N-1}\log\frac{1.0003}{\sqrt{2h}}
+                        -\frac{24}{N-1}\log(.85)\le\Theta(d).
+\]
+Here the logarithm with coefficient \(12N/(N-1)\) is negative,
+and \(12\log(1.0003)-24\log(.85)/210<.023\).
+Use \(8+.023-6\log\sqrt3<5\) on the first interval
+and \(7.473+.023<7.50\) on the others. Thus
+\begin{equation}
+ \frac{\log|\mathfrak R_\psi|}{N-1}\le
+       \sum_{i=E,F}\big(d_i+\Theta(d_i)\big)
+                         +\frac{12N}{N-1}\log p .                   \eqn{13.8}
+\end{equation}

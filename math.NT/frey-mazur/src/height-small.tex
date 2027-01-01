@@ -1,0 +1,198 @@
+\section{The remaining height estimate at level 19}\slabel{finite:quartic}
+For \(p=19\) we finish the proof of \Eq{finiteheight}.
+Assume \(H\ge80,\ d\ge d_*=28\), and take \(k=7\)
+from \Sec{quartic:bands}.
+
+At \(2,3,k\) the invariant \(j\) is integral by \Sec{1.5}.
+We measure the costs \(X_\ell\) below relative to \Eq{4.4}
+\emph{summed} over the \(4k\) roots, before division by \(D\)
+and before multiplication by \(\log\ell\). At \(k\) the
+corresponding costs of \Eq{4.5} have already been allowed.
+We use \(K_m^\circ=\mathcal V(1/m)\), \(K_m=kK_m^\circ\)
+as in \Eq{4.2}. Put \(T=\Phi-G\).
+
+\subsection{A short pole at the smallest level}\slabel{height:shortpole}
+At \(k=7\) the charge in \Eq{4.6} vanishes for \(m\ge21\).
+The only possible exception is \(m=19\), by divisibility by \(p\).
+
+The charge there is \(u'/7\). The sum of
+\(\log\ell\) over these places is at most \(\log b/19\le H/19\).
+It therefore suffices to add \(Dr_* H\) to the right of the
+summed comparison, where
+\[
+                          r_*=u'/133.
+\]
+
+\subsection{Two and three}\slabel{finite:two}
+At \(\ell=2,3\) the local degree on the quartic is at most four.
+Adjoining the roots of unity is unramified, and the \(k\)-th
+root only adds tame ramification. Thus the \(\ell\)-parts of
+the ramification indices divide four and three respectively.
+By \Sec{2.4} we may allow logarithmic losses of three and two,
+respectively. Write \(m=\vord t\). At a root with contact
+\(c>0\) with a root of unity we may take \(w=c\). The main
+row has actual first pivot \(\min(uw/2,c-uw/2)\) in isolation.
+A first-order loss \(b'\) in the logarithmic derivative of
+the parameter gives, after subtracting the flag cost, at least
+\(c\mathcal V(b'/c)\) in addition to the common-input gain.
+At zero weight an absolute loss \(b'\ge0\) costs at most \(b'B\).
+
+At two, \(m\ge-6\). Transfer the content term in \Eq{4.8}
+to this place. If \(m=-6\), dividing the defining equation by
+\(2^6\) gives, up to a unit, \(a^4+a+1\) in the residue field.
+The roots are unramified units and the cost is \(-6A\).
+For \(m>-6\) all four \(a\)'s are units reducing to one and
+\[
+                   3\nu_2(9a-1)+\nu_2(a-1)=m+6.
+\]
+When \(-5\le m\le5\), the depths \(\nu_2(a-1)\) are all
+\(R=(m+6)/4\). For \(m\ge6\) write \(a=1+8u\).
+Then \(u(1+9u)^3=-2^{-6}t(1+8u)\). At \(m=6\)
+the four \(u\)'s are units, and for \(m>6\) one has depth
+\(m-6\) and three are near \(-1/9\). The four depths for
+\(a-1\) are therefore \(m-3,3,3,3\). Taking \(k\)-th
+roots preserves each depth as a contact with a root of unity.
+For \(R\ge3\), \(R(K^\circ-\mathcal V(3/R))\) is nonincreasing.
+Indeed the difference comes only from double intervals, with
+integrand for \(a_0=\min(u,2-u)\) given by
+\[
+  \max\{R(\min(a_0,2/3)-a_0),\ 3+R(\min(a_0,2/3)-1)\}.
+\]
+Both slopes are nonpositive. Since the four depths sum to \(m+6\),
+the value at \(m=6\) suffices beyond this point. We may take
+\begin{equation}\eqn{small:X2}
+ X_2=\max\left\{-6A,\ \max_{-5\le m\le6}
+ \{K m_+-4kR\mathcal V(3/R)-A(-m)_+\}\right\},
+ \quad R=(m+6)/4.
+\end{equation}
+At three, for \(m\le0\) use only zero weights. For \(m>0\)
+the simple branch \(a=1\) lifts over \(\Q_3\), with
+\(\nu_3(a-1)=m\). Its roots have contact \(m\) and are
+unramified, so give at least \(m K_m^\circ\) each. On the
+other three branches use zero weights. We obtain
+\begin{equation}\eqn{small:X3}
+           X_3=\max\{8kB,\ 6kB+\max_{1\le m\le3}m(K-K_m)\}.
+\end{equation}
+
+\subsection{The prime dividing the conductor of the flags}\slabel{finite:conductor}
+Here \(\ell=k,\ \tau=1/(k-1)\), so \(1/e_\ell=2\tau\).
+Work with isolated slots. In \Eq{two:general}, for integral
+coordinates \(A',B'\) and first pivot \(f\), the isolated sum is
+\begin{equation}\eqn{small:det}
+    \min\{2f,\ \nu_k(A'\partial B'-B'\partial A')+1-2\tau\}.
+\end{equation}
+The different correction comes from the absolute bracket
+calculation of \Sec{2.4}. The different in \(\Phi\) is retained
+as well.
+
+All four \(a\)'s are units. At zero weight use the unimodular
+change of the two columns giving
+\[
+ A'=R-S,\qquad B'=(\zeta^r-1)R-(\zeta^{-r}-1)S .
+\]
+Their depths are at least zero and \(\tau\). Put \(b'=0\)
+on an unramified branch of the quartic. At a double or triple
+point of ramification index \(e'\) with base contact \(m'\)
+put \(b'=(1-m'/e')_+\). Then \(\nu_k(\partial a)\ge-b'\),
+and \(\nu_k(\partial z)\ge-1-b'\) from \(kDz\equiv Da\).
+Only the main row has a second layer. In that row
+\(\partial A',\partial B'\) have depths at least
+\(-1-b',\tau-1-b'\), by the tame bound for \(\zeta^{\pm1}-1\)
+and the product and sum rules. By \Eq{small:det} the two layers
+together give at least \(-\tau-b'\). Use integrality for the
+other rows. The common lower bound per root is \(Z=-\tau B\)
+with an additional loss \(b'B\), the latter already paid by
+\Eq{4.5}.
+
+If \(m=\nu_k t>0\), the simple branch \(a\) near one lies in
+\(\Q_k\), with \(\nu_k(a-1)=m\).
+For \(m=1\) take zero weight as above. Now \(P(a),P^*(a)\)
+have depth at least \(i\) by \Eq{translate:val}, adding \(J\)
+to \(Z\). For \(m\ge2\) we can write
+\[
+ z=\omega(1+k^{m-1}v),\qquad \omega^k=1,\quad v\in\Z_k^\times .
+\]
+Indeed \(((1+k^{m-1}X)^k-a)/k^m\) is integral with simple
+linear reduction. Use weight \(w=c=m-1\). A primitive flag
+representative is obtained by dividing the row by a coordinate
+of depth \(\tau\), and the resulting coordinates belong to
+the real subfield. The decomposition
+\[
+ (R,S)Q_r=S(\omega^r,1)Q_r+
+                  (R-\omega^r S)(1,0)Q_r
+\]
+has summands of depths at least \(i+\tau\) and \(E_i c\).
+Since \(E_i c\ge i+\tau\), the two columns in the flag basis
+have depths at least \(i+\tau,E_i c\). In the main row both
+coordinates are in a tame extension and have depths at least
+\(\tau,c\). The determinant term in \Eq{small:det} is thus
+at least \(c-\tau\).
+Subtract \(c\min(u/2,E_i-u/2)\) for each layer. The remainder
+is bounded below by \(-\tau\) for a double slot and by
+\(\min(i+\tau,c(E_i-u)_+)\) for a single slot. Thus, net of
+flag cost, the contribution is at least
+\begin{equation}\eqn{small:Y}
+ cK_\infty^\circ+Y_{\min(c,2)},\qquad
+ Y_b=Z+\int_{n=1}\min\{i+\tau,b(E_i-u)_+\}\,\dd\mu .
+\end{equation}
+In \Eq{4.5} the simple-branch losses \(m(K^\circ-K_m^\circ)\)
+were already allowed for \(m=1,2\). For \(m\ge3\),
+\(mK^\circ-(m-1)K_\infty^\circ\le3K^\circ-2K_\infty^\circ\).
+Thus the remaining cost at \(k\) is bounded by
+\begin{equation}\eqn{small:Xk}
+ \begin{aligned}
+ X_k=k\max\{&-4Z,\ K_1^\circ-4Z-J,\\
+             &2K_2^\circ-K_\infty^\circ-Y_1-3Z,\
+               3K^\circ-2K_\infty^\circ-Y_2-3Z\}.
+ \end{aligned}
+\end{equation}
+
+\subsection{Instability and summation}\slabel{finite:sum}
+% @source scripts/level19.py | Exceptional height comparison at nineteen
+Each single flag has mass at most \(h_0(z)+\log2\) by
+the product formula for \(z-\omega\). We only use the actual
+contact depth and \(z\ne\omega\). In the unstable case
+\(W<2(h_0(z)+\log2)+M/b_0\). The sum requested on one root,
+apart from \(G\), is at most \(K_\infty^\circ W+t_*\log k\),
+where \(t_*=\max(0,Z+J,Y_1,Y_2)\). The content in \Eq{4.8}
+enters only at summation. The interval checks give
+\[
+ \begin{aligned}
+ A&>2K_\infty^\circ,\\
+ (A-2K_\infty^\circ)\frac{80-\log2008}{4k}+T
+    -K_\infty^\circ(2\log2+M/b_0)
+    -(t_*-M\tau/2)\log k&>26 .
+ \end{aligned}
+\]
+Use the single-root lower bound of \Sec{4.6}. Thus the desired
+bounds, with \(G\) restored, fit within
+\(Ah_0(z)+ML_k/2+\Phi\) for an unstable root, even before adding
+the nonnegative archimedean excess. For stable roots use \Eq{2.2}.
+
+With \(r_0=\e^{-d_*}\), and \(L,x,y,C_b\) from \Sec{4.6},
+summing and using \Eq{4.8} gives
+\begin{equation}\eqn{small:sum}
+ \begin{aligned}
+ D(1-r_*) H\le{}&
+      AL+4k(C_b+T)-K\log(1-r_0)+2kML_k\\
+ &+\sum_{\ell=2,3,k}X_\ell\log\ell
+           +D(u'S_U+v'S_{V,1}+j'S_{V,2}).
+ \end{aligned}
+\end{equation}
+The second line uses the costs of \Eq{4.5} also at \(k\).
+We have \(r_*<.083795\). Divide by \(D(1-r_*)\) and add
+\(\log1728\) to pass to \(h\). The coefficient of \(S\)
+can be taken to be \(\max(u',3v'/4,3j'/2)/(1-r_*)\).
+Upper bounds are
+\[
+\begin{array}{c|rrrrr}
+ p&u'&v'&j'&\text{coefficient of }S&\text{constant}\\\hline
+19&11.144732&14.816056&7.342650&12.16402&780.063
+\end{array}
+\]
+These bounds use the unrounded inputs before final rounding.
+Together with \Sec{3.4} they prove \Eq{finiteheight} at \(19\).
+For comparison, replacing the flag height in \Eq{quartic:flag}
+by \(\half\log2\), with the same rows, would give \(D<0\)
+here. The term from the flag lattice is essential
+to this argument.

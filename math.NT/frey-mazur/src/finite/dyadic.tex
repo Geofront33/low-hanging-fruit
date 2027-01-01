@@ -1,0 +1,327 @@
+\subsection{The word at two}\label{vfour:dyadic}
+
+Use \(p,D,g,c\) as in \Sec{words} and \S\ref{vfour:tate-words}.
+Write \(I=\{i:c_i=1\}\) and define
+\[
+ \mathcal D H(P)=\sum_{i\in I}\bigl(H(g^{i+1}P/2)+H(g^iP/2)\bigr)
+\]
+on functions with values in characteristic two. Half-points are
+taken in the \(p\)-group. A single pole at two is
+impossible. For a matched pair, or good reduction with
+projective inertia trivial or of order two, we give the
+formulas here. The other good-reduction cases after extension
+and the attachment of a payment to each source of a word
+are treated in Section~\ref{part:two}.
+
+\subsubsection{One recursion for the dyadic symbols}
+Write \(F(X,Y)=(1-X,1-Y)_2\) for \(X,Y\) of positive
+valuation. Steinberg applied to \((1-X)/(1-XY)\) gives
+\begin{equation}
+ F(X,Y)=F(X,XY)+F(XY,Y)+(1-XY,-X)_2. \label{f:D1}
+\end{equation}
+It vanishes when the sum of orders exceeds twice the
+ramification index \(e\), since \(1-XY\) is then a square.
+In particular units suffice modulo four in a unit pairing.
+
+Take a uniformizer \(q\) with
+\(2\equiv\sum_{t<e}[u_t]q^{e+t}\pmod4,\ u_0=1\),
+where brackets denote Teichm\"uller lifts. Put
+\[
+ U_i(a)=1-[a]q^i,\quad H_{ij}(a,b)=(U_i(a),U_j(b))_2,\quad
+ B_i(a)=(U_i(a),q)_2 .
+\]
+The trace below is from the residue field of the point
+modulo sign. For \(m=i+j\), \eqref{f:D1} becomes
+\[
+ H_{ij}(a,b)=H_{i,m}(a,ab)+H_{j,m}(b,ab)
+        +\sum_{t<e} H_{m,e+t}(ab,u_t)+i B_m(ab).
+\]
+Indeed the sum pairs with \(-1=1-2\), and Teichm\"uller
+units are squares. We have \(B_i=0\) for \(i>2e\) by Hensel
+and for odd \(i\) by Steinberg, while
+\(B_{2e}(a)=\operatorname{Tr}(a)\) by reducing
+\(Y^2-Y=-[a]q^{2e}/4\), the unramified quadratic test. For \(0<h<e\)
+\[
+ B_{2h}(a)=\sum_{\substack{hl+t\le e\\l\ge1,\ t\ge0}}
+             B_{e+hl+t}\big(u_t(\sqrt a)^l\big).
+\]
+In fact \(U_{2h}(a)/U_h(\sqrt a)^2=
+1+2\sum_{l\ge1}[\sqrt a]^l q^{hl}\). Through degree \(2e\)
+these terms split multiplicatively, and reversing their
+signs has no effect. All recursions increase the degree.
+For \(i>e\) the recursion for \(B_i\) has only \(l=1\),
+so each value is the trace of a linear multiple of \(a\).
+
+For \(e=1,2,3\) here \(u_t=0\) for \(t>0\). Factor a unit
+up to a Teichm\"uller unit as \(\prod_{i<2e}U_i(z_i)\)
+modulo four, using positive indices. When \(e=1\) the
+pairing is \(\operatorname{Tr}(z_1 z'_1)\). Equivalently
+use the product of
+\(U(a)=(a^2/\sigma(a)-1)/2\bmod2\) and \(U(b)\) under
+the trace, since this homomorphism sends \(1-2v\) to
+\(\bar v^2\) for the Frobenius lift \(\sigma\).
+The other two pairings are
+\begin{align}
+ e=2:\quad &\operatorname{Tr}(AB'+BA'+AA'),\quad
+ A=z_1,\quad B=z_3+\sqrt{z_2}+z_1^3 , \label{f:D2}\\
+ e=3:\quad &\operatorname{Tr}(AC'+CA'+BB'),\quad
+ A=z_1,\quad B=z_3+z_1^3, \label{f:D3}\\[-2pt]
+ & C=z_5+z_1^2+z_1^5+\sqrt{z_4}+z_2+z_2^{1/4} .\notag
+\end{align}
+For verification, removing a square at index two adds
+\(\sqrt{z_2}\) at index \(e+1\) and, for \(e=3\), \(z_2\)
+at index five. In that case index four similarly contributes
+its square root at five. The recursion on the odd indices
+gives the following entries before taking traces with \(x=ab\).
+\[
+\begin{array}{c|cccc}
+ e & H_{11}(a,b)&H_{13}(a,b)&H_{15}(a,b)&H_{33}(a,b)\\\hline
+ 2&x(1+a^2+b^2)&x&0&0\\
+ 3&x(x^2+a+b+a^4+b^4)&a^2x&x&x
+\end{array}
+\]
+For instance \(B_2(a)\) is the trace of \(a\) or \(a^3\),
+respectively. This proves both formulas by bilinearity.
+The coordinates are additive, since the odd layers attain
+all values and the indicated trace forms are nondegenerate.
+\subsubsection{The matched Tate pair}
+Let \(q_E=2^m e,q_F=2^n u\), with odd units \(e,u\) and
+\(p\nmid mn\). In the degree \(p\) field \(K\) with
+\(\pi^p=2\), use \(\pi^m e^{1/p}\) and \(\pi^n u^{1/p}\)
+as the respective quotient lifts. The roots of the units are
+in \(\mathbf Q_2\), and congruent to the units modulo 8.
+The off-diagonal entry of the map in these bases is zero, as
+\(K\) has no nontrivial \(p\)-th root of unity. The diagonal
+entries are \(D/d,d\) where \(d^2=Dm/n\).
+With \(v=\operatorname{ind}(D)\) and \(d=Dg^i\) modulo sign,
+the root and quotient coordinates thus use shifts \(-i\)
+and \(i+v\). Find \(i\) by looking up \(m/(nD)\) in
+the table \(j\mapsto g^{2j}\) on the squares. This works
+also when \((p-1)/2\) is even.
+
+For a nonzero quotient coordinate \(j\) the whole orbit gives
+one copy of \(K\). Use the factor \((-1)^{S(j)}q_E^{L(j)}\)
+and the factors \(1-e^k\pi^{mk}\) for \(k>0,mk\le2p\),
+with multiplicity modulo two equal to the number of occurrences
+of the class of \(k\) among \(g^i j,g^{i+1}j\) in \(G\),
+\(i\in I\). This follows by expanding both theta products.
+The same rule at the other end uses \(adj\) as quotient
+coordinate, where \(a\) is the argument of the reciprocity
+vector. For \eqref{f:D1} the class of \(-X\) comes from the base field,
+since \(\pi\sim2\) modulo squares. Use the norm on the other
+argument, which is valid by the projection formula for symbols.
+Equivalently, for a nonsquare in the base its quadratic norm
+subgroup after extension is contained in the inverse image of
+the old norm subgroup. Both have index two since the extension
+has odd degree. With \(r=(p,j)\) the norm used here is
+\[
+ N(1-v\pi^j)=(1-v^{p/r}2^{j/r})^r .
+\]
+The remaining symbols over \(\mathbf Q_2\) are given by
+\[
+ (2^i v,2^j w)_2=
+     (v-1)(w-1)/4+i(w^2-1)/8+j(v^2-1)/8\pmod2 .
+\]
+Norm terms use only the two units modulo four, including through
+\eqref{f:D1}. In the leading pair, changing either unit by four can
+toggle only the shifted \([L,L]\), and only if one order is odd.
+We allow both choices in this case.
+
+On the root line apply the unramified formula. At a nontrivial
+root \(z\), the value on \(\theta(z)\) is
+\[
+ z/(1+z)+[m=1](z^2+z^{-2}).
+\]
+Use \(\sum_{i=1}^{(p-1)/2}z^{2i}\) for the fraction,
+as multiplication by \(1+z\) gives \(z\) at such \(z\).
+Add the two actual substitutions by \(g^i,g^{i+1}\) for
+each \(i\in I\) before taking points modulo sign. At the other
+end replace \(m,z\) by \(n,z^{aD/d}\). Multiply the two
+polynomials modulo \(z^p-1\). The result is symmetric under
+inversion. Each nonconstant pair has sum one over the nontrivial
+roots modulo sign and the constant has multiplicity \((p-1)/2\).
+This computes the total of the traces on the actual unramified
+factors.
+
+For completeness of the order range, a principal unit in the
+original theta products has exponent prime to \(p\), and it can
+pair with a leading factor only in orders 1 or 2. For a pair
+of principal units the last term of \eqref{f:D1} can matter only if
+\(mx+ny\in\{2,p,2p\}\) for some positive integers \(x,y\).
+Indeed the norm is 1 modulo 8 outside these orders and order
+one cannot be a sum of two positive orders. For all such
+exceptional pairs use the exact orders, exhaustively testing
+\(m+n\le2p\) and the ratio condition. For every other pair
+the data reduce to \(d\) and the four types 1, 2, larger odd,
+larger even at each end. Use representatives larger than
+\(2p\) of the given parity and residue for the large entries.
+Of pairs with both entries at most two, only \((2,2)\)
+could have failed the test at \(p\), and it passes at \(2p\).
+Exchanging the two sides sends the argument index \(j\)
+to \(-j-v\), including the change of unit modulo eight.
+% @source verify/tate2.py | Matched pairs in both orders
+
+\subsubsection{Trivial projective inertia}
+By \Sec{small:stack} after a common twist there is good
+reduction, the same trace
+by the Hasse bound, and on a further common unramified twist
+the trace \(t\) is 0, 1 or 2. Over the two-element field use
+\[
+ y^2+xy=x^3+x^2+1\quad(t=1),\qquad
+ y^2+y=x^3+(t/2)(x+1)\quad(t=0,2).
+\]
+These models follow by normalizing the linear coefficient at
+an ordinary point and eliminating the constant in \(\psi_2\)
+and the linear term on the right. In the supersingular case
+eliminate the quadratic term and count points. The two
+trace-zero equations differing by the constant on the right
+are isomorphic via \((x,y)\mapsto(x+1,y+x)\).
+The mark is \(a+b\Phi\) for Frobenius \(\Phi\), with
+\(a^2+tab+2b^2=D\) modulo \(p\), since the Frobenius
+polynomial has distinct roots.
+
+Use \(\mathcal D U(2y+a_1x+a_3)\) by the doubling identity.
+For the ordinary equation, lift to
+\(y^2+xy=x^3+a_2x^2+b_0\), \(b_0\) odd. To see that
+we may do this, first scale the unit \(a_1\) to one.
+Translate \(x\) by \(r\) and \(y\) by \(t\), with
+\(r=-a_3-2t\). The new \(a_3\) is zero and the new
+\(a_4=a_4^{\rm old}+2r a_2+3r^2-t\) vanishes for a
+choice of \(t\) by Hensel's lemma. The discriminant is a
+unit, forcing \(b_0\) odd. Put
+\(X=x(P),Y=y(P)/X,r=x(P/2)\) in the residue field. The
+formula before applying \(\mathcal D\) is
+\[
+ Y^2+\frac{r^4+B}{(1+r^4)^2},\qquad B=(1+b_0)/2\pmod2.
+\]
+Indeed for a lift \(w\) of the half-point abscissa, doubling
+gives \(x(P)\equiv w^2-b_0/w^2\pmod4\) and
+\(\sigma(w)^2\equiv w^4\pmod4\). The denominators cannot
+vanish since the nonzero multiples are of odd prime order.
+For supersingular reduction, using \(Y=y(P)\) instead, the
+formula up to a constant is \((Y+BX)^2\) with
+\(B=a_1/2\bmod2\), immediately from the unit formula.
+Take the two choices independently at each end.
+
+% @source verify/binary.py | Dyadic inertia with trivial projective image
+Use the residue fields checked in \S\ref{vfour:cubic}.
+Take the trace on each orbit in its actual degree \(m\).
+In detail choose an absolute trace-one element, divide by its
+nonzero relative trace to the field of degree \(m\), and
+multiply by that factor before taking the absolute trace in
+the large field. Traces in the polynomial basis are obtained
+by Newton sums. Each Frobenius orbit modulo sign closes with
+its initial value, and the checked orbit lengths sum to
+\((p^2-1)/2\). 
+
+\subsubsection{Wild cyclic projective inertia}
+We use the aligned order-four automorphisms and the order-one
+parameters of \Secs{small:quadratic}{small:wild}. On \(y^2+y=x^3\) the two inertia generators
+are identified with
+\[
+ I_0(x,y)=(x+1,y+x+\omega),\qquad
+          \omega^2+\omega=1,\qquad I_0^2=-1.
+\]
+Conjugating the generator into this form at both ends gives
+a mark \(a+bI_0\), \(a^2+b^2=D\). The two parameters are
+of order one in the same ramified quadratic extension over
+the unramified base. For clarity, the nontrivial projective
+inertia character extends over Frobenius because its quotient
+is central and a choice of Frobenius lift splits the unramified
+quotient. For a uniformizer fixed by that lift the leading
+coefficient of the parameter is one. In fact the lift differs
+from the standard Frobenius by an automorphism normalizing
+\(\langle I_0\rangle\), hence in the quaternion group of
+order eight, acting trivially on the tangent line. The leading
+coefficient is therefore fixed under squaring. In the slice
+coordinate the change is
+\[
+ h_{I_0}(S)=(S+2s_0)/u,\qquad
+ u^3=1+rS+2t_0,\quad \bar r=\bar s_0=\bar u=1 .
+\]
+Since \(S\) has leading coefficient one and
+\(2/\pi^2\) has residue one for a rational quadratic
+uniformizer, the inertia difference is
+\(2-S^2\equiv0\bmod\pi^3\). This rules out the quadratic
+extension given by a unit congruent to 3 modulo 4, in which
+the difference has order two. A unit congruent to 1 modulo
+4 gives at most an unramified extension. Thus one can use
+\(\pi^2=2d\), \(d\) an odd rational unit. On individual point
+fields the choice may differ by the square root of an unramified
+quadratic class \(1+4w\), giving a factor \(1+2z\).
+
+Use \eqref{f:D2} with \(q=\pi\).
+Changing uniformizer by \(1+2z\) adds the same multiple of
+\(A\) to \(B\) on both sides, leaving \eqref{f:D2} unchanged.
+
+\paragraph{A single slice calculation for \(e=2,3\).}
+\label{vfour:slice-calculation}
+On \(y^2+Sxy+y=x^3\) put \(r=x(P/2)\) on the special
+fibre, \(X=r^4,\ Y=y(P)\), and use \(q=\pi\) with
+\(\pi^e\equiv2\bmod4\). For both \eqref{f:D2} and
+\eqref{f:D3} compute the digits of \(T=1+Sx+2y\) by
+\[
+ D(w)=\frac{w^4-Sw^2-2w}{1+S^2w^2+2Sw},\qquad
+ x=D^2([r^{1/4}]),\qquad y_0=Y,\quad y_{i+1}=x^3-y_i^2-Sx y_i .
+\]
+Here \(D^2\) denotes composition. This is doubling from
+the quarter point, modulo four. An input error of order
+\(n\ge1\) gives an error of order at least
+\(\min(4n,2n+1,n+e)\), by expansion. Thus \(x\) is correct
+through degree \(2e-1\). In the last recursion work modulo
+two. The error order increases at each step, so \(y_e\)
+suffices. To read \(z_i\), start with \(T\), take the
+coefficient of \(\pi^i\) in the current quotient minus one
+and divide by \(U_i(z_i)\) before advancing. One may use
+\([z]=\widetilde{\sqrt z}^{\,2}\bmod4\) with any unramified
+lift, and reduce by \(Y^2+Y=r^{12}\) in the residue field.
+
+For \(e=2\), \(S=\pi+2[s]+2\pi[t]\bmod4\), this gives
+\(z_1=X,\ z_2=sX+r^2+Y,\ z_3=tX+r^6+r+X^2r^2+XY+X+Xz_2\).
+Use \(\sqrt Y=Y+r^6\) in \eqref{f:D2}, then apply \(\mathcal D\) to get
+\[
+ A=\mathcal D X,\quad
+ B=B_0+tA+sA^2+\sqrt s\sqrt A,\quad
+ B_0=\mathcal D(Y+X+X^3+r^6+r^{10}).
+\]
+
+The two formulas \(A(I_0P)=A(P)\) and
+\(B_0(I_0P)=B_0(P)+A(P)\) follow by substitution.
+Consequently \eqref{f:D2} is constant on each inertia orbit.
+Every such orbit modulo signs has length two,
+as \(I_0^2=-1\) rules out eigenvalues \(1,-1\). The sum of
+the actual residue traces is the sum over these orbits,
+once each, since Frobenius acts on the local expression by
+squaring. With the second argument always using the fixed
+mark and the current scalar, put
+\[
+ M=\sum(AB_0'+B_0A'),\quad L=\sum AA',\quad
+ J=\sum A^2A',\quad K=\sum A(A')^2 .
+\]
+The last three sums are binary. The translations of \(x\) by
+the quaternion group leave \(A\) invariant, and the standard
+Frobenius followed by an element inverting \(I_0\) commutes
+with the mark and carries \(A\) to \(A^2\). This proves the
+claim by permutation. Square roots of these sums have the same
+values. Apply a fixed binary linear functional \(\lambda\)
+with \(\lambda(1)=1\) to the entire actual expression.
+Expanding the two products in \eqref{f:D2} gives the vector
+\[
+  \lambda(M)+\big(1+\lambda(t+t')\big)L
+     +\lambda(s+\sqrt{s'})J+\lambda(s'+\sqrt{s})K .
+\]
+For instance \(\sum A\sqrt{A'}=\sqrt{J}=J\).
+The coefficients of \(L,J,K\) are three bits independent
+of the scalar argument. We allow all eight choices.
+One can take \(\lambda(M)+L\) as the constant term by
+replacing \(B_0\) with \(B_0+A\) on the first side only.
+This permutes the choices of the first bit.
+
+% @source verify/wild2.py | Wild cyclic inertia and the orbits on the quotient
+Reconstruct the inertia matrix from the two basis points.
+As \(\Phi^4=[4]\), form the orbits on the quotient by \(I_0\),
+checking disjointness and exhaustion.
+For an orbit of length \(k\) and
+\(\lambda(x)=\operatorname{Tr}(cx)\), apply the trace with
+coefficient \(\sum_{j<k}\Phi^{-4j}c\) to the starting value.
+This is just the sum of the functional on the orbit.

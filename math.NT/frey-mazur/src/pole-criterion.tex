@@ -1,0 +1,129 @@
+\subsection{Tate lines and the orders of the poles}\slabel{14.1}
+A double pole is called \emph{matched} when \(\vp\) maps the Tate line
+to the Tate line. This property is independent of the embedding into
+a local algebraic closure, since a change of embedding acts on both
+sides by the same element of \(G_{\mathbf Q}\).
+
+\begin{lemma}\label{vfour:lines}
+The following alternatives exhaust the places with \(m+n>0\).
+\begin{enumerate}
+\item At a single pole the positive order is divisible by \(p\),
+and \(p\le(1+\sqrt\ell)^2\). At the integral end,
+\(v_\ell(j)\in3\mathbf Z\) and \(v_\ell(j-1728)\in2\mathbf Z\).
+A common local quadratic twist makes the first reduction split
+multiplicative and the other good, putting the pole first.
+\item At a matched double pole the matrix of \(\vp\) is upper
+triangular in compatible Tate bases. Its diagonal \((u_0,v_0)\) satisfies
+\begin{equation}\eqn{14.1}
+             n\equiv\delta m\pmod p,\qquad
+             \delta=u_0/v_0,\qquad \chi_p(\delta)=\eps .
+\end{equation}
+\item At an unmatched (or \emph{nonparallel}) double pole both orders are divisible by \(p\),
+and \(\ell\equiv\pm1\pmod p\). In particular \(\ell\ge2p-1\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+At each pole use the parameter \(q\) with \(j=j(q)\) and the basis
+\((\zeta_p,q^{-1/p})\) on the Tate uniformization
+\cite[Ch.~V, \S\S3--5]{Adv}. This convention has the same pairing on
+both sides. Up to a common sign character on each curve the successive
+characters are cyclotomic and trivial, with Kummer class
+\([q^{-1}]\). In particular, an upper triangular identification has
+\(\chi_p(u_0/v_0)=\chi_p(u_0v_0)=\eps\).
+
+Suppose first \(\ell\ne p\). On inertia, up to sign, the upper entry
+is minus the order times a fixed surjective tame character to
+\(\mathbf F_p\), by Hensel's lemma for units over the maximal
+unramified extension. On the potentially good side inertia acts through
+automorphisms of the good special fibre, a group of order dividing
+\(24\). Thus a single pole has order divisible by \(p\). A Frobenius
+lift there gives trace \(\pm(\ell+1)\) modulo \(p\). On the other
+side it induces Frobenius followed by the descent isomorphism on the
+good special fibre, hence an endomorphism of degree \(\ell\).
+Its integral trace has absolute value at most \(2\sqrt\ell\) by the
+positive degree form. Specialization on \(p\)-torsion identifies the
+traces modulo \(p\). Since \(\ell+1>2\sqrt\ell\), the claimed bound
+follows. In particular \(\ell\ge5\).
+
+At two poles, a nontrivial projective inertia action determines the
+two lines and intertwining gives \(u_0m=v_0n\) in \(\mathbf F_p\).
+Trivial projective inertia gives \(p\mid m,n\). In this case the
+traces of the same Frobenius lift force equal signs unless
+\(\ell\equiv-1\pmod p\), and with equal signs the cyclotomic
+eigenlines match unless \(\ell\equiv1\pmod p\).
+The integers \(p\pm1\) are composite. This proves the last assertion
+away from the level.
+
+Over a strictly Henselian unramified base at \(\ell\ge5\), adjoin a
+twelfth root of \(\ell\). For an integral \(j\) the minimal short
+equation has discriminant valuation \(0\le d<12\). Indeed
+\(3v(c_4),2v(c_6)\ge d\), so for \(d\ge12\) a further integral
+scaling is possible. Scaling by \(\ell^{d/12}\) gives good reduction.
+The generator on the twelfth root induces a scaling by a primitive
+twelfth root to the power \(\pm d\) on the good fibre, in the
+coordinates of weights two and three. At a single pole away from
+\(p\) this action on the other end must be a sign on \(p\)-torsion.
+An automorphism differing from that sign has difference of degree
+at most four. Hence the automorphism itself is a sign, \(6\mid d\),
+and the required divisibilities follow from
+\(j=c_4^3/\Delta\) and \(j-1728=c_6^2/\Delta\).
+
+Now take \(\ell=p\) and denote by \(K\) the fraction field after the
+same degree-twelve extension of the completed maximal unramified base.
+Quadratic twists split there and the cyclotomic character is still
+nontrivial, since \(12<p-1\). At a double pole the map from the
+cyclotomic line to the trivial quotient therefore vanishes.
+Comparison of extension classes gives
+\(u_0[q_E^{-1}]=v_0[q_F^{-1}]\) in \(K^\times/(K^\times)^p\).
+Taking valuations gives the asserted congruence since \(p\nmid12\).
+
+At a single pole the inequality \(p\le(1+\sqrt\ell)^2\)
+is automatic here. The good model at the opposite end contains
+\(\mu_p\) in its generic \(p\)-kernel. This inclusion extends to a
+closed immersion over \(\mathcal O_K\) by Raynaud
+\cite[Corollaire~3.3.6, $1^\circ$, p.~268]{Ray}, applied with
+absolute ramification index \(12<p-1\). Indeed the extended
+morphism has flat kernel and is therefore injective, as it is
+injective on the generic fibre.
+The fibre is ordinary, since a supersingular fibre would have
+connected dual \(p\)-kernel, incompatible with the dual quotient
+\(\mathbf Z/p\). Thus the connected part is \(\mu_p\) and the
+quotient is constant over this strictly Henselian base. The inverse
+image of a generator is a flat \(\mu_p\)-torsor represented by a unit,
+by the flat Kummer sequence and \(\operatorname{Pic}(\mathcal O_K)=0\).
+Comparison with the Tate class, up to a nonzero scalar, again gives
+divisibility of the pole order by \(p\). The connected line is intrinsic
+as the kernel of specialization. It must correspond to
+the cyclotomic line, since that line has no nonzero map to
+the trivial quotient over \(K\). Full inertia thus acts on the geometric
+\(p\)-points of the ordinary fibre by the Tate quotient character,
+a sign. The same degree-four argument now uses the \(p\) geometric
+points and gives \(6\mid d\), as required.
+
+In particular there is a common twist, over the local ground
+field, which makes the single pole split multiplicative and
+the opposite end good. Indeed twist by the character of the
+Tate uniformization. Away from the level the resulting action
+on the good fibre is trivial on the whole $p$-kernel. At the
+level it is trivial on the $p$ geometric points of the ordinary
+fibre. In either case a nontrivial descent automorphism would
+differ from the identity by a map of degree at most four,
+which is impossible. On the minimal short equation the
+inertia generator therefore has exponent zero modulo twelve,
+so the twisted equation already has good reduction.
+\end{proof}
+
+In summary, with interchange allowed,
+\begin{equation}\eqn{14.2}
+ \begin{aligned}
+ m>0,\ n=0 &\quad\Longrightarrow\quad p\mid m,\quad
+                                      \ell\ge(\sqrt p-1)^2,\\
+ mn>0 &\quad\Longrightarrow\quad
+                       (p\mid m)\ \Longleftrightarrow\ (p\mid n).
+ \end{aligned}
+\end{equation}
+At two and three a pole on only one side is impossible.
+At \(p\), if either side has a pole, the ordinary connected or
+Tate cyclotomic line on the other side always matches. This will
+allow the use of matching components below.

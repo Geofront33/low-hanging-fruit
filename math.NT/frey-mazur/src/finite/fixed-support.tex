@@ -1,0 +1,112 @@
+\subsection{An inequality for four labels}
+\label{vfour:prefix}
+
+Work after the exclusion of a shared prime in
+Lemma~\ref{lem:parallel}. We describe one calculation on
+\(X,Y\), allowing either product to be fixed at 1. It
+also applies at \(239^+\) before the number of factors
+has been bounded. Take one real cell \(J\), and give each
+end its original orientation. A row is a complete comparison
+\eqref{f:PS2}, including the chosen \(\lambda\).
+It can be reversed, provided we transfer \emph{all} its entries
+back to this orientation, including the two actual orders
+and the action \(R^{-v}J_{\rm rev}\) on words from
+Lemma~\ref{lem:marked-reciprocity}. Here \(J_{\rm rev}\)
+denotes reversal of indices. The scalar normalizing a
+determinant may depend on the graph, once for all places.
+
+\paragraph{Reserves.}
+For any nonnegative rational combination use \Eq{entry:budget}
+with
+\begin{equation}
+ C_\ell(s)=\sum_j\lambda_j C_{j\ell}(s),\qquad
+ m_\ell=\min_s C_\ell(s),\qquad e_\ell(s)=C_\ell(s)-m_\ell .
+ \label{f:H1}
+\end{equation}
+Keep both ordered valuations, the common types at \(2,3\)
+and the eight plane types where applicable. Include zero
+wherever integral income is dropped or a single prime
+is possible. In the tail \(\ell\ge211\) reserve
+\(\lceil\widehat H_+/2\rceil m_*\) once and price each
+matched excess at \(\log211\). Take the least excess per
+word after combination, keeping the same type for the word
+and price at two. One may delete unaffordable types.
+% @source joint4.py bill4.py cost6.py | Common local alternatives and weighted excesses
+
+\paragraph{Products.}
+Charge \(\log P\) on each occupied end at its averaged
+rate, where \(P\) bounds the prime bases from below.
+Set the rate on a vacant end to zero. Write \(a,b\)
+for the two rates, \(U=\log(X/P),V=\log(Y/P)\), taking
+a vacant logarithm to be zero. On \(X\ge Y,\ X>1\),
+\begin{equation}
+ aU+bV\ge xU+yV,\qquad
+        x=a+\min(0,b),\qquad y=\max(0,b). \label{f:H2}
+\end{equation}
+For two occupied ends we can replace \(x,y\) by
+\(x-u,y+u\) with \(0\le u\le x\), since \(U\ge V\).
+One choice is \(u=\max(0,h(x+y)-y)\) with \(0\le h<1\)
+on the millionth mesh, when \(u<x\). In a reversed ordering
+with nonnegative rates we may simply use \(x=a,y=b\).
+
+For nonnegative rates \(x,y\) use
+millionths and let \(b(q)=\lfloor10^6\log(q/P)\rfloor\),
+or monotone certified lower endpoints. For
+\(X\ge L,\ Y\ge M'\), put \(A=b(X)-b(L), B=b(Y)-b(M')\),
+writing both terms as zero at a vacant end.
+Subtract \(\lfloor x b(L)+y b(M')\rfloor\) from the
+allowance after the baseline charge. The same two mesh
+points occur with both signs. Thus the charge together with
+\(xA+yB\) is a lower bound even when \(A\) or \(B\)
+overestimates the unrounded increment. A band in \(X\)
+alone takes \(M'=P\) on an occupied second end.
+
+\begin{lemma}[A fixed support]
+Use one label per product,\label{lem:four-labels} including the assigned prime
+factors and their word, and labels \(z,t\) for two and
+infinity. Write \(w_X,w_Y\) for the two words in their
+respective orientations. Every actual pair satisfies
+\begin{equation}
+\begin{gathered}
+      w_X+w_Y+z+t=\sum_{\ell}w_\ell ,\\
+      x_i A+y_i B+z_i(z)+\sum_\ell e_{i\ell}(w_\ell)
+                                 \le R_{iJ}(t) \label{f:P7}
+\end{gathered}
+\end{equation}
+simultaneously in all rows \(i\) valid on its cell.
+The sum is over the odd matched places with nonzero word.
+Here \(z_i\) denotes the dyadic excess and \(R_{iJ}\) the
+remaining allowance, maximized over all marks yielding \(t\).
+\end{lemma}
+\begin{proof}
+The first statement is \eqref{f:Q1} with
+\eqref{f:Q2}, \eqref{f:Q3} and \eqref{f:Q4}. The second follows from
+\eqref{f:H1}--\eqref{f:H2} by dropping nonnegative excesses.
+For a fixed label of either product one keeps the sum of
+the words of all its factors with multiplicities, including
+the prescribed reversal on the second end. A vacant end
+has a single label of price and word zero. Every rotation of
+each catalogue entry is allowed. Only after the price test
+may one infer that a product consists of a single prime.
+\end{proof}
+
+\paragraph{Arithmetic.}
+At a negative real depth coefficient in a lower bound take
+the upper endpoint, capped at \(20400\). For fixed products
+one may also use signed rates on individual logarithms.
+Check \(b\le10^6\log(X/P)<b+1\) by enclosing the difference
+of logarithms, taking \(b=0\) at equality \(X=P\).
+Then \(\lfloor a(b+[a<0])\rfloor\) suffices, also for
+composite \(X\). Apply this separately to \(Y\).
+% @source verify/rigor.py products10.py | Both ends of the logarithm interval
+
+Round entries down before subtracting minima and
+allowances up before deducting reserves. Compute baseline
+charges at nonnegative total rate with a lower bound
+for \(\log P\). When using a lower bound on the logarithm
+and rounding its product separately, keep both roundings
+downwards. For a single graph of scale \(Q\), one may
+compare after dividing by \(Q\) and removing
+\(\alpha_+(\beta_1+\beta_2)\) from both sides. Multiply
+the resulting upper difference by \(Q\) before rounding up.
+% @source hull6.py budget5.py | Signed allowances on the ordered grid

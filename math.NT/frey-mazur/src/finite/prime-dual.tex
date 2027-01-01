@@ -1,0 +1,27 @@
+\subsection{The labelled test}\label{vfour:primedual}
+
+At a fixed pair of products, two original words, dyadic
+label, real label and cell, apply every available comparison
+with those data. Use the signed rounding of
+\S\ref{vfour:prefix}. Let \(C_j(\ell,e)\) denote the
+remaining nonnegative odd prices, \(R_j\) the allowance.
+One assignment of odd primes works for every row \(j\).
+Average the rows with positive integral weights of sum
+at most \(10000\), rounding the prices down and the
+allowance up. An absent letter may be priced at \(10^{14}\),
+since no true assignment uses it. The weighted cost
+numerator is at most \(10^{18}\).
+
+Apply \eqref{f:P11} with zero rewards, \(d_\ell=-u_\ell\),
+\(0\le u_\ell\le10^{10}\) and \(u_*=0\). Cap the resulting
+edge costs at \(10^{14}\). Reject by \eqref{f:PR2} only if
+the cyclic minimum exceeds the rounded allowance plus
+\(\sum u_\ell\), checked to be below the cap. This argument
+permits adjusting the charges after a trial solution uses
+a prime twice. Only a recomputed strict inequality counts.
+% @source dual7.py restore6.cpp | Exact certification of trial prices
+
+The fixed tests can also reserve individual capacities
+as in \S\ref{vfour:restore}, with zero surcharges there.
+Only \(211^+\) requires adjusted prices. Skip negative
+initial allowances, which already exclude the pair.

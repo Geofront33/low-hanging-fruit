@@ -1,0 +1,350 @@
+\section{Common Frobenius and a tangent condition at split primes}\slabel{17}
+
+We now evaluate the horizontal bound of \Sec{10.2} when both
+invariants are integral at \(\ell\ne p\). For \(16\ell<p^2\)
+we can use a common integral trace, including at two and three.
+At genuinely additive places we can also use the orientations
+of the two inertia actions. There is an additional estimate for
+split centres when the two relevant orders are one.
+
+In bounding \(G_\ell\) of \Eq{8.9}
+we count factors at a chosen embedding and then average over
+conjugates.
+
+\subsection{A plane lattice from equality of traces}\slabel{17.1}
+Suppose \(16\ell<p^2\). The common lift of arithmetic Frobenius
+in \Sec{10.4} gives degree-\(\ell\) endomorphisms \(\pi_i\).
+We may descend the fibres to \(\F_\ell\) with these Frobenius
+endomorphisms. Indeed the models and the associated isomorphisms
+\(A_i^{(\ell)}\to A_i\) are defined over some finite field.
+Composing the cyclic descent data around it gives a finite-order
+automorphism. Multiplying the extension degree by its order gives
+genuine finite Galois descent data. Since \(\vp\) intertwines the
+actions, the traces agree modulo \(p\), and Hasse gives
+\(|t_1-t_2|\le4\sqrt\ell<p\). Thus they agree as integers, say \(\tau\).
+The two fibres are both ordinary or both supersingular. In the
+latter case Frobenius and its dual have zero differential, so
+\(\ell\mid \tau\). In the former, Frobenius acts invertibly on the
+geometric \'etale \(\ell\)-torsion, so its characteristic equation
+forces \(\ell\nmid \tau\).
+
+\smallskip\noindent
+\emph{A lattice before imposing the marking.}
+By Tate's characteristic polynomial criterion over a finite
+field \cite[Theorem 1(c), p.~139]{Tate}, also
+\cite[Corollary 2.3(c)]{Lich}, take an \(\F_\ell\)-isogeny
+\(f:A_1\to A_2\) of least positive degree \(d\). If \(\ell\mid d\)
+then \(f\) or its dual is inseparable since the composite is
+\([d]\). Factor out the relative Frobenius on that side and
+dualize if necessary. Both models are over \(\F_\ell\), so this
+gives a smaller degree. Thus \(\ell\nmid d\).
+The kernel \(K\) is cyclic, since otherwise it would contain
+a full multiplication kernel and again give a smaller degree.
+
+In \(\OO_0=\Z[\pi_1]\) take the ideal \(I\) annihilating
+\(A_1[d]/K\). This quotient is cyclic of order \(d\) and the
+integers already surject onto its endomorphism ring. Thus
+\([\OO_0:I]=d\). For \(\alpha\in I\) there is a unique
+\(h_\alpha\) with \(h_\alpha[d]=f\alpha\), since the right side
+kills \(A_1[d]\). This is defined over \(\F_\ell\), of degree
+\(|\alpha|^2/d\) in the imaginary quadratic norm, since
+\(\tau^2-4\ell<0\). The lattice so obtained is isometric to
+\(d^{-1/2}I\) and has area \(\sqrt{\ell-\tau^2/4}\).
+
+\smallskip\noindent
+\emph{The index imposed by the marking.}
+Neither \(\pi_i\) is scalar on \(p\)-torsion. Otherwise
+\(\pi_i-[c]\) for an integer lift would factor through \([p]\),
+giving \(p^2\mid \tau^2-4\ell\), impossible since \(0<4\ell-\tau^2<p^2\).
+We allow \(p\mid \tau^2-4\ell\). A nonscalar two-by-two matrix
+has a cyclic vector, so its centralizer algebra has dimension
+two even with a repeated eigenvalue. Thus the intertwiners
+form a plane containing \(\Fp\vp\). The full lattice
+maps onto this plane modulo \(p\). Indeed a vector nonzero
+modulo \(p\) killing the torsion would be divisible by \(p\)
+in geometric Hom. Adjoining its quotient gives a lattice
+of discriminant \((\tau^2-4\ell)/p^2\) with integral degree
+form, impossible. This argument persists on every
+sublattice of index prime to \(p\).
+
+Consequently the marking gives one line in the plane,
+of norm character \(\eps\), and the test for \(Z\) there
+is orthogonality to that line for the degree form, even
+when \(p\mid\tau^2-4\ell\). Indeed the Weil pairing identifies
+degree modulo \(p\) with determinant, and polarization
+at an invertible \(U\) is \(V\mapsto
+\det U\operatorname{tr}(U^{-1}V)\). The lattice
+\(\Lambda\) selected by \(S\) has index \(p\), with
+\begin{equation}\eqn{17.1}
+                        \area\Lambda=p\sqrt{\ell-\tau^2/4}.
+\end{equation}
+The index is odd. By \Eq{10.3} we may multiply the sum
+on this lattice by any common lifting depth, in particular
+by \(1/e_\ell\) by \Eq{10.4}. For \(e_\ell=1\) we also use
+the following refinements.
+
+\boxnote{The zero trace}
+Twist the target over \(\F_\ell\) by the nontrivial quadratic
+character, still with trace zero. This construction uses
+\([-1]\) and works also at two. Transporting the full
+intertwining plane before imposing the line condition
+back to the original geometric curves gives a lattice of
+area \(\sqrt\ell\) satisfying
+\[
+            \pi_2 f=-f\pi_1,\qquad
+            \pi_2(f[p]\vp^{-1})\pi_2^{-1}=-f[p]\vp^{-1}
+                    \quad\text{on torsion in the second equality}.
+\]
+Its restriction therefore lies in \(Z\).
+The two planes meet only at zero by their opposite
+intertwining relations. This gives a
+second sum, with width \(B\) and factor \(q\).
+
+\boxnote{Parity of the degree form}
+For an integral form \(a x^2+bxy+cy^2\) on a basis of
+the full plane we have
+\[
+                         b^2-4ac=\tau^2-4\ell
+\]
+by its area. An odd index preserves the form modulo two up
+to change of basis. For \(\ell\) odd, odd trace gives
+discriminant \(5\bmod8\), so all three coefficients are odd
+and the parity type is three. If the trace is even, \(b\)
+is even, and either the type is two or every norm is even.
+In the latter case division of the form by two shows that
+\((\tau/2)^2-\ell\) is zero or one modulo four. Thus
+\(\tau\equiv2\bmod4\) if \(\ell\equiv1\bmod4\), and
+\(\tau\equiv0\bmod4\) if \(\ell\equiv3\bmod4\).
+The same restrictions hold for the second plane at trace zero.
+
+For later reference put \(d=1\) if \(\ell\equiv1\bmod4\)
+and \(d=4\) otherwise. Set \(k=2\) in the first case and
+\(k=0\) otherwise. For \(\ell\ge5\), nonzero trace gives
+an affine lower bound \(L_\ell^{\rm ord}\) by taking the
+lower endpoint values, separately at \(t=0,1\), of
+\[
+ \mathcal G_3(\sqrt{\ell-1/4};t),\quad
+ \mathcal G_2(\sqrt{\ell-1};t),\quad
+ \mathcal G_0(\sqrt{\ell-d};t).
+\]
+We can select the lexicographically larger of this interpolated
+line and \(\mathcal G_0(\sqrt{\ell-1/4};t)\). At trace zero use
+\[
+ L_\ell^0=\mathcal G_k(\sqrt\ell;t)+\mathcal H_k(\sqrt\ell;t).
+\]
+These choices only use the area and the possible parities.
+For \(\ell\ge5\), \(\ell\mid\tau\) forces \(\tau=0\) in
+the supersingular case by Hasse's bound.
+
+\subsection{Two orientations at a genuinely additive place}\slabel{17.2}
+Let \(\ell\ge5,\ \ell\ne p,\ b=e_\ell=2\) or \(3\).
+Identify both special fibres with \(X(0)\) from the same row
+of the following table. Here \(u_i\) is the scale on the original
+equation \(y^2=x^3+A_i x+B_i\). Write \(O_b\) for the order
+generated by the centre automorphisms, of area \(v_b\).
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+\(b\)&\(X(S)\)&Scale and parameter&\(O_b\)&\(v_b\)\\ \midrule
+2&\(y^2=x^3-x+S\)&\(u_i^4=-A_i,\ S_i=B_i/u_i^6\)&\(\Z[\ii]\)&\(1\)\\
+3&\(y^2=x^3+S x+1\)&\(u_i^6=B_i,\ S_i=A_i/u_i^4\)&\(\Z[\zeta_3]\)&\(\sqrt3/2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Choose an inertia element generating the projective image.
+Its two actions have the same order and trace, so in \(\mu_{2b}\)
+they agree or are conjugate. Call the orientations equal if
+\(\vp\) commutes with \(O_b\), and opposite if
+\(\vp t=\bar t\vp\) for \(t\in O_b\), as given by the respective
+cases. The nonscalar unit still generates a two-dimensional
+algebra modulo \(p\). For equal orientations \(\vp\in(O_b/pO_b)^\times\).
+The lattice \(L_b\) of \(f\in O_b\) with \(f[p]\in S\) has
+index \(p\). For opposite orientations all of \(O_b\) maps into
+\(Z\), since \(f[p]\vp^{-1}\) interchanges the two geometric
+eigenlines of the unit, or has zero entries along them, and has
+trace zero. With depth \(1/b\) in \Eq{10.3}, \Eq{10.5} gives
+the following lower bounds on \(G_\ell\).
+Put
+\[
+        g_4=3\kappa X S_4,\qquad g_6=4\kappa X S_3/\sqrt3 .
+\]
+Both the index-\(p\) lattice and the full order have their
+original parity types. We obtain
+\begin{equation}\eqn{17.2}
+ \begin{array}{c|cc}
+ b&\text{equal}&\text{opposite}\\\hline
+ 2&g_4 r-6&g_4 r-6q\\
+ 3&g_6 r-4&g_6 r-4q .
+ \end{array}
+\end{equation}
+For \(b=2\) the smaller opposite-orientation bound works
+in both cases. For \(b=3\) we have
+\[
+       \vord(j_i)=3\vord(S_i)=3\vord(A_i)-2\vord(B_i).
+\]
+We are working with non-CM curves, so the two invariants
+are nonzero. Units have sixth roots over unramified extensions.
+Inertia on \(u_i\) is determined by \(\vord(B_i)\bmod6\).
+The orders of \(j_i\) therefore agree modulo three for equal
+orientations and are negatives of each other for opposite
+orientations. In terms of \Eq{charges:ordinary}, for opposite
+orientations at most one first-order and one second-order
+charge occur. For equal orientations, unless both orders
+are one, the total is at most the larger of the two first-order
+charges by \(2j_2\le v_0\). This comparison remains true
+after multiplying each table by a positive coefficient.
+
+Let \(\pi\) be standard Frobenius of \(X(0)\). Our lift acts on
+the two curves by \(u_E'\pi,u_F'\pi\) for descent units
+\(u_i'\in O_b^\times\).
+We exclude opposite orientations in the split case only in the
+range \(4\ell<p^2\).
+
+\smallskip\noindent
+\emph{Split case \(\ell\equiv1\bmod 2b\).}
+Here \(\pi\) commutes with \(O_b\). The centre is ordinary, as is
+seen from the nonzero binomial coefficient of \(x^{\ell-1}\) in
+\((x^3-x)^{(\ell-1)/2}\) or \((x^3+1)^{(\ell-1)/2}\),
+respectively, by the Hasse invariant criterion, equivalently the
+calculation of \Eq{1.4}. The centralizer is the given quadratic
+field, since it has dimension at most two on an auxiliary Tate
+module away from \(\ell\). As the order is maximal, \(\pi\in O_b\).
+With opposite orientations
+\(u_F'\pi-\bar u_E'\bar\pi\) kills the full \(p\)-torsion and
+has degree at most \(4\ell\). If \(4\ell<p^2\) it must vanish.
+This contradicts inseparability of \(\pi\) and separability of
+its dual \(\bar\pi\) on the ordinary centre.
+
+\smallskip\noindent
+\emph{Inert case \(\ell\equiv-1\bmod 2b\).}
+We have \(\pi t=\bar t\pi\). On \(p\)-torsion write
+\(\vp=\alpha\) in the equal case and \(\vp=\alpha\pi\) in the
+opposite case, with \(\alpha\in(O_b/pO_b)^\times\).
+The Frobenius intertwining relation gives
+\(\bar\alpha/\alpha\in\mu_{2b}\). The ratios \(\bar\omega/\omega\)
+for units \(\omega\) run over \(\mu_b\). Multiplying the units
+also by \(1-\ii\) or \(1-\zeta_3\) supplies the other coset of ratios.
+The subalgebra fixed by conjugation modulo \(p\) is \(\Fp\),
+including in the split quadratic algebra. Thus \(S\) contains
+the reduction of such an element of degree at most \(b\) for
+equal orientations, or its composite with \(\pi\), of degree
+at most \(b\ell\), for opposite ones. All its integer multiples
+are available and \Eq{planes:line} gives the additional option
+\begin{equation}\eqn{17.3}
+        \frac{12}{b}\left(J_0\sqrt{\kappa PX/(2D)}-1\right)_+,
+                 \qquad D=b\ \text{or}\ b\ell .
+\end{equation}
+For equal orientations choose either this or the original
+\(S\)-lattice estimate. For opposite orientations we can
+add the \(Z\) estimate to this \(S\)-line. Even when restrictions
+vanish modulo \(p\), the two graph weights occur separately.
+
+\subsection{A tangent lift for both split centres}\slabel{17.3}
+\begin{lemma}\label{lem:tangent}
+Suppose \(\ell\equiv1\bmod 2b,\ 4\ell<p^2\) at a place of
+\Sec{17.2}. If both corresponding numerators have order one,
+then, with \(k=2\) for \(b=2\) and \(k=3\) for \(b=3\),
+\begin{equation}\eqn{17.4}
+        G_\ell\ge g_{2b}r-12/b+\mathcal G_k(\ell v_b;t) .
+\end{equation}
+\end{lemma}
+The first term counts depth \(1/b\) on the whole lattice.
+The second comes from a further unit of depth on a sublattice.
+The argument applies also to isogenies of degree divisible
+by \(\ell\).
+
+\begin{proof}
+We have \(\vord(S_E)=\vord(S_F)=1/b\). By \Sec{17.2} the
+orientations are equal, and both \(\vp,\pi\) commute with \(O_b\).
+Since \(\pi\) is invertible on \(p\)-torsion, the two Frobenius
+descent units coincide, by faithfulness on that torsion.
+The inertia descent units already coincide. Reduction on the
+units \(u_i^\sigma/u_i\in\mu_{2b}\) is injective. As inertia
+and the common Frobenius lift generate a dense subgroup of the
+local Galois group, these ratios agree at both ends for every
+\(\sigma\). Thus \(u_F/u_E\in\Q_\ell\), and the slice formulas imply
+\[
+                         c=S_F/S_E\in\Z_\ell^\times .
+\]
+
+\smallskip\noindent
+\emph{The lifting equation.}
+At the common centre choose an \'etale Tate module generator
+and a generator on the dual side. Apply Serre--Tate theory
+\cite[Theorem 2.1(1), (2), (4)]{Katz} to this ordinary abelian
+variety over the algebraically closed residue field and to lifts
+over Artin local rings, proceeding through the Artin quotients
+for complete bases. Use the same Serre--Tate coordinate \(Q(S)\)
+on both slices, with \(Q-1\) a formal parameter for deformations
+of the closed fibre. For \(f\in O_b\) let \(a_f,b_f\in\Z_\ell\)
+be the actions of the dual isogeny and \(f\) itself on the
+corresponding \'etale Tate modules, identifying the dual curve
+by the principal polarization. They give the conjugate embeddings
+since a nonreal fundamental unit has inverse dual and \(\ell\)
+splits. The necessary and sufficient condition for a lift of \(f\)
+is
+\begin{equation}\eqn{17.5}
+                          Q(S)^{a_f}=Q(T)^{b_f}.
+\end{equation}
+The lift, when it exists, is unique.
+
+\smallskip\noindent
+\emph{The tangent condition.}
+At \(S=0\) the fundamental automorphism lifts in characteristic
+zero and the two actions differ by a unit. Thus \(Q(0)=1\).
+The coordinate change for this automorphism sends \(S\) to
+\(\xi S\) for a primitive \(b\)-th root \(\xi\).
+By \Eq{17.5} we have \(Q(\xi S)=Q(S)^\rho\).
+Comparison of linear terms gives \(\rho=\xi\), so \(\log Q(S)\)
+is supported on degrees \(1\bmod b\) with first term \(c_1 S\),
+\(c_1\) a unit. Integrality of \(Q'/Q\) bounds the denominator
+order in degree \(n\) by \(\vord(n)\).
+For \(n\ge b+1\),
+\[
+                           n/b-\vord(n)\ge1+1/b .
+\]
+Indeed when \(j=\vord(n)>0\),
+\(n\ge(2b+1)^j\ge1+b+bj\). Thus
+\(\log Q(S_i)=c_1 S_i+O(\ell^{1+1/b})\), with the error
+notation denoting a lower valuation bound. Since
+\(1/b>1/(\ell-1)\), the logarithm preserves distances on the
+principal units in this range. The difference in \Eq{17.5}
+has valuation at least \(1/b\) for every nonzero \(f\in L_b\)
+and at least \(1+1/b\) on the sublattice
+\[
+                L_b'=\{f\in L_b:a_f-cb_f\in\ell\Z_\ell\},
+                       \qquad [L_b:L_b']\le\ell .
+\]
+
+\smallskip\noindent
+\emph{The full difference and its multiplicity.}
+The Serre--Tate equation cuts out the functor of lifts
+of this very \(f\) over all Artin quotients. Thus it generates
+the ideal \((H_f)\) of Lemma~\ref{lem:equation}, by uniqueness
+of the representing quotient and completeness. We may use
+the entire valuation of the difference, even if both exponents
+are divisible by \(\ell\). Alternatively, if
+\(d=\min(\vord a_f,\vord b_f)\), after adjoining the
+\(\ell^d\)-th roots of unity the difference factors into
+the distinct smooth horizontal factors
+\[
+          Q(S)^{a_f/\ell^d}-\omega Q(T)^{b_f/\ell^d},
+                                      \qquad\omega^{\ell^d}=1 .
+\]
+At least one exponent is a unit, and these factors are
+pairwise nonassociate. There is no additional contribution
+here from counting elementary divisor types.
+
+Consequently \Eq{10.3} gives
+\[
+                  G_\ell\ge b^{-1}\mS(L_b,A)+\mS(L_b',A).
+\]
+The areas are bounded by \(pv_b,\ell pv_b\), and the second
+index is one or \(\ell\), since the congruence defining the
+sublattice is additive into \(\F_\ell\). In particular both
+lattices have the same norm parity type as \(O_b\). This
+justifies using that parity also on the three vectors of the
+second lattice. Equations \Eq{17.2} and \Eq{pair:area} with
+\Sec{pair:triangle} now give \Eq{17.4}.
+\end{proof}

@@ -1,0 +1,466 @@
+\section{Additional horizontal zeros at the torsion prime}\slabel{16}
+
+Suppose both invariants are integral at \(p\). We first state
+the estimate in the form needed for the analytic range. Its
+local part will also give an estimate for each separate
+correspondence in a finite relation.
+The vertical contribution has been separated in \Eq{15.5}.
+If neither of the orders in the proposition below occurs, the remaining inequality
+\(G_p^{\rm hor}\ge0\) will suffice. In the other cases we need
+horizontal zeros of the correspondence function, with one end
+fixed. The next estimate is for this remaining contribution alone.
+
+\begin{proposition}\label{prop:pdisc}
+For \(p\ge211,\ 1\le\kappa\le\sqrt p/9\), put
+\(T=\kappa\sqrt p\). For either pair of kernels
+of \Sec{planes:parity},
+\begin{equation}\eqn{16.1}
+ G_p^{\rm hor}\ge
+ \begin{cases}
+ (1-2/p)(3T S_4-6.006)&\nu_p(j_i-1728)=1\text{ at some end},\\
+ (1-2/p)(4T S_3/\sqrt3-4.004)&\nu_p(j_i)\in\{1,2\}\text{ at some end}.
+ \end{cases}
+\end{equation}
+\end{proposition}
+There are three steps. We identify a lattice of special
+endomorphisms by working with the entire finite flat kernel.
+We then lift them to zeros on a disc through the actual target,
+keeping its level basis. Finally we divide out the vertical order
+on that disc and count the zeros by a Gauss norm.
+
+For the local argument take \(p\ge211\).
+Either non-CM curve may serve as source. On interchanging the curves
+use dual isogenies and \(\vp^{-1}\). Adjugation transports the scalar line and its
+orthogonal complement, so this uses the same divisor.
+Write \(b=2,3\) for the two respective lines of \Eq{16.1}.
+
+\subsection{A common ramified base and the special-fibre isomorphism}\slabel{16.1}
+The group-scheme isomorphism \(\Phi\) of \Sec{15.4} over the
+base of ramification twelve respects Galois descent by uniqueness.
+On a good model obtained from a minimal short equation of
+discriminant valuation \(d_i\), inertia sending \(p^{1/12}\)
+to \(\xi p^{1/12}\) acts on the special tangent line by
+\(\xi^{\pm d_i}\), with the same convention at both ends.
+The special \(p\)-kernel has the full tangent space of the curve.
+The differential of \(\bar\Phi\) is invertible, so \(d_E=d_F\)
+since \(0\le d_i<12\). Denote this value by \(d\).
+
+\smallskip\noindent
+\emph{Discriminants and the common centre.}
+In the first case, on the charged equation
+\(3\nu_p(a_4)=d,\ 2\nu_p(a_6)=d+1\), so \(d=3,9\).
+In the second case \(2\nu_p(a_6)=d,\ 3\nu_p(a_4)-d\in\{1,2\}\),
+so \(d=2,4,8,10\). At the other end integrality of the short
+equation gives the same special centre, since the coefficients
+can have valuation \(d/3\) or \(d/2\) only when these are integers.
+That end may at this stage equal the centre in characteristic
+zero. The two cases are disjoint.
+
+After unramified unit scalings take
+\[
+ X(t):\quad y^2=x^3+x+t\quad(b=2),\qquad
+              y^2=x^3+tx+1\quad(b=3).
+\]
+Writing \(K_0\) here for a sufficiently large finite unramified extension of
+\(\Q_p\) both models are defined over \(K=K_0(p^{1/b})\).
+Indeed \(p^{2d/12}\in K\), and the normalizing scales can change
+under \(G_K\) only by the same sign, so the transported generic
+isomorphism is defined over \(K\). Raynaud's corollary applies
+again over \(\OO_K\) since \(b<p-1\), giving \(\Phi\) there.
+Later unramified extensions, including completion after passing to
+the maximal unramified extension, leave the precision \(1/b\)
+unchanged.
+Both parameters \(t_i\) lie in the maximal ideal.
+
+\smallskip\noindent
+\emph{The full special kernel.}
+Let \(X\) be the geometric special fibre of \(X(0)\) and
+\(O_b=\Z[\ii],\Z[\zeta_3]\), respectively.
+By common inertia and the signs, \(\bar\Phi\) commutes with
+all units of order dividing \(2b\). In detail the inertia image
+has order \(12/(12,d)\). For \(d=4,8\) this is three, and one
+must adjoin the common minus sign to obtain order six.
+We claim on the \emph{whole group scheme} that
+\begin{equation}\eqn{16.2}
+                 \bar\Phi\in(O_b/pO_b)^\times\subset\End(X[p]).
+\end{equation}
+
+The action of \(O_b/pO_b\) is injective. If \(f\) kills \(X[p]\)
+as a group scheme it factors through \([p]\) and \(f/p\) is an
+integral endomorphism in the quadratic field, hence belongs to
+the maximal order \(O_b\). The constant term in the family version
+of \Eq{1.4} gives ordinary reduction for split \(p\) and
+supersingular reduction for inert \(p\).
+In the ordinary case \(X[p]\simeq\mu_p\times\Z/p\) over the
+algebraic closure and its endomorphism algebra is \(\Fp^2\).
+This proves \Eq{16.2} there.
+
+In the supersingular case let \(a_0\ne0\) be the differential
+of \(\bar\Phi\). For a lift of arithmetic Frobenius the two
+semilinear actions on the special fibre are the \(p\)-power
+on coefficients composed with \(2b\)-th roots of unity.
+Hence \(a_0^p/a_0\in\mu_{2b}\), giving \(a_0^{p^2}=a_0\)
+since \(p\equiv-1\bmod2b\). The field \(O_b/pO_b\simeq\F_{p^2}\)
+acts faithfully on the tangent line. Subtract from \(\bar\Phi\)
+the element with the same differential. If the difference is
+nonzero, in the local ring \(\ov{\F}_p[T]/(T^{p^2})\) its least
+nonzero degree is between two and \(p^2-1\). In the group law
+the least homogeneous term must be additive, forcing degree \(p\)
+by the binomial theorem. Commutation with a primitive unit of
+order \(2b\) would give \(\xi^p=\xi\) for its tangent multiplier,
+a contradiction. This proves \Eq{16.2}.
+
+\smallskip\noindent
+\emph{The congruence lattice.}
+Take the index-\(p\) lattice
+\(L_b=\{f\in O_b:f[p]\in\Fp\bar\Phi\}\).
+For \(f\in L_b\setminus pO_b\) write
+\(f[p]=c_f\bar\Phi,\ c_f\in\Fp^\times\). Then
+\(p\nmid\deg f\) and \(\deg f\equiv c_f^2\det\vp\bmod p\).
+Here the Weil pairing specializes as a finite flat group-scheme
+pairing. The power maps on \(\mu_p\) still distinguish exponents
+modulo \(p\).
+
+
+\subsection{Comparing the targets with fixed source}\slabel{16.2}
+Fix the actual good source \(\mathcal E\). Lift \(\ker f\)
+to the corresponding unique finite \'etale subgroup, take the
+quotient, identify its special fibre by \(f\) and normalize it
+to \(X(t_f)\) by the Hensel lift of the prescribed residue scaling.
+Write \(\wt f\) for the isogeny. For any finite set of \(f\)'s
+we may first enlarge \(K_0\) to define all the residual kernels
+and identifications over its residue field. Thus comparison of
+the targets still takes place over a common base with uniformizer
+valuation \(1/b\).
+
+For the same integral local coordinate at a common special point
+on the target family, the two maps
+\[
+          P\longmapsto\Phi(P),\qquad
+          P\longmapsto[c_f^{-1}]\wt f(P),\qquad P\in\mathcal E[p],
+\]
+give coordinate functions agreeing modulo \(\fm_K\) in the
+integral coordinate algebra on the corresponding part of the
+source kernel, by the group-scheme statement \Eq{16.2}.
+Their difference at any point over any extension has valuation
+at least \(1/b\). In the supersingular case take the origin
+parameter \(T\). We gain a further factor \(T(P)\).
+Indeed after division by a generator of \(\fm_K\) the difference
+in the finite flat algebra is still in the augmentation ideal,
+generated by \(T\). Hence
+\begin{equation}\eqn{16.3}
+ \nu\big(T([c_f^{-1}]\wt f(P))-T(\Phi(P))\big)
+                                           \ge 1/b+\nu(T(P)).
+\end{equation}
+The linear terms of both maps on the formal kernel are units,
+so they preserve the positive valuations at the nonzero points.
+
+\subsection{The ordinary disc}\slabel{16.3}
+Use on the source a basis \((C,P)\) with \(C\) generating the
+connected line and \(P\) of nonzero reduction.
+Take a smooth integral coordinate \(T\) vanishing at the common
+target closed point \(\bar Q=\bar\Phi(\bar P)\).
+Express the image by \([p]\) in an origin parameter as \(D(t,T)\).
+We claim \(\partial_tD\) is a unit at the closed point.
+
+Otherwise \(t=\epsilon,T=0\) gives a lift of \(\bar Q\) in the
+\(p\)-kernel over \(\ov{\F}_p[\epsilon]/\epsilon^2\). The multiples
+have distinct reductions and give a constant \'etale subgroup
+\(\Z/p\). Write \(Y\) for the quotient. The dual isogeny
+\(Y\to X(\epsilon)\) has kernel \(\mu_p\), killed by relative
+Frobenius and of the same rank as its kernel. Hence
+\(X(\epsilon)\simeq Y^{(p)}\), which is constant. An
+origin-preserving isomorphism between short equations can only
+scale the coefficients. It cannot change the zero coefficient
+of the centre to \(\epsilon\). This is the desired contradiction.
+
+Thus \(t\) is an integral implicit series in \(T\), defining
+the target and a section \(Q(T)\) throughout the open unit
+disc. Over the strictly Henselian complete power series base,
+idempotents lift the connected components of the special fibre
+of \(X(t)[p]\). The identity component has rank \(p\).
+Its Cartier dual has \'etale special fibre, so is \'etale and
+constant. Hence the identity component is isomorphic to \(\mu_p\).
+After adjoining \(\zeta_p\) choose a generating section whose
+value at the actual point is \(\Phi(C)\). Its pairing with
+\(Q(T)\) is constant on the connected open disc.
+
+Each \(f\) supplies \(T_f=T([c_f^{-1}]\wt f(P))\), differing from
+the actual coordinate by valuation at least \(1/b\). The point
+\([c_f^{-1}]\wt f(C)\) is on the connected line, and its pairing
+with \(Q(T_f)\) is the actual prescribed pairing by the degree
+congruence of \Sec{16.1}. This uniquely specifies the generator
+on that line. Thus the target with its basis is on the prescribed
+\(S\)-graph. The connected lines remain matched throughout the
+disc, so the vertical bound of \Sec{15.3} holds everywhere on it.
+
+
+\subsection{The supersingular disc}\slabel{16.4}
+Use the formal parameter \(T=x^{-1/2}\) of \Sec{1.5} and write
+\[
+                        [p]_t(T)=pT+\sum_{i\ge2}a_i(t)T^i .
+\]
+By the argument of \Eq{1.4},
+\(a_i(t)\in p\Z_p[[t]]\) for \(2\le i<p\), and \(a_p'(0)\)
+is a unit, since in the inert case the least term of the relevant
+binomial expansion is a unique linear term. Height two at the
+centre gives \(a_i(0)\in p\Z_p\) for \(p\le i<p^2\) and
+\(a_{p^2}(0)\) a unit.
+
+At least one actual \(t\) has valuation \(h=1/2\) for \(b=2\)
+or \(h=1/3,2/3\) for \(b=3\). The Newton polygon has vertices
+\((1,1),(p,h),(p^2,0)\), since all other coefficients lie above
+the corresponding segments by the stated bounds. The other
+model has the same two sets of point valuations by \(\Phi\).
+Thus the same middle vertex is attained there, which forces
+\(\nu(a_p(t))=\nu(t)=h\) as \(h<1\) and \(a_p'(0)\) is a unit.
+
+\smallskip\noindent
+\emph{Two implicit equations.}
+Choose a source basis \((C,P)\) with \(C\) on the highest line
+and \(P\) outside it. Write \(\gamma=T(\Phi(C)),\ T_0=T(\Phi(P))\).
+Their valuations are
+\[
+            \alpha_*=\nu(\gamma)=\frac{1-h}{p-1},\qquad
+            \beta_*=\nu(T_0)=\frac{h}{p(p-1)} .
+\]
+Let \(t_0\) be the actual target parameter. Substitute
+\(T=T_0(1+Z),\ t=t_0Y\) with \(\nu(Z)>0\).
+Over a complete discrete valuation ring containing these constants
+consider
+\[
+                         \frac{[p]_{t_0Y}(T)}{t_0T^p}.
+\]
+Modulo the maximal ideal the only terms are \(a_p'(0)Y\) and
+\(a_{p^2}(0)T_0^{p^2-p}(1+Z)^{p^2-p}/t_0\).
+In fact the linear term \(pT\) after division has valuation
+\(1-h-h/p>0\), and the remaining bounds follow from those on
+\(a_i\). The integral implicit function theorem at \(Y=1,Z=0\)
+solves for \(Y=Y(Z)\) with \(Y(0)=1\). This defines a target
+and one point section. Now consider
+\[
+                      \frac{[p]_{t_0Y(Z)}(\gamma U)}{p\gamma}.
+\]
+Only \(U\) and a unit times \(Y(Z)U^p\) remain on reduction.
+In particular \((p+1)(1-h)>1\) removes the degree \(p^2\) term.
+The derivative in \(U\) is a unit, giving the other section
+near \(U=1,Z=0\). The implicit series converge on the open
+unit disc since the scaled expressions have integral coefficients
+and the high-degree summands tend to zero there. The points
+have distinct valuations and form a basis. Their pairing is
+constant. Indeed in both disc constructions the pairing satisfies
+\(X^p-1=0\). After adjoining the roots, the analytic function
+ring embeds into the formal series ring at zero and is a domain.
+The pairing equals one constant root.
+
+\smallskip\noindent
+\emph{The marked targets lie on the disc.}
+For each \(f\), \Eq{16.3} gives
+\[
+             Z_f=T([c_f^{-1}]\wt f(P))/T_0-1,\qquad \nu(Z_f)\ge1/b .
+\]
+Use the same point in \([p]_{t_f}\). If \(\nu(t_f)<h\), the
+term \(a_p(t_f)T^p\) is uniquely lowest. If \(\nu(t_f)>h\),
+the term \(a_{p^2}(t_f)T^{p^2}\) is uniquely lowest.
+Thus \(\nu(t_f)=h\). The two leading terms must cancel on
+reduction, giving \(t_f/t_0\equiv1\) modulo the maximal ideal.
+It follows that \(t_f\) is the specified solution of the first
+implicit equation. By \Eq{16.3} on \(C\) the second equation
+gives the prescribed point as well. The marking is unchanged.
+
+\smallskip\noindent
+\emph{Preservation of the vertical order.}
+To keep the vertical contribution on this same disc restrict to
+\begin{equation}\eqn{16.4}
+                         \nu(Z)>(p-1)\beta_*=h/p .
+\end{equation}
+The changes of the two target point parameters have valuations
+at least \(\alpha_*+\nu(Z),\ \beta_*+\nu(Z)\).
+These estimates persist in the eigen-coordinates of \Sec{15.2}.
+Their coefficients vary integrally with \(t\), the constant term
+is zero and \(t-t_0\) has valuation at least \(h+\nu(Z)\).
+We can compute before the unit rescaling. All line valuations
+are unchanged. Indeed a combination involving the low point
+with nonzero coefficient has valuation \(\beta_*\), and the
+remaining line has valuation \(\alpha_*\). The change in \(H_0\)
+has valuation at least
+\[
+          \alpha_*+\beta_*+\nu(Z)>
+                         \alpha_*+p\beta_*=1/(p-1).
+\]
+This proves \Eq{15.2} everywhere on \Eq{16.4}, allowing the
+vertical order to be taken before counting horizontal zeros.
+All the \(Z_f\) still lie on this smaller disc.
+
+
+\subsection{Gauss norms and the omitted tail}\slabel{16.5}
+\begin{lemma}[Finite weights at the level prime]\label{lem:level-prime}
+For \(p\ge211\) and either of the two centres above, let a
+finite positive relation have scalar coefficient \(W_h\) at
+degree \(h\), normalized per isogeny modulo sign, with
+\(W_h=0\) for \(p\mid h\). Suppose the common vertical order
+has been extracted. A lower bound for its remaining valuation,
+normalized by \(\nu_p(p)=1\), is
+\[
+ \frac{1-2/p}{b}
+ \sum_{f\in(L_b\setminus pO_b)/\{\pm1\}} W_{|f|^2}.
+\]
+In the ordinary case one may replace \(1-2/p\) by \(1\).
+\end{lemma}
+\begin{proof}
+On both discs fix the source and centre the coordinate at the
+actual target. The radii are one and \(p^{-h/p}\), respectively.
+Clear the denominators of the weights and write \(R\) for
+the resulting normalized function, with common multiplier \(M\).
+Substitution in \(R\) gives an analytic function on the
+open disc, nonzero at the origin. Indeed one may restrict the
+marked short family to any strictly interior closed disc. The
+sections are analytic and the characteristic-zero modular function
+is regular in the interior.
+
+The lifts above give zeros. If two \(f\)'s of equal degree
+produce the same target at the same coordinate, the lifts from
+the non-CM source coincide up to sign, hence so do their reductions.
+When degrees differ, multiplicities still add in the original
+divisor. Each \(f\) up to sign therefore contributes at least
+\(M W_{\deg f}\) orders, since a local graph equation
+vanishes there and the function is nonzero at the origin.
+
+On a closed disc \(\nu(Z)\ge r_0\) divide out the common
+vertical factor, after a finite extension if needed. The whole disc is in the matching
+locus by \Secs{16.3}{16.4}. The remaining function has
+absolute value at most one at every point, hence Gauss norm
+at most one for radii in the value group since the residue field
+is infinite. We may extend the coefficient field for such radii.
+Let \(r_0\) tend from above to the boundary valuation of the open
+disc. For each prescribed zero in the closed disc the linear factor
+has Gauss norm \(p^{-r_0}\), and valuation at the origin at least
+\(1/b\). By multiplicativity of Gauss norms its removal gives
+a net gain at least \(1/b-r_0\). The boundary valuation is zero
+in the ordinary case and \(h/p\le2/(bp)\) in the supersingular
+case. Thus each zero gives at least \((1-2/p)/b\).
+Sum over the finite list of zeros and divide by \(M\).
+
+\end{proof}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:pdisc}]
+For the complete radial relation use the same argument at
+each finite \(n\) on a fixed finite list of \(f\)'s, dropping
+all other horizontal zeros. The scalar coefficient now counts
+each pair \(\{\pm f\}\) with the factor \(24\). Following the product formula order of \Sec{6.4}, let
+\(n\to\infty\) and then exhaust the isogenies to get
+\[
+       G_p^{\rm hor}\ge\frac{12}{b}(1-2/p)
+        \sum_{f\in L_b\setminus pO_b} W_{|f|^2\bmod 2}(2\pi|f|^2/A).
+\]
+Write \(v_2=1,\ v_3=\sqrt3/2\) for the areas of the two orders.
+The index \(p\) of \(L_b\) is odd, so the full sum including
+zero is at least \(T S_\ast/(2v_b)\), with \(S_\ast=S_4,S_3\) respectively, by
+\Sec{planes:parity}. For \(p(m+n\zeta)\ne0\) put
+\(a=\max(|m|,|n|)\), with \(\zeta\) the appropriate unit.
+The norm \(|m+n\zeta|^2\) is at least \(3a^2/4\) and,
+being a positive integer, at least \(a\). The kernel
+argument exceeds \(56a\) since \(\sqrt p/\kappa\ge9\).
+By \Sec{planes:transforms} the sum on \(pO_b\), including
+zero, is bounded by
+\[
+                    1+80\sum_{a\ge1} a\e^{-14a}<1.001 .
+\]
+This proves \Eq{16.1}. The vertical term of \Eq{15.3} is still
+separate in \Eq{15.5}.
+\end{proof}
+
+\subsection{The additional terms for a finite relation}\slabel{16:split}
+
+At a split prime the orthogonal line gives further
+zeros. At an inert prime Frobenius restricts the scalar
+line to two orbits under the units.
+
+\begin{lemma}\label{lem:finitelevel}
+In the setting of Lemma~\ref{lem:level-prime}, let \(Z_h\)
+be the coefficient of the trace-zero graphs, also zero
+for \(p\mid h\). Put
+\(\lambda=\bar\Phi\) and \(L=\Fp\lambda\subset O_b/pO_b\),
+with orthogonality for the norm. For the horizontal
+contribution \(T_p\) in units of \(\log p\) we have the
+following bounds.
+\begin{enumerate}
+\item If \(p\equiv1\bmod 2b\), then
+\begin{equation}\eqn{local:split}
+ T_p\ge\frac1b\left(
+ \sum_{\bar f\in L}W_{\deg f}+
+ \sum_{\bar g\in L^\perp}Z_{\deg g}\right),
+\end{equation}
+where both sums count nonzero elements of \(O_b\)
+up to sign.
+\item If \(p\equiv-1\bmod 2b\), then for some
+\(h\in\{1,b\}\) with \(\chi_p(h)=\eps\),
+\begin{equation}\eqn{local:inert}
+           T_p\ge\frac{1-2/p}{b}\sum_{k\ge1}W_{hk^2}.
+\end{equation}
+In particular the given centre cannot occur if there is
+no such \(h\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+First suppose \(p\) is inert. The map
+\(u\mapsto u^{p-1}\) identifies
+\(\F_{p^2}^\times/\Fp^\times\) with the norm-one group.
+By the tangent calculation in \Sec{16.1} the class of
+\(\lambda\) belongs to the subgroup corresponding to
+\(\mu_{2b}\). The images of units of \(O_b\) account for
+\(b\) of these classes. Multiplying by \(1+\ii\) or
+\(1-\zeta_3\), respectively, gives the other \(b\).
+Indeed each of these elements squares to a rational
+integer times a unit, but is not a scalar times a unit
+modulo \(p\), as can be seen in the basis \(1,\ii\) or
+\(1,\zeta_3\). Thus \(L\) contains the reduction of a
+vector of norm \(h=1\) or \(b\), with \(\chi_p(h)=\eps\)
+by the pairing. Take its positive multiples in
+Lemma~\ref{lem:level-prime} to obtain \Eq{local:inert}.
+
+Now let \(p\) split. Lemma~\ref{lem:level-prime}
+gives the scalar sum. In the ordinary disc of \Sec{16.3},
+\(D(t,T)=0\) with \(D_t\) a unit defines \(t=t(T)\).
+Write \(t_0,T_0\) for the actual values, \((C,P)\) for
+the source basis, \(\Phi_T\) for the varying marking
+and \(d=\det\vp\).
+
+For \(\bar g\in L^\perp\) with \(g\in O_b,\ Z_{\deg g}>0\),
+lift the kernel and normalize the quotient as in \Sec{16.2},
+obtaining \(\widetilde g\) with target parameter \(t_g\).
+Geometric nonisogeny implies \(t_g\ne t_0\).
+Both parameters belong to the maximal ideal before adjoining
+level points, so \(\nu(t_g-t_0)\ge1/b\).
+Above \(\lambda(\bar P)\) the special kernel has local
+length \(p\). Weierstrass preparation gives \(p\) roots
+\(T_i\) of \(D(t_g,T)\) in the disc, distinct by separability.
+Thus \(t(T_i)=t_g\).
+
+Every $\Phi_{T_i}^{-1}\widetilde g[p]$ preserves the connected
+line. Its action on the quotient is given by the nonzero scalar
+$z$ in $\bar g(\bar P)=z\lambda(\bar P)$. Its determinant is
+$(\deg g)/d$. Hence its trace is $z+(\deg g)/(dz)$, the trace of
+$\lambda^{-1}\bar g$ in the split quadratic algebra. This is
+zero by orthogonality. All $p$ roots therefore lie in the
+trace-zero part of the graph. Their total contribution before
+weighting is
+\begin{equation}
+  \sum_i \nu(T_i-T_0)=\nu(D(t_g,T_0))=\nu(t_g-t_0)\ge 1/b . \label{f:TP2}
+\end{equation}
+The second equality follows from $D(t_0,T_0)=0$ and the unit
+divided difference in $t$.
+
+As in Lemma~\ref{lem:level-prime}, rank one of the
+geometric Hom group to a fixed quotient identifies
+coincident maps of the same degree up to sign, also
+on reduction. The scalar and trace-zero terms are
+disjoint since \(p\) is odd and their marks invertible.
+Across degrees the multiplicities add. The connected
+lines match throughout the disc. After extracting the
+vertical order by \Sec{15.3}, the Gauss norm argument of
+\Sec{16.5} on \(\nu(T-T_0)\ge r\) counts each listed
+root inside with weight \(\nu(T_i-T_0)-r\). Letting
+\(r\downarrow0\) recovers \eqref{f:TP2} for the entire
+finite list, proving \Eq{local:split}.
+\end{proof}

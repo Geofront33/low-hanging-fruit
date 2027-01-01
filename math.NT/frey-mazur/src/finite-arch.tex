@@ -1,0 +1,207 @@
+\section{The cost per centre and elimination of the height}\slabel{det:arch}
+
+\subsection{The moving centre}\slabel{det:moving}
+Use fundamental domain representatives \(\tau_*\) and
+\(q_*=\exp(2\pi\ii\tau_*)\), so
+\(|q_*|\le\e^{-\pi\sqrt3}<.00434\). A useful elementary bound,
+for \(0<|q|\le X<1\), is
+\begin{equation}\eqn{det:Lambert}
+       |j(q)-q^{-1}|
+       \le\frac{(1+240X(1+4X+X^2)/(1-X)^5)^3
+                              \exp(24X/(1-X)^2)-1}{X}.
+\end{equation}
+Indeed expand \(qj(q)=E_4^3\prod_{m\ge1}(1-q^m)^{-24}\)
+with nonnegative coefficients. In the Lambert sum for \(E_4\)
+bound each denominator below by \(1-X\), and use the
+logarithmic series for the product. At \(X=.00434,.005425\)
+the bounds in \Eq{det:Lambert} are less than \(2100,2650\),
+respectively. Thus at the moving point \(P\),
+\[
+ \begin{aligned}
+ |q_P|^{-1}&\le2101\e^{h_\infty},\qquad
+ -\log|\Delta(q_P)|\le h_\infty+8.4,\\
+ \max_{|T|\le1/4}|j(q_P(1+T))|&\le\e^{h_\infty+9}.
+ \end{aligned}
+\]
+The structure lifts analytically on this disc and each fixed
+\(B_i\) is bounded there.
+
+If \(h_\infty\le22\), use Cauchy's estimate and \Eq{det:arc}
+with parameter \(T\). The cost of the row of order \(k\)
+is at most
+\[
+             n(h_\infty+9)+k(\log4+(h_\infty+8.4)/6)+O_P(1).
+\]
+The parenthesis is at most \(3+21/p+fh_\infty\), since
+\(\log4+8.4/6+1/19<3\).
+
+If \(h_\infty>22\), \Eq{det:Lambert} gives
+\(h_\infty-1<-\log|q_P|<h_\infty+1\).
+Work in \(Q^p=q\) on the disc about \(Q_P\) of radius
+\(\e^{-20/p}/(2p)\). It lies in \(|Q|\le\e^{-20/p}\)
+because \(1-\e^{-1/p}>1/(2p)\).
+Clear poles as at the finite places.
+Here \(|Q^pj|\le1+2100\e^{-20}<\e^{.0001}\), and
+\(Q^{pc}B_i\) is bounded on this compact disc, using the
+cusp width \(p\). For each column \(F\) it follows that
+\(|Q^{pn}F|\le\exp(.0001n+O_P(1))\).
+Cauchy's estimate, the triangular multiplication and
+\Eq{det:arc} give the cost per unit of order
+\[
+  \log 2+20/p+\frac{\log|q_P|}p-\frac{\log|\Delta(q_P)|}{6}
+      \le\log 2+21/p+8.4/6+fh_\infty .
+\]
+The term \((\log|q_P|)/p\) comes from \(|Q_P|/p\).
+The remaining cost is at most \(n(h_\infty+9)+O_P(1)\).
+
+Combining both cases with \Eq{det:Bp} and \Eq{det:pole},
+the total per row before the gains of \Eq{det:gain} is at most
+\begin{equation}\eqn{det:pmain}
+               n(h+9)+k(fh+g)+O_P(1),\qquad g=3+B_p+21/p .
+\end{equation}
+As in \Sec{det:places} a coefficient written using \(B_p\)
+is understood with the final infimum.
+
+\subsection{The other centres}\slabel{det:fixed}
+For \(z=\Im\tau_*\), use the parameter
+\[
+                  w=\frac{\tau-\tau_*}{\tau-\bar\tau_*},
+                  \qquad |w|\le R<1 .
+\]
+We can lift the structure on the upper half-plane, and
+\(|\dd\log q/\dd w|=4\pi z\) at the centre.
+Multiply all columns by \(\Delta(\tau)^n/(1-w)^{12n}\).
+At an elliptic centre the rotation of order \(e\) fixes the
+structure, so the original columns involve only powers \(w^{ek}\).
+Reading the coefficients of these powers after multiplication
+is therefore still triangular with diagonal \(\Delta(\tau_*)^n\).
+This works also at \(e=1\).
+
+For \(i=4,6\) the lattice sum of \(E_i\) gives
+\[
+ \frac{|E_i(\tau)|}{|1-w|^i}
+ \le\frac{(1-R)^{-i}}{2\zeta(i)}
+        \sum_{(a,b)\ne(0,0)}|a\tau_*+b|^{-i}
+ <10(1-R)^{-i}.
+\]
+Indeed \((a\tau+b)(1-w)=a\tau_*+b-w(a\bar\tau_*+b)\).
+For \(a>0\) bound the sum over \(b\) by the peak plus
+the integral, by counting integers on each superlevel interval.
+This gives \((az)^{-i}+(\pi/2)(az)^{1-i}\).
+Use \(z\ge\sqrt3/2\) and \(\zeta(s)\le s/(s-1)\).
+By \(j\Delta=E_4^3,\ 1728\Delta=E_4^3-E_6^2\), the modified
+columns are bounded by a fixed multiple of
+\([1000/(1-R)^{12}]^n\).
+Write \(\Lambda_*=-\log|\Delta(\tau_*)|\).
+Cauchy's estimate, \Eq{det:arc} and \Eq{det:Bp} give the
+total cost per row
+\begin{equation}\eqn{det:rowfix}
+ n(\Lambda_*-12\log(1-R)+3\log10)
+         +ek(B_p-\log(4\pi z R)+\Lambda_*/6)+O_P(1).
+\end{equation}
+
+We have \(\Lambda_*\le2\pi z+24\e^{-2\pi z}/(1-\e^{-2\pi z})^2
+\le2\pi z+.106\).
+At the elliptic points substitute \(z=1,\sqrt3/2\) in the
+first bound to obtain \(6.34,5.55\) as strict upper bounds.
+At the other possible \(R_0\), \Eq{det:Lambert} and
+\(\log^+|j_0|\le41\) give
+\(\pi\sqrt3\le 2\pi z\le41.001\).
+The convex function \((t+.106)/6-\log(2t)\) is less than
+\(2.45\) at both ends of this interval.
+
+\subsection{The comparison with spectral height}\slabel{det:final}
+Introduce the following constants for use in \Eq{det:rowfix},
+\[
+ \begin{aligned}
+ H_1&=6.34-12\log(1-R)+3\log10,&
+ H_0&=H_1-6.34+41.107,\\
+ b_2&=2(B_p-\log(4\pi R)+6.34/6),&
+ b_3&=3(B_p-\log(2\pi\sqrt3 R)+5.55/6),\\
+ b_0&=B_p+2.45-\log R,&
+ B&=m_2 b_2+v^2 m_3 b_3.
+ \end{aligned}
+\]
+For \(j_0\) outside the elliptic values, equal to \(1728\),
+or equal to zero, respectively, take
+\[
+      (H_c,b_c,\gamma)=(H_0,b_0,0),\quad
+                    (H_1,b_2,b_2),\quad(H_1,b_3,vb_3).
+\]
+Apply the product formula in \Eq{det:normalize}. Sum
+\Eq{det:pmain} and \Eq{det:rowfix} from order zero in each
+block. At infinity the number of determinant terms costs
+only \(O_P(L\log L)\). Extending the block at an elliptic
+centre produces the cross term \(\gamma xy\) after division
+by \(L^2\). Let \(L\) tend to infinity for fixed \(P\),
+then \(\epsilon\) decrease to \(1/(p-1)\).
+By \Eq{det:gain},
+\[
+ (x+1/4)S+yW\le d(h+9+H_1rx+H_cy)+
+                      \tfrac12(fh+g+B x^2+b_c y^2)+\gamma xy .
+\]
+Write \(u=u_*,\ C=C_*\) from \Eq{finiteheight}. Rearrangement
+now gives
+\begin{equation}\eqn{det:W}
+ \begin{aligned}
+ \left(\frac{x+1/4}u-d-\frac f2\right)h+yW
+ &\le d(9+H_1rx+H_c y)+\frac{g+B x^2+b_c y^2}{2}\\
+ &\quad+\gamma xy+\frac{C(x+1/4)}u .
+ \end{aligned}
+\end{equation}
+Without the spectral comparison, dropping \(S\) would give
+the negative coefficient \(-d-f/2\) of \(h\), leaving the
+sum \(W\) uncontrolled.
+
+\subsection{One choice of the determinant parameters}\slabel{det:table}
+Take the exact values of \(m_2,m_3\) in \Eq{det:counts}
+and use \(R=p/(p+12)\). For a positive rational \(y\) choose
+\begin{equation}\eqn{det:x}
+ x=x(y)=
+ \frac{1/12-1/(2p)-1/(4u)+(1+y)/D}{1/u-r/D}.
+\end{equation}
+On the \(39\) levels both the denominator and the constant
+term of the numerator are positive. These are rational tests
+using \Eq{finiteheight} and \Eq{finite:delta}. With this choice
+the coefficient of \(h\) in \Eq{det:W} vanishes identically.
+
+To evaluate the right side of \Eq{det:W} we use the same
+upper bounds throughout. Bound \(\pi,\sqrt3\) from below by
+\(3.141592653589793,\ 1.732050807568877\), respectively, in
+the subtracted logarithms. For a positive rational \(z\)
+use a lower bound on \(\log z\) when it is subtracted and
+an upper bound when it is added. For specificity, invert
+first if \(z<1\), and for \(z\ge1\) write \(z=2^a t\) with
+\(1\le t<2\). For both \(t\) and \(2\) use
+\[
+ \log t=2\sum_{i=0}^{21}\frac{w^{2i+1}}{2i+1}+e,\qquad
+ w=\frac{t-1}{t+1},\qquad
+ 0\le e\le\frac{2w^{45}}{45(1-w^2)} .
+\]
+Add the endpoints for the factors, with the appropriate
+multiplicities, and round out to multiples of \(10^{-18}\).
+The lower bound on \(\pi\) follows for instance by taking
+\(14\) and \(5\) terms of the alternating arctangent series
+in \(16\arctan(1/5)-4\arctan(1/239)\).
+
+In these upper bounds substitute \Eq{det:x},
+\(d=(1+r x(y)+y)/D\), and write
+\begin{equation}\eqn{det:quadratic}
+ \begin{aligned}
+ a_0+a_1y+a_2y^2
+    ={}&d(9+H_1rx+H_cy)+(g+Bx^2+b_cy^2)/2\\
+       &+\gamma xy+C(x+1/4)/u .
+ \end{aligned}
+\end{equation}
+Here the symbols on the right denote their rational upper
+bounds just specified. The substitutions increase the bound
+because the multiplying factors are nonnegative.
+All three coefficients are positive. The limiting determinant
+inequality holds for each fixed positive rational \(y\).
+Taking the infimum over these \(y\), by continuity at
+\(\sqrt{a_0/a_2}\), gives
+\begin{equation}\eqn{det:conclusion}
+ W\le\mathcal U(p,j_0):=a_1+2\sqrt{a_0a_2}.
+\end{equation}
+This proves Proposition~\ref{prop:upper}. No parameter varies
+with the Taylor length in the limiting argument.

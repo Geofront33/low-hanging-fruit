@@ -1,0 +1,152 @@
+\section{Positivity on lines and planes}\slabel{planes:parity}
+
+We give the Fourier estimates used to count specializations of
+the graphs. The variables for a Euclidean space and its dual
+are \(y=\pi|x|^2\) and \(v=\pi|\xi|^2\), respectively. The Fourier
+kernel is \(e(-x\cdot\xi)\). First, on \(\R^4\) the diagonal
+function \(W\) is its own Fourier transform. Indeed the transform of
+\[
+ (1-u)^{-2}\exp\big(-y(1+u)/(1-u)\big)
+\]
+replaces \(u\) by \(-u\) and \(y\) by \(v\), and \(d^\circ\)
+uses only even coefficients. Its restrictions to linear subspaces
+thus have nonnegative transforms, by integration in the orthogonal
+complement. The integrals of \(W\) in dimensions one through four
+are \(J_1,\eta,J_1,1\) with \(J_1=823055/800000\). In fact, using
+\(\int_{\R}(\pi x^2)^j\e^{-\pi x^2}\,\dd x=(2j)!/(4^jj!)\), we have
+\begin{equation}
+\begin{split}
+ \Phi(y)&=\int_\R W(y+\pi x^2)\,\dd x\\
+ &=\frac{\e^{-y}}{800000}
+    (823055+57840y-11448y^2-11648y^3+1456y^4).
+\end{split}                                                        \eqn{diag:phi}
+\end{equation}
+Thus \(\Phi>0\), and \(\Phi\) decreases and is convex on \([0,6]\).
+Moreover \(W(y)\le 2\e^{-3y/4}\) for \(y\ge0\). For the derivative
+tests use Sturm division after removing the exponential as in
+\Sec{6.3}. For the last test \(2\sum_{j=0}^{10}(y/4)^j/j!-P(y)\)
+starts positive and has no root in \([0,\infty)\).
+
+\subsection{The two parity classes}\slabel{planes:transforms}
+For either pair in \Eq{offkernel} write \(F_\nu(v)\) for the
+two-dimensional transform of \(W_\nu(y)\). The ordinary Laguerre
+generating function and the Gaussian transform give
+\[
+ P_j(y/t)\ \longmapsto\
+       t\e^{-tv}\sum_{k=0}^j(-1)^k L^{(0)}_k(2tv),
+\]
+since \(L_j^{(1)}=\sum_{k=0}^j L^{(0)}_k\). Write
+\(D=W_1-W_0,\ D^*(v)=F_0(v/4)-F_1(v/4)\). Then
+\begin{equation}
+ W_0,\quad D,\quad F_0,\quad F_1+D^*/4,\quad
+ F_0+F_1,\quad F_0+F_1+D^* \quad\text{are positive on }[0,\infty).
+                                                                    \eqn{planes:signs}
+\end{equation}
+The functions \(W_0,W_1\) decrease and are convex on \([0,6]\)
+and \([0,12]\), respectively. Both satisfy
+\(W_\nu(y)\le10\e^{-y/4}\) for \(y\ge56\).
+
+% @source graph/radial.py | Signs and derivatives of the radial functions
+For a finite positivity test, write each function in question,
+including the negative first derivatives and the second derivatives,
+as \(\sum_{t=1/2,1,2}\e^{-y/t}P_t(y)\) with \(\deg P_t\le8\).
+For \(D^*\) only \(t=2\) remains. Multiply by \(\e^{y/2}\).
+On \([l,l+1]\), put \(y=l+z,\ h_t=1/2-1/t\). The polynomial
+\[
+ U(z)=\sum_t\e^{l h_t}P_t(l+z)
+                     \sum_{j=0}^{30}(h_t z)^j/j!
+\]
+has uniform absolute error at most
+\[
+ \epsilon_l=\sum_t \e^{l h_t}\frac{|h_t|^{31}}{31!}
+                   \sum_{j=0}^8\big|[z^j]P_t(l+z)\big|.
+\]
+Check positivity of the Bernstein coefficients of degree 38,
+\[
+     \sum_{j=0}^i\frac{\binom ij}{\binom{38}j}[z^j]U(z)-\epsilon_l,
+                         \qquad 0\le i\le38.
+\]
+If necessary bisect using the two edges of the triangle of
+successive adjacent averages, with the right edge in reverse
+order. The procedure gives positive coefficients on every unit
+interval from zero to 110 for \Eq{planes:signs}, and up to the
+stated endpoints for the derivatives. Only the first \(W_0\)
+needs bisection, to depth at most two. Beyond 110, every
+coefficient of \(P_2(110+z)\) exceeds the sum of the absolute
+values of the corresponding coefficients for \(t=1/2,1\)
+times \(\e^{110h_t}\). For the tail of \(W_\nu\), expansion of the
+Laguerre polynomials gives
+\[
+ \sum_{j=0}^8 56^j |[y^j]P_t(y)|\le
+ \begin{cases}
+  3\cdot10^{11}&t=1/2,\\
+  4\cdot10^{10}&t=1,\\
+  11\cdot10^6&t=2
+ \end{cases}
+\]
+for either pair. Each \(y^j\e^{-y(1/t-1/4)}\) decreases
+from \(56\) on. Multiply the three bounds by
+\(\e^{-98},\e^{-42},\e^{-14}\), respectively, and use
+\(\e^{14}>1200000\) by the series through term 29.
+
+Direct substitution gives \(W_0(0)=1\). Define
+\[
+ E_i=F_i(0),\quad S_3=\tfrac14(E_0+3E_1),\quad
+ S_4=\tfrac12(E_0+E_1),\quad
+ J_0=\frac1{\sqrt\pi}\int_0^\infty W_0(y)y^{-1/2}\,\dd y .
+\]
+In particular \(E_0\) agrees with \Eq{6.4}. The following entries
+are rounded down with error less than \(10^{-7}\). We use the
+formulas themselves for the comparisons.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Pair&\(E_0\)&\(S_3\)&\(S_4\)&\(J_0\)\\
+\midrule
+1&.9511235&1.0948434&1.0469368&.9793186\\
+2&.9031586&1.1174830&1.0460416&.9513370\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Lattice estimates}\slabel{planes:lattice}
+For any \(L\subset\C\) of rank two and covolume \(V_L\) the
+sum of \(W_0(2\pi|f|^2/X)\) over \(f\in L\) is at least
+\(XE_0/(2V_L)\) by Poisson summation. Where norms are integral,
+we may replace \(W_0\) by \(W_{|f|^2\bmod2}\). We may also replace
+\(E_0\) by \(S_3\) or \(S_4\), respectively, in the following cases.
+
+\smallskip\noindent
+\emph{Eisenstein integers.}
+If \(L\) has odd index in \(\Z[\zeta_3]\), the even norms in
+\(L\) occur on \(2L\), since the reduction of the ring modulo
+two is a field. Add \(W_1\) on \(L\) and \(W_0-W_1\) on \(2L\).
+Index the two dual sums by \(\xi\in L^*\), using
+\(\xi/2\) in the second. After removing the common factor
+\(X/(2V_L)\), their combined summand is
+\(F_1(v)+D^*(v)/4,\ v=\pi X|\xi|^2/2\). Its value at zero is
+\(S_3\), and \Eq{planes:signs} applies.
+
+\smallskip\noindent
+\emph{Gaussian integers.}
+If \(L\) has odd index in \(\Z[\ii]\), parity of the norm
+is a nonzero linear form on \(L/2L\). The dual of its kernel
+in \(L\) is \(L^*\) together with a coset of half frequencies
+\(\xi/2\), where \(\xi\) runs through a nonzero class modulo
+\(2L^*\). Thus on \(L^*\) we have \((F_0+F_1)/2\), and the
+term at each \(\xi/2\) contributes \(D^*(v)/2\). Pair this
+term with the term at \(\xi\), leaving zero untouched.
+Again \Eq{planes:signs} applies and the value at zero is \(S_4\).
+
+For sums over nonzero vectors up to sign, subtract one and
+divide by two. On a line we can always retain \(W_0\), whose
+transform is the integral of \(F_0\) in the other dimension.
+Thus for integral \(d>0\) we have
+\begin{equation}
+ 24\sum_{j\ge1}W_{dj^2\bmod2}(2\pi d j^2/A)
+ \ \ge\ 12\big(J_0\sqrt{A/(2d)}-1\big)_+ .                         \eqn{planes:line}
+\end{equation}
+All these estimates use the weight at the origin before any
+subtraction. In portions of a lattice with a prescribed tangent
+direction, we use the stronger parity estimates only if the
+corresponding index condition holds.

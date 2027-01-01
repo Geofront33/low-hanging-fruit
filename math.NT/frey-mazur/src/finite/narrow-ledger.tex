@@ -1,0 +1,239 @@
+\subsection{Local estimates for the narrow radial relation}
+\label{vfour:narrowledger}
+
+Retain the notation of \S\ref{vfour:radial-weights}. Use
+\Eq{18.1} with \(P=p,\ \kappa=k=5/4\), writing \(A'=pT\)
+to distinguish the width from the rounded degree coefficient
+\(A\). Take the second pair of \Eq{offkernel} with
+\(E=E_0,J=J_0\) as in \Sec{planes:parity}. Thus
+\[
+ a_h=24W_{h\bmod2}(2\pi h/A'),\qquad
+ b_h=24qW_{h\bmod2}(2\pi h/B).
+\]
+The constant \(K\) in \eqref{f:NW1} is precisely
+\(K^\circ-12q\log p\) of \Sec{19.3}.
+% @source preliminary.py verify/radial.py | Sign and shape tests for the second pair of kernels
+
+\paragraph{The two real depths.}
+Write \(x=d_1\ge y=d_2\ge200,\ L=12\pi-7.4<31\).
+Apply \eqref{eq:radial-circle}--\eqref{eq:radial-return}
+with \(Y_i=6,\ l_i=d_i-L\), since \(2\pi v_i\ge d_i+7.4\).
+By \eqref{f:TR5} the position is opposite. Thus each
+\(i,j\) admits one trace-zero translation. Keep \(ij\le84\)
+and take the limit, saving
+\[
+  \sum_{ij\le84}\frac{b_{ij}}p\min\{i(x-L),j(y-L)\}.
+\]
+The part \(\min(i,j)(y-L)\) of each minimum supplies
+\(\gamma(y-L)\), giving \(R_0\) in \eqref{f:NW1}.
+Increasing \(s-\delta\) to \(A=s-\delta_-\) raises the
+right side and decreases the left side. The
+remaining part vanishes for $i\ge j$ and for $i<j$ is
+$\min\{i(x-y),(j-i)(y-L)\}$. Thus we may add
+\begin{equation}
+ \sum_{\substack{i<j\\ij\le84}}
+ \omega_{ij}\min\{i(x-y),(j-i)(y-31)\},\qquad
+ \omega_{ij}=
+ \left\lfloor\frac{\lfloor b_{ij}\rfloor_{10^{-11}}}{p}
+ \right\rfloor_{10^{-8}} \label{f:NW3}
+\end{equation}
+to the expression bounded above by zero in \eqref{f:NW2}.
+The sum is concave on the ordered region. 
+
+\subsubsection{The two plane bounds}
+For an upper bound $r$ on the square of the covolume, set
+$D_0=E,D_2=S_4,D_3=S_3$. For $i=0,2,3$ define
+\[
+ P_i(X)=\max\{0,\lfloor6XD_i\rfloor_*-12,\mathcal V_i(X)\},
+ \quad \mathcal G_i(r)=P_i(T/\sqrt r),\qquad
+ \mathcal H_i(r)=qP_i(B/\sqrt r).
+\]
+The star means downward rounding to \(10^{-11}\).
+The area term is \Eq{pair:area}. For \(\mathcal V_i\)
+use \eqref{eq:shape} with steps \(1/104,1/52\),
+discarding a rectangle only if its left \(u\) and
+right \(c\) violate the shape inequality. Take vectors
+\(0\le n\le2,\ |m|\le3\), requiring \(m>0\) for
+\(n=0\). Round the squared lengths up to multiples of
+\(2^{-18}\).
+For $X<1/2$ put
+$\mathcal V_i=0$. Otherwise replace $X$ by
+$\min(4,\lfloor128X\rfloor/128)$ and $2\pi$ by $6.2831854$.
+Round the resulting kernel arguments upwards to multiples
+of $1/4096$, and round values down with the star convention.
+Discard even terms above argument $6$, odd terms above $12$.
+A squared length above $16$ already exceeds both windows.
+These tests use monotonicity only inside the two windows.
+At type zero use the even kernel throughout. At type three
+use the odd kernel on the three nonzero parity classes.
+At type two use the two nonzero classes with the least
+total improvement over the even sum. This allows any
+assignment of the privileged classes. Multiply by $24$,
+counting one representative per sign, and minimize over
+all surviving rectangles.
+% @source integers.py | Minima on the 2852 rectangles of lattice shapes
+There are \(2852\) rectangles, \(449\) scales and \(17\)
+representatives.
+
+\subsubsection{The integral alternatives}
+Use the two spectral multipliers of \eqref{f:NW2}, reordered here
+as $a\ge b$, and $c=a+b$. Put
+\[
+ \begin{gathered}
+ B_4=g_4-6q-cU,\qquad B_6=g_6-4-cV,\qquad
+ B_R=g_6-4q-aV-bJ_2,\\
+ L(m)=\max(0,4\lfloor J\sqrt{A'/(6m)}\rfloor_*-4).
+ \end{gathered}
+\]
+The centres and tangent test of Section~\ref{s:17} distinguish
+the two orders in the reversed cubic case. Charging the
+larger numerator cost to $a$ is safe in both orders.
+The positivity tests of Section~\ref{vfour:radial-weights}
+ensure nonnegativity for these cases away from $p$.
+For $5\le\ell<211$ put $r=2$ if $\ell\equiv1\bmod4$
+and $r=0$ otherwise, and set $h=3.97c[\ell=5]$.
+Use Section~\ref{s:balance:local}
+for the common trace, trace zero, quadratic and cubic
+alternatives. The trace test uses $16\ell<p^2$.
+A lower bound $y_\ell$ for the integral term is the minimum
+of the following four expressions
+\[
+\begin{split}
+ &h+\min\{\mathcal G_3(\ell-1/4),\mathcal G_2(\ell-1),
+       \mathcal G_0(\ell-[r=2]-4[r=0])\},\\
+ &\mathcal G_r(\ell)+\mathcal H_r(\ell),\\
+ &B_4+h+[r=2]\min(\mathcal G_2(\ell^2),bU),\\
+ &\begin{cases}
+ B_6+\min(\mathcal G_3(3\ell^2/4),bV),&\ell\equiv1\bmod3,\\
+ \min\{B_R+L(\ell),\max(B_6,L(1)-cV)\},&\ell\equiv2\bmod3 .
+ \end{cases}
+\end{split}
+\]
+Each minimum accounts for alternatives at that one place.
+For integral primes $\ell\ge211$ set $y_\ell=0$.
+At \(p\) use Proposition~\ref{prop:pdisc} since
+\(5/4<\sqrt{211}/9\). The two level tests of
+\S\ref{vfour:radial-weights} suffice. Discard the surplus.
+
+\subsubsection{The two small integral primes}
+
+Use the primitive and noncyclic lattices of Section~\ref{s:21}
+with the same normalization of local intersection lengths.
+Write
+\[
+ \mathcal S_\ell(r,i,z)=
+ \sum_{h=0}^{5}(\mathcal G_i(r\ell^{2h})+
+                        z\mathcal H_i(r\ell^{2h})).
+\]
+For each $\ell,e$ put $D(n)=B_{\nu_\ell(n)}$, where
+$B_0=1$, $B_1=2$ and $B_{i+2}=\min(B_i+e,\ell B_i+2)$.
+Use the lower values $\mathcal W_n,\mathcal Z_n$ of
+$W_{n\bmod2}$ at $2\pi n/A'$ and $2\pi n/B$, respectively,
+with the same upward argument grid and window cutoffs as for
+$\mathcal V_i$. Define
+\[
+\begin{aligned}
+ T_{\ell,e}(d)&=\frac{24}{e}\sum_{i=1}^{128}
+                       D(di^2)\mathcal W_{di^2},\\
+ N_{\ell,e}(d)&=T_{\ell,e}(d)+
+  \frac{12q}{e}\sum_{n=1}^{90}r_{\ell,d}(n)D(n)\mathcal Z_n,\\
+ T_{\ell,e}&=\min_{d\in\{1,2,3,6\}}T_{\ell,e}(d),\qquad
+ N_{\ell,e}=\min_{d\in\{1,\ell\}}N_{\ell,e}(d).
+\end{aligned}
+\]
+The first sum counts positive multiples on the ray. In the
+second sum $r_{\ell,d}(n)$ counts all signed triples of
+integers, so that the factor $24$ is halved. The ternary
+forms and congruences are
+\[
+\begin{array}{c|c|c}
+(\ell,d)&\text{equation}&\text{congruence modulo two}\\\hline
+(2,1)&n=x^2+y^2+z^2&\text{none}\\
+(2,2)&4n=x^2+y^2+2z^2&x=y=z\\
+(3,d)&4n=x^2+3y^2+(12/d)z^2&x=y .
+\end{array}
+\]
+For each type take the planes or the lattices above and add
+the two spectral payments with their own coefficients.
+For the noncyclic type of index twelve the extra denominator
+pays at least $5\min(a,b)$. Thus $y_2$ is the minimum of
+\[
+\begin{gathered}
+ \mathcal S_2(7/4,0,0)+21.98c,\qquad
+ \mathcal S_2(2,0,1)+25.83c,\\
+ \mathcal G_2(1)+\mathcal H_2(1)+\mathcal G_0(16)+
+      \mathcal H_0(16)+6.80c,\qquad
+ T_{2,3},\qquad N_{2,12}+5b,\qquad N_{2,6}.
+\end{gathered}
+\]
+At two, a projectively trivial supersingular place with
+nonzero trace is covered by the third entry. The same plane
+bound holds there with the larger discount $25.83c$ by
+\Eq{small:trivial}.
+Put $g=\mathcal G_3(3/4)$, $h=\mathcal H_3(3/4)$,
+$j=\mathcal G_3(27/4)$, $r=\mathcal H_3(27/4)$.
+The seven alternatives for $y_3$ are
+\[
+\begin{gathered}
+ \min(\mathcal S_3(11/4,3,0),\mathcal S_3(2,2,0))+17.40c,\\
+ \min(\mathcal S_3(3,0,1),g+h)+17.61c,\\
+ \tfrac13\min(2g+h+r,2h+g+j)+c,\\
+ (g+h+2j+2r)/3+\min(a+6.9b,b+6.9a),\\
+ 2(g+h)/3+6.9c,\qquad T_{3,2},\qquad N_{3,6}.
+\end{gathered}
+\]
+Again take the minimum. The three middle terms are ordered
+by the number of shallow ends in the wild cyclic case,
+starting with two. These payments already include the
+denominators in \eqref{f:NW2}.
+
+\subsubsection{Polar columns of the narrow comparison}
+
+Let $m=D u$, $n=D v$, with $(u,v)=1$ and
+$\lambda=v/u\bmod p$. For $a^-_h,b^-_h$ the downward star
+roundings of the full weights, set
+\[
+ \Gamma(u,v)=\frac1p
+   \sum_{\substack{ij\le14000\\i\equiv\lambda j\bmod p}}
+                     a^-_{ij}\min(iu,jv)
+ + \sum_{\substack{ij\le84\\i\equiv-\lambda j\bmod p}}
+                     b^-_{ij}\min(iu,jv).
+\]
+Here $i,j$ are positive. For $\ell<211$ put
+\[
+ I_\ell(h)=\sum_{\substack{k\ge1,\ hk^2\le14000\\\ell-1\mid k}}
+       a^-_{hk^2}(1+\nu_\ell k+[\ell=2,\ 2\mid k]).
+\]
+Use $I_\ell=0$ elsewhere. The same equality-ray calculation
+as in Section~\ref{vfour:smallplaces} gives
+$G_\ell\ge D\Gamma(u,v)+I_\ell(uv)$. In particular only the
+first term is scaled by $D$.
+
+Let $\alpha_1,\alpha_2$ now be the two spectral multipliers
+in their original order and let $f_\ell(m)$ be
+\[
+ f_\ell(m)=
+ \begin{cases}
+ m+6+d^{\rm plain}_{2,2}(m)&\ell=2,\\
+ m+3+d_{2,3}(m)&\ell=3,\\
+ m-w_2(m)+3.97[\ell=5]&\ell\ge5 .
+ \end{cases}
+\]
+The plain version drops the extra improvement for an even
+order at two. Substituting one alternative per place in
+\eqref{f:NW2} gives the constant
+$\sum_{\ell<211}y_\ell\log\ell-R_0-cC_{120}(200)$,
+the two depth coefficients of \eqref{f:NW2}, and at each pole
+the column
+\[
+ D\Gamma(u,v)+I_\ell(uv)-A(m+n)
+    +\alpha_1 f_\ell(m)+\alpha_2 f_\ell(n)-y_\ell
+\]
+in units of $\log\ell$. If the orientation has been
+forgotten, assign the larger multiplier to the smaller
+value of $f_\ell$. This can only decrease the column.
+For $(\alpha_1,\alpha_2)=(A,A-\gamma)$ both depth
+coefficients vanish. For other choices the depth terms
+must be retained.
+% @source ledger77.py disp83.py | Net contribution at a pole, with either orientation
+Further rounding of each lower bound is always downwards.

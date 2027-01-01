@@ -1,0 +1,60 @@
+\subsection{The third lifting layer at an ordinary binary fibre}
+\label{vfour:ordinary8}
+
+For the ordinary case $G_1$ of Section~\ref{vfour:markedtwo}
+there is a uniform choice for the sublattice at the third
+layer. We give the local statement with its field of definition
+explicit.
+
+\begin{lemma}\label{lem:ordinary8}
+Let $A,B$ be elliptic curves with good ordinary reduction
+over $\mathbf Z_2$.
+Write $A_0,B_0$ for their special fibres and take
+$f\in\operatorname{Hom}_{\mathbf F_2}(A_0,B_0)$.
+Then $2f$ lifts to a homomorphism modulo $8$.
+\end{lemma}
+
+\begin{proof}
+Base change to $R=W(\overline{\mathbf F}_2)/8$ with
+Witt vector Frobenius $\sigma$. Choose generators
+$x\in T_2A_0(\overline{\mathbf F}_2)$ and
+$y\in T_2B_0^t(\overline{\mathbf F}_2)$ on the two
+rank-one \'etale modules. Form the quotient of Serre--Tate
+pairings
+\[
+    u=q_A(x,f^t y)/q_B(fx,y)\in 1+2R .
+\]
+We use \cite[Theorem~2.1(1),(2),(4), pp.~148--149]{Katz}.
+The construction there on pp.~150--152 also gives
+equivariance under the residue-field automorphism. Indeed
+one lifts a torsion point and takes a sufficiently high
+multiple by a power of two to remove the choice of lift.
+Both operations and the pairing with the dual module
+commute with transport by \(\sigma\).
+Hence $\sigma(u)=u^{ab}$, where
+$\sigma x=ax$ and $\sigma y=by$ for units $a,b\in\mathbf Z_2$.
+Here both lifts and the special-fibre map have the specified
+fields of definition. Writing $u=1+2z$, reduction of this
+identity modulo $4$ gives $\bar z^2=\bar z$. Thus
+$u^2=1+4(z+z^2)=1$ in $R$. Bilinearity now gives the lifting
+condition in part (4) for $2f$ on all pairs of arguments.
+Uniqueness gives descent to $\mathbf Z/8\mathbf Z$.
+Equivalently one can use the same calculation over a sufficiently
+large finite unramified extension and descend there.
+\end{proof}
+
+In the rank-two lattice of $G_1$ let $L_1$ be an index-two
+sublattice lifting modulo $4$ as before. We can take
+$L_2=2\mathbf Z^2$ by Lemma~\ref{lem:ordinary8},
+since it is contained in every such $L_1$
+and $[L_1:L_2]=2$. The later choices of index two are made
+inside this fixed $L_2$. At a lattice of index two the minimum
+in the recursion of Section~\ref{vfour:markedtwo} may therefore
+be replaced by its term \((2,0,2)\). Retain the individual
+guaranteed depths, excluding the corresponding maps from
+the layers of the recursion already counted.
+% @source mark2.py | Fixed index-four lattice on the ordinary fibre
+This does not add a
+second credit for any map. No analogous choice is needed for
+the other three sources or for a residue field larger than
+$\mathbf F_2$.

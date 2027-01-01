@@ -1,0 +1,288 @@
+\section{Compatibility across the places}\slabel{core:compatible}
+
+There are two distinct reasons to retain a local choice.
+First, several inequalities can take their minima at
+incompatible choices at a single prime. Second, choices at
+different primes can be incompatible with global reciprocity.
+We give the precise forms of both restrictions. The first
+is already useful in the affine comparison at large primes.
+We need the second only at the lower seven primes.
+
+\subsection{Combining inequalities before choosing local data}
+\label{vfour:separation}
+
+Suppose that a prime admits two orientations. In two
+rows let their costs be \((u,w)\) and \((w,u)\),
+where \(u<w\). Taking separate minima gives \(2u\) as a lower
+bound for their sum. The sum at either actual orientation is
+\(u+w\). Keeping the orientation until after addition recovers
+the entire difference. If a column already groups several
+choices, every entry must be a lower bound for all of them.
+
+By a row we mean one necessary inequality, for instance
+\Eq{core:master} with a particular choice of weights. On a fixed
+region let \(x\) denote the real variables. For each prime \(\ell\)
+in a finite set \(L\) there is a choice \(e_\ell\) from a finite
+nonempty list \(E_\ell\). Include the possibility of no pole
+whenever it has not been excluded. Outside \(L\) allow an unknown
+finite set \(T\) of primes with choices from a common finite
+list \(E_*\), and suppose \(\sum_{\ell\in T}\log\ell\le M\).
+The logarithm is included in the entries for \(L\) and left
+explicit in the last sum.
+
+\begin{lemma}\label{lem:separation}
+Suppose every admissible point satisfies, for all rows \(j\),
+\[
+ A_j(x)+\sum_{\ell\in L} C_{j\ell}(e_\ell)
+       +\sum_{\ell\in T} C_{j*}(e_\ell)\log\ell\le0
+\]
+with the same choices. Take any nonnegative linear combination,
+dropping \(j\) on the resulting functions. Put
+\(m_\ell=\min_{E_\ell} C_\ell\) and
+\(m_*=\min(\{0\}\cup C_*(E_*))\).
+If \(a\le A(x)\) on the region, then
+\[
+ v+\sum_{\ell\in L}(C_\ell(e_\ell)-m_\ell)
+   +\sum_{\ell\in T}(C_*(e_\ell)-m_*)\log\ell\le0,
+ \qquad v=a+\sum_{\ell\in L}m_\ell+M m_* .
+\]
+\end{lemma}
+\begin{proof}
+Subtract the minima in the combined row. The tail contributes
+at least \(M m_*\) before its excesses, since \(m_*\le0\).
+\end{proof}
+
+Thus \(v>0\) excludes the region. Even when \(v\le0\), a choice
+at \(\ell\in L\) with \(v+C_\ell(e)-m_\ell>0\) can be removed
+from \emph{every} row. The tests of
+Sections~\ref{vfour:hightrees} and~\ref{vfour:cells} use
+both implications. Section~\ref{vfour:commonprices} retains
+the excesses to find how much they must contribute together
+under reciprocity. An empty mandatory list excludes a region
+before taking minima.
+
+\paragraph{A cover by different rows.}\label{par:cover}
+We shall also combine rows by taking a maximum. Suppose
+the remaining data are a cell \(J\) of a cover, a mark
+\(t\) and labels \(b_h\) satisfying
+\[
+        \sum_h c_{ih}(b_h)\le B_{iJ}(t)
+                      \qquad(i\in I(J,t)).
+\]
+The nonempty set \(I(J,t)\) consists of comparisons valid
+on that cell at that mark. It can be reduced arbitrarily
+as long as it remains nonempty. If all labels can be kept
+together, take the maximum of the differences (left minus
+right) over \(i\) before minimizing over the data.
+The following bound permits separate lists. Choose
+\(\beta_i>0\), constants \(\delta_{ih}\) and a common \(K\).
+Then necessarily
+\begin{equation}\eqn{core:cover}
+ \sum_h\min_i\{\beta_i c_{ih}(b_h)+\delta_{ih}\}
+ +\min_J\max_{i\in I(J,t)}
+   \{K-\beta_i B_{iJ}(t)-\textstyle\sum_h\delta_{ih}\}\le K .
+\end{equation}
+In each term of the sum allow all rows used anywhere
+in this cover. Indeed take the true \(J,t\) and a maximizing
+row there. The sum for that row is at most \(K\) after
+cancellation of the shifts. Only decreases follow. One may
+round each term down or enlarge each \(B_{iJ}\) before this
+operation. Named primes can be labels, including their empty
+choices. A shift on a list of unknown multiplicity is zero.
+Any truncation of a list must retain every entry affordable
+in that row on every cell where the row is used.
+
+\subsection{A Hilbert symbol attached to the marking}
+\slabel{words}\label{vfour:symbol}
+
+In a reciprocal identity we must specify more than the
+sign \(\eps\). The marking identifies two finite \'etale
+algebras. A change in one local identification would
+generally prevent the two arguments of the symbol from
+being the specializations of a global pair.
+
+For the seven primes \(211\le p<251\) take \(D=1\)
+in the square class and \(D=D_-\) otherwise. Choose
+\[
+               \vp_D=u\vp,\qquad u^2=D/\mu
+                  \quad\text{in }\Fp^\times .
+\]
+This is one global normalization. It leaves \(S,Z\)
+unchanged, and the two choices of \(u\) agree on points
+modulo sign. We still seek a lift of \(\vp\).
+Let \(G=\mathbf F_p^*/\{\pm1\}\) have
+order \(n=(p-1)/2\). We use the following generators \(g\),
+with \(g^n=-1\) in \(\mathbf F_p^*\). Write \(\operatorname{ind}\)
+for the index in \(G\) to the base \(g\), and put
+\(h=\operatorname{ind}2,\ v=\operatorname{ind}D,\ d=(h,n)\).
+\[
+\begin{array}{r|rrrrrrr}
+ p&211&223&227&229&233&239&241\\\hline
+ D_-&2&-1&2&2&3&7&7\\
+ g&7&5&5&7&5&7&7\\
+ h&34&12&72&111&108&66&70\\
+ d&1&3&1&3&4&1&10
+\end{array}
+\]
+A word is a vector in \(\mathbf F_2^G\). In additive indices
+let \(R e_i=e_{i+1}\), \(J e_i=e_{-i}\) and
+\[
+ [A,B]_i=\sum_{j\bmod n}A_jB_{i+j},\qquad D_cB=[c,B].
+\]
+Coordinate \(i\) corresponds to the class of \(g^i\),
+with \(i=0\) at the identity. We also use the group
+elements themselves as subscripts.
+
+\begin{lemma}[Global compatibility]\label{lem:marked-reciprocity}
+Let \(P\) denote the universal point modulo sign on the finite
+\'etale scheme \((E[p]\setminus 0)/\{\pm1\}\), and let
+\(\mathcal A\) be its coordinate algebra. For any fixed binary
+word \(c\) put
+\[
+ f_E(P)=\prod_{c_i=1}\psi_{g,E}(g^iP),\qquad
+ T_w(a)=\sum_{\lambda\mid w}
+        (f_E(P),f_F(a\vp_D P))_{\lambda,2}.
+\]
+In the second argument use the same product of division
+polynomials on \(F\). Here \(\psi_g\) is the odd division polynomial with leading
+term \(g(-x/y)^{1-g^2}\) at the origin, the symbols are additive
+quadratic Hilbert symbols and the sum runs over the field
+factors of \(\mathcal A\otimes\mathbf Q_w\). Then
+\begin{equation}
+                  \sum_w T_w=0. \label{f:Q1}
+\end{equation}
+A simultaneous local quadratic twist does not change \(T_w\).
+On reversing the two ends with \(D\vp_D^{-1}\), the word becomes
+\(R^{-v}JT_w\). An odd place of potentially good reduction at
+both ends gives zero.
+\end{lemma}
+
+\begin{proof}
+The division polynomials used here are even as functions on
+the curve. They have neither poles nor zeros on the points
+in question, since \(p\nmid g\). A change of equation
+contributes a \((g^2-1)\)-st power. For a quadratic twist the
+scale factor has square in the base, and \(4\mid g^2-1\).
+Both arguments belong to the \emph{same} algebra because
+\(\vp_D\) is defined over \(\mathbf Q\). Apply Hilbert reciprocity
+to each number field factor and sum, using
+\cite[Corollary 14.6.2 and (12.5.5), (12.5.8)]{Voight}.
+For the reversal use the bijection \(P'=a\vp_D P\). The
+new coordinate \(a'\) satisfies \(a'D\vp_D^{-1}P'=P\),
+so \(a'=1/(aD)\). The symmetry of the Hilbert symbol now
+gives the claimed reversal.
+
+For the assertion at odd places factor \(\psi_{2g}\) in
+two orders. With \(\psi_2=2y+a_1x+a_3\) this gives
+\[
+ \psi_g(2P)=\frac{\psi_2(gP)}{\psi_2(P)}
+             \frac{\psi_g(P)^4}{\psi_2(P)^{g^2-1}}.
+\]
+The last fraction is a square even on the quotient by sign,
+since \((g^2-1)/2\) is even.
+Normalize the valuation on the field of the point modulo sign
+to have value group \(\mathbf Z\). Extend it without
+renormalizing to a field of good reduction.
+In a good model, if \(P\) reduces to a nonzero point then the
+reductions of \(P\) and \(gP\) both have odd order \(p\).
+The two values of \(\psi_2\) are therefore units. Thus
+doubling multiplies the valuation of \(\psi_g\) by four. Its orbit is finite, so this valuation vanishes, even
+at \(\ell=g\). A good equation has unit discriminant.
+Thus the valuation on the original equation is
+\((g^2-1)/12\) times the valuation of its discriminant.
+This is an even integer since the factor is \(2\) or \(4\). If \(P\) reduces
+to zero then \(\ell=p\). On a short good model the leading term
+gives valuation \((g^2-1)v_\ell(x(P))/2\). Changes between
+short equations scale \(x\) and \(\psi_g\) with weights
+\(2\) and \(g^2-1\), so the same equality holds on the
+original short equation, where \(x(P)\) belongs to the
+point field modulo sign. Both arguments of the odd symbol
+therefore have even valuations.
+\end{proof}
+
+
+The dimension \(n\) counts the coordinates of the identity,
+without any assertion of independence. In particular \(n=119\)
+at \(239\). There a natural projection used to evaluate the
+odd matched contributions has a six-dimensional kernel.
+The missing conditions separate into two triples, one
+for each curve, by Lemma~\ref{lem:cubics}. We compute the words at infinity and at odd
+matched poles in \S\ref{vfour:tate-words}, those at the
+single poles in \S\ref{vfour:law}, and the dyadic possibilities
+in Section~\ref{part:two}.
+
+\subsection{A lower bound with prescribed sum}\slabel{core:sum}
+
+After subtracting minima as in Lemma~\ref{lem:separation}
+we have nonnegative costs. For an optional prime in the
+tail we can replace the logarithm in its excess by a lower
+bound. At a specified prime we keep the excess corresponding
+to its actual word. When there is more than one local
+description of a word, taking the smallest such excess is
+permitted. We record the elementary principle that lets us
+keep the relation \eqref{f:Q1} during these minimizations.
+
+For functions on a finite binary vector space \(V\) with
+values in \([0,+\infty]\), set
+\[
+               (f*g)(v)=\min_{a+b=v}\big(f(a)+g(b)\big).
+\]
+A minimum over an empty set is \(+\infty\). The identity
+for this operation is zero at \(0\) and infinite elsewhere.
+We call individual entries of a list \emph{labels}. A label
+can carry more data than its word, for example an integer
+or a lift of a projected word.
+
+\begin{lemma}\label{lem:sum}
+Suppose each of \(k\) lists must supply one label, with
+word in \(V\) and nonnegative cost. In addition, any
+finite number of other contributions may occur. Let
+\(c(w)\) be a common nonnegative lower bound on the cost
+of one such contribution with word \(w\). All the words
+together must sum to \(v\).
+Let \(f_i(w)\) be the least cost of a label of word \(w\)
+in list \(i\). Put
+\[
+ D(v')=\min_{\substack{U\subset V\setminus\{0\}\\
+                       \sum_{w\in U}w=v'}}
+                              \ \sum_{w\in U}c(w).
+\]
+Then the total cost is at least
+\begin{equation}\eqn{core:convolution}
+                     (f_1*\cdots*f_k*D)(v).
+\end{equation}
+The same assertion holds after any linear projection,
+using minima over its fibres and the projected target.
+For a fixed tuple of projected words passing a cost test,
+each original label in those fibres whose original total
+cost can still pass must be allowed in the unprojected test.
+\end{lemma}
+\begin{proof}
+Among the additional contributions drop the zero words and
+pairs of identical words. This preserves the sum and cannot
+increase the cost. Replacing each remaining cost by \(c(w)\)
+gives the lower bound \(D\) for the required difference.
+The contributions of the \(k\) lists are still compulsory,
+even at word zero. Minimize over their words, which gives
+\Eq{core:convolution} by associativity of addition.
+Projection preserves the equation on the sum and the
+replacement by fibre minima decreases costs. It preserves
+a necessary condition only. To recover all possible solutions
+we must allow the whole preimage subject to the original
+budget. In particular the projected cost of the additional
+contributions is replaced by the new bound for them, never
+added to it.
+\end{proof}
+
+For the application with single poles there are four lists.
+They specify the two ordered supports, the place two and
+the real marking. The additional contributions come from
+odd matched poles. By \eqref{f:Q3} each of their words
+is zero or the image of a pair of vertices at distance
+one or two in a cycle with step \(h\). Indeed the three
+pairs on \(i-h,i,i+h\) sum to zero over \(\F_2\).
+Thus \(D\) can be bounded by a minimum cost for a prescribed
+boundary on cycles, even though the list of primes is not
+known in advance. This relaxation forgets which prime
+supplied a pair. We will also keep restrictions from individual
+primes when necessary (\S\ref{vfour:commonprices}).

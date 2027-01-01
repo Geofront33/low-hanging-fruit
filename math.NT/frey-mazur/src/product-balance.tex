@@ -1,0 +1,231 @@
+\section{Eliminating the two heights}\slabel{balance}
+
+Suppose we have a pair with \(\Hom_{\Qbar}(E,F)=0\) and the
+specified isomorphism \(\vp\). We derive a necessary inequality
+in which the only varying real parameter will be \(t=1-\sqrt{P/p}\).
+We first fix the choices which have to be common to all places.
+At each finite place we will bound the difference between
+the orders of the functions and the local charges from the
+height inequalities. Large pole orders require an additional
+comparison at one place per curve on which they occur.
+
+\subsection{Types of ends}\slabel{pair:types}
+Write \(m_{i,\ell}=(-\vord j_i)_+\). Put
+\[
+ k_\ell=
+ \begin{cases}
+  1380&\ell=2,\\
+  1000&\ell=3,\\
+  530&\ell\ge5 .
+ \end{cases}
+\]
+An end \(i\) is of type \(\mathrm D\) if it satisfies at
+least one of the following two conditions.
+\begin{enumerate}
+\item for some \(\ell\ge(\sqrt p-1)^2\), the order \(m_{i,\ell}\)
+      is a positive multiple of \(p\),
+\item for some prime \(\ell\), the order \(m_{i,\ell}\) is at
+      least \(k_\ell r^2\).
+\end{enumerate}
+All other ends are of type \(\mathrm B\). Order the ends
+and choose the width in \Eq{18.1} according to the table.
+\[
+\begin{array}{c|ccc}
+ &\mathrm{DD}&\mathrm{DB}&\mathrm{BB}\\\hline
+ \kappa&1.145&1.2&1.44 .
+\end{array}
+\]
+For like types put the depth intervals in the order
+\(\mathrm s,\mathrm b,\mathrm u,\mathrm d\) of \Eq{height:caps}.
+In the \(\mathrm{BB}\) case with two deep ends put
+\(d_1\ge d_2\). Swap the curves with \(\vp\mapsto\vp^{-1}\). This inverts
+the multiplier and preserves its sign. Choose the determinants
+\emph{after} ordering the two ends.
+
+Table~\ref{tab:jet-choices} indexes the constants for each
+pair of types and real intervals. The data
+specify two nonnegative numbers, written \(\rho_i\) on a
+\(\mathrm D\) end and \(\gamma_i\) on a \(\mathrm B\) end.
+Set the other number on that end equal to zero. We require
+\(\gamma_i<\alpha_0\). At a deep end \(\gamma_i=0\) except
+possibly for the second of two deep \(\mathrm B\) ends.
+In this case put \(\gamma_*=\gamma_2\) in \Eq{19.3} and
+verify that inequality. Otherwise take \(\gamma_*=0\).
+
+\subsection{One choice for both signs}\slabel{balance:weights}
+Each row of Table~\ref{tab:jet-choices} supplies a list
+of \emph{prospective} determinants \(z=(K,D;s_z,a,b)\),
+\(1\le K\le D,\ (K,D)=1,\ KD\le25\), with weights \(f_z>0\).
+Each satisfies \Eq{jet:conditions} at \(P\), hence throughout
+the half-line. Write \(M=\sum f_z\). We show that one can
+use the common total weight
+\begin{equation}\eqn{balance:F}
+ \mf=M B(t),\qquad
+ B(t)=\min\{1,\tfrac12+\tfrac{29}3 t,\tfrac{29}{50}+7t\}.
+\end{equation}
+The values of \(B\) at \(0,.03,.06,1\) are
+\(1/2,.79,1,1\).
+
+\begin{lemma}\label{lem:aggregate}
+For either sign, every listed determinant with
+\(\chi_p(KD)=\eps\) can be used at full weight, with
+a nonnegative remainder bringing the sum to \(\mf\).
+\end{lemma}
+\begin{proof}
+Let \(A_p=\sum_z f_z\chi_p(KD)\). The larger activated
+fraction for the two signs is
+\[
+                    h_p=\tfrac12+\frac{|A_p|}{2M}.
+\]
+Since \(317/(1-.06)^2<359\), we only need to test
+\(317,331,337,347,349,353\). In all ten lists \(A_{317}=0\).
+At \(331,347,349,353\) the fraction is less than \(.565\),
+whereas \(B(1-\sqrt{317/331})>.70\).
+The largest fraction at \(337\) is
+\(4228011/5345878\), which also satisfies the required
+inequality. To verify even this close comparison in integers,
+put
+\[
+ u=\max\{0,\tfrac{3}{29}(h_p-\tfrac12),
+                  \tfrac17(h_p-\tfrac{29}{50})\}.
+\]
+The test is \(u\le .06,\ p(1-u)^2\ge317\).
+For example the maximum at \(337\) occurs in list 9, with
+\(u=14092522/467764325\). The second inequality reduces to
+\[
+ 337(467764325-14092522)^2-317\cdot467764325^2
+                  =3323722579508>0.
+\]
+These are the only uses of the small-prime characters to control total
+weight. In particular there is no choice of a new list when
+any of these characters changes.
+
+Give the unused weight to \((1,D';4,1,10)\), choosing
+\(D'\le p-11\) of the required sign. At most ten of
+\((p-1)/2\) available representatives were excluded.
+Then \(D'+10<p\), and \(10x+y\le10\) has no solution in
+positive integers. We will use only the packing bound on
+this determinant.
+\end{proof}
+% @source upper/inputs/weights.json upper/parameters.py | Common weights and the mass test for the two signs
+
+\subsection{The local and real terms}\slabel{balance:cost}
+Write \(\lambda=\alpha_0+\mf\). For the multipliers of
+Proposition~\ref{prop:pairheight} choose the affine functions
+\begin{equation}\eqn{balance:X}
+ X_i(t)=\alpha_0^++\mf+\rho_i-\gamma_i+
+                               (\delta_0^++2\gamma_i)t,
+\end{equation}
+where \(+\) indicates an upper rounding specified below.
+Indeed
+\[
+ 0<\alpha+\mf+\rho_i-\gamma_i/r^2
+ =\alpha_0+\mf+\rho_i-\gamma_i+(\delta_0+2\gamma_i)t-\gamma_i t^2
+ \le X_i(t).
+\]
+As \(H_i\ge0\), we may use \Eq{2.1} multiplied by this
+larger number, \emph{including} all its discounts. Henceforth
+write \(u_i,v_i,j_{2,i},w_i(m),c_{\ell,i},\phi_{\ell,i}\)
+for the corresponding quantities after multiplication by
+\(X_i(t)\). Similarly write \(s_{2,i},p_{2,i},\ldots\) for
+individual scaled discounts. We keep \(C_i(x)\) unscaled.
+
+Define the adjusted local quantity
+\begin{equation}\eqn{balance:local}
+ \begin{aligned}
+ P_\ell=\cP_\ell+\sum_{i=1}^2\big\{
+   &\lambda\nu_\ell(N_i/b_i)+c_{\ell,i}
+     +(\rho_i-\gamma_i/r^2)m_{i,\ell}\\
+   &\hspace{7em}-[\ell\ge5]\phi_{\ell,i}\big\}.
+ \end{aligned}
+\end{equation}
+Here \(N_i\) is the denominator of \(j_i/1728\), while \(b_i\)
+is the denominator of \(j_i\). In particular
+\(0\le\log(N_i/b_i)\le\log1728\). For a middle interval \(J_i\),
+that is, \(\mathrm b\) or \(\mathrm u\), take
+\begin{equation}\eqn{balance:real}
+ M_i=\max_{x\in\partial J_i}
+ \big\{X_i C_i(x)+\wh f(x)+\mf\Theta(x)
+                         -\rho_i x+\gamma_i(x+\log1728)\big\}.
+\end{equation}
+For the first and last intervals take respectively
+\[
+ \begin{aligned}
+ \mathrm s:\quad &X_i C_i(0)+10s+5\mf+\gamma_i(7/2+\log1728),\\
+ \mathrm d:\quad &X_i C_i(200)+s(7.46-6\log20)+40\pi\delta_0
+           +\mf\Theta(200)-200\rho_i+\gamma_i(119+\log1728).
+ \end{aligned}
+\]
+On \(\mathrm d\) use the constant extension of the height bound
+at \(200\). On each middle interval the functions in braces
+in \Eq{balance:real} are convex in \(x\), by the affine bounds
+of \Eq{height:caps} and the negative logarithms in
+\Eq{19.1} and \Eq{theta-cost}. Thus all terms can be estimated
+at the \emph{same} endpoint.
+
+We obtain the necessary inequality
+\begin{equation}\eqn{balance:necessary}
+ \sum_\ell P_\ell\log\ell+[I=\varnothing]\cT(r)
+                            \ \le\ K_\infty-3.42\mf+M_1+M_2 .
+\end{equation}
+Indeed apply Proposition~\ref{prop:master} to \Eq{19.4}
+with \(T_\ell=\cP_\ell\), \(A=\alpha+\mf\), and
+\(\eta_i=A+\rho_i-\gamma_i/r^2\). The spectral weights are
+\(X_i(t)\), which dominate \(\eta_i\) by \Eq{balance:X}.
+In \Eq{core:master} we have
+\(\eta_i\Delta_{i,\ell}\ge(\lambda-\gamma_i)\Delta_{i,\ell}\).
+Replacing that coefficient by \(\lambda\) in the local lower
+bound therefore costs at most \(\gamma_i\log1728\) on the
+right. In the exceptional
+case \(\gamma_2>0\) at a deep end,
+\[
+             d_2=\min_i d_i\le m_\infty+119 .
+\]
+Indeed \(d_i\le\log(1+\exp(2\pi v_i-\log1728+800\e^{-2\pi v_i}))\)
+by \Sec{13.4}, and its upper bound minus \(2\pi(v_i-20)\)
+is decreasing for \(v_i\ge20\) and less than \(119\) there.
+This cancels \(\gamma_r m_\infty\) before we use \(r\ge1\).
+The resulting real costs are bounded by the stated \(M_i\).
+This proves \Eq{balance:necessary}. The subtraction of the
+height charges in \Eq{balance:local} is essential. Without
+the spectral height bounds one would still have two positive
+coefficients of unbounded heights on the right.
+
+\subsection{How the finite estimates are combined}\slabel{balance:affine}
+Let
+\[
+              \cP(P)=\{\ell\text{ prime}:\ell<(\sqrt P-1)^2\}.
+\]
+For each \(\ell\in\cP(P)\) we will give a nonnegative piecewise affine
+lower bound \(Y_\ell\) for \(P_\ell\), taking the smaller of
+the integral and polar bounds. Put \(Y_\ell=0\) elsewhere.
+Outside this set we need nonnegativity, with an allowed loss
+at \(p\) whose cost in the logarithmic sum is bounded by
+\(\mathcal E(t)\) as specified in \Sec{balance:integral}.
+We also give a bound \(D_{\rm loc}\) for additional terms at
+the places required by the definition of type \(\mathrm D\).
+Those terms will always be counted \emph{after} subtracting
+the \(Y_\ell\)'s. By \Eq{18.5},
+\Eq{balance:necessary} will imply
+\begin{equation}\eqn{balance:test}
+ \begin{aligned}
+ 0\ \ge\ &\sum_{\ell\in\cP(P)}Y_\ell\log\ell+D_{\rm loc}
+       +[I=\varnothing]\big(\cT(1)+t\cT'(1)\big)\\
+        &\hspace{6em}-K_\infty+3.42\mf-\mathcal E(t)-M_1-M_2 .
+ \end{aligned}
+\end{equation}
+
+Use linear interpolation between successive knots
+\(0,.03,.06,1\). A line already valid on \([0,1]\) is
+simply restricted to the smaller intervals. When taking the minimum
+of lower bounds for a list of possibilities we can take the
+minimum at each endpoint, then interpolate. Indeed every
+possibility lies above the resulting line. This works with
+upper bounds and maxima in the opposite direction. When two
+lower bounds hold simultaneously, choosing the larger at
+each endpoint separately need not be valid. Any choice
+between them is made for the \emph{whole} interval, as in
+\Sec{pair:area}. In particular \(Y_\ell\) is fixed by
+interpolation before computing the additional bounds at
+designated places. The endpoint \(t=1\) is used only to bound
+affine functions and requires no limiting elliptic curve.

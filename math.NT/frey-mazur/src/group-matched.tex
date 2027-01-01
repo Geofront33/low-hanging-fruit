@@ -1,0 +1,29 @@
+\section{Exclusion with empty single support}\label{part:matched}
+
+\begin{lemma}\label{lem:common-only}
+At every signed level in \S\ref{part:entry}, if each double pole
+is matched with both orders prime to \(p\), then \(\max(X,Y)>1\).
+This includes the exclusion of integral pairs.
+\end{lemma}
+
+We give one system for the contrary assumption. All levels
+use the same threshold \(200\) for a deep end. The smaller
+the upper bound for \(H'\), the fewer distinctions are
+needed among the columns at the individual primes.
+\input{finite/matched-kernel}
+\input{finite/mixed-chord}
+\input{finite/high-trees}
+\input{finite/cells}
+
+\begin{proof}[Proof of Lemma~\ref{lem:common-only}]
+If \(X=Y=1\), every pole contributes a column in the list
+of \S\ref{vfour:matchedkernel}. For \(p<251\),
+\eqref{f:E4} ensures at least one such column. For \(p\ge251\)
+the list of chosen columns may even be empty.
+Orient the entire pair once, first by interval and, when both
+ends are deep, by depth. The pair lies in a root of
+\S\ref{vfour:hightrees} for \(p\ge251\) and of
+\S\ref{vfour:cells} for \(p<251\). The common system preserves a
+point in at least one child of every split, including on
+boundaries. The exclusions at the leaves prove the assertion.
+\end{proof}

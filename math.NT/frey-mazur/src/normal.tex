@@ -1,0 +1,323 @@
+\section{The first nonzero coefficient on the diagonal}\slabel{9}
+
+Let \(E\) be non-CM with the invariant line \(\Fp J\)
+of \Sec{sign-class}. Galois may negate \(J\). The two
+planes used on the diagonal depend only on its line.
+The value of a correspondence function at \((E,E)\) is of
+no use when its divisor contains the diagonal. We remove all
+scalar graphs, then restrict to the diagonal. The resulting
+coefficient is nonzero because \(E\) has no complex multiplication.
+To compare its size at all places we need both the total removed
+multiplicity and the change it makes in the pole orders.
+These enter with different signs in \Eq{9.3}.
+
+We first treat the range \(p\ge P=211\). For each of two
+choices of \(m,R\) use \Eq{diagonal:weights}, taking
+\[
+ \begin{aligned}
+ &s=(p/P)^{1/3},\qquad r=R/s,\qquad q=r^2,\\
+ &A=rp=A_0s^2,\qquad B=p/r=B_0s^4,\qquad A_0=RP,\quad B_0=P/R .
+ \end{aligned}
+\]
+In particular \(u=q\sqrt{B/2}=R^2\sqrt{B_0/2}\) is independent
+of \(s\). Each row in the table specifies a separate use of the
+product formula for the same line \(\Fp J\). We shall combine the two
+bounds in each case using the last column.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Case& \(m\)&\(R\)&Weight\\
+\midrule
+\(j\in\Z\)& 2&.08&.35\\
+          &12&.22&.65\\
+\(j\notin\Z\)&2&.16&.15\\
+          &12&.25&.85\\
+\bottomrule
+\end{tabular}
+\end{center}
+We keep the subscript on the functions \(R_n\), use \(P_W\) for
+the polynomial in \Eq{6.3}, and write \(j=a_0/b_0\) in lowest
+terms with \(b_0>0\).
+
+\subsection{Removing all scalar multiplicities}\slabel{9.1}
+Use the same full-level basis on both sides in the functions
+\(\wt R_n\) of \Sec{7}. The multiplicity along the diagonal is
+\[
+           m_n=d_p\sum_{b\ge1}\big(w_{b^2,\mathfrak C,n}
+                          +[p\mid b]w_{b^2,\mathfrak T,n}\big).
+\]
+Indeed \(\mathfrak C\) contains all scalars and \(\mathfrak T\)
+only the zero scalar. At any characteristic-zero non-CM point,
+with the curve and basis the same on both sides, only integer
+endomorphisms occur. Each scalar up to sign gives one branch
+and its contributions over degrees and spaces add by \Eq{7.1}.
+When \(p\mid b\) we must remove the multiplicity in \emph{both}
+spaces. At a CM point we may first divide out the entire diagonal
+in the two-variable local ring. Additional nonscalar graphs then
+give zeros on restriction to the diagonal.
+
+Define
+\begin{equation}\eqn{9.1}
+ B_n(z)=\left(\frac p{2\pi\ii}\right)^{m_n}
+       [\xi^{m_n}]\wt R_n(z,z+\xi),\qquad
+ \rho_n(z)=B_n(z)^6/\Delta(z)^{m_n}.
+\end{equation}
+Under simultaneous changes on the diagonal \(B_n\) transforms with
+weight \(2m_n\). Thus \(\rho_n\) has weight zero and is holomorphic
+in the interior. It is nonzero at the non-CM point in question.
+For a local parameter \(u\) at the point, with
+\(j'(0)=dj/du|_0\ne0\), put
+\(b_n=[u^{m_n}]\wt R_n(P_0,P_u)\). Then
+\begin{equation}\eqn{9.2}
+       \rho_n(P_0)=b_n^6p^{6m_n}
+              \left(\frac{j^4(j-1728)^3}{j'(0)^6}\right)^{m_n}.
+\end{equation}
+This follows by changing through the parameter \(j_2-j_1\) and using
+\[
+                \frac{((2\pi\ii)^{-1}dj/dz)^6}{\Delta}
+                                            =j^4(j-1728)^3 .
+\]
+Indeed \(j=E_4^3/\Delta,\ E_4^3-E_6^2=1728\Delta\) in the usual
+normalization with Eisenstein series of constant term one, and
+\((2\pi\ii)^{-1}dj/dz=-j E_6/E_4\).
+For the latter identity \(E_4(dj/dz)/(2\pi\ii j)\) is a holomorphic
+weight-six form with constant term \(-1\), hence is \(-E_6\).
+Consequently \Eq{9.2} is an identity of characteristic-zero
+algebraic local rings, compatible with conjugation of pairings
+and usable at every finite place. At special interior points
+\Eq{9.1} gives the regular extension.
+
+At the same cusp set \(Q_1=Q,\ Q_2=Q(1+u)\). The coefficient
+of \(u^{m_n}\) in \(\wt R_n\) is exactly \(B_n\), since
+\(\xi=p\log(1+u)/(2\pi\ii)\). For each positive scalar \(b\)
+in \(\mathfrak C\), \Eq{7.7} supplies the factor
+\[
+                       Q_2^b-Q_1^b=Q^b((1+u)^b-1).
+\]
+The first coefficient retains \(Q^b\). We remove all the
+diagonal multiplicities in \(\mathfrak T\) as well, claiming
+this saving in \(Q\)-order only for \(\mathfrak C\).
+The remaining factors, the integral series and
+\((1+u)^{-pD_n}\) preserve integrality. As \(\Delta\) has
+\(Q\)-order \(p\), \(\rho_n\) has integral expansion coefficients
+and pole order at every cusp divided by \(6pN_n\) at most
+\begin{equation}\eqn{9.3}
+       \lambda_n=2\alpha_n+\frac{m_n}{6N_n}
+          -\frac{d_p}{pN_n}\sum_{b\ge1} b\,w_{b^2,\mathfrak C,n}.
+\end{equation}
+The bound holds for all simultaneous changes of basis.
+In particular \(\lambda_n\ge0\), since otherwise a nonzero
+function on the compact curve would be holomorphic with zeros.
+The monic orbit argument of \Sec{7.4} therefore gives
+\[
+               \vord(\rho_n)/(6N_n)
+                         \ge-\lambda_n\max(0,-\vord(j)).
+\]
+At nonpoles the divisibility of the leading coefficients of the
+scalar graphs will give a further gain, proved together with the
+nonscalar gains in \Sec{10.2}.
+
+\subsection{Total multiplicity along the scalar line}\slabel{9.2}
+We first estimate a shifted sum, to be used also on parallel
+lines in the local estimates. For \(T^2\ge B/(2m)\), real
+\(\tau\) and \(y\ge0\), \(\Phi\) of \Eq{diag:phi} satisfies
+\begin{equation}\eqn{9.4}
+ \left|T^{-1}\sum_{b\in\Z+\tau}W(y+\pi b^2/T^2)-\Phi(y)\right|
+             \le10^3\e^{-\pi T^2/2-y/2}.
+\end{equation}
+By shifted Poisson summation, completing the square and translating
+the Gaussian contour, each nonzero frequency \(n\) has modulus
+\[
+ \e^{-y-v}\left|\int_\R P_W(y+(x-\ii\sqrt v)^2)
+                                    \e^{-x^2}\,\dd x/\sqrt\pi\right|,
+                            \qquad v=\pi n^2T^2 .
+\]
+Odd powers of \(x\) integrate to zero. In degree \(j\) take
+\(a+b+h=j\). After removing \(\e^{-(y+v)/2}\), use
+\(y^a\e^{-y/2}\le(2a)^a\), likewise for \(v^b\), with \(0^0=1\).
+The remaining bound is
+\[
+ \sum_{j=0}^4 |[x^j]P_W(x)|
+  \sum_{a+b+h=j}\binom ja\binom{2(j-a)}{2h}
+          (2a)^a(2b)^b\frac{(2h)!}{4^hh!}
+                             =41693623/800000<53 .
+\]
+As \(\e^{-\pi B/(4m)}<1/2\), the sum of the Gaussian bounds over
+both frequency signs is at most four times the first one.
+This proves \Eq{9.4}, retaining the dependence on \(y\).
+
+For \(W_X(b)=W(2\pi b^2/X)\), the commuting scalar sums are
+\[
+ \begin{aligned}
+ \sum_{b\ge1}c_{b^2,\mC}
+    &=\frac q2\sum_{b\ge1}\big(W_{B/m}(b)+W_{4B/m}(b)\big),\\
+ \sum_{b\ge1} b c_{b^2,\mC}
+    &=\frac q2\sum_{b\ge1}b W_{4B/m}(b).
+ \end{aligned}
+\]
+Indeed \(-1\) is a nonsquare modulo 3 and modulo 4. Only \(d=1\)
+and, for odd \(b\), \(d=2\) occur in \Eq{diagonal:weights}.
+Remove the even terms from the latter progression.
+In the first sum take \(\tau=0,\ y=0\) in \Eq{9.4} and subtract
+the origins. For each \(d\mid m\) the term in \(c_{p^2b^2,\mT}\)
+is bounded by \(2\e^{-3\pi B b^2/(2m)}\) by \Sec{planes:parity}.
+Thus
+\begin{equation}\eqn{9.5}
+ \begin{aligned}
+ J_C&=\frac{3J_1}{2\sqrt m},\qquad M=12uJ_C+.001,\\
+ \mu_0&=\lim_n m_n/N_n
+      =24\sum_{b\ge1}\big(c_{b^2,\mC}+c_{p^2b^2,\mT}\big)
+                       \le M-12q .
+ \end{aligned}
+\end{equation}
+Indeed with \(\tau(m)\) the number of divisors, the total error
+is at most
+\[
+       48\cdot10^9 u\,\e^{-\pi B/(4m)}
+                   +96\tau(m)\e^{-3\pi B/(2m)}<.001 .
+\]
+It suffices to check \(B=B_0\) for the four rows. Here \(M\) is
+an upper bound, independent of the denominators \(M_n\).
+
+\subsection{The slope at the cusps}\slabel{9.3}
+Put \(g(x)=xW(2\pi x^2)\), \(D=P_W'-P_W,\ D_2=D'-D\).
+For \(y=2\pi x^2\),
+\[
+ \int_0^\infty g(x)\,\dd x=\eta/(4\pi),\quad
+ g'=\e^{-y}(P_W+2yD),\quad g''=4\pi x\e^{-y}(3D+2yD_2).
+\]
+The three positive zeros of \(3D+2yD_2\) are isolated in
+\(10^{-6}[i,i+1]\) for the indices \(1657554,\ 7912414\)
+and \(11455395\).
+For an elementary check, the signs at the ends are opposite.
+Partition at \(0,1/4,\ldots,32,\infty\). The total number of sign
+changes of the coefficients on the resulting intervals is three,
+using \((1+t)^d f((a+bt)/(1+t))\) for the polynomial \(f\)
+of degree \(d\) on \([a,b]\), and \(f(32+t)\) on the last one.
+No cut is a zero. Evaluation on the three smaller intervals
+gives a sum of \(|g'|\) at the extrema below .492. Its endpoint
+values are one and zero, so \(\int_0^\infty|g''|<2\).
+For step size \(h=(4B/m)^{-1/2}\) the trapezoid error kernel
+on each interval \([a,a+h]\) is bounded by \(h^2/8\).
+Using \(g(0)=0\) and the first moment above gives
+\[
+          \frac{24}p\sum_{b\ge1}b c_{b^2,\mC}
+                    \ge\frac{12\eta R}{m\pi s}-\frac{3q}p.
+\]
+Take
+\[
+ Z=2.0012+2uJ_C,\qquad K=\frac{12\eta R}{m\pi},
+                \qquad\lambda(s)=Z-K/s .
+\]
+By \Eq{6.4}, \Eq{9.3}, \Eq{9.5} and
+\(3R^2/P+.001/6<.0012\), for all our rows
+\begin{equation}\eqn{9.6}
+  2\alpha+\mu_0/6\le Z,\qquad
+      \lim_n\lambda_n\le\lambda(s),\qquad 0<K<Z<4 .
+\end{equation}
+The second inequality uses the gain in the actual pole order.
+
+\subsection{A common boundary for both real ranges}\slabel{9.4}
+We impose a floor of \(22\) on the real part of the height.
+The finite contribution is unchanged. Write
+\[
+ h^\dagger=\log b_0+\max(h_\infty,22)
+                   =\log\max(|a_0|,\e^{22}b_0).
+\]
+Set
+\[
+ K_0=K_W\big|_{s=1},\qquad
+ \sigma(p)=\frac{12p(1+q)}{p^2-1}\log p,\qquad L=\log p .
+\]
+Then \(K_W\le K_0+24\log s\). Indeed
+\(s^{-2}\log(A_0s^2)\) decreases since \(\log A_0>1\),
+and \(1.5+6H_*>0\). Also \(\sigma(p)\) decreases. At \(P\),
+\begin{equation}\eqn{9.7}
+       4\pi\left(1-\frac{6\eta R}{\pi mP}\right)-\sigma(P)
+                                                  >12+.02(1+R^2).
+\end{equation}
+% @source graph/radial.py | The uniform real bound and the normal derivative constants
+
+For each choice of basis, on the line \(v=\Im z=7/2\) consider
+\(\xi\mapsto\wt R_n(z-\xi,z+\xi)\).
+On \(|\xi|\le5/2\) both imaginary parts are at least one and their
+sum is seven. The local diagonal factor \((w-z')^{m_n}\)
+shows that the coefficient of \(\xi^{m_n}\) is \(2^{m_n}\)
+times the leading coefficient with fixed first point.
+Take the subharmonic mean on this circle after removing
+\(\xi^{m_n}\) and apply \Eq{8.1}. Uniformly along the boundary,
+\[
+ \begin{aligned}
+ \frac{\log|\rho_n(z)|}{6N_n}
+ &\le\alpha_n(14\pi-4\pi)+K_W+\sigma(p)\\
+ &\hspace{1em}+\frac{m_n}{N_n}
+       \left(L-\log(10\pi)-\tfrac16\log|\Delta(z)|\right)+o(1).
+ \end{aligned}
+\]
+The factor \(10\pi\) is the product of \(2\pi\), the relative
+speed two and the radius \(5/2\).
+
+For \(v\ge7/2\) use \(u=\e^{-2\pi v}\le\e^{-7\pi}<10^{-9}\).
+The estimates of \Sec{8.6}, with
+\[
+         e(u)=240u(1+4u+u^2)/(1-u)^5,\qquad b(u)=24u/(1-u)^2,
+\]
+give \(-3\log(1-e(u))+b(u)<.001\). In particular for the
+corresponding \(j\),
+\[
+        \big|\log|\Delta(z)|+2\pi v\big|<.001,\qquad
+                           |h_\infty-2\pi v|<.001 .
+\]
+As \(\log(10\pi)-.001/6>3.44\) and \(L>3.44\), the upper limit
+on the boundary is at most
+\begin{equation}\eqn{9.8}
+               7\pi Z+K_W+\sigma(p)-4\pi\alpha+M(L-3.44).
+\end{equation}
+
+\smallskip\noindent
+\emph{The two sides of the boundary.}
+For each \(n\) remove the cusp regions \(v>7/2\). This leaves
+a compact bordered surface on which \(\rho_n\) is holomorphic.
+The maximum principle uses the same boundary bound throughout
+the remaining surface. In each cusp region first multiply by
+\[
+                   Q^{\lceil6pN_n\max(\lambda_n,\lambda(s))\rceil}
+\]
+and apply the maximum principle again. Equations \Eq{9.3}
+and \Eq{9.6} remove the poles, with normalized slope tending to
+\(\lambda(s)\). To pass from \Eq{9.8} to any fixed interior point
+we thus add at most \(\lambda(s)(2\pi v-7\pi)_+\).
+Since \(7\pi<22\) and \(0<\lambda(s)\le Z<4\),
+\[
+ 7\pi Z+\lambda(s)(2\pi v-7\pi)_+
+       \le22K+\lambda(s)\max(22,h_\infty)+.004 .
+\]
+When \(v\le7/2\) this only uses \(7\pi Z=7\pi(\lambda(s)+K/s)\).
+Thus \Eq{9.7} absorbs the error, giving in every basis
+\begin{equation}\eqn{9.9}
+ \limsup_n\frac{\log|\rho_n|}{6N_n}
+ \le\lambda(s)\max(22,h_\infty)+K_0+24\log s-12+M(L-3.44)+22K .
+\end{equation}
+
+\subsection{The diagonal product formula}\slabel{9.5}
+Let \(G_\ell^{\rm diag}\) be any nonnegative lower bound for
+the lower limit of the conjugate average of
+\[
+ \frac{\nu_\ell(\rho_n)}{6N_n}+\lambda_n\nu_\ell(b_0),
+\]
+with the valuation extended to each conjugate as in \Sec{8.8}.
+This expression is nonnegative by the bound following
+\Eq{9.3}. Take the product formula
+at each \(n\) for the same nonzero \(\rho_n\). Only then apply
+\Eq{9.6} and \Eq{9.9} and pass to lower limits on finite subsums.
+We obtain
+\begin{equation}\eqn{9.10}
+ \sum_\ell G_\ell^{\rm diag}\log\ell
+      \le\lambda(s)h^\dagger+K_0+24\log s-12+M(L-3.44)+22K .
+\end{equation}
+Here \(L=\log P+3\log s\).
+In particular the upper bound contains \(\lambda(s)\log b_0\)
+even if \(|j|<1\). This explains the real floor in
+\Sec{height:transfer}. For nonintegral \(j\) the denominator
+there absorbs the increase \(h^\dagger-h=(22-h_\infty)_+\).
+We use the resulting estimate in \Sec{12.1}.

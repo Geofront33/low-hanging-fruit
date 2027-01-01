@@ -1,0 +1,27 @@
+\subsection{Signed charges on a fixed lift}\label{vfour:dual78}
+
+Start with \eqref{f:P42} for one primitive and the prices
+before deletions by \eqref{f:P41}, including the empty letter.
+
+A tree splits on equality or inequality of one named
+letter to a specified value. At a leaf use the original
+matrices of \eqref{f:P40} and the rounded average \(C,L\)
+of prices and allowance from \S\ref{vfour:primedual}.
+All participating rows must be valid on this cell. Apply
+\eqref{f:slot-test} with the fixed slots and restricted domains.
+Use signed \(d_j\) of magnitude at most \(10^{10}\), reduced
+if necessary to the least allowed price at that slot,
+and \(d_*=0\). The leaf test is
+\begin{equation}
+                 F+\sum d_j+D(b',c)>L . \label{f:P43}
+\end{equation}
+Both children of every split are required. One complete
+tree suffices.
+% @source dual78.py | Strict exclusion in both children using unmodified prices
+
+After averaging one can replace fixed or forbidden entries
+by \(10^{16}\) for the minima, since every unmodified tail
+price is at most \(10^{14}\), including its sentinel.
+The recursion uses unbounded integers and initial unreachable
+cost \(10^{20}>119\cdot10^{14}\), the latter already
+bounding the path with long bits zero.

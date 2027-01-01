@@ -1,0 +1,152 @@
+\section{Real depths and the combined product formula}\slabel{19}
+
+The contribution \(\cT(r)\) was obtained at the actual pair of
+real curves. If an end has large real depth we use the maximum
+principle at the fixed height \(20\), where the point on the
+circle need no longer have the same real structure. In that
+case the orders already computed at the cusps will be used to
+control the extension. We keep a single notation for the resulting
+upper bound and then add the determinant inequalities.
+
+\subsection{Bounded and deep ends}\slabel{19.1}
+Put \(f_i=s\cF(z_i)-\alpha d_i\).
+Call an end bounded if \(d_i\le200\) and deep otherwise.
+Use the intervals of \Eq{height:caps} and \(y\)
+from \Eq{theta-cost} to define
+\begin{equation}\eqn{19.1}
+ \wh f(d)=\begin{cases}
+       10s&\mathrm s,\\
+       s(7.48-6\log y(d))+\delta_0 d &\mathrm b,\mathrm u,\\
+       s(7.46-6\log20)+40\pi\delta_0&\mathrm d.
+       \end{cases}
+\end{equation}
+Write \(\wh f_i=\wh f(d_i)\). At bounded ends
+\(f_i\le\wh f_i\). Indeed
+\[
+ f_i=s(-\log|\Delta|-d_i-6\log v_i)+(\delta_0/r)d_i .
+\]
+Use \Sec{13.4} for both middle intervals with \(v_i\ge y(d_i)\).
+On the first interval use \(v_i\ge\sqrt3/2\) and
+\(8-6\log(\sqrt3/2)+(7/2)\delta_0/s<10\), valid for
+each of our three widths. At a deep end the last
+bound represents a cost on a circle, and we make no assertion
+that it bounds the same expression at the point.
+
+\subsection{Simultaneous extension toward two cusps}\slabel{19.2}
+\begin{lemma}[Weighted order at the two cusps]\label{lem:two-radii}
+Let \(F=\sum f_{ij}X^iY^j\) be holomorphic on a neighbourhood
+of the closed bidisc of radii \(R_1,R_2\), with maximum
+modulus \(M\) on its distinguished boundary. On the bidisc
+of radii \(R_i e^{-s_i}\), \(s_i\ge0\), one has
+\[
+ \log|F|\le\log M-\inf_{f_{ij}\ne0}(i s_1+j s_2).
+\]
+For products we may add the deductions. A factor \(X^i-\alpha Y^j\)
+therefore saves at least \(\min(i s_1,j s_2)\).
+\end{lemma}
+\begin{proof}
+For \(s_i=n_i/m\) rational and \(\tau=e^{-1/m}\), substitute
+\(X(\zeta/\tau)^{n_1},Y(\zeta/\tau)^{n_2}\).
+On the unit disc the bound is \(M\) and the order at zero
+is at least \(\min(i n_1+j n_2)\) on the support. Divide
+out this power and set \(\zeta=\tau\). For general \(s_i\) use rationals
+between \((1-\varepsilon)s_i\) and \(s_i\), then let
+\(\varepsilon\) decrease to zero. For products
+use the sum of the lower bounds on the orders.
+\end{proof}
+
+We record the cost of moving either or both ends, for
+both pairs of radial kernels. This will also be used with
+\(P=p\ge211\) and \(\kappa=5/4\) in \S\ref{vfour:narrowledger}.
+For each moved end take \(d_i\ge200\) and a boundary
+height \(6\le Y_i\le20\). Put \(Q_i=\exp(2\pi\ii z_i/p)\).
+Multiply \(\wt R_n\) by \(Q_i^{pD_n}\) for each moved end,
+clearing all poles on the corresponding closed discs.
+Use \Eq{18.3} uniformly on their bounding circles, dropping
+\(T_W\le0\). Restoring the powers after applying the maximum
+principle, the limiting cost of that end is at most
+\begin{equation}\label{eq:radial-circle}
+ s(2\pi Y_i+.001-6\log Y_i)+2\pi\alpha(v_i-Y_i)
+ \le \alpha d_i+s(7.46-6\log Y_i)+2\pi Y_i\delta_0 .
+\end{equation}
+Indeed \(2\pi v_i\le d_i+7.459\),
+\(0\le s-\alpha=\delta_0/r\le\delta_0\), and
+\(-\log|\Delta|\le2\pi Y_i+.001\) on the circle by its product.
+For two moved ends and \(0\le l_i\le 2\pi(v_i-Y_i)\),
+Lemma~\ref{lem:two-radii} with \(s_i=l_i/p\) and
+\Eq{7.7} allow the further deduction at every \(n\)
+\begin{equation}\label{eq:radial-return}
+ \frac{d_p}{pN_n}\sum_{i,j>0,\ b\bmod p}
+                  \min(i l_1,j l_2)w_n(i,b,j).
+\end{equation}
+
+For the half-line move \(I=\{i:d_i>200\}\) to height \(20\).
+Take \(\gamma_r=\gamma_*/r^2\), with \(\gamma_*\ge0\)
+satisfying \Eq{19.3}, zero unless both ends are deep.
+Let \(m_\infty=2\pi\min_i(v_i-20)\) for two deep ends
+and zero otherwise. Then
+\begin{equation}\eqn{19.2}
+ \begin{aligned}
+ \limsup_n N_n^{-1}\log|\wt R_n(z_1,z_2)|
+ &\le K^\circ+\sum_i(\alpha d_i+\wh f_i)\\
+ &\hspace{1em}-[I=\varnothing]\cT(r)-\gamma_r m_\infty .
+ \end{aligned}
+\end{equation}
+Use \Eq{18.3}--\Eq{18.4} when \(I=\varnothing\).
+Otherwise apply \eqref{eq:radial-circle}. For two deep
+ends take \(l_1=l_2=m_\infty\) and write
+\eqref{eq:radial-return} as \(m_\infty c_n/(pN_n)\).
+
+\smallskip\noindent
+\emph{A lower bound independent of the cusp bases.}
+For \(\gamma_*>0\) we need
+\(\liminf c_n/(pN_n)\ge\gamma_r\). If \(\psi_{21}\ne0\)
+in these cusp bases, \(Z\) has precisely one admissible
+\(b\bmod p\) at each \((i,j)\), by
+\(i\psi_{22}+j\psi_{11}-b\psi_{21}=0\).
+Keep the terms \(ij\le24\). If \(\psi_{21}=0\), the two
+sums for the order contain \(\Gamma_\delta(1,1)\), with
+\(\delta\) the diagonal ratio in the chosen bases. There
+is no condition \(\delta=1\) in \Eq{positivezero}.
+By \Eq{pos:Z} the lower bound \(Z(1,1;0)\) works for
+all \(r\ge1\). Hence it suffices that
+\begin{equation}\eqn{19.3}
+ \gamma_*\le\min\left\{
+ \frac{24q}{P}\sum_{ij\le24}\min(i,j)W_{ij\bmod2}^-(2\pi\kappa ij/X),
+                    \ Z(1,1;0)\right\}.
+\end{equation}
+Both are lower bounds for the order after taking out the
+factor \(1/r^2\). This uses the relative approximations to
+positive weights and first taking a finite subsum in the
+upper triangular case. It proves \Eq{19.2}.
+
+\subsection{Combining the product formulas}\slabel{19.3}
+Choose finitely many tuples \(z=(K,D;s_z,a,b)\) satisfying \Eq{jet:conditions} with \(4\le s_z\le10\)
+and \(\chi_p(KD)=\eps\). Give them nonnegative real
+weights \(f_z\), fixed over all places. Set
+\[
+ \mf=\sum_z f_z,\qquad
+ \cP_\ell=G_\ell^{\rm hor}+\sum_z f_z\Xi_{\ell,z}.
+\]
+At unused places the corresponding gain is zero. Each
+determinant uses one scalar multiple of \(\vp\). Apply
+\Eq{19.2} to every conjugate in \Eq{15.5}, then add the
+weighted inequalities \Eq{jet:global}. Since
+\(\log b_i=\log N_i-\log(N_i/b_i)\) and
+\(K^\circ-12q\log p\le K_{\infty}\) for
+\[
+        K_{\infty}=3(1-q)\log P+6(q-1)\log\kappa+(6H_*-11.5)s
+\]
+by \(q>1\), we obtain
+\begin{equation}\eqn{19.4}
+ \begin{aligned}
+ \sum_\ell\cP_\ell\log\ell
+ &\le K_{\infty}-3.42\mf-[I=\varnothing]\cT(r)-\gamma_r m_\infty\\
+ &\quad+\sum_i\big\{(\alpha+\mf)H_i+\wh f_i
+             +\mf\Theta(d_i)-(\alpha+\mf)\log(N_i/b_i)\big\}.
+ \end{aligned}
+\end{equation}
+The same coefficient \(\alpha+\mf\) occurs for both the height
+and the denominator difference. The term
+\(-3.42\mf\) occurs just once, since the factorial
+normalization was for the entire jet determinant.

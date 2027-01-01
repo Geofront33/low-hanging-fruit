@@ -1,0 +1,269 @@
+\section{A positive transform for matched poles}\slabel{positive}
+
+The two sums in \Eq{14.3} involve opposite congruences. This
+allows the negative term of a Fourier transform on one lattice
+to cancel the sum on the other. There is also a contribution
+from each coordinate axis. The transform is integrable but its
+periodization at the origin must be handled with care.
+
+Write \(D=W_1-W_0\),
+\(E_0=\int_0^\infty W_0(y)\,\dd y\) and
+\(J_0=\pi^{-1/2}\int_0^\infty W_0(y)y^{-1/2}\,\dd y\).
+Keep the notation \(T,A,B,q\) of \Sec{14.2}. Set
+\[
+       C=\frac{12T J_0}{\pi\sqrt{2B}},\qquad d_0=\frac{6T E_0}{\pi p}.
+\]
+
+\begin{proposition}\label{prop:positive}
+For every \(\delta\in\Fp^\times\) and real \(m,n>0\),
+\begin{equation}
+             \Gamma_\delta(m,n)\ge C\sqrt{mn}-d_0(m+n).            \eqn{positivezero}
+\end{equation}
+If \(m,n\) are coprime positive integers prime to \(p\) with
+\(\delta=n/m\bmod p\), put \(h=mn,\ X=\sqrt{\pi B y/(2h)}\).
+Then
+\begin{equation}
+ \Gamma_\delta(m,n)\ge
+   \frac{6T}{\pi}\int_0^\infty
+       \left(W_0(y)\coth X+
+           [2\nmid h]\frac{D(y)}2\tanh(X/2)\right)\dd y
+                 -d_0(m+n).                                       \eqn{positiveline}
+\end{equation}
+\end{proposition}
+
+\subsection{A transform with a subtraction term}\slabel{pos:transform}
+Use duality \(xv+yu\) with Fourier exponent
+\(-2\pi\ii(xv+yu)\). For an exponentially decreasing function
+\(f\) on the positive half-line put
+\[
+ \begin{aligned}
+ F_f(x,y)&=[xy>0]\min(|x|,|y|)f(2\pi xy),\\
+ K_f(u,v)&=\frac{\sqrt2}{\pi^{3/2}}\int_0^\infty
+       \frac{\sqrt z\,f(z+\pi(u+v)^2/2)}{2z+\pi(u-v)^2}\,\dd z .
+ \end{aligned}
+\]
+The first function is taken to be zero off the indicated set.
+It is integrable by considering \(0<x<y\) and symmetry.
+For \(f_t(z)=\exp(-z/t),\ t>0\), one has
+\begin{equation}
+      \wh F_{f_t}=t^2\big(K_{f_{1/t}}-F_{f_{1/t}}\big).             \eqn{transformatom}
+\end{equation}
+First take \(t=1,\ v>0,\ u\ne v\). Integrating in \(x\) gives
+\[
+ \frac1{4\pi^2}\int_\R
+  \frac{\exp(-2\pi\ii uy)-\exp(-2\pi y^2-2\pi\ii(u+v)y)}
+       {(y+\ii v)^2}\,\dd y.
+\]
+The first term is \(-u[u>0]\exp(-2\pi uv)\) by residues.
+In the second integral before its minus sign put
+\(w=y+\ii(u+v)/2\). After extraction of
+\(\exp(-\pi(u+v)^2/2)\) the denominator is
+\((w-\ii(u-v)/2)^2\). On returning to the real axis a pole is
+crossed only for \(u>v\). The original contour integral minus the
+real one, with prefactors, is then
+\(-(u-v)\exp(-2\pi uv)\). The combined elementary terms are
+therefore \(-F_{f_1}\). On the real line use
+\[
+ -\frac1{4\pi^2(w-\ii(u-v)/2)^2}
+  =\int_0^\infty s\exp\big(-\pi|u-v|s-2\pi\ii\operatorname{sgn}(u-v)ws\big)
+                        \,\dd s .
+\]
+Gaussian integration leaves
+\[
+ \frac{\exp(-\pi(u+v)^2/2)}{\sqrt2}
+       \int_0^\infty s\exp(-\pi s^2/2-\pi |u-v|s)\,\dd s .
+\]
+Reflection and continuity cover the remaining arguments.
+Now replace \((u,v)\) by \(\sqrt t(u,v)\) and multiply by
+\(t^{3/2}\), as required by scaling \(F_{f_t}\).
+To express the remainder divided by \(t^2\), use
+\[
+ t^{-1/2}\e^{-b\sqrt t}=\pi^{-1/2}
+             \int_0^\infty z^{-1/2}\exp(-tz-b^2/(4z))\,\dd z.
+\]
+For example, after \(z=w^2\), differentiate in \(b>0\) and
+substitute \(w\mapsto b/(2\sqrt t w)\) to obtain the first-order
+equation, with the initial value at zero. Taking \(b=\pi |u-v|s\)
+and integrating out \(s\) yields exactly \(K_{f_{1/t}}\).
+
+For \(P_i(y)=\exp(-y)L_i^{(1)}(2y)\) use
+\(\sum_{i\ge0}P_i(y)z^i=(1-z)^{-2}\exp(-y(1+z)/(1-z))\)
+in \Eq{transformatom}, with \(t=s(1-z)/(1+z)\).
+The coefficient of \(z^i\) gives
+\begin{equation}
+ \wh F_{P_i(\cdot/s)}=s^2(-1)^i
+                   \big(K_{P_i(s\cdot)}-F_{P_i(s\cdot)}\big).      \eqn{transformlag}
+\end{equation}
+Exponential majorants on a small circle about zero justify
+coefficient extraction. Direct substitution gives
+\(K_f(u/2,v/2)=K_{f(\cdot/4)}(u,v)/2\), and likewise for \(F_f\).
+
+\subsection{Poisson summation and the axes}\slabel{pos:axis}
+Put \(\lambda=\sqrt{m/(An)},\ \mu=\sqrt{n/(Am)}\) and
+\[
+ \begin{aligned}
+ \Lambda&=\{(\lambda i,\mu j): i\equiv\delta j\bmod p\},\\
+ \Lambda'&=\{(T\lambda i',T\mu j'):i'\equiv-\delta j'\bmod p\}.
+ \end{aligned}
+\]
+These have areas \(1/T,T\) and pair by \((ij'+ji')/p\), so they
+are dual. Write \(P_b=\sum_i b_iP_i,\ b_i^*=(-1)^ib_i\) and
+\[
+ H=P_c(y)+4P_{b^*}(2y)+P_b(y/2),\qquad
+ J_1=P_d(y/2)/2,\qquad W_\nu=H+(-1)^\nu J_1
+\]
+in the kernel notation of \Sec{planes:parity}.
+Since \(c,d\) have only even indices, \Eq{transformlag} gives
+\(\wh F_H=K_H-F_H\). For the signed part periodize separately
+on the four cosets modulo \(2\Lambda\). As \(p\) is odd, their
+labels are precisely the two indices modulo two. At
+\((u/2,v/2)\in\Lambda'/2\), with \((u,v)=(T\lambda i',T\mu j')\),
+the signed average of the four phases is
+\[
+      \frac14\sum_{b,c\bmod2}(-1)^{bc+bj'+ci'}
+                           =\tfrac12(-1)^{i'j'} .
+\]
+Indeed the integer \((ij'+ji')/p\) has the parity of its numerator.
+Separately \(\tfrac12\wh F_{J_1}(u/2,v/2)=K_{J_1}(u,v)-F_{J_1}(u,v)\)
+by \Eq{transformlag} with \(s=2\).
+
+The value of the periodization at zero requires a limit. Each
+periodization is in \(L^1\) on the torus, with Fourier coefficients
+computed by integration on the plane. The dual series is absolutely
+convergent. The \(F\)-terms are zero on the axes and decrease
+exponentially in \(|i'j'|\) elsewhere, and splitting at
+\(|u-v|=1\) gives
+\[
+             |K_f(u,v)|\ll\frac{\exp(-c'(u+v)^2)}{1+(u-v)^2}
+                         \qquad(c'>0).
+\]
+This is summable on any fixed lattice by bounding point counts
+in unit squares of the rotated coordinates. The periodizations
+therefore agree almost everywhere with continuous Fourier series.
+Approach zero along translations \((x_0,y_0)\) with both coordinates
+nonzero for which all of these equalities hold. Off the axes
+one can pass to the limit by exponential domination in \(|ij|\).
+The origin term tends to zero. On the axis \(j=0,\ i=pk\ne0\)
+only points of the sign of \(y_0\) contribute, with kernel \(W_0\).
+Their limit is the Riemann sum limit
+\[
+ |y_0|\sum_{k\ge1}W_0\big(2\pi|y_0|
+          (\lambda pk+\operatorname{sgn}(y_0)x_0)\big)
+                      \longrightarrow E_0/(2\pi\lambda p).
+\]
+The other axis gives the term with \(\mu\). Thus, with the
+indices in each sum taken at its own lattice point,
+\begin{equation}
+ \sum_\Lambda F_{W_{ij}}+T\sum_{\Lambda'} F_{W_{i'j'}}
+   =T\sum_{\Lambda'}K_{W_{i'j'}}
+                -\frac{E_0}{2\pi p}(\lambda^{-1}+\mu^{-1}).         \eqn{pos:sum}
+\end{equation}
+
+\begin{proof}[Proof of Proposition~\ref{prop:positive}]
+Multiply \Eq{pos:sum} by \(12\sqrt{Amn}/p\). The two quadrants
+of like signs give exactly \Eq{14.3}, since \(T^2/p=q\).
+The axis correction becomes \(-d_0(m+n)\).
+Every \(K\)-term is nonnegative. Keeping the origin, where
+\(K_{W_0}(0,0)=J_0/(\pi\sqrt2)\), proves \Eq{positivezero}.
+Under the congruence of \Eq{positiveline} keep instead the
+whole line \(i'=nk,\ j'=-mk,\ k\in\Z\).
+There \(u+v=0,\ u-v=2k\sqrt{h/B}\). Under the integral use
+\[
+       \sum_{k\in\Z}\frac1{2y+4\pi hk^2/B}=\frac X{2y}\coth X .
+\]
+This follows by periodizing \(\exp(-2X|s|)\), whose Fourier
+coefficients are \(X/(X^2+\pi^2 k^2)\), and evaluating at zero.
+For the odd \(k\)'s replace \(\coth X\) by
+\(\coth X-\frac12\coth(X/2)=\frac12\tanh(X/2)\).
+Substitution proves \Eq{positiveline}. The line already includes
+the origin.
+\end{proof}
+
+\subsection{An affine lower bound for every larger prime}\slabel{pos:affine}
+Write \(p=Pr^2,\ r\ge1,\ t=1-1/r\). A subscript \(0\) on
+\(T,B,C\) denotes evaluation at \(P\). Write \(d_P=6T_0E_0/(\pi P)\),
+so \(d_0=d_P/r\). Then \(C=C_0\sqrt r,\ B=B_0r\).
+For fixed \(m,n\), the positive terms of either
+\Eq{positivezero} or \Eq{positiveline} are at least \(\sqrt r\)
+times their values at \(P\). For the latter use monotonicity of
+\(x\coth x,\ \tanh x\) for \(x>0\), and \(D\ge0\). If \(L_0\) is
+any nonnegative lower bound for the corresponding positive term at
+\(P\), define
+\begin{equation}
+ Z(m,n;t)=L_0-d_P(m+n)+\big(L_0/2+d_P(m+n)\big)t .                 \eqn{pos:Z}
+\end{equation}
+Then \(\Gamma_\delta(m,n)\ge Z(m,n;t)\) by \(\sqrt r\ge1+t/2\).
+We use \(Z_{\rm line}\) when \(L_0\) comes from the integral and
+\(Z\) alone for \(L_0=C_0\sqrt{mn}\). Only the actual prime
+must satisfy the congruence. The numerical lower endpoint \(P\)
+need not be prime.
+For a variable second argument \(zr^2\), \Eq{positivezero} gives
+\[
+ \Gamma_\delta(m,zr^2)\ge
+ C_0\sqrt{mz}-d_P(m+z)+
+          \big(\tfrac32 C_0\sqrt{mz}-d_P z\big)(r-1)
+\]
+by convexity of \(r^{3/2}\) and \(1/r\le1\). Whenever we use it
+the coefficient of \(r-1\) is positive, checked separately for
+each width. Denote the resulting bound with \(r-1\) replaced by
+\(t\) by \(A(m,z;t)\). In numerical evaluations of these three
+affine expressions we permit a further subtraction of \(10^{-6}\)
+times \(\min(m,n)\) in \Eq{pos:Z} or \(m\) in \(A\).
+
+\subsection{Lower quadrature on the line}\slabel{pos:quad}
+The integral in \Eq{positiveline} is needed only at \(P\).
+Put \(y=s^2,\ k=\sqrt{\pi B_0/(2h)}\) and
+\(g_k(s)=s\coth(ks)\), with \(g_k(0)=1/k\).
+This is convex since
+\[
+        g_k''(s)=2k\,\operatorname{csch}^2(ks)(ks\coth(ks)-1)\ge0 .
+\]
+Drop \(s>8\), where the original integrand is nonnegative.
+For even \(h\) the integral uses \(2W_0(s^2)g_k(s)\).
+For odd \(h\) the integrand is
+\[
+        2W_1(s^2)g_k(s)-D(s^2)g_{k/2}(s).
+\]
+Split \([0,4]\) into intervals of length \(1/L\), with
+\(L=64\) for \(h\le25\) and \(L=16\) otherwise.
+On \([4,8]\) use length \(1/8\). On each interval \([a,b]\)
+use the mass \(M=\int 2f(s^2)\,\dd s>0\) and first moment
+\(U=\int 2sf(s^2)\,\dd s\) for the appropriate \(f\).
+A positive term has integral at least \(M g_k(U/M)\) by Jensen's
+inequality. For the subtracted term take \(f=D\) and subtract
+at most
+\[
+          \frac{(bM-U)g_{k/2}(a)+(U-aM)g_{k/2}(b)}{2(b-a)}.
+\]
+For clarity the primitives for the mass of \(y^i\e^{-y/t}\) are
+\[
+ V_0(s)=\sqrt{\pi t}\operatorname{erf}(s/\sqrt t),\qquad
+ V_i(s)=t\big((2i-1)V_{i-1}(s)/2-s^{2i-1}\e^{-s^2/t}\big).
+\]
+The first moment is the ordinary integral of \(y^i\e^{-y/t}\)
+between the squared endpoints, obtained by integration by parts.
+All the resulting bounds can be computed by interval arithmetic.
+\subsection{A slope for the short directions}\slabel{pos:short}
+For \(h=mn\le25\) we can keep more of the growth in
+\Eq{positiveline}. In the even term set
+\(z=\sqrt{\pi B_0 y/(2h)}\). The logarithmic derivative of
+\(r\coth(z\sqrt r)\) with respect to \(r\), multiplied by \(r\),
+is
+\[
+ 1-\frac{z\sqrt r}{\sinh(2z\sqrt r)}
+       \ \ge\ 1-\frac z{\sinh(2z)} .
+\]
+Integrate from \(1\) to \(r\), using \(\log r\ge t\) and
+\(\exp(u)\ge1+u\). We may therefore add to
+\(Z_{\rm line}(m,n;t)\) the term \(t\,P(h)\), where
+\(P(h)\) is a nonnegative lower bound on
+\begin{equation}\eqn{pos:inc}
+ \frac{6T_0}{\pi}\int_0^\infty W_0(y)\coth z
+                     \left(\frac12-\frac z{\sinh(2z)}\right)\dd y .
+\end{equation}
+The odd correction still uses the original bound. Use the
+mesh of \Sec{pos:quad} with \(L=16\) in \(\sqrt y\).
+The parenthesis is increasing, so take its left endpoint
+on each interval, and estimate the rest by the mass and
+mean as before. Discard the tail beyond \(8\) in \(\sqrt y\).
+% @source upper/increments.py | Extra slope of the even integral

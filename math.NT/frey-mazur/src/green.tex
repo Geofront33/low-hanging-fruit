@@ -1,0 +1,492 @@
+\section{An archimedean bound for each marking}\slabel{8}
+
+\subsection{Statement of the bound}\slabel{8.1}
+Write \(L=\log p,\ \alpha_n=D_n/N_n\). To give the constants
+a common form expand the kernel for a matrix with zero determinant
+in terms \(P_{v_t}(y/t)\), where \(y\) uses the unmodified widths
+\(A,B\). The vectors and their indices are
+\[
+ \begin{array}{c|l}
+ \delta=2 & v_{1/m}=d^\circ\\
+ \delta=1 & v_{1/2}=4b^*,\quad v_1=c,\quad v_2=b+d/2 .
+ \end{array}
+\]
+In the first line we have divided the matrix by \(m\), as justified
+in \Sec{8.3} below. In each case put
+\begin{equation}
+ \begin{aligned}
+ H'_j&=2\sum_{\substack{1\le i\le j\\ i\ {\rm odd}}}(j+1-i)/i,
+ &H_*&=\sum_{t,j}v_{t,j}\big(H'_j-(j+1)\log t\big),\\
+ K_W&=6(\log B+q\log A)+(1.5+6H_*)(1+q).
+ \end{aligned}                                                     \eqn{cost:green}
+\end{equation}
+On the diagonal \(H_*=\log m-.07412\), and for the two pairs
+off the diagonal \(H_*\) lies in \((.03733078,.03733079)\)
+and \((.10196371,.10196372)\), respectively.
+For the actual marking and each of its conjugates, take level-one
+fundamental representatives \(z,w\), of heights
+\(v=\Im z,\ y=\Im w\), transporting the marking with the bases.
+
+\begin{proposition}\label{prop:real}
+For fixed \(p\) and width, as \(n\to\infty\), \Eq{6.4} holds and
+uniformly in these representatives and markings
+\begin{equation}\eqn{8.1}
+ \begin{aligned}
+ \frac{\log|\wt R_n(z,w)|}{N_n}
+ &\le2\pi\alpha_n\big((v-1)_++(y-1)_+\big)+K_W\\
+ &\hspace{3em}+[\delta=2]\,\frac{12p(1+q)}{p^2-1}L+o(1).
+ \end{aligned}
+\end{equation}
+\end{proposition}
+The norm in \Eq{7.2} gives an average over the target orbit.
+Here the bound must hold for the particular marking prescribed by
+the Galois isomorphism, or by \(J\). We construct a Green function
+with the limiting zeros and cusp poles of \(\log|R_n|/N_n\).
+This determines the limit as a distribution up to a constant.
+The orbit average will determine that constant. Subharmonicity
+then gives the upper bound for the individual marking, after
+including the factor \(p^{e_n}\).
+
+\subsection{Cancellation of the smooth terms}\slabel{8.2}
+Begin with a single exponential identity in \Sec{6.2}. Let
+\((a,s,b)\) run through
+\((1,1/(mA),b_+),(q,1/(mB),b_-)\). For
+\(\mathcal E(t)=\int_t^\infty\e^{-u}\,\dd u/u\) define
+\begin{equation}\eqn{8.2}
+ T(z,w)=-6\sum_{a,s,b} a
+      \sum_{0\ne X\in M_2(\Z)}
+        b(X)\e^{-2\pi sk}\mathcal E(\pi sD_X),\qquad k=\det X .
+\end{equation}
+This includes nonzero matrices zero modulo \(p\), both signs, and
+nonpositive determinants. Keep \(D_X,R_X\) from \Sec{6.2}.
+Write \(r,c\) for the rows of \(X\) and \(Q_z(i,j)=|iz+j|^2/v\).
+Then
+\[
+             R_X=Q_z(r-(\Re w)c)/y+yQ_z(c).
+\]
+For \(D_X\ge1\) the product in the inner sum is bounded by
+\(\e^{-\pi sR_X}/(\pi sD_X)\). Otherwise it is at most
+\(C_s\e^{-\pi sR_X}(1+\log^+(1/D_X))\). For \(c\ne0\),
+\(D_X=Q_z(c)|w-Xz|^2/y\), and for \(c=0\) it equals \(Q_z(r)/y\).
+This gives absolute local \(L^1\) convergence in \(w\), uniformly
+for \(z\) in compacta, by local integrability of the logarithm
+and Gaussian decay. A point may lie on one or more graphs.
+
+\smallskip\noindent
+\emph{The point masses.}
+For the positive Laplacian
+\(\cL=-y^2(\partial_{\Re w}^2+\partial_y^2)\) we have
+\(\cL D_X=-2R_X\), with hyperbolic gradient square
+\(D_X(D_X+4k)\). Differentiating, including the point mass of
+\(\log|w-Xz|\) for \(k>0\), gives in distributions for
+hyperbolic area
+\[
+ \begin{aligned}
+ \cL[-\half\e^{-2\pi sk} \mathcal E(\pi sD_X)]
+     &=-\half f_s(X)-2\pi\e^{-2\pi sk}[k>0]\,\delta_{Xz},\\
+ f_s(X)&=(1-\pi s(R_X+2k))\e^{-\pi s R_X}.
+ \end{aligned}
+\]
+For the pairing of \Sec{6.2},
+\(\wh f_s(Y)=-s^{-2}f_{1/s}(Y)\).
+Indeed in the normalized real variables multiplying by \(R\)
+gives the factor \(2/(\pi s)-R/s^2\) after transformation of
+the Gaussian. The determinant is harmonic quadratic and gives
+\(-\det/s^2\), since the dual adjugate transpose preserves the
+determinant. By \Eq{transfer} the coefficient of the dual sum
+at \(s=1/(mA)\) is \(-\rho s^{-2}=-q\), and
+\(f_{1/s}(Y/M)=f_{1/(M^2s)}(Y)\).
+Thus the smooth sums including zero cancel. Removing the origins
+leaves the constant \(6(b_+(0)+qb_-(0))\).
+
+\smallskip\noindent
+\emph{Passage to the radial weights.}
+Use the integral
+\[
+ \e^{-2\pi sk}\mathcal E(\pi sD_X)
+             =\int_1^\infty\e^{-\pi s(2k+uD_X)}\,\dd u/u .
+\]
+Apply the same operations as in \Sec{6.3}, including all changes
+of width and the parity sign in the off-diagonal case. On the
+diagonal this replaces the exponential under the integral by
+\(W(\pi s(2k+uD_X))\), preserving the nonnegative filters \(b\).
+Off the diagonal it gives
+\[
+ -6\sum_{(U,X_0,a)}a\!\!\sum_{\substack{X\ne0\\X\bmod p\in U}}
+    \int_1^\infty W_{k\bmod2}\big(\pi(2k+uD_X)/X_0\big)\,\dd u/u,
+ \quad (U,X_0,a)=(S,A,1),(Z,B,q).
+\]
+This formula is valid for every determinant sign. Since
+\(2k+uD_X\ge R_X\), the resulting \(T_W\) is nonpositive.
+The smooth remainder in either case is \(6(1+q)\), by the weights
+at zero. The distribution identities admit coefficient extraction
+by absolute domination on a small complex circle using a slightly
+wider Gaussian.
+Write
+\[
+        \Del(w)=y^6|\Delta(w)|,\qquad
+        \Delta(w)=\e^{2\pi\ii w}
+                    \prod_{m\ge1}(1-\e^{2\pi\ii mw})^{24}.
+\]
+Since \(\cL\log\Del=6\), we get
+\begin{equation}\eqn{8.3}
+ U_W(z,w)=T_W(z,w)-(1+q)\log\Del(w),\qquad
+                              \cL U_W=-2\pi\mu_z .
+\end{equation}
+The positive measure \(\mu_z\) puts mass \(24c_{k,U}\)
+at the point of each positive-determinant left coset up to sign,
+with \(c_{k,U}\) from \Eq{diagonal:weights} or \Eq{off:weights}.
+The factor is 12 from \Eq{8.2} and two from sign.
+There are no stabilizers in \(\HH\) at full level, so each local
+branch is an ordinary graph. Even at special \(j\), at CM points
+and on coincidences across degrees all the left cosets count.
+The total mass is finite by the degree bound.
+
+
+\subsection{Compactification and the total degree}\slabel{8.3}
+Move a cusp to infinity and take \(\Re w\) in a fixed interval
+of length \(p\). The horizontal integral of the absolute
+contributions with \(c\ne0\) is \(O_{p,A,z}(\e^{-\epsilon y})\)
+for some \(\epsilon>0\). In fact when \(y\ge1\)
+\[
+ \begin{aligned}
+ R_X&\gg_{p,z} y|c|^2+|r|^2/y,\\
+ \log^+(1/D_X)&\le C_z'+\log y+2\log^+(1/|w-Xz|).
+ \end{aligned}
+\]
+The horizontal integral of the last term is uniformly bounded,
+and the remaining Gaussian summations lose only polynomial factors.
+The same estimates apply after coefficient extraction by taking
+a wider Gaussian.
+
+When the lower row is zero, on the diagonal only \(h=m\)
+in \Eq{filter} occurs and the top row must be in \(mp\Z^2\).
+Divide by \(m\), taking account of this scaling by \(v_{1/m}\).
+Off the diagonal the kernel is \(W_0\). We thus have two
+lattices \(\Lambda\) of allowed top rows, of indices \(d=p^2\)
+and \(d=p^\delta\) in \(\Z^2\). Both of index \(p^2\) are
+\(p\Z^2\), and one of index \(p\) is a line modulo \(p\).
+Set
+\[
+ \begin{aligned}
+ \theta_\Lambda(u)&=\sum_{r\in\Lambda}\e^{-\pi uQ_z(r)/d},\\
+ C_\Lambda&=-1+\int_1^\infty(\theta_\Lambda(u)-1)(1+1/u)\,\dd u .
+ \end{aligned}
+\]
+The normalized lattice has area one and its Euclidean dual is a
+right-angle rotation of it. Thus
+\(\theta_\Lambda(u)=u^{-1}\theta_\Lambda(1/u)\).
+Split at one to obtain, as \(t\downarrow0\),
+\[
+ \sum_{0\ne r\in\Lambda}\mathcal E(\pi tQ_z(r)/d)
+   =\int_t^\infty(\theta_\Lambda(u)-1)\,du/u
+   =t^{-1}+\log t+C_\Lambda+o(1).
+\]
+The error is the negative of the dual tail integral from \(1/t\)
+to infinity. It stays exponentially small after any fixed number
+of logarithmic derivatives. For \((U,X_0,a)\) on the two sides
+use \(t'=d/(X_0y)\) as the small argument \(t\) in this expansion.
+For the term \(P_j(\cdot/t)\) extract \([u^j]\) after replacing
+\(t'\) by \(t'(1+u)/(t(1-u))\) and multiplying by
+\((1-u)^{-2}\). Thus the linear term acquires
+\(t[u^j](1-u^2)^{-1}\), the constant and logarithmic terms
+acquire \(j+1\), and the extra constant is
+\(H'_j-(j+1)\log t\). Put
+\[
+ \mathcal I=\sum_t t\sum_{j\ {\rm even}} v_{t,j}
+      =\begin{cases}\eta/m&\delta=2,\\ E_0&\delta=1.\end{cases}
+\]
+The equality follows by integrating the same generating
+function in the radial variable. Also
+\(\sum_{t,j}(j+1)v_{t,j}=1\). In both terms \(aX_0/d=A/p^2\).
+Combining the rank-one contributions with \(\log\Del\)
+in \Eq{8.3} cancels the \(\log y\) terms. We obtain along
+horizontal lines at the cusp in question
+\begin{equation}\eqn{8.4}
+ \begin{aligned}
+ U_W(z,w)&=2\pi\alpha y-
+ 6\sum_{(U,X_0,a)}a\left(\log(d/X_0)+C_\Lambda+H_*\right)
+                                                       +o_{L^1}(1),\\
+ \alpha&=1+q-\frac{6\mathcal I A}{\pi p^2}.
+ \end{aligned}
+\end{equation}
+Here and below the diagonal triples are
+\((\mT,A,1),(\mC,B,q)\).
+
+\smallskip\noindent
+\emph{Extension as a distribution.}
+Compactify using \(Q=\exp(2\pi\ii w/p)\). Write \(\mathfrak D\)
+for the distributional Euclidean Laplacian times area divided by
+\(2\pi\), with \(\mathfrak D\log|Q|=\delta_0\).
+On the compact curve we have
+\begin{equation}\eqn{8.5}
+           \mathfrak D U_W=\mu_z-p\alpha
+                            \sum_{\mathfrak c}\delta_{\mathfrak c}
+\end{equation}
+where the sum is over cusps. To verify this, separate the linear
+term \(-p\alpha\log|Q|\). The remainder has bounded horizontal
+\(L^1\) norm and is locally integrable in the compact coordinate.
+Apply a smooth cutoff to a test function in \(R<y<2R\).
+The first and second cutoff derivatives cost \(O(R^{-1})\)
+and \(O(R^{-2})\). Positive-order derivatives of the compact
+smooth test decay exponentially there. Multiplying by the
+horizontal bound and integrating in height makes all boundary
+errors tend to zero. The measure tail tends to zero by finite
+mass. This also excludes boundary distributions involving
+derivatives of point masses.
+
+There are \(d_p/p\) cusps, so testing by one gives
+\(\mu_z(C_p)=d_p\alpha\). On the other hand
+\[
+ \mu_z(C_p)=24\sum_{k,U}c_{k,U}\deg_1 D(k,U)
+           =\lim_n\frac{24D_n}{M_n}=d_p\lim_n\alpha_n .
+\]
+We have used the full-level mass throughout. The approximation
+of \Sec{6.4} and degree domination now prove \Eq{6.4}.
+Before taking coefficients, the same calculation off the
+diagonal applies to \(m=1,2\) separately. For \(m=1\) it gives
+\(1+q-6A/(\pi p^2)\), and for \(m=2\) it gives
+\((1+q)/2-6A/(\pi p^2)\), since the rank-one kernel then is
+\(\e^{-y/2}/2\) in the radial variable. In the latter calculation
+the measures are signed with bounded total variation.
+
+\subsection{Determining the additive constant by the finite norms}\slabel{8.4}
+Write \(C_z\) for \(C_{\Z^2}\).
+On averaging over the target markings, \(p\Z^2\) gives \(C_z\)
+after normalization. For \(\delta=1\) the second lattice runs
+uniformly over all \(p+1\) row lines modulo \(p\). Indeed changes
+of target basis vary the column direction of a rank-one matrix
+uniformly, and \(\psi^\#\) is invertible. Since every nonzero
+residue row belongs to one line, the mean theta series is
+\[
+             \frac{\theta_{\Z^2}(u/p)+p\theta_{\Z^2}(pu)}{p+1}.
+\]
+Using the expansion in \Sec{8.3} at \(t/p,pt\) gives the mean
+\(C_z+(p-1)L/(p+1)\) for \(C_\Lambda\).
+Thus the target orbit average in \Eq{8.4} after removal of the
+linear term tends in horizontal \(L^1\) to \(-c_W(z)\), where
+\begin{equation}\eqn{8.6}
+ c_W(z)=6\left\{(1+q)(C_z+H_*)+\log B+q\log A
+                              -[\delta=1]\frac{2q}{p+1}L\right\}.
+\end{equation}
+Indeed \(\log(p^2/A)=\log B\), and
+\(\log(p/B)+(p-1)L/(p+1)=\log A-2L/(p+1)\).
+\smallskip\noindent
+\emph{Convergence on tests of mass zero.}
+Set \(u_n(z,w)=N_n^{-1}\log|R_n(z,w)|\), before rescaling by
+\(p^{e_n}\). We claim for \(z_n\to z\) in \(\HH\) that
+\begin{equation}\eqn{8.7}
+            u_n(z_n,\cdot)\longrightarrow U_W(z,\cdot)+c_W(z)
+\end{equation}
+as distributions on the compact Riemann surface \(C_p\) in the second variable.
+
+First compare their images under \(\mathfrak D\) using \Eq{7.1}.
+For each fixed correspondence its fibre measure is a sum of
+continuously moving local branches, retaining multiplicities
+at coincidences. The degree bound controls the tail. Thus
+\(\mathfrak D u_n\) converges weakly to \Eq{8.5} with bounded
+total variation.
+
+On a compact connected Riemann surface every smooth density of
+mass zero is \(\mathfrak D\) of a smooth function, with a continuous
+choice of inverse. To recall the argument, choose a smooth conformal
+metric, divide by area and solve the Laplace equation on functions
+of mean zero. Connectedness and Rellich compactness give Poincar\'e's
+inequality. Otherwise a sequence of mean zero and norm one with
+gradient tending to zero would have a subsequence converging in
+\(L^2\) to a constant. Hence the gradient inner product gives a
+unique mean-zero weak solution. Interior regularity on finitely
+many conformal discs gives smoothness and continuous dependence
+in all orders. Explicitly one may convolve the cutoff right side
+in a disc with the plane fundamental solution, leaving a harmonic
+remainder whose derivatives on smaller discs are controlled by its
+\(L^2\) norm. This proves convergence of \(u_n-U_W\) to zero
+on all tests of mass zero, also for such tests converging in the
+smooth topology. We use solvability only on each fixed surface.
+
+\smallskip\noindent
+\emph{A test of mass one.}
+To recover the constant, take a smooth density of mass one supported on
+\(R<y<R+1\), \(R>2\), with uniform horizontal probability measure
+of width \(p\) and a fixed translated vertical profile. Average
+it over the target \(G\)-orbit. By \Eq{7.2} we can test \(u_n\)
+by integrating for each content group the functions
+\[
+              \log|j(z_n)-j((iw+b)/h)|,\qquad
+                               (i,b,h)\in\cA_{k,c}.
+\]
+For fixed \(i,h\), the allowed \(b\)'s are closed under
+\(b\mapsto b+i\bmod h\). Each cycle makes the horizontal
+average the full period mean at height \(iy/h\), with \(i\)
+a positive integer. As a function of \(x=\e^{2\pi\ii w'}\),
+\(x(j(w')-j(z_n))\) is holomorphic on the unit disc with constant
+term one. By Jensen's formula the period mean minus \(2\pi iy/h\)
+is nonnegative. This difference is \(O_z(1+k)\) uniformly for
+\(y\ge2\). For sufficiently large \(iy/h\) it vanishes, uniformly
+for \(z_n\) in a compact set. Otherwise the imaginary part after
+reduction of \(w'\) is at most \(\max(iy/h,h/(iy))\), and the
+cusp expansion of \(j\) gives the bound.
+
+In each content group the sum of the linear coefficients \(i/h\)
+is the size of the group. Over all contents this follows from
+\(\sum_{ih=k}h(i/h)=\sigma_1(k)\). For individual groups divide
+by the gcd and induct from lower degrees, subtracting the
+nonprimitive groups to get the primitive one. By \Eq{7.2}
+the subtracted term is therefore exactly \(2\pi\alpha_n y\).
+
+At fixed \(k\) the difference vanishes once \(R\) is large enough.
+The other terms are controlled uniformly by the exponential degree
+tail with the factor \(1+k\). Thus for these tests of
+\(u_n-2\pi\alpha_n y\), taking first the upper or lower limit
+as \(n\to\infty\) and then \(R\to\infty\) gives zero.
+From any mass-one test subtract the test just constructed for \(R\).
+Use the mass-zero convergence on the difference and then let
+\(R\to\infty\) in \Eq{8.4} and \Eq{8.6}. This proves \Eq{8.7}.
+
+
+\subsection{The scaling cost and the order at matching cusps}\slabel{8.5}
+Restore the subscript \(n\). On the diagonal we will use only \Eq{7.5}, giving
+\(\limsup e_n/N_n\le12p(1+q)/(p^2-1)\) by \Eq{6.4}.
+Off the diagonal a more precise calculation is needed.
+Here and in \S\ref{vfour:comparison} we have an exact formula.
+For one finite relation let \(W_k=d_p w_{k,S,n}/N_n\),
+\(Z_k=d_p w_{k,Z,n}/N_n\) and set
+\begin{equation}\label{eq:line-order}
+ \omega=\sum_{i,h\ge1}h\big(Z_{ih}+[p\mid i,\ p\mid h]W_{ih}\big)-p\alpha_n,
+ \quad
+ \frac{\bar o_n(v_2)}{N_n}=
+ \begin{cases}
+ \omega& v_2\not\parallel\psi v_1,\\
+ -p\omega& v_2\parallel\psi v_1 .
+ \end{cases}
+\end{equation}
+Indeed in the first case \(\psi_{21}\ne0\) in cusp coordinates.
+At fixed \(i,h\) exactly one \(b\bmod p\) is admissible in \(Z\),
+and one in \(S\) precisely when \(p\mid i,h\).
+At \(Q_1=0\) the binomial in \Eq{7.7} contributes \(h\) to
+the second order. Subtract the clearing order and use \Eq{7.3}
+to average on the one remaining line. In particular, by \Eq{7.5}
+the matching Gauss valuation of \(\wt R_n\) divided by \(N_n\) is
+\(e_n/N_n-12p\omega/(p^2-1)\).
+
+To evaluate the common order let
+\(F(t)=\sum_{k\ge1}\sigma_1(k)\e^{-2\pi k/t}\). We also need
+\[
+ F_\epsilon(t)=\tfrac12\sum_{k\ge1}(-1)^k\sigma_1(k)\e^{-\pi k/t}
+                  =3F(t)-2F(t/2)-F(2t)/2 .
+\]
+Here \(\sigma_1(2n)=3\sigma_1(n)-2[2\mid n]\sigma_1(n/2)\).
+Logarithmically differentiating
+\(\Delta(\ii/t)=t^{12}\Delta(\ii t)\) and using the product
+for \(\Delta\) gives
+\[
+ \begin{aligned}
+  24(F(t)+t^2 F(1/t))&=1+t^2-6t/\pi,\\
+  24(F_\epsilon(t)+t^2 F_\epsilon(1/t))&=(1+t^2)/2-6t/\pi,
+ \end{aligned}
+\]
+the second by the displayed linear combination.
+With
+\(p\mid i,h\) on the first side, division of both by \(p\)
+preserves parity of \(ih\). Let \(t=A/p^2=1/B\), so \(pt^2=q\).
+For the ordinary exponential, the limiting order after division
+by the normalizing scale is
+\[
+   24p(F(t)+t^2 F(1/t))-p(1+q-6t/\pi)=-q(p-1).
+\]
+The subtraction is the order of the clearing power, using
+\Sec{8.3}. For the parity exponential the same calculation with
+\(F_\epsilon\) and \((1+q)/2\) gives \(-q(p-1)/2\).
+All sums here converge with exponentially decreasing tails.
+Under the operations of \Sec{6.3} the multiplier of \(-q(p-1)\)
+in the combined expression is exactly the value at zero of the
+second-side kernel without \(q\), namely \(W_0(0)=1\).
+Thus \(\omega\to-q(p-1)\) and \eqref{eq:line-order} gives
+\begin{equation}\eqn{8.8}
+ \lim_n\frac{e_n}{N_n}=\frac{12q}{p+1},\qquad
+ \lim_n\frac{e_n+12\bar o_n(v_2)/(p^2-1)}{N_n}=12q
+                   \quad(v_2\parallel\psi v_1).
+\end{equation}
+The first limit measures the cost at infinity of multiplication
+by \(p^{e_n}\). The second gives the common \(p\)-order of the
+integral series at matching cusps. Its use at the points under
+consideration requires the comparison with an integral model
+in \Sec{15}.
+
+
+\subsection{Bounds from the modular discriminant}\slabel{8.6}
+For a reduced point of imaginary part \(y\), put \(u=\e^{-2\pi y},\ e(u)=240u(1+4u+u^2)/(1-u)^5\),
+\(b(u)=24u/(1-u)^2\). The series for \(E_4\) gives
+\[
+ |E_4-1|\le240\sum_{n\ge1}\frac{n^3u^n}{1-u^n}\le e(u),\qquad
+               \big|\log|\Delta|+2\pi y\big|\le b(u)
+\]
+by the product formula for \(\Delta\) in the second estimate.
+These estimates will also be used for the normal coefficient in
+\Sec{9} and the theta determinant in \Sec{13}.
+
+\subsection{Subharmonicity and extension to the cusps}\slabel{8.7}
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:real}]
+First take both reduced heights at most one. For \(z_n\to z\),
+\(w_n\to w\), use a smooth nonnegative radial probability kernel
+of fixed small radius around \(w_n\) in a coordinate disc.
+The function \(u_n\) is subharmonic in the interior, so its value
+is at most the mean. Apply \Eq{8.7} with the moving test and
+use \(T_W\le0\). Letting the radius tend to zero gives
+\[
+       \limsup_n u_n(z_n,w_n)\le c_W(z)-(1+q)\log\Del(w).
+\]
+This uses the original marking. Compactness and the finite
+number of markings make the bound uniform. Orbit averaging was
+used only to determine the constant.
+
+For reduced \(v\le1\), \(Q_z\) has minimum at least one off zero.
+One-dimensional Poisson summation in the second coordinate bounds
+a translated Gaussian sum by the sum at zero. Consequently
+\[
+ \begin{aligned}
+ \theta_{\Z^2}(1)-1&\le
+ (1+2r_0/(1-r_0^3))(1+2t_0/(1-t_0^3))-1<.233,\\
+ r_0&=.066>\e^{-\pi\sqrt3/2},\qquad t_0=.0433>\e^{-\pi}.
+ \end{aligned}
+\]
+Here \(n^2\ge1+3(n-1)\) for integers \(n\ge1\). For \(u\ge1\)
+we can multiply the bound by \(\e^{-\pi(u-1)}\), giving
+\(C_z\le-1+.466/\pi<-.84\). Since \(\sqrt3/2\le y\le1\),
+the discriminant product gives
+\[
+ -\log\Del(w)\le
+ 2\pi y-6\log y+24\e^{-2\pi y}/(1-\e^{-2\pi y})^2<6.5 ,
+\]
+as is seen by convexity and the two endpoints. Now
+\(6.5-6\cdot.84<1.5\). Off the diagonal \Eq{8.8} makes the
+rescaling cost cancel the last term of \Eq{8.6}. On the diagonal
+apply \Eq{7.5}. This proves \Eq{8.1} in the compact range.
+
+If \(y>1\) fix the first point and apply the maximum principle to
+\(Q_2^{pD_n}\wt R_n\). By translation the boundary \(y=1\)
+is covered by the reduced region with the transported markings.
+This adds \(2\pi\alpha_n(y-1)\). Repeat in the first variable
+to complete the proof.
+\end{proof}
+
+\subsection{The product formula off the diagonal}\slabel{8.8}
+For a geometrically nonisogenous pair every
+\(z_n=\wt R_n(P,Q)\) is finite and nonzero, since the
+interior zeros lie on isogeny graphs. In a field containing
+the level data and \(z_n\), let \(\mathbb E\) denote
+averaging over all embeddings into \(\C\) or \(\ov\Q_\ell\),
+with \(\nu_\ell(\ell)=1\). By \Sec{7.4} the gains
+\(G_{\ell,n}=N_n^{-1}\mathbb E\nu_\ell(z_n)+
+ \alpha_n\nu_\ell(b_E b_F)\)
+are nonnegative. Put \(R_{\infty,n}=N_n^{-1}\mathbb E\log|z_n|\).
+The product formula gives
+\(\sum_\ell G_{\ell,n}\log\ell=R_{\infty,n}+
+\alpha_n\log(b_E b_F)\).
+Thus for \(0\le G_\ell\le\liminf_n G_{\ell,n}\), Fatou's lemma gives
+\begin{equation}\eqn{8.9}
+             \sum_\ell G_\ell\log\ell
+           \le\limsup_n R_{\infty,n}+\alpha\log(b_E b_F).
+\end{equation}
+We extract a vertical order at \(p\) in \Sec{15}.
+On the diagonal we must first remove the scalar graphs.

@@ -1,0 +1,325 @@
+\section{Summation and the height bounds}\slabel{5}
+
+\subsection{Checking instability for the two composite powers}\slabel{5.1}
+Write \(\lambda_0=3/2,1\) for \(k=6,30\), respectively.
+Use \(\kappa=K^\circ\), increased for \(k=6\) to the
+maximum of this and \(\mathcal N_0(\infty)/\lambda_0\).
+The product formula for \(z-\omega\), or the coordinate at
+an axis, bounds the weight on any one flag by
+\(\lambda_0(h_0(z)+\log2)\). Indeed the weight parameter
+is at most \(\lambda_0\) times the actual depth, and the
+wedge of \((z,1)Q\) with the flag is nonzero. If stability
+fails then
+\[
+                   W<2\lambda_0(h_0(z)+\log2)+M/b_0 .
+\]
+
+Here is a bound on the amount requested from one root,
+before averaging. Define
+\[
+ L_\ell'=\int_1^\ell\sum_{\mathfrak c}
+             \sum_{i<j\text{ on }\mathfrak c}
+                        n_i n_j T_{ij}\,\frac{\dd x}{x^2},
+ \qquad
+ \mathcal C=\sum_{\ell\mid k}
+       \max\{(1+[\ell=2])J+L_\ell',\ \max Y_\ell\}\log\ell .
+\]
+The last maximum uses only the fixed values of \(Y_\ell\)
+requested in \Sec{wild:roots}. At zero weight or an axis after
+extraction, at least one residual column bound at each slot is
+zero. Assign all layers of that slot to such a column in
+\Eq{2.6}. The resulting value is at most the corresponding
+sum in \(L_\ell'\), also for a first-layer estimate, or after
+taking the prescribed chords. Content extracted on rows at
+zero weight adds at most \(2J\) at two and \(J\) at the other
+primes. For the positive weights at roots of unity we request
+just \(wK^\circ\) and a fixed \(Y_\ell\). At ordinary primes
+we have truncated the positive terms to \(wK^\circ\) and
+\(cF_e\) at most. Thus on any single root the lower bounds
+we use have sum at most
+\[
+                       \kappa W+G+\mathcal C .
+\]
+This bound excludes the later credit for content in the
+equation defining the roots. The check for \(H\ge H_0\) is
+\begin{equation}\eqn{5.1}
+ \begin{aligned}
+    A&>2\lambda_0\kappa,\\
+ \mathcal S:=(A-2\lambda_0\kappa)\frac{H_0-\log2008}{4k}
+    +\Phi-G-\kappa(M/b_0+2\lambda_0\log2)-\mathcal C&>0 .
+ \end{aligned}
+\end{equation}
+It implies the requested comparison by the single-root lower
+bound of \Sec{4.6} and nonnegativity of the archimedean excess.
+For stable roots we use \Eq{2.2}.
+
+\subsection{Adding the inequalities}\slabel{5.2}
+Let \(\phi_\ell\) use \Eq{4.5} and \Eq{4.6}. Let \(b_\ell\)
+be common upper bounds on the average costs of
+\Sec{wild:roots}, and \(b_\ell'\le b_\ell\) the available
+row upper bounds at the actual local type. Use any discount
+\(0\le c_\ell\le4k(b_\ell-b_\ell')/D\).
+The upper bounds with the content from \Eq{4.7} transferred
+to \(b_2'\) give
+\[
+ \begin{aligned}
+ K\log|V|+F\log N
+ &\le A(H+H_c)+4k\left(C_b+\Phi-G+
+                              \sum_{\ell\mid k}b_\ell\log\ell\right)\\
+ &\quad+D\left(\sum_{\ell\ge5}\phi_\ell\log\ell
+                             -\sum_{\ell\mid k}c_\ell\log\ell\right).
+ \end{aligned}
+\]
+Here the left side is the sum of \Eq{4.4}. Use
+\(\log N=H-d\) and \(\log|V|\ge H+\log(1-\e^{-d})\).
+The coefficient of \(H\) on moving the term \(AH\) to the
+left is \(D\). This yields an inequality of the form
+\Eq{2.1} with intercept
+\begin{equation}\eqn{5.2}
+ c_{4k}(d)=
+ \frac{A H_c-K\log(1-\e^{-d})+Fd+
+     4k\big(C_b+\Phi-G+\sum_{\ell\mid k} b_\ell\log\ell\big)}D .
+\end{equation}
+It is convex, and nonincreasing for \(k=30\).
+All the estimates in deriving this formula have been made
+before any choice of the local types of a second curve.
+
+\subsection{Transfer to the height used for descent}\slabel{height:transfer}
+For \Eq{largeheight} take \(P_0=211\), and \(H_0=80,110\)
+respectively. In \Sec{wild:two} omit the polar rows, and at
+three use \Eq{wild:table3}. The following are outward bounds.
+The last two columns use the last row at two and the row
+\(h\ge3\) at three by \Eq{sign:deep}.
+\[
+\begin{array}{c|rrr|rrr|rr}
+ k&D>&\mathcal S>&u'<&b_2\le&b_3\le&b_5\le&c_2\ge&c_3\ge\\\hline
+ 6&.85661&12.97&7.091&-1.800408&-.151219&0&25.78&17.62\\
+ 30&4.16768&65.32&7.14305&-10.224515&-.303128&-1.054386&25.83&17.61
+\end{array}
+\]
+Here and below the expression for \(c_{4k}(d)\) uses the
+computed bounds before display rounding. Both tables have
+\(\max(v',j')\le4u'/3\).
+The pole terms vanish. A place with \(\vord V=1,2\) has
+projective inertia of order three by \Sec{inertia-cost}, and
+a place with \(\vord U=1\) has order two. Hence the ordinary
+charges are at most \(u' W_\circ\). We obtain
+\begin{equation}\eqn{5.3}
+ H\le c_{4k}(d)+u'W_\circ-25\iota_2\log2-17.5\iota_3\log3 .
+\end{equation}
+
+Put \(L=\log1728,\ z(d)=(22-L-d)_+\). By \(b\mid N\) and
+\(|j|\le1728\e^d\),
+\(h^\dagger\le H+L+z(d)\).
+If \(b=1,\ H\le118\), then
+\(h^\dagger\le118+L\) and \(118+25\log2+17.5\log3<154.555\).
+If \(b=1,\ H>118\), then \(N\mid1728\) and \(d>110\).
+Use \(k=30\), since \(c_{120}(110)<156.303927\) and
+\(c_{120}\) is nonincreasing. This proves the integral case.
+
+If \(b>1\), \Eq{1.3} gives \(H\ge T+d\) with
+\(T=211\log421\). Put \(\beta=34.115\).
+On \([0,7/2],[7/2,\beta],[\beta,\infty)\) use
+\Eq{leg:large}, then \Eq{5.3} with \(k=6,30\), in that
+order. Write \(c(d),u\) for the respective intercept and
+coefficient of \(W_\circ\). Dropping discounts gives
+\(uW_\circ\ge T+d-c(d)\). Returning to the discounted
+inequality, \(7.78>u\), so it suffices to have
+\begin{equation}\eqn{5.4}
+ 119-c(d)-z(d)-[\,\text{degree }12\,]17.5\log3
+                   +(7.78/u-1)(T+d-c(d))\ge0 .
+\end{equation}
+The expression is concave on each interval and nondecreasing
+on the last. At \(\beta\) use upper chords from 34 to 35.
+For reproducibility the intercepts at \(7/2,34,35\) in
+degree 24 are below \(144.511,221.049,226.855\), respectively,
+and at \(34,35\) in degree 120 below \(213.859,212.279\).
+With the unrounded bounds the five endpoint lower bounds for
+\Eq{5.4}, in order, are
+\[
+                      2.35354,\quad6.17980,\quad73.69530,\quad
+                        3.00492,\quad3.00489 .
+\]
+This proves \Eq{largeheight}.
+
+\subsection{The common estimate for the finite levels above nineteen}
+\slabel{height:bridge}
+For \(p=19\) the two bounds in \Sec{3.4} and \Sec{finite:sum} give
+\Eq{finiteheight}. Suppose now that \(p\ge23\) and a non-CM
+curve has an invariant nonsplit Cartan structure. We claim
+\begin{equation}\eqn{height:bridge}
+              H\le315+7.144 S+\delta_p\log b .
+\end{equation}
+This will also hold above the finite range, though there
+we use the sharper comparison \Eq{largeheight}.
+It suffices to treat \(H\ge110\). Use the degree twelve
+and degree \(120\) bands of \Eq{largeheight}, with the same
+small-place estimates and stability tests. At \(2,3,5\)
+there is no pole by \Sec{1.5}. At a pole elsewhere the order
+\(m\) is a positive multiple of \(p\). We keep its full charge
+in \Eq{3.2} or \Eq{4.6}. These lower demands on the local
+contributions do not increase the sums tested for unstable roots.
+
+For \(d\le21/2\) take the degree twelve bands with
+\(\eta=.12,\ P_0=211\). In \Eq{3.4} change \(d_*\) from
+\(7/2\) to \(21/2\). This adds \(7K/D\) to the intercept
+in \Eq{leg:large}. Here \(K<3.76,\ D>.205\), so the new
+intercept is less than \(184.526+7\cdot3.76/.205<313\).
+Before replacing \(S\) by \(W_\circ\) the coefficient of
+\(S\) is \(6B/D<7.117\). Drop the discount at two.
+
+For a type \(L=a,b\), the difference \(K_L-I_L(m)\) is at
+most \(I_L(\infty)-I_L(m)\). It is enough to integrate the
+loss on the double interval. Extend its nonnegative
+integrand to the whole positive axis. With \(c=e_L/m<1\)
+the resulting integral is
+\[
+ \int_0^\infty(c-|\lambda_L u-1|)_+\frac{\dd u}{u^2}
+       =-\lambda_L\log(1-c^2)
+       \le\frac{\lambda_L c^2}{1-c^2}.
+\]
+The equality follows by splitting the integral at
+\(\lambda_L u=1\). Consequently \Eq{3.2} gives
+\[
+ \frac{w_{12}(m)}m
+ \le \frac{2\cdot1.018(4^2+2^2)}{.205(1-16/23^2)m^2}
+ <\frac{205}{p^2}.
+\]
+The exponent of the ordinary pole prime in \(b\) is \(m\).
+
+For \(d\ge21/2\) use \(k=30\). The coefficient bounds in
+\Eq{4.5} for these bands are
+\[
+  u'<7.14305,\qquad v'<9.44800,\qquad j'<4.60991 .
+\]
+They are bounded termwise by \(7.144(1,4/3,2/3)\).
+Use these charges also at five, as in \Sec{wild:five},
+and take no discounts. By \Eq{4.6} the charge divided by the pole order is
+at most the second expression in \Eq{finite:delta}.
+The intercept \(c_{120}\) in \Eq{5.2} is nonincreasing.
+For clarity, at \(d=21/2\) the four iterations of \Sec{4.6}
+give \(C_b<27.366014\). In the same formula one may use
+\[
+ \begin{gathered}
+ A<197.018,\quad K<201.186,\quad D>4.16768,\\
+ \Phi-G<-14.348715,\qquad
+ \sum_{\ell\mid 30} b_\ell\log\ell<-9.117084.
+ \end{gathered}
+\]
+These give \(c_{120}(21/2)<309\). Only the real endpoint
+is new here. Its calculation uses positive coefficients in
+the \(1302\) rows of \Sec{quartic:bands}.
+% @source height_bridge.py | Positive coefficients at the new real endpoint
+
+Summing the pole costs proves \Eq{height:bridge}.
+Both functions in the maximum in \Eq{finite:delta} are
+nonincreasing for \(p\ge23\), and the bound follows at \(23\).
+Use \(\log b\le H\) and \(h\le H+\log1728<H+8\).
+This proves \Eq{finiteheight} in the remaining range and
+completes the proof of Proposition~\ref{prop:descentheight}.
+
+\subsection{The tables for a general pair}\slabel{height:tables}
+For \Eq{2.1} take \(P_0=311\) and use \(H_0=110\) for
+the quartic covers. Include all the polar rows and the improved
+unit row at three. Use the following rational costs, displaying
+the entry at three \emph{before} subtracting \(F_{18}/4\)
+at \(k=6\). They are upper bounds for the rows of
+\Sec{wild:roots}.
+\[
+\begin{array}{c|rrr|rr}
+ k&b_2& b_3+[k=6]F_{18}/4& b_5 &D>&\mathcal S>\\\hline
+ 6&-1.8001161741&.4863427576&0&.863638&24.77\\
+30&-10.2245159380&-.3031280984&-1.0543864612&4.167683&65.32
+\end{array}
+\]
+Here put \(F_{18}=0\) when \(k=30\). In degree 12 use \Eq{3.5}.
+The following numbers are the actual parameters in \Eq{2.1}.
+\begingroup\small\setlength{\arraycolsep}{3.5pt}
+\[
+\begin{array}{r|rrr|rrrrr}
+  \text{degree}&u_0&v_0&j_2&s_2&p_2&l_2&a_2&d_2\\\hline
+12 &7.099656&9.466208&4.733104&14.19&0&42.59&0&0\\
+24 &7.032921&9.266512&4.467184&15.11&1.14&27.28&6.82&25.58\\
+120&7.143043&9.447996&4.609907&15.98&1.69&23.66&6.80&25.83
+\end{array}
+\quad
+\begin{array}{r|rrrr}
+ &s_3&r_3&d_3&s_5\\\hline
+12&28.39&0&0&0\\
+24&14.25&6.93&17.48&0\\
+120&14.40&6.90&17.61&3.97
+\end{array}
+\]
+\endgroup
+Take \(p_3=0\) throughout. The positive-order pole charges
+in degrees 12 and 24 are \Eq{3.2} and \Eq{4.6} rounded up
+to multiples of \(10^{-6}\) below 311 and zero thereafter.
+In degree 120 take \Eq{4.6} with \(u_0\) in place of \(u'\).
+They are nonincreasing for positive integer arguments, either
+directly in the last formula or by the 310 comparisons in
+each of the first two formulas. For example the charges at
+order one are \(13.905425,13.966825,59u_0/30\), respectively.
+
+Use the following affine upper bounds, joining the stated
+endpoint values by straight lines on the two bounded middle
+intervals.
+\begin{equation}\eqn{5.5}
+\begin{array}{c|c|rr|r}
+\text{degree}&\text{interval}&C(\text{left})&C(\text{right})
+                  &\text{upper bound for direct comparison}\\\hline
+ 12&[0,7/2]&198&198&170.711\\
+ 24&[7/2,69/2]&149&223&148.113\\
+ 120&[69/2,200]&214&144&153.641\\
+ 120&(200,\infty)&144&144&\text{unused}
+\end{array}
+\end{equation}
+Indeed \Eq{3.5} gives \(C<197.795\).
+The two endpoints of \Eq{5.2} at degree 24 are below
+\(143.321,222.366\) and those at degree 120 below
+\(213.062,143.623\). Use convexity and, past 200, monotonicity.
+The last column bounds \(110+\sum_{\ell=2,3,5}
+(\max c_\ell)\log\ell\) using the indicated discounts.
+When \(H<110\) we have \(d<110\), and the line in the
+third row is still above this direct bound at 110.
+This proves Proposition~\ref{prop:pairheight}.
+
+\subsection{Checking the numerical bounds}\slabel{height:verification}
+All the height tables have been specified by the rows, bands
+and formulas above. Here are additional details of the finite
+calculations. A line \(a+bu\) integrated with \(\dd\mu\)
+over \((l,h)\) gives \(a(1/l-1/h)+b\log(h/l)\).
+Cut a minimum of lines at their intersections. To evaluate
+\(\Phi\) and \(G\), only primes up to the ratio of the largest
+upper to the smallest lower endpoint can have distinct
+frequencies in a component. Equal-frequency terms occur
+only at ramified primes. For the full predecessor gain one
+may count each ordered pair of lower and higher slots once
+with the multiplicity of the higher slot. Equivalently, for
+fixed ratio \(q=\ell^a>1\) use the intersection of the higher
+interval with the dilation by \(q\) of the lower interval,
+for the embeddings satisfying \Sec{2.3}. For just one
+predecessor use the union on each higher slot.
+In both cases integrate in the higher frequency. No tail
+estimate over primes is required.
+
+% @source code/costs.py code/height_round.py | The height profile at nineteen and its independent recombination
+% @source large/kernel.py | Spectral terms shared by the three degrees
+Use rational arithmetic with outward rounding, or real balls
+for the transcendental functions. For example, the values of \(\Phi-G\) in order of increasing degree lie in
+\[
+ (-.565019,-.565018),\quad(-1.439312,-1.439311),\quad
+ (-14.348716,-14.348715).
+\]
+% @source large/blocks.py large/marginal.py | Minimization by counts and by successive differences
+% @source large/bound.py profile/product/height.py | Combination of the height terms for one curve and for each end of a pair
+% @source check_heights.py | Independent integration of the lower envelope and comparison with every positive pole charge
+At primes dividing the degree, the two computations in
+\Sec{2.5} give the same minimum, one by counts
+and the other by successive differences. To check the costs
+independently, construct the bands from their defining inequalities,
+intersect all affine pieces over \(\Q\) and integrate the lower
+envelope. This determines each positive pole charge and the
+cutoffs used in the product calculation. A lower endpoint for
+\(\Phi-G\) enters the instability check, an upper endpoint
+the intercept. These opposite directions matter in verifying
+the two comparisons.

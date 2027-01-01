@@ -1,0 +1,181 @@
+\section{Interpolation on a translated graph}\slabel{jets:rank}
+
+There are two ways to make more sections available to a
+determinant. In \Sec{surford} we enlarged the group of points.
+We now keep just the graph of the marking and take more Taylor
+coefficients at each point. A nonzero determinant then restricts
+how many of its Fourier indices can lie on any union of parallel
+lines. This gives a gain in \Sec{jets:proj} which will allow the
+same weights for both Weil signs.
+
+Write \(z=(K,D;s,a,b)\), with all entries positive integers,
+\(p\nmid KD\), \(\chi_p(KD)=\eps\). We impose
+\begin{equation}\eqn{jet:conditions}
+\begin{gathered}
+ L=ab=s(s+1)/2,\qquad U=aD+bK,\qquad \max(L,U)<p,\\
+ Uxy+Dx+Ky<p\quad
+ (x,y\in\Z_{>0},\ bx+ay\le L).
+\end{gathered}
+\end{equation}
+Choose a single scalar multiple \(\psi\) of \(\vp\) with
+multiplier \(K/D\) in \(\Fp\). In particular \(a,b\) are absent
+from this multiplier. The line bundle on \(E\times F\) will
+have bidegree \((pa,pb)\).
+
+\begin{proposition}\label{prop:jet-rank}
+Suppose \(\Hom_{\Qbar}(E,F)=0\). On a general translate of
+\(\Gamma_\psi\), evaluation of the jets of total order \(<s\)
+of the sections of this product bundle is an isomorphism.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:rank-obstruction} with \(n=p\),
+\(M\) of bidegree \((a,b)\), \(h=L\), and
+\(S=(E\times F)/\Gamma_\psi\). We first describe the numerical
+classes on \(S\). Since the two factors are geometrically
+nonisogenous, the pullback of any such integral class \(C\)
+is a product class. Its associated homomorphism kills the
+graph. Both projections of the graph are surjective on
+\(p\)-torsion, so the bidegree is \(p(x,y)\) with \(x,y\)
+integral. Moreover the translations on the graph have
+commuting lifts to a pulled-back line bundle. The commutator
+on two graph elements with first coordinates \(P,Q\) is
+\(e_{p,E}(P,Q)^{x+(K/D)y}\), by the product pairing. Thus
+\begin{equation}\eqn{jet:NS}
+ Dx+Ky\equiv0\pmod p,\qquad C^2=2xy,\qquad HC=bx+ay .
+\end{equation}
+The two intersection identities follow by division by
+\(\deg\pi=p^2\).
+
+Suppose interpolation fails. For an ordinary semistable
+factor with rank \(r\) and first Chern class \(C\), put
+\(X=x+ar,\ Y=y+br\). Then
+\[
+ d=bX+aY,\qquad r e\le XY,\qquad
+ DX+KY\equiv Ur\pmod p.
+\]
+Here \(e\) is integral by \Eq{rank:two} and \Eq{jet:NS}.
+If \(d(T)\le L\), choose a factor of \(T\) with \(e>0\).
+It has \(0<d\le L\) and \(XY\ge r\ge1\), so both \(X,Y\)
+are positive. In particular \(X<a,\ Y<b\). Use \(1\le r\le XY\) to get
+\(0<Ur-DX-KY<p\) by \Eq{jet:conditions}, a contradiction.
+
+If \(d(T)>L\), let \(J\subset I\) be the ordinary image
+of the map in the lemma, with kernel \(R\). Write
+\(J=I_Z(-C)\) for an effective divisor \(C\) and a finite
+subscheme \(Z\). We have \(2L-HC=d(J)\ge d(T)>L\).
+The two coordinates of \(C\) are nonnegative. If \(C\ne0\),
+we would have \(0<Dx+Ky<U<p\), contrary to \Eq{jet:NS}.
+Thus \(C=0\) and \(Z\) has length at least \(L\). This gives
+\(e(J)\le0\), hence \(e(R)>0\) and \(-L<d(R)\le0\).
+Take an ordinary factor of \(R\) with \(e>0\).
+Now \(-L<d\le0\) and \(XY\ge r\ge1\), so
+\(X'=-X,\ Y'=-Y\) are positive. The integer
+\(Ur+DX'+KY'\) is positive, divisible by \(p\) and
+strictly less than \(p\), since \(bX'+aY'<L\)
+and \(r\le X'Y'\). This is again impossible.
+\end{proof}
+
+\subsection{The smaller determinant}\slabel{jets:matrix}
+Put \(M_1=pa,\ M_2=pb,\ N=pL\). Use the basis
+\(f_i^{(M)}(\tau,z)\) of \Sec{13.2} in degree \(M\). For
+\(\psi=\diag(u,v)\), arrange the product vector with indices
+\(i\bmod M_1,\ j\bmod M_2\) in \(p\) rows and \(N\) columns by
+\begin{equation}\eqn{jet:indices}
+ \rho=i+uj\bmod p,\quad
+       (bvi-aj\bmod p,\ i\bmod a,\ j\bmod b).
+\end{equation}
+This is bijective by \(a+buv=U/D\ne0\bmod p\). Under graph
+translations the characters read the row, while the shift
+\((a,bv)\) preserves the column and generates all row shifts.
+For a general marking use the unitary change \Eq{13.4} on
+the mod \(p\) index of the second factor, with \(c=b\) in
+\Eq{13.2}. This reduces the graph action to the one just
+described. In particular if the marking is upper triangular
+with diagonal \(u,v\), only phases are needed.
+
+Stack these matrices after applying
+\((2\pi\ii)^{-k-l}\partial_{z_1}^k\partial_{z_2}^l\) for
+all \(k,l\ge0,\ k+l<s\), and write \(B\) for the determinant
+of the resulting square matrix. For a translation the
+derivatives of the common exponential multiplier give only
+lower derivatives, removable by triangular operations. In
+the full jet evaluation replace the \(p^2\) graph actions
+by matrix units on the rows. Each row unit selects one of
+the \(p\) rows in every derivative block and places it in
+one prescribed row. The evaluation matrix thus becomes
+\(p\) copies of our square matrix. By
+Proposition~\ref{prop:jet-rank}, \(B\) is not identically zero
+in the translation variables. As a section in these variables
+it has bidegree \((NM_1,NM_2)\), by the translation law.
+
+\subsection{Averaging without choosing a translate}\slabel{jets:average}
+Write
+\[
+ \eta=\frac{s-1}{3},\qquad \beta=1+2\eta,\qquad
+ \mathcal I=\{(k,l)\in\Z_{\ge0}^2:k+l<s\}.
+\]
+The sums of \(k\) and of \(l\) on \(\mathcal I\) are both
+\(L\eta\). For each even integer \(R\) use the grid
+\(z_i=\alpha_i\tau_i+\delta_i\) with all four coordinates
+in \(R^{-1}\Z/\Z\). At a grid point put
+\begin{equation}\eqn{jet:function}
+ \begin{aligned}
+ B_*&= B\left(\prod_{(k,l)\in\mathcal I}k!l!\right)^{-p}
+               \prod_{i=1}^2 e(NM_i\alpha_i^2\tau_i/2),\\
+ \mathcal D&= p^{12N} B_*^{24}
+               \big/(\Delta(\tau_1)\Delta(\tau_2))^{N\beta}.
+ \end{aligned}
+\end{equation}
+Here \(N\beta=N+2pL\eta\) is integral. Let \(s_R\) be the
+number of nonzero grid values for the given marked pair.
+Restricting a nonzero section first to the fibres and then to
+a nonzero slice bounds the number of identically zero fibres
+by its degree on that slice. Hence
+\[
+             R^4-(NM_1+NM_2)R^2\le s_R\le R^4.
+\]
+Take \(R\) large. Use the \(s_R\)-th elementary symmetric
+function of \(\mathcal D^w\) on the \emph{entire} grid,
+with a common positive integer \(w\) chosen below. At our point
+there is exactly one nonzero product. This permits a product
+formula without fixing any auxiliary torsion points.
+
+Here are the transformation and descent details. Changing
+representatives of a characteristic gives a root of unity by
+the translation formula and the correcting exponential in
+\Eq{jet:function}. Under \(\tau\mapsto\tau+1\), in even
+degree \(M\) the phase is \(e(i^2/(2M))\). In odd degree use
+\(e((M+1)i^2/(2M))\) and a half-translation, which preserves
+the grid. Inversion gives the Fourier matrix and scalar of
+\Sec{13.3} in degree \(M\). The quadratic exponential cancels
+against the characteristic correction up to a phase. Its
+derivatives give lower rows, and each derivative of order
+\(k\) in the changed variable gives the additional leading
+factor \(\tau^k\) under inversion.
+
+The finite unitary changes take the graph algebra to the
+graph algebra for the new bases. Hence, as in \Sec{13.3},
+they act by \(U_1 M' U_2\) on a \(p\)-by-\(N\) matrix \(M'\).
+Before stacking, their determinant on the full product vector
+is a root of unity. After stacking, the multiplier is
+\((\det U_1)^L\det U_2\), whose \(p\)-th power is this full
+determinant. Thus only a root of unity remains besides the
+two weights \(N/2+pL\eta=N\beta/2\). These weights cancel in
+\(\mathcal D\). There are finitely many marking, characteristic
+and generator choices, so a common even \(w\) kills the phases.
+
+The symmetric function now has level \(p\) in each variable.
+In the Fourier expansion the correcting exponent completes
+each square, leaving only nonnegative exponents before division
+by the discriminants. Periodicity leaves powers of \(q_i^{1/p}\)
+after symmetrization. Bounded poles give rationality on the
+compactified product. Galois action on the auxiliary roots
+of unity permutes the \(\delta_i\); the \(p\)-part of the
+basis change conjugates \(\psi\) by \(D_d\) as in \Sec{13.3}.
+Indeed the phases in the Fourier sums at a characteristic
+are \(e(I\delta_i)\) for integral \(I\), independently of
+\(\alpha_i\), and a change of the sign of \(\sqrt p\) is
+killed by \(w\). Injectivity of expansion proves descent
+to the pairing field and identifies the marking at each
+conjugate with the same scalar multiple of \(\vp\).

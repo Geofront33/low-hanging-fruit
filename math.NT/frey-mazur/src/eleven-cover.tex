@@ -1,0 +1,170 @@
+\section{Four quadratic fields on the double cover at eleven}
+\label{sec:cut-eleven}
+
+This appendix supplies the point calculation used in
+\Sec{eleven:sign}. We use \(B,P,f,g\) of \Eq{eleven:model}.
+A point downstairs does not in general determine a CM curve, even
+when its two lifts are defined over a CM field. The issue is
+to determine \emph{all} points for each prescribed field before
+testing the residual representation.
+
+\begin{theorem}[Four prescribed square classes]\label{thm:cut-four}
+For each \(d\in\{1,3,67,163\}\), the points \(Q\in B(\Q)\)
+with \(g(X(Q))/d\) a square, taking
+the leading square class at \(O\), are exactly the following.
+\[
+\begin{array}{r|c|c}
+ d& Q&X(Q)\\\hline
+ 1&O,\ \pm3P&\infty,\ 5/4\\
+ 3&\pm P,\ \pm4P&4,\ -2\\
+ 67&\pm2P&2\\
+ 163&\pm5P&-8/9
+\end{array}
+\]
+\end{theorem}
+
+The eleven points occur in \cite[p.~99]{CutDFGS}.
+Freitas, Naskr\k{e}cki and Stoll \cite[\S7.1]{CutFNS}
+already determine the first two rows by elliptic Chabauty
+over a cubic field, with twist index \(-d\). We give a single
+argument for all four rows. It uses two rank-one curves over
+\(\Q\) and only first-order information at one prime.
+Comparison of two such height identities is familiar from quadratic
+Chabauty for bielliptic curves of genus two
+\cite[Theorem~1.4 and \S7.3]{CutBD}, \cite[\S6]{CutBianchi}.
+Here the covering curve has genus four. We work on the common
+abscissa line and need no rank bound for the Jacobian of the cover.
+
+Put \(y=2Y+1\). The two elliptic quotients are
+\begin{equation}\eqn{cut-twin}
+             B:\ y^2=f(X),\qquad C_d:\ z^2=d\,g(X).
+\end{equation}
+Their normalized fibre product has degree four over the \(X\)-line.
+The six distinct roots and infinity all have ramification index two,
+giving \(2g-2=-8+2\cdot7\).
+Here \(C_d\) is the twist by \(-d\) of
+\(C\colon v^2+uv=u^3+u^2-2u-7\) of \cite[\S2]{CutDFGS},
+as one sees by completing the square and putting \(u=-X-1\).
+At infinity the two origins alone give no test on \(d\).
+Since \(g/f\) tends to one, only \(d=1\) is allowed there.
+Substitution verifies the listed points. We prove completeness
+by restricting the multiples of \(P\), then comparing heights
+to distinguish points in each surviving residue class.
+
+\subsection{A common two-descent for the rank bound}\label{sub:cut-ranks}
+% @source eleven/descent.py | Cubic field and local tests for the four twists in the two-descent
+\begin{lemma}\label{lem:cut-ranks}
+For \(d=1,3,67,163\) we have \(\rk C_d(\Q)\le1\).
+\end{lemma}
+\begin{proof}
+Let \(\theta^3-\theta^2+4\theta+2=0\), \(L=\Q(\theta)\), and put
+\[
+ \lambda=-6+2\theta-3\theta^2,\qquad
+ \epsilon=1+\theta-3\theta^2 .
+\]
+The polynomial for \(\theta\) is irreducible modulo five
+and has discriminant \(-484\). Its order is maximal.
+At eleven translate by four to obtain an Eisenstein
+polynomial. At two use Dedekind's index criterion on
+\(T^2(T-1)+2(2T+1)\). The Minkowski bound is
+\(176/(9\pi)<7\). The two primes of norm two are principal
+since \(N(\theta)=-2\) and their product with ramification
+multiplicities is \((2)\). The unique prime of norm
+three is principal since \(N(\theta-1)=-6\). There is no
+prime of norm five. This proves class number one.
+
+The minimal polynomial of \(\lambda\) is
+\(A(T)=T^3-5T^2-32T+448\), with discriminant \(-2^8 11^4\).
+Putting \(u=4d(X+1)\), \(v=4dz\) gives \(v^2=N(u-d\lambda)\).
+In particular there is no rational two-torsion. Classical
+two-descent \cite[\S1.3]{CutDescent} gives an injection
+\[
+ C_d(\Q)/2C_d(\Q)\lhook\joinrel\longrightarrow
+ L^\times/L^{\times2},\qquad R\longmapsto [u(R)-d\lambda],
+ \qquad O\longmapsto 1.
+\]
+For clarity, evaluating the difference of the cubic and
+the square of a secant or tangent at \(d\lambda\) gives
+the homomorphism law. Vertical lines give it immediately.
+If \(u-d\lambda\) is a square, choose a root with norm \(-v\).
+Let \(s_1,s_2\) be the first two elementary symmetric
+functions of its conjugates. Subtracting the square of
+\(-v-s_1(T-u)\) from the cubic in \(T\) gives
+\((T-u)(T-u-s_2)^2\). The point of tangency is a rational
+half, proving injectivity.
+
+All valuations away from \(d\) are even. At a pole of \(u\)
+this follows from the monic cubic. For integral \(u\) and
+\(l\nmid22d\), only one degree-one prime can divide
+\(u-d\lambda\), by the discriminant. At eleven there is just
+one prime, of residue degree one. At two there are two
+degree-one primes, but the residues of \(\lambda\) are zero
+and one, so only one can contribute. In every case use that
+the norm is a square. Classes with all valuations even are
+represented by units of positive norm, by the class number
+calculation. There are at most two such unit classes by
+Dirichlet's theorem, since \(L\) has signature \((1,1)\)
+and \(N(-1)=-1\). This suffices for \(d=1\).
+
+For each remaining \(d\) the splitting degrees at \(d\)
+are one and two. At the degree-one prime one has
+\[
+\begin{array}{r|r|r|r|r}
+ d&\theta&\lambda&\epsilon&(\epsilon\bmod d\mid d)\\\hline
+ 3&1&2&2&-1\\
+ 67&42&12&44&-1\\
+ 163&107&91&154&-1
+\end{array}
+\]
+Since \(N(\epsilon)=1\), this exhibits the nontrivial unit
+class. Only the degree-two valuation can be odd. Its parity
+defines a map to \(\F_2\) whose kernel on the descent image
+is contained in \(\{1,[\epsilon]\}\).
+
+If \(v_d(u)\ge1\), the degree-two valuation of
+\(u-d\lambda\) is exactly one, since \(\lambda\) has
+nonrational residue there by the discriminant of \(A\).
+Otherwise \(v_d(u)\) is even and the unit part of \(u\)
+is a square modulo \(d\), since its cube is the unit part
+of the norm modulo \(d\). Hence \(u-d\lambda\) is locally
+square at the degree-one prime, excluding \([\epsilon]\).
+The parity map is therefore injective. This proves the lemma.
+\end{proof}
+
+\subsection{Six centres on a common line}
+Write \(Q=nP\) and take \(M=15180=4\cdot3\cdot5\cdot11\cdot23\).
+The orders \(o_l\) of \(P\bmod l\) in the following table divide
+\(M\).
+\[
+\begin{array}{r|rrrrrr}
+ l&53&197&317&463&499&617\\
+ o_l&12&66&345&165&46&110\\\hline
+ l&659&881&1109&1367&1433&2731\\
+ o_l&220&165&276&230&345&30
+\end{array}
+\]
+For each \(l\) form the multiples of \(P\) up to the first
+return to \(O\). Retain the residues for which \(d\,g(X)\)
+is a square or zero. At \(O\) require \(d\) square by \(g/f\).
+Intersect the inverse images of these lists in \(\Z/M\Z\).
+The resulting residues are
+\begin{equation}\eqn{cut-residues}
+\begin{array}{c|cccc}
+ d&1&3&67&163\\\hline
+ n\bmod M&0,\pm3&\pm1,\pm4&\pm2&\pm5 .
+\end{array}
+\end{equation}
+% @source descent.py sign_height.py | Two-descent in the auxiliary fields and the intersection of residue classes
+
+Fix a signed representative \(j\) in \Eq{cut-residues}. With
+\(q=23\) one has \(\ord(P\bmod q)=33\) and \(33q\mid M\).
+Thus \(Q-jP\) lies in the second formal neighbourhood of the
+origin, since multiplication by \(q\) takes the kernel of
+reduction into that neighbourhood. In particular
+\(Q\equiv jP\bmod q^2\). At eleven write \(X=a/b\) using a
+primitive pair, including \((1,0)\) at \(O\). The condition
+\(a\equiv4b\bmod11\) is exactly singular reduction on the long
+equation of \(B\). Since \(P\) has singular reduction,
+\(2P\) has nonsingular reduction, and points with nonsingular
+reduction form a subgroup, this is equivalent to \(n\) odd.
+Thus the residue class already fixes the correction at eleven.

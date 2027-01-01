@@ -1,0 +1,328 @@
+\section{The comparison for a marked pair}\slabel{core:pair}
+
+Let \(p\ge211\). Suppose that neither curve has CM, that
+\(\Hom_{\Qbar}(E,F)=0\), and that a marking \(\vp\) is given.
+We will obtain conflicting bounds on the heights of the two
+\(j\)-invariants. Put \(E_1=E,E_2=F\). With the notation
+of \Eq{invariants}, write
+\begin{equation}\eqn{core:heights}
+ \begin{gathered}
+ H'_i=d_i+\log b_i,\qquad H'=H'_1+H'_2,\qquad
+                      \cH=H_1+H_2,\\
+ m_{i,\ell}=\nu_\ell b_i,\qquad
+ \Delta_{i,\ell}=\nu_\ell(N_i/b_i),\qquad
+ 0\le\Delta_{i,\ell}\le\nu_\ell(1728).
+ \end{gathered}
+\end{equation}
+The height \(H_i\) belongs to the cover of the \(t\)-line
+used in the spectral estimate. The height \(H'_i\) has the
+same real part but counts poles on the \(j\)-line. It occurs
+in the product formula for functions on the modular surface.
+The difference \(H_i-H'_i\) will be useful at two and three.
+
+\subsection{Two sources of orders}\slabel{core:orders}
+
+Choose full-level bases with a common Weil pairing.
+For each \(h>0\) consider the isogenies of degree \(h\) up
+to sign, including those with noncyclic kernel. Restrict
+their matrices on \(p\)-torsion to either of the spaces
+\[
+   S=\Fp\vp,\qquad Z=\{M:\tr(\vp^{-1}M)=0\}.
+\]
+These spaces are orthogonal complements under the polarization
+of the determinant. The Fourier transform of the indicator of
+one is a multiple of the indicator of the other. Poisson
+summation, applied with a differential on each factor,
+gives the minus sign in \Eq{6.2}. Thus we can use \emph{positive}
+multiplicities on the two sets of graphs and still annihilate
+their action on first cohomology (Lemma~\ref{lem:cancel}).
+This is the mixed part of the divisor class. Subtracting the
+degrees at the cusps leaves a torsion class, by the argument
+of \Sec{7.1}.
+
+We call a nonnegative rational sum of the correspondences
+with this vanishing action a \emph{relation}. After clearing
+denominators and torsion we get a function with prescribed
+interior zeros. Our point lies off the cusps, and the vanishing of
+\(\Hom_{\Qbar}(E,F)\) keeps it off every isogeny graph. The value is
+therefore finite and nonzero. We can use the product
+formula, including for each member of an approximating
+sequence of exact relations (\Sec{6.4}).
+On reduction, isogenies may appear. At an integral place
+away from the level, a special isogeny \(f\) of degree \(h\)
+lifting to depth \(\partial(f)\) gives an order of at least
+\[
+  \partial(f)\big(W_h[f[p]\in S]+Z_h[f[p]\in Z]\big),
+\]
+where \(W_h,Z_h\) are the multiplicities after division
+by the common normalizing factor. Thus
+\(W_h=24c_{h,S}, Z_h=24c_{h,Z}\) in \Sec{6.4}
+and \S\ref{vfour:comparison}. We prove the lifting and
+multiplicity assertions in \Sec{10} and \eqref{f:P1}.
+At \(p\) we first extract an order on components of the
+special fibre (\Sec{15}).
+
+A second construction uses a graph of torsion points on
+\(E\times F\). Take relatively prime \(K,D>0\) and relatively
+prime odd \(a,b>0\) with \(Da^2+Kb^2<p\) and \(\chi_p(KD)=\eps\).
+Choose a multiple \(\psi\) of \(\vp\) of determinant
+\((b/a)^2K/D\). Its scalar is determined up to sign.
+Put \(N=pab\) for this construction. We evaluate sections
+of \(N\) times the product principal polarization on a
+translate of
+\[
+             \operatorname{graph}(\psi)+(E[b]\times F[a]).
+\]
+The evaluation is square of size \(N^2\). Here exclusion
+of a geometric isogeny enters through a separate argument.
+On passing to the quotient surface, failure of full rank
+for general translation forces an isogeny divisor through
+the pair. Proposition~\ref{prop:surford} gives all such
+divisors with their multiplicities. In \Sec{13} we remove
+the dependence on translation, obtaining a nonzero value
+to which the product formula again applies. We refer to the
+choice \((K,D;a,b)\) as a \emph{rectangle}. A more general
+admissibility condition is given in
+Corollary~\ref{cor:admissible}.
+
+The other determinant evaluates all partial derivatives of
+total order below \(s\) on the translated graph alone, in
+degrees \(pa,pb\) with \(ab=s(s+1)/2\). Here the multiplier
+of the auxiliary marking is \(K/D\). We refer to this as the
+\emph{jet determinant}. The support of the rectangular
+determinant and the full rank of this jet evaluation both
+follow from a restriction on the quotient surface
+(Lemma~\ref{lem:rank-obstruction}). Their uses are different.
+We exploit the individual zero multiplicities of the
+rectangles at bounded levels. For the jets we use the
+restriction on the ranks along parallel lines, which is
+uniform in the level.
+
+\subsection{Elimination of the heights}\slabel{core:comparison}
+
+The following inequality is common to the half-line and
+the finite range. We keep the weights on the two height
+bounds independent, since one curve may have a large
+denominator while the other has a large real depth.
+
+For each \(i=1,2\) consider any finite list of available
+spectral bounds indexed by \(t\), and any finite list of
+geometric bounds indexed by \(j\),
+\begin{equation}\eqn{core:input}
+ H_i\le C_{it}(d_i)+\sum_\ell B_{it,\ell}\log\ell ,
+ \qquad
+ \sum_\ell T_{j\ell}\log\ell\le A_jH'+G_j .
+\end{equation}
+In the first inequality \(B_{it,\ell}\) is a charge less a
+discount, as in \Eq{2.1}. Each bound on orders comes from one
+product formula or a limiting inequality. Here \(T_{j\ell}\)
+bounds the local order from below after allowing for poles.
+The term \(G_j\) includes the real contribution after
+subtracting \(A_j(d_1+d_2)\), with the vertical order at
+\(p\) accounted for once. We may always keep just finitely
+many nonnegative order contributions. All signed terms
+must be retained unless bounded in the required direction.
+
+\begin{proposition}[Comparison with independent weights]\label{prop:master}
+Give the spectral bounds nonnegative weights \(w_{it}\)
+and the geometric bounds nonnegative weights \(r_j\). Write \(B_{i\ell},C_i\)
+and \(T_\ell,G\) for the respective weighted sums. For
+\(0\le\eta_i\le\sum_t w_{it}\) and \(A\ge\sum_jr_j A_j\)
+one has
+\begin{equation}\eqn{core:master}
+ \begin{gathered}
+ \sum_i(\eta_i-A)d_i+\sum_\ell L_\ell\log\ell
+            \le G+\sum_i C_i,\\
+ L_\ell=T_\ell+\sum_i\big((\eta_i-A)m_{i,\ell}
+                 +\eta_i\Delta_{i,\ell}-B_{i\ell}\big).
+ \end{gathered}
+\end{equation}
+All quantities in one such inequality refer to the same
+pair and the same marking.
+\end{proposition}
+\begin{proof}
+Since the heights are nonnegative, adding \Eq{core:input}
+with the stated weights gives
+\[
+ \sum_i(\eta_i H_i-AH'_i)
+   +\sum_\ell\big(T_\ell-\sum_i B_{i\ell}\big)\log\ell
+                 \le G+\sum_i C_i.
+\]
+Expand \(H_i=H'_i+\sum_\ell\Delta_{i,\ell}\log\ell\) and
+then \(H'_i\) by \Eq{core:heights}.
+\end{proof}
+
+With \(\eta_i=A\) the explicit pole orders disappear. Even
+then \(L_\ell\) depends on them through the charges and
+the geometry. If a large pole is forced at one end, we
+can use \(\eta_i>A\) there to recover a multiple of its
+order. The cost is the corresponding increase in the
+spectral terms. This trade is used in \Sec{balance}.
+For the finite relations the same comparison gives
+\eqref{f:G3} and, with several height bounds at either end,
+\eqref{f:PS2}. The freedom to combine the bounds concerns
+their coefficients. It does not extend to the choice of
+local data.
+
+Fix a prime \(\ell\). Write \(m=m_{1,\ell}, n=m_{2,\ell}\).
+We call \(\ell\) a \emph{single pole} if precisely one
+order is positive and a \emph{double pole} if both are
+positive. We give the local argument, including \(\ell=p\)
+and a potentially good end. Compare
+\cite[Theorem~33.1 and Lemma~33.3]{PM} for twisting and
+pole conditions. The latter lemma assumes semistability
+of both curves over \(\Q_p\).
+
+\input{pole-criterion}
+\subsection{A short direction and the two projections}\slabel{core:short}
+
+What makes \(m=n=1\) difficult? By Lemma~\ref{vfour:lines}
+the poles are matched, \(\delta=1\) and the multiplier is
+a square. The cusp expansion of a relation contains
+binomials indexed by triangular matrices
+\(\twoby ij0k\), with \(i,k>0\). For \(S\) there is one
+choice of \(j\bmod p\) if \(i\equiv k\). For \(Z\) there
+are \(p\) choices if \(i\equiv-k\). In the latter case,
+however, \(i+k\ge p\), so the degree \(ik\) is at least
+\(p-1\). The weight for \(Z\) in \Eq{14.3} decays on the
+scale \(\sqrt p\). The high multiplicity does not help
+at the small degrees.
+
+For the rectangle \((1,1;1,1)\) take \(\psi\) of determinant
+one. In each permutation term of the determinant the
+\(p\) pairs \((x,y)\) of Fourier indices are distinct. The
+normalized order is bounded below by the minimum of
+\[
+             \frac{12}{p(p-1)}\sum (x^2+y^2)
+\]
+over these terms. Distinctness alone gives the packing
+bound \((6p/\pi-2)/(p-1)\) of \Eq{14.6}. But \(x+y\) and
+\(x-y\) separately run through complete residue systems
+modulo \(p\), being the row and column indices up to signs.
+Each has mean square at least \((p^2-1)/12\). Adding their
+squares thus gives the much larger bound \(p+1\).
+
+Here is a version for a general short direction.
+\begin{lemma}\label{lem:short}
+If \((m,n)=(gu,gv)\) at a double pole with \((u,v)=1\),
+\(p\nmid guv\) and \(u+v<p\), then \(\chi_p(uv)=\eps\).
+For the rectangle \((u,v;1,1)\) the normalized additional
+order at this place satisfies
+\[
+                    \Xi_\ell\ge g(p+1)\frac{uv+1}{u+v}.
+\]
+\end{lemma}
+\begin{proof}
+By \Eq{14.1} the ratio of diagonal entries is
+\(\delta=n/m=v/u\), so \(\eps=\chi_p(uv)\).
+The inequality \(u+v<p\) makes the rectangle admissible.
+The scaled marking has determinant \(u/v\) and unchanged
+ratio \(v/u\), hence diagonal \(1,u/v\) up to a common
+sign. Take \(A_0=B_0=1\) in \Sec{14.3}. The two projections
+are \(x+y\) and \(ux-vy\), since \((u,v)=1\). Use
+\[
+ (u+v)(ux^2+vy^2)=uv(x+y)^2+(ux-vy)^2
+\]
+and the same two mean squares. The normalization multiplies
+the sum of \(ux^2+vy^2\) by \(12g/(p(p-1))\).
+\end{proof}
+
+For example, a pole with orders \((1,2)\) also gives
+\(p+1\), now from the rectangle \((1,2;1,1)\). For both
+poles to occur on one pair we must have \(\chi_p(2)=1\).
+Even then the two lower bounds belong to different
+product formulas. Each fixed
+rectangle has its own inequality
+\[
+              \sum_\ell\Xi_\ell\log\ell
+                      \le H'+\Theta(d_1)+\Theta(d_2)
+\]
+with its own orders, by \Eq{15.4} or \eqref{f:R2} with the
+corresponding real estimate. The same \(H'\) occurs in all
+of them. For a given rectangle a projection can improve
+on packing at one prime and packing can be stronger at
+another. At each prime we take the larger of the two lower
+bounds on that order. Across rectangles we may take
+nonnegative combinations of the \emph{complete} inequalities.
+The same rule applies to jet determinants by
+\Eq{jet:global}. For example \Sec{balance:example} shows
+how the two projections at orders \((1,1)\) turn a negative
+local contribution into a positive one.
+
+\subsection{An order bound without a prescribed direction}\slabel{core:adaptive}
+
+There is one useful freedom. To bound the orders at a
+\emph{single specified} prime we can choose a rectangle
+adapted to that prime, charging its entire right side there.
+The estimate below explains the ratio of the two sides.
+We will use it before generating any list of possible poles.
+
+\begin{lemma}[A bound before choosing the sides]\label{vfour:before-sides}
+Let \(211\le p<317\) and \(H'\le20400\).
+At any matched pole with \(p\nmid mn\), put
+\(m=gu,n=gv\), where \((u,v)=1\). Then
+\[
+  \frac{6p}{13}\left(\sqrt{mn}+\frac{g}{\sqrt{uv}}\right)
+             \log\ell\le H'+10.
+\]
+In particular,
+\begin{equation}
+                 \tfrac{6p}{13}\sqrt{mn}\log\ell\le H'+10 .
+ \label{f:E1}
+\end{equation}
+Other poles, including nonparallel ones, are allowed by the
+zero option of \eqref{f:R2}.
+\end{lemma}
+\begin{proof}
+Interchange the ends if necessary so that \(u\le v\).
+For \(K=u,D=v\), write \(t=b/a\) and \(N=pab\).
+With \(r=s=1\) in the two projections \eqref{f:R4} we have
+\[
+ \frac{\Xi_\ell}{gp}\ge
+ \frac{uv(N^2-1)+N^2-(ub,va)^2}{p(N-1)(ub^2+va^2)}
+ \ge\frac{uv+1}{ut+v/t}.
+\]
+Indeed \(h=e=1\) in \eqref{f:R4}, and \((ub,va)\mid ab\)
+by coprimality of \(u,v\). Since \(ab<p\), the loss
+\(uv+(ub,va)^2\) in the numerator is at most
+\((uv+1)N\). We want the two terms in the denominator
+to have comparable sizes. Put \(x=\sqrt{v/u}\). For
+\(2/3\le t/x\le3/2\) we have \(ut+v/t\le13\sqrt{uv}/6\).
+It remains to find one admissible \(t\) in this interval.
+
+We have \(x\le\sqrt{20400/\log2}<p-2\).
+For \(x\ge5\) take the largest odd integer \(t_1\le x\)
+and \(t_2=t_1+2\). Both ratios \(t_i/x\) are allowed since
+\(t_2/t_1\le7/5\). Both integers are below \(p\), and their squares are
+distinct modulo \(p\), since their sum is even and less
+than \(2p\). For \(a=1\) condition \eqref{f:R1} is empty,
+so at most one of the two choices is forbidden by
+\(Da^2+Kb^2\equiv0\pmod p\).
+
+For \(1\le x\le5\) use the pairs
+\[
+ (t_1,t_2)=(1,7/5),\quad(5/3,11/5),\quad
+                         (3,11/3),\quad(11/3,5).
+\]
+The intervals \([2t_2/3,3t_1/2]\) cover \([1,5]\).
+For each \(t\), the forbidden values of \(-K/D\) are
+\(1/t^2\) and the ratios \(r/s\) in \eqref{f:R1}.
+For the four nonintegral choices, the additional ratios are
+\[
+\begin{array}{c|l}
+ t&r/s\\\hline
+ 7/5&1/2,\ 2/3\\
+ 5/3&1/2,\ 1/3\\
+ 11/5&1/6,\ 1/5,\ 3/14,\ 2/9\\
+ 11/3&1/12,\ 1/14 .
+\end{array}
+\]
+To obtain the table take \(1\le j\le\lfloor ab/4\rfloor\),
+\(r=\lfloor j/t\rfloor+1\), and test \(s=j(j+1)/r\).
+Within each pair the absolute cross differences of the
+two forbidden lists in lowest terms are positive and
+at most \(104\), except for \(464=16\cdot29\).
+Thus the lists are disjoint modulo \(p\). One choice
+is admissible in every case. Apply \eqref{f:R2} to it,
+with \(q=-10\) and zero at all other places.
+\end{proof}

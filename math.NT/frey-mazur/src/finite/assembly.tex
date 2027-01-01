@@ -1,0 +1,22 @@
+\subsection{Coverage of the lifts}\label{vfour:assembly}
+\begin{proof}[Proof of Proposition~\ref{prop:final-five}]
+An actual pair gives a key by \Sec{final:keys}. Its lift
+and a cell containing its depths must survive \Eq{core:lift}
+at each stage. Indeed all tests are necessary for the same
+assignment and the closed children cover every shared face.
+
+The \(39\) rectangles give three \(ds\) keys and \(5427\)
+distinct \(ss\) keys. The initial test excludes the former.
+For the latter use \eqref{f:P40}--\eqref{f:P41} throughout,
+adding \eqref{f:P43} from step \(2\) on. At step \(2\)
+impose \eqref{f:Q2a} and, before testing letters, deduct
+the saving \(140-126\) from \eqref{f:ED2} at each inner end
+with product at least \(1600\), weighted and rounded down.
+
+The \(844\) remaining lift and cell pairs at this point,
+counted with their keys, have \(10501\) inverse images
+at step \(3\). After step \(4\) just three keys remain.
+The two rows at step \(5\) give \(U_5=\varnothing\) by
+the letter tests alone, a contradiction.
+\end{proof}
+% @source verify/retile42.py check_compact.py check_lifts.py | The six inverse images and the last exclusions

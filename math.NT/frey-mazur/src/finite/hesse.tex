@@ -1,0 +1,313 @@
+\subsection{A common dyadic field in the noncyclic case}
+\label{vfour:hesse}
+
+Here the source and target have noncyclic projective inertia
+at $2$. The words of \Sec{words} and \S\ref{vfour:tate-words} require the actual
+field of a point modulo sign. We describe its construction
+from the original invariants, including the range of input for
+the finite computation. We work over the maximal unramified
+base $\mathcal B$ of $\mathbf Q_2$ and may take its completion.
+The operations with coefficients below use finite unramified
+extensions. We have $a=\nu_2 j>0$ at each end by the local
+classification in Section~\ref{s:small:remaining}.
+
+\subsubsection{The common extension}
+Write
+\[
+ X^3+Y^3+Z^3=3\lambda XYZ,\qquad O=(1:-1:0),\qquad
+ t=\lambda(\lambda^3+8)/(\lambda^3-1).
+\]
+In this section $t^3=j/27$. With $w=X+Y+\lambda Z$,
+$A=(\lambda^3-1)/3$, $x=AZ/w$, $y=AX/w$, substitution gives
+\[
+ y^2+\lambda xy-Ay=x^3-\lambda^2x^2+A\lambda x-A^2/3.
+\]
+Indeed $c_4=\lambda(\lambda^3+8)$ and
+$\Delta=(\lambda^3-1)^3/27$. The quartic in $\lambda$
+reduces to $\lambda^4$ and this is a good model. The original
+curve over the parameter field differs at most by a quadratic
+twist. Its projective action and the unit ratios below do not
+depend on that twist. The common special curve is
+$C_0\colon Y_0^2+Y_0=X_0^3$, via $x=X_0+1$, $y=Y_0+X_0$.
+
+Let $\omega$ be a primitive cube root of unity. The transformations
+$R\lambda=\omega\lambda$ and $h\lambda=(\lambda+2)/(\lambda-1)$
+are realized by $Z\mapsto\omega^{-1}Z$ and by
+\[
+ (X,Y,Z)\mapsto
+ \big(X+\omega Y+\omega^2 Z,\
+      \omega(X+\omega^2Y+\omega Z),\ \omega^2(X+Y+Z)\big)
+\]
+respectively. Both preserve the origin and are invertible on
+reduction. In the second formula the new $w$ is
+$\omega^2(h\lambda-1)w$. Thus $h$ acts by translation by $1$
+on the reduced $x$ coordinate, while $R$ has linear part
+$\omega^{-1}$. In particular $h_j=R^jhR^{-j}$ translates by
+$\omega^{-j}$. Their projective group is $V_4\rtimes C_3=A_4$.
+The twelve fractional linear maps fix \(j\) and the map
+to the \(j\)-line has degree twelve. Over the values in
+question the parameter values are distinct. Indeed
+\[
+ (\lambda^3-1)^2 t'=\lambda^6-20\lambda^3-8,\quad
+ (\lambda^6-20\lambda^3-8)^2=(\lambda^3-1)^3(t^3-64),
+\]
+and \(j\ne0,1728\). Each nonidentity
+projective element acts freely on nonzero $p$-torsion modulo
+sign, since the difference from either signed identity has
+degree at most four. Good reduction over the parameter
+field kills inertia on the points modulo sign. Conversely,
+an inertia element moving the parameter acts after reduction
+by the corresponding nonidentity projective automorphism,
+or its inverse according to the identification. These maps
+are unique modulo sign because the generic invariant is
+neither \(0\) nor \(1728\). Thus the subgroup fixing
+the parameter is exactly the kernel on points modulo sign.
+The marking identifies the two kernels as subgroups of
+the same inertia group. Taking their fixed fields gives
+\[
+ L=\mathcal B(\lambda_E)=\mathcal B(\lambda_F),
+ \qquad e=[L:\mathcal B]\in\{4,12\}.
+\]
+Here a noncyclic subgroup of $A_4$ is $V_4$ or $A_4$.
+
+Write $t=2^{a/3}u$ with $u\in\mathbf Z_2^\times$, using $R$
+to adjust the cube root. This is possible because cubing
+is bijective on \(\mathbf Z_2^\times\). Let $d=[\mathcal B(t):\mathcal B]$,
+equal to $1$ or $3$. For a root $z$ of
+$z^4-tz^3+8z+t=0$, the identity
+\[
+ \big(2(z+h(z))-t\big)^2=t^2+4t+16
+\]
+and its two rotations describe $L$ as the compositum of
+three quadratic fields over $\mathcal B(t)$. In fact the sums
+of the three pairs containing $z$, less the sum of all four
+roots, give $2z$. For $a\ne6$ strip squares from the three
+radicands to obtain
+$1+\omega^j v+\omega^{2j}v^2$, $v=2^{|6-a|/3}u^{\pm1}$,
+using $u$ above $6$ and $u^{-1}$ below $6$. When $a\ge12$
+these are squares, since $1+4b$ is a square over this base
+by solving $z+z^2=b$ integrally. For $a=6$ let
+$u=1+2^m b$ with $b$ odd. The excluded value $u=1$
+gives $j=1728$. The three classes are represented by
+$1+u+u^2$ and $(1-u)(1+u+u\omega^j)$ for $j=1,2$.
+For $m=1$ the first is trivial. For $m\ge2$ the parity of
+$m$ and $b\bmod4$ suffice upon removing even powers of $2$,
+since then \(u\equiv1\bmod4\) and the two factors
+\(1+u+u\omega^j\) are units. The three classes have
+product one in the square-class group, by the three
+pair partitions of the four roots. More explicitly, a
+translation in the Klein four group preserves one choice
+of the two pairs and exchanges them in both other
+partitions. The product of the three signed differences
+of pair sums is therefore fixed.
+
+Use $s^d=2$. To compare unit classes modulo $4$ over the
+unramified base, enumerate the squares of units represented
+by $d$ digits from $\mathbf F_4$ in powers of $s$. To see
+sufficiency even over larger residue fields, the constant
+digit of the square root is forced. At step $i<d$ a change
+in the digit changes the square first in degree $2i$, by the
+square of that change. This proves the claim by induction,
+and all higher digits are immaterial. The following are the
+noncyclic results. Two triples of classes give the same
+field over \(\mathcal B(t)\) exactly when their spans
+agree. In the noncyclic case each triple consists of
+the three nonidentity classes of a rank-two subgroup.
+The classification uses both odd residues of \(u\bmod4\)
+when \(a\ne6\), and the cases just described when \(a=6\). The symbols $x_*$ stand for the root of the
+quartic at the representative $t_*$.
+\[
+\begin{array}{c|c|c|c|c}
+ &e&\text{conditions}&t_*&\pi\\\hline
+ A&4&a=3,9\text{ or }a=6,\ m\text{ even}&2&x_*\\
+ B&4&a=6,\ m\ge3\text{ odd}&36&(x_*^3-6x_*-12)/8\\
+ C&12&a=1,2,10,11\text{ or }a=4,8,\ u\equiv3\pmod4&
+ 2^{1/3}&x_*\\
+ D&12&a=5,7&32^{1/3}&x_*^5/4
+\end{array}
+\]
+For each representative form the rational multiplication
+matrix of \(x_*\), eliminating \(t_*\) by cubing for \(e=12\).
+In the powers of the displayed \(\pi\), check
+the Eisenstein criterion with the constant coefficient
+congruent to $2$ modulo $4$. Thus these are uniformizers.
+The matrices for the three involutions are obtained by
+substitution of $h_j(x_*)$ in the same formula. All coefficients
+are integral at \(2\) before reduction.
+% @source verify/hesse/fields.py | Square classes, uniformizers and involutions
+
+\subsubsection{Enumeration modulo four}
+
+Fix the lift $\tau$ of arithmetic Frobenius fixing $x_*$.
+It fixes the first involution and exchanges the other two.
+On the actual twelve labels, a descent datum
+$\tau\lambda=g(\lambda)$, combined with conjugation of the
+coefficients, represents an odd permutation in
+$S_4=A_4\rtimes\langle\omega\mapsto\omega^2\rangle$.
+Indeed conjugation inverts $R$ and fixes $h$.
+For $e=12$, $\tau^2$ centralizes inertia by the formulas on
+the representative. The centralizer of $A_4$ is trivial, so
+the odd permutation is a transposition. All transpositions
+are conjugate under $A_4$, giving $g=1$. There are two
+invariant subgroups of order three, corresponding to the two
+fixed letters. The double transposition $h$ commuting with
+this transposition exchanges them. We can therefore require
+the chosen tame rotation to act on $\lambda$ as $R^{\pm1}$.
+Both representative uniformizers are eigenvectors for this
+rotation. It suffices to use coefficients in $\mathbf Z/4$
+at exponents $1$ or $2$ modulo $3$ in $0,\ldots,11$, choosing
+one congruence class throughout.
+
+For $e=4$ the odd permutation can also be a four-cycle.
+Each type is one $A_4$-class. Take $g=1,h_1$ respectively.
+Both types force the first involution to be identified with
+$h_0$, since it is the unique nonidentity involution fixed
+in $V_4$. In the second case
+\[
+ (\lambda-\omega)\tau\lambda=\omega(\lambda+2\omega),
+ \qquad \tau^4\lambda=\lambda .
+\]
+In the first case enumerate the four coefficients in
+$\mathbf Z/4$ with even constant term. In the second case the
+residue field of coefficients is $\mathbf F_{16}$. Use
+$\theta^2+\theta=\omega$ over $\mathbf Z/4[\omega]$,
+and try all sixteen digits at each positive power
+$\pi^i$, $1\le i<2e$, reducing the equation modulo
+$\pi^{i+1}$. In all four fields impose the three
+involution equations, with both orders for $h_1,h_2$.
+A spurious solution modulo four only enlarges our list.
+
+At $C_0$ use a basis $P,\Phi P$ with $\Phi$ the Frobenius
+endomorphism. Here $\Phi^2=-2$. Write $I_j$ for the three
+projective translations on the $x$ coordinate above. Their
+lifts square to $-1$ and anticommute in pairs, as follows
+also by multiplying the special matrices. Together with $1$
+these lifts span the matrix algebra by the trace pairing.
+A projective normalizer permutes the three axes. If each
+axis is fixed its lifts change signs, and the first two
+signs determine the third. The kernel has size at most four
+since a matrix commuting with all lifts is scalar. The
+twelve geometric projective automorphisms and their products
+with $\Phi$ realize the resulting upper bound $24$. The
+determinants are $1,2$ before rescaling. Normalize by scalars
+to determinant $D$ of \Sec{words} and \S\ref{vfour:tate-words}, without losing
+either sign when working modulo sign. Thus for $211,227,229$
+the second coset has nonsquare determinant, and at all four
+other levels this whole source occurs only in the square case.
+
+For each ordered pair in a common field take all the resulting
+matrices that intertwine the three projective involutions and
+the respective Frobenius matrices $\Phi$ or $I_1\Phi$.
+The table counts the possibilities satisfying this necessary
+test, before partition by determinant.
+% @source verify/hesse/points.py | Intertwining involutions and Frobenius in the common field
+\[
+\begin{array}{c|r|r|r}
+ &\text{parameter rows}&\text{among them four-cycles}
+    &\text{ordered triples}\\\hline
+ A&64&32&4096\\ B&32&16&1024\\
+ C&28&0&1568\\ D&32&0&2048
+\end{array}
+\]
+
+\subsubsection{The point fields}
+
+If $e=12$, first extend scalars to $\mathbf Q_2(2^{1/3})$.
+For each original field component the sum of the degrees
+of its new factors over that component is three, so the sum of the restricted local invariants
+is unchanged. In either case the remaining inertia is $V_4$,
+free on points modulo sign. For a point $P$ let $f$ be the
+first positive integer such that $\tau^f P=\sigma P$ modulo
+sign for some $\sigma\in V_4$. This determines $\sigma$.
+The orbit has length $4f$, since the projection of the
+stabilizer to the unramified quotient is generated by the
+$f$-th power of Frobenius, with trivial kernel. The point
+field is the fixed field of \(\gamma=\sigma\tau^f\)
+in the common extension. Indeed its closed stabilizer
+projects isomorphically onto \(f\widehat{\mathbf Z}\),
+and \(\gamma\) projects to the topological generator \(f\). The same pair
+$(f,\sigma)$ applies to $a\vp_D P$ for every scalar $a$
+by the intertwining test, whereas a different source point
+in this orbit may have a conjugate $\sigma$.
+
+Let $r$ be the order of $\gamma$ on $\pi$. It is $1$ for
+$\sigma=1$, $2$ for nonidentity $\sigma$ fixed by $\tau^f$,
+and $4$ otherwise by the formula for $\gamma^2$.
+Set $c=2^{\nu_2(f)}$. We verify $rc\le8$ and $rf$ dividing
+the degree of the ambient residue field. Choose $z$ in
+$\mathbf F_{2^{rc}}$ of trace one to $\mathbf F_{2^c}$.
+The point field has uniformizer
+\[
+ q=\sum_{i=0}^{r-1}\gamma^i([z]\pi).
+\]
+Indeed $\tau^f$ generates the relative residue group there
+and the wild group acts trivially on the first graded piece.
+Thus $q\equiv\pi\pmod{\pi^2}$ and $\gamma q=q$. The point
+field has absolute ramification index $e$ and residue degree $f$,
+so $q$ and the unramified coefficients generate its integer
+ring. Change from \(\pi\) to \(q\) by the triangular basis
+matrix on both successive digits modulo four and check
+\[
+ q^e=2R'(q),\quad R'_0=1,\qquad
+ 2=\sum_{j<e}[u_j]q^{e+j}\pmod4,\qquad
+ u=(R')^{-1}\bmod(2,q^e).
+\]
+All $u_j$ are fixed by the $c$-th Frobenius.
+
+\subsubsection{Evaluating the local invariant}
+
+% @source verify/hesse/hessefull.cpp | Witt coordinates, local pairing matrix and sum over orbits
+Use the same special points as in the cyclic calculation.
+Write a length-two Witt pair as $(b,c)=[b]+2[\sqrt c]$.
+Addition has second-coordinate carry $bb'$ and the second
+coordinate of multiplication is $b^2c'+c(b')^2$. Use
+$W_2[s]/(s^{24},2s^{12})$ with $s=\lambda$, where
+$A=1-s^3\bmod4$. Every omitted term vanishes at the actual
+parameter, since $e\le12$. The lifted point over the formal parameter exists
+uniquely with the prescribed reduction by \'etaleness of
+the \(p\)-kernel. The usual Weierstrass invariants are $b_2=-3s^2$, $b_4=sA$, $b_6=-A^2/3$ and $b_8=0$.
+Reducing the duplication formula modulo four therefore gives
+\[
+ x(2P)=\frac{x^4-sAx^2-2A^2x}{s^2x^2+2sAx+A^2}.
+\]
+Its denominator is a unit. Start with the Teichm\"uller lift
+of the reduced $x$ coordinate at $[1/64]P$. Modulo two, the
+map is a function of $x^2$, so each doubling at least doubles
+the order of the error in $s$. Five steps give the exact result
+modulo two, then one more gives the exact result modulo four
+by the even derivative. The unit linear coefficient in the
+equation modulo two determines the other coordinate up to
+degree eleven from its constant term. Set $T=2y+sx-A$.
+The unit we evaluate is
+\[
+ f^*(P)=\prod_{c_i=1}\frac{T([g^{i+1}/2]P)}{T([g^i/2]P)} .
+\]
+By the doubling identity in Lemma~\ref{lem:marked-reciprocity}
+this is \(f(P)\) modulo squares. Apply that identity on the
+original model, since the square roots there are even and the ratios
+of \(T=\psi_2\) are invariant under the model change. No
+descent of squares through an even extension is needed.
+Substitute $s$ in the $q$ basis. The coefficient
+of $q^j$ needs powers $s^i$ only through $i=j$ in its first
+Witt coordinate and $i=e+j$ in its second coordinate. Check
+membership of both in $\mathbf F_{2^f}$.
+
+Compute the Hilbert matrix by the recursion of
+\S\ref{vfour:dyadic} with these \(e,q,u_t\).
+Use a verified normal basis of $\mathbf F_{2^f}$ at each
+odd exponent $i<2e$. Eliminate successive coefficients by
+the corresponding generators $U_i$, using
+$U_{i/2}(\sqrt a)^2$ at an even exponent $i$ with coefficient
+$a$. For the upper half of this expansion use the coefficients
+of \(2\) in the \(q\) basis. Check the coordinates
+of every generator, symmetry and rank of the pairing matrix,
+and the simultaneous Frobenius shifts by $c$ allowed by the
+$u_t$. A simultaneous shift by $\operatorname{lcm}(4,rc)$
+also preserves the parameter and $q$ data, hence the unit
+coordinates for those translates are read by cyclic rotation.
+Check the orbit partition and closure. Finally
+sum once for each source orbit, at all $g^j\vp_D P$ in the
+target and for each input triple. There is no factor of $f$
+since the matrix already computes the trace. The reversed
+triple is checked against the reversal operation of
+\Sec{words} and \S\ref{vfour:tate-words} before forming any union of words.

@@ -1,0 +1,140 @@
+\section{The last five types and the lifts of a word}\label{part:end}\label{part:terminal}
+
+\begin{proposition}\label{prop:final-five}
+Under the hypotheses of Lemma~\ref{lem:239products}, none
+of the five ordered types \(ss,sd,ds,sr,rs\) is possible.
+\end{proposition}
+
+First keep the projected support through the comparison
+of the lists. Then discard the support, restoring the
+entire fibre of primitives over the original word.
+
+\subsection{The two product intervals}\label{vfour:stacks}
+Take the following \(39\) rectangles covering all integers
+\[
+  211\le Y<X<500000,\qquad XY<C,\qquad C=11902329807.
+\]
+Each rectangle admits all three labels on both axes,
+subject to the pair types being tested. Number the rectangles
+from zero separately in the two intervals.
+% @source band27-*.json | The adjacent intervals at 104000 with ten and twenty-nine rectangles
+Intervals in both coordinates are closed on the left and
+open on the right. In each lower stack start at $Y=211$.
+The successive upper endpoints are paired, in order, with
+the indices in the last column. A repeated index means that
+the same rectangle continues across the vertical cut.
+\[
+\begin{array}{r|r|l|l}
+ X_{\min}&X_{\rm end}&\text{successive ends in }Y&\text{indices}\\ \hline
+ 211&1350&1350&9\\
+ 1350&6000&6000&8\\
+ 6000&16000&6000,16000&6,7\\
+ 16000&32000&9500,32000&4,5\\
+ 32000&47053&9500,22000,47053&4,3,1\\
+ 47053&64000&9500,22000,47053,104000&4,3,1,0\\
+ 64000&104000&22000,47053,104000&2,1,0
+\end{array}
+\]
+Each stack reaches at least its right-hand $X$ endpoint.
+For $104000\le X<215000$ the first $15$ upper rectangles
+form a grid with internal cuts $133831,161333,183319,204331$
+and $27481,39499$ respectively, ending at $Y=47053$.
+Number these $0$ through $14$ by increasing $X$ column,
+then increasing $Y$ within a column. Continue in this order
+on the following list of columns, starting at index $15$.
+Above that line, start the next four columns at the first four
+entries of the following list. Split each of the first two
+at $Y=92789$. From $215000$ onwards start each column at
+$Y=211$. Each column starting at $a$ ends at the next entry
+in the list, with last endpoint $500000$, and has upper
+$Y$ endpoint $\lceil C/a\rceil$.
+\[
+\begin{array}{rrrrrr}
+ 104000&118000&136000&164000&215000&272989\\
+ 323383&362113&401867&436291&466289&494509
+\end{array}
+\]
+Since \(X\ge a\) implies \(Y<C/a\), the \(15+6+8=29\)
+upper rectangles together with the ten lower ones cover
+the ordered domain without overlap. For a mixed type,
+\(X\ge211^2\) leaves only indices \(0,\ldots,4\) below
+\(104000\), hence \(34\) rectangles. In all, \(25\) use
+the cyclic test and \(13\) use \S\ref{vfour:both12}.
+Upper rectangle \(18\) closes by a scalar bound.
+The lower catalogue reaches \(132000\), but the tests
+switch at \(104000\). Include all rotations and retain
+\(ss\) also on rectangles admitting mixed types.
+% @source classes50.py family11.py | Mixed types by actual factorization and full coverage of all five types
+
+\subsection{From the products to a word}\slabel{final:keys}
+% @source verify/group10.py verify/family11.py | Tests on both product intervals
+Use \S\ref{vfour:slots10} with \eqref{f:Q1}.
+For the two products take the original dyadic and
+real words \(z,t\) and put
+\[
+       w=w_X+w_Y+z+t,\qquad \mathcal K=(X,Y,z,t,w).
+\]
+The join retains \(\mathcal K\) and the set \(S\) of nonzero
+projected odd images of odd multiplicity. We first use
+these data together.
+At every nonempty letter of a named odd prime, first take the
+minimum of its original directed prices with the corresponding
+unit increment included in each eligible price. If some
+source is ineligible for that increment it remains in the
+minimum at its original price. Use the resulting local
+prices, with the original common subtraction, throughout
+the projection, slot tests and \eqref{f:P34} and \eqref{f:P35}. The empty
+letter can be relaxed to zero throughout these steps. It
+would be incorrect to add a positive empty-letter price
+unconditionally. For \eqref{f:P40}--\eqref{f:P41} restore the actual minimum
+for the empty letter. There is no second unit increment on
+the nonempty letters.
+% @source prime27.py | Ordered unit increments and the restoration of the empty letter
+
+
+\input{finite/components15}
+\input{finite/cyclic23}
+\input{finite/ordinary25}
+
+\subsection{Restoring the lifts}\slabel{final:lift}
+% @source remainder27.py parity25.py ordinary25.py | All lifts of the original data
+Keep both logarithms for each key \(\mathcal K\).
+Discard \(S\) and restore all \(128\) lifts \(b\) of
+\(w\) in step-\(66\) order by Lemma~\ref{lem:119lifts},
+imposing \eqref{f:P36}. This test is necessary on the
+entire fibre. Thus one complete test covers all copies
+of the key. To see the numbering explicitly, write
+\(W(X)=\sum_{j=0}^{118}w_{66j\bmod119}X^j\).
+Since \(W(1)=0\) and \(\pi w=w\), the lifts in this
+order are exactly
+\[
+   \frac{W(X)}{1+X}+u(X)\sum_{j=0}^{16}X^{7j},
+                   \qquad \deg u<7
+\]
+over \(\F_2\), including \(u=0\). The first term is
+ordinary polynomial division. Keep \(b\) fixed through
+all further subdivisions.
+% @source check_words.py check_lifts.py | Fibres, repeated seven-bit blocks and parent cells
+
+Number the stages \(-1,0,\ldots,5\), with \(-1\) the initial test.
+Let \(\mathcal C_i\) be the depth cells at stage \(i\)
+and let \(\pi_i:\mathcal C_i\to\mathcal C_{i-1}\) send a
+cell to its parent. Each child is contained in its parent
+and the children cover the parent. Let \(B_i\) consist
+of the pairs \((b,C)\) passing the necessary tests of
+stage \(i\) on \(C\), including its endpoints. Put
+\begin{equation}\eqn{core:lift}
+ U_{-1}=B_{-1},\qquad
+ U_i=\{(b,C)\in B_i:(b,\pi_i(C))\in U_{i-1}\},
+                         \quad 0\le i\le5.
+\end{equation}
+Form the entire inverse image before making any new
+deletion. The lift numbering depends only on \(w\). Reset
+all domains for each pair \((b,C)\). The parent map is
+the identity at a step without subdivision.
+% @source verify/retile42.py | active71 takes inverse images, common58 intersects
+
+\input{finite/closure26}
+\input{finite/routing27}
+\input{finite/dual78}
+\input{finite/assembly}

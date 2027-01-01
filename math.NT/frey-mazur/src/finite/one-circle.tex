@@ -1,0 +1,72 @@
+\subsection{One fixed real coordinate and a variable disk}
+\label{vfour:vertical}
+
+Use the opposite position and the axis normalization of
+\S\ref{vfour:circular}. Fix the shallow point on one of the lines
+\(\Re\tau=0,p/2\), of ordinate \(w\). Put
+\(\lambda=2\pi/p\), \(Y=6\), \(R=e^{-\lambda Y}\). Let
+\(y\) be the cusp parameter of \(\tau\), so \(y=\pm e^{-\lambda w}\).
+For \(d_1\ge200\) put
+\[
+ a=(d_1+7.4-2\pi Y)/p,\qquad u=\tanh(a/2).
+\]
+The true logarithmic depth is at least \(a\), so the Poisson
+kernel is at least \(u\). Use \(G\) of \eqref{f:O2}.
+
+Let \(B\) be an upper bound on the logarithm of the full
+function with the poles removed, including the normalization
+constant and a fixed discriminant allowance \(\beta\alpha\),
+on this circle. Denote its actual circle mean by \(M\). We have
+\(B-M\ge0\). Poisson--Jensen gives the upper bound
+\begin{equation}
+ B-u(B-M)-\sum_\rho e_\rho G(a,b_\rho),\qquad
+ b_\rho=\log(R/|\rho|)>0, \label{f:OC9}
+\end{equation}
+where \(e_\rho\) is the normalized multiplicity of a zero in
+the disk. A triangular orbit \(x^i=y^j\) contributes at least
+\(G(ia,\lambda(jw-iY)_+)\) per binomial by \eqref{f:O2}.
+Thus \eqref{f:OC9} is convex in \(d_1\), also for grouped
+orbits, since \(u,G\) are increasing and concave in \(a\).
+
+Jensen at the origin expresses the first two terms of \eqref{f:OC9} as
+\[
+ (1-u)B+u\left(\beta\alpha+C_k+A_k(y)
+ -\lambda\sum_{i,j} b_{ij}\min(iY,jw)
+ +\sum_{\rho\text{ nontriangular}} e_\rho b_\rho\right).
+\]
+The two sums in this identity and in \eqref{f:OC9} use the same sign,
+mark and ordinate. For \(5\le t\le d_2\le v\le200\) take
+\(\beta=14.94\) and \(w\in[(t+7.4)/(2\pi),(v+7.48)/(2\pi)]\),
+rounding out. On the outer circle the spectral bound may use
+the smaller of the lower ordinate and \(6.25\) for the second
+variable by the maximum principle. Here its allowance is
+\(14.98\), since the extra series errors on those two circles
+sum to less than \(.04\). On the two shallower intervals
+use \(\beta=15.52\) with the actual shallow representative,
+as described in \S\ref{vfour:boxreal}. The series for
+\(A_k(y)\) has tail bounded by
+\[
+ 2\|d\|_1 |y|^m/(m(1-|y|)^2)
+\]
+starting at index \(m\). The rational function
+\(y^j/(1-y^j)\) takes its extrema at the two endpoints
+of an interval of one sign. In the triangular terms it suffices
+to take the smallest \(w\).
+
+\paragraph{The nontriangular count.}
+Use \eqref{f:O1} for \(c>0\) and
+\(P=\left(\begin{smallmatrix}0&-k\\1&0\end{smallmatrix}\right)\).
+Thus \(g=(c,d)\mid h,\ c<p\) since \(Ywp^2>44000\), and
+the first line applies just when \(p\mid d\), with \(q=c\).
+The depth is
+\[
+ b=\lambda\left(\frac{hw}
+ {c^2w^2+(d+c\Re\tau)^2}-Y\right)_+ .
+\]
+The maximum of
+\(w/(c^2 w^2+q^2)\) is at \(|q|/c\) clipped to the interval.
+Bound \(ub-G(a,b)\) from above by increasing \(b\) and
+interpolating on an outward rational mesh, using convexity
+in \(b\). A linear tail of slope 1 is valid. The constant
+ordinate mesh for the two shallow cases uses a second
+linear interpolation in \(d_1\), valid by \eqref{f:OC9}.

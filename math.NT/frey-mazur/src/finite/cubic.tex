@@ -1,0 +1,96 @@
+\subsection{Checking the residue fields and tame inertia}
+\label{vfour:cubic}
+
+In \S\ref{vfour:dyadic} use a polynomial basis
+for field multiplication and the Frobenius action.
+% @source verify/binary.py verify/wild2.py | Finite fields and orbit sums in the cyclic case
+Irreducibility of a degree $m$ polynomial is tested by
+$X^{2^m}=X$ in the quotient and coprimality with
+$X^{2^{m/r}}-X$ for each prime $r\mid m$. The point and its
+Frobenius image are verified on the given equation with
+exact order $p$ and independent abscissas in the sense that
+the second is not a multiple of the first, including sign.
+In the ordinary case the ordinate divided by $x$ is represented
+as $Y_0+u$ with $Y_0^2+Y_0=x_0+1+x_0^{-2}$, $x_0$ the starting
+abscissa. All required abscissas and the changes in this
+ordinate lie in the base field. Adding multiples can be done
+before adjoining a root, and Frobenius changes $u$ into
+$u^2+x_0+1+x_0^{-2}$. The sum in $\mathcal D$ cancels the
+common formal part. Traces on point fields modulo sign are
+taken in their actual orbit lengths.
+
+\subsubsection{Cubic tame inertia}
+
+We give the full calculation for the additional cyclic case.
+Pass to $K=\mathbf Q_2(\pi)$ with $\pi^3=2$. This change
+multiplies the total invariant by 3, hence preserves it.
+On inertia over $K$ the torsion action is scalar with
+determinant one, so it is a common quadratic character.
+The character extends by assigning a sign to a Frobenius lift.
+After a common twist there is good reduction. Frobenius
+inverts the projective inertia generator of order three.
+Taking its unique lift of order three, the same inversion
+holds before passage to projective automorphisms.
+Frobenius interchanges the two eigenlines and has trace zero
+on torsion, hence trace zero by Hasse's bound. Use the model
+$C_0:y^2+y=x^3$ with Frobenius $\Phi$, $\Phi^2=-2$.
+The special map is $a_0+b_0\Phi$ on torsion with
+$a_0^2+2b_0^2=D$ modulo $p$. It must intertwine an
+order-three automorphism inverted by $\Phi$ with another
+such automorphism. All automorphisms of $C_0$ are obtained as
+\[
+ (X,Y)\longmapsto(uX+r, Y+ur^2 X+t),
+ \quad u\in\mathbf F_4^*,\quad r,t\in\mathbf F_4,
+       \quad t^2+t=r^3 .
+\]
+Indeed the substitutions preserve the equation and give
+24 distinct maps, exhausting the Weierstrass substitutions
+fixing the origin. Compute their matrices in the verified
+basis and retain every intertwiner modulo sign.
+% @source verify/tame4.py | Matrices of all 24 substitutions and the intertwiners
+
+Over the unramified field of a Frobenius orbit adjoin $\pi$.
+Use the pairing \eqref{f:D3} with \(q=\pi\).
+
+\paragraph{Five digits of the slice.}
+The identified equation is $y^2+Sxy+y=x^3$ with
+\[
+ S=a\pi+b\pi^2+c\pi^3+d\pi^4+e\pi^5\pmod4,
+ \qquad a,b,c,d,e\in\{0,1\}.
+\]
+Allow all 32 choices at each end. The same two doublings
+and digit divisions in \S\ref{vfour:dyadic} give, with
+\(r=x(P/2)\) on the special fibre, the following coordinates
+of \eqref{f:D3}. Explicitly, in the formula for \(D^2\)
+discard \(\pi^6\), use \(\pi^3=2\) and expand unit inverses
+by the geometric series through degree five. With \(h_i\)
+the successive additive digits of \(T\), the divisions give
+\(z_1=h_1,\ z_2=h_2\) and
+\[
+ z_3=h_3+z_1z_2,\qquad z_4=h_4+z_1z_3+z_1,\qquad
+ z_5=h_5+z_1z_4+z_2z_3+z_2 .
+\]
+Substituting and reducing \(Y^2=Y+r^{12}\) and the squares
+of the five bits gives
+\begin{equation}
+\begin{aligned}
+ A&=a r^4,\\
+ B&=Y+c r^4+ab r^8+a r^{12},\\
+ C&=b r+d r^2+(e+ac)r^4+a r^5+ab r^6
+       +(ad+bc+a)r^8\\
+  &\hspace{16mm}+b r^{10}+(ac+ab)r^{12}
+                +a r^{14}+ab r^{16}+a r^{20}.
+\end{aligned} \label{f:D4}
+\end{equation}
+Apply $\mathcal D$ to each component. One can carry out
+this identity before taking the quotient by sign. The
+component functions commute with unramified base change,
+and the product of ratios is itself defined over the field
+modulo sign. In particular the components obtained on an
+extension are the images of the components on that field.
+Use \eqref{f:D3} in the smaller residue field with the correct
+orbit length. First form the correlations of the indicated
+monomials, then evaluate each of the \(32^2\) ordered pairs separately
+% @source verify/tame4.py | Correlations and ordered parameter pairs
+at each mark. No class of parameters with nonzero first
+digits is removed by comparison with another list.

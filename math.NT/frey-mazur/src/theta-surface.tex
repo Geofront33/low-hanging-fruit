@@ -1,0 +1,532 @@
+\section{Orders of a theta determinant on a product}\slabel{surford}
+
+We return to the main theorem. By Corollary~\ref{cor:large-descent}
+we may now take \(p\ge211\), assume both curves non-CM with
+\(\Hom_{\Qbar}(E,F)=0\), and keep the original marking of either
+multiplier class. The positive relation of \Sec{6} gives a
+weight depending only on the degree and the marking subspace.
+We need a second construction which can distinguish two poles
+by the ratio of their orders. It comes from evaluating theta
+functions on a finite subgroup of the product. We prove its
+geometric multiplicity formula for any odd prime before returning
+to the arithmetic of the given pair.
+
+The formula includes noncyclic isogenies. An auxiliary level allows us to change
+the relative contribution of two pole orders. It also changes the
+multiplicities, even after dividing by the weight of the determinant.
+We compute them by varying the product in the space of principally
+polarized abelian surfaces. One Fourier--Jacobi coefficient suffices,
+provided we first bound the divisors on which the determinant can vanish.
+
+\subsection{Statement on the open surface}\slabel{ord:statement}
+Let \(p\) be an odd prime and fix positive integers with
+\begin{equation}
+ (K,D)=(a,b)=1,\qquad ab\ \text{odd},\qquad Da^2+Kb^2<p,
+ \qquad N=pab.                                                     \eqn{rect}
+\end{equation}
+On a pair of complex elliptic curves with marked \(p\)-torsion, let
+\(\psi:E[p]\to F[p]\) have determinant \(\lambda=(b/a)^2K/D\)
+in the indicated symplectic bases. Thus \(1+\lambda\ne0\). Write
+\[
+ A=E\times F,\qquad
+ \Gamma=\operatorname{graph}(\psi)+(E[b]\times F[a])\subset A[N].
+\]
+Write \(L\) for the product principal polarization. Evaluate sections
+of a bundle of class \(NL\) on \(z+\Gamma\), with \(z\) general.
+Both spaces have dimension \(N^2\). Locally in the base, choose
+bases and trivializations. We compute the divisor of this evaluation
+determinant divided by \(N\), i.e., after discarding the moving
+divisor in \(z\). Denote this divisor on the base by \(D_R\).
+The construction below will justify the normalization and give a
+holomorphic equation for it.
+
+\begin{proposition}\label{prop:surford}
+For \(h>0\) let \(\mathcal D_h\) count the graphs of isogenies of
+degree \(h\) whose restriction to \(E[p]\) is a nonzero scalar
+multiple of \(\psi\). Count up to simultaneous sign on a marked
+period domain. Put
+\begin{equation}
+ \begin{gathered}
+ j\ge0,\quad n,m>0,\quad Dn\equiv Km\pmod p,\qquad
+ s=(2j+1)N-b^2n-a^2m>0,\\
+ h=nm-j(j+1)p^2>0.
+ \end{gathered}                                                    \eqn{rectord}
+\end{equation}
+Then, summing over these integer triples,
+\[
+                 D_R=\sum_{j,n,m}s\,\mathcal D_h .
+\]
+Every term has \(4h<p^2,\ p\nmid nm,\ 4j<N\). In particular
+evaluation at a general translate is invertible on every pair
+which is geometrically nonisogenous.
+\end{proposition}
+
+\begin{corollary}[Admissible rectangles]\label{cor:admissible}
+The proposition remains true if the size restriction in
+\Eq{rect} is replaced by the following conditions.
+The integers \(K,D\) are prime to \(p\), \(ab<p\) and
+\(Da^2+Kb^2\not\equiv0\bmod p\). For every integer
+\(0<j<ab/4\) require
+\begin{equation}
+ \begin{gathered}
+ Dr+Ks\not\equiv0\pmod p\quad\text{for positive integers }
+ r,s\text{ such that }rs=j(j+1),\\
+ ja/b<r<(j+1)a/b,\qquad jb/a<s<(j+1)b/a .
+ \end{gathered}
+ \label{f:R1}
+\end{equation}
+\end{corollary}
+We prove both assertions together. The role of the size
+restriction is to rule out a class with zero off-diagonal
+homomorphism in \Sec{ord:restrict}. Condition \eqref{f:R1}
+tests for that obstruction directly. This is useful when the
+orders of two poles have very different sizes.
+
+\subsection{Evaluation in dimension two}\slabel{ord:eval}
+Temporarily take any odd \(N\ge3\), a principally polarized complex
+abelian surface \((A,L)\) and a free rank-two summand
+\(\Gamma\subset A[N]\) with perfect restricted pairing. In the
+product case perfection follows at \(p\) from \(1+\lambda\ne0\)
+and at the other prime powers from the full pair on one factor.
+Choose an integral symplectic basis such that \(\Gamma\) is the
+first symplectic pair divided by \(N\). Indeed one completes bases
+locally modulo prime powers, then uses the Chinese remainder theorem.
+To see the lifting assertion, work over a local factor. Elementary
+changes within pairs and between pairs, with inverse transposes on
+the dual coordinates, put the upper half of a primitive vector into
+the form \((1,0)^t\). One first moves a unit into the upper half.
+A symmetric lower shear kills the lower half. The paired vector
+now has lower half \((1,u)^t\), which the inverse transpose of
+\(\twoby{1}{u}{0}{1}\) takes to \((1,0)^t\) while the first vector is
+fixed. An upper symmetric shear kills the remaining upper half.
+Finish in the second pair by elementary \(\SLg_2\) operations.
+Signed interchanges and unit scalings in a pair are products of
+elementary shears. Each shear lifts integrally with trivial reduction
+in all other local factors.
+
+Use the lattice \(\Z^2+\Omega\Z^2\) and write
+\(\Omega=\twoby{\tau}{Nx}{Nx}{\sigma}\in\HH_2\),
+\(z=(z_1,z_2)^t\), \(e(t)=\exp(2\pi\ii t)\).
+Arrange the level \(N\) theta basis in a square matrix
+\[
+ M_{ij}=\sum_{\substack{r\equiv i,\ u\equiv j\ (N)}}
+ e\left(\frac{r^2\tau+u^2\sigma}{2N}+rux+rz_1+uz_2\right)
+       \qquad(i,j\bmod N).
+\]
+The translations by \(e_i/N\) and \(\Omega e_i/N\) give characters
+and shifts on the corresponding index, up to the usual exponential
+factor independent of the index. Since \(N\) is odd, their permutation
+and character determinants are one. As a function of \(Nz\) the
+determinant satisfies both principal theta equations. Comparing Fourier
+coefficients gives
+\begin{equation}
+ \det M=R_N(\Omega)\,\theta(\Omega,Nz),\qquad
+ \theta(\Omega,w)=\sum_{v\in\Z^2}e(v^t\Omega v/2+v^tw).            \eqn{surfacefactor}
+\end{equation}
+Here \(R_N\) is the constant Fourier coefficient and is holomorphic.
+The \(N^2\) shifts and characters for \(\Gamma\) span the endomorphisms
+of the first index. Replacing them by matrix units shows that the
+evaluation determinant is \((\det M)^N\) times a unit. This proves
+independence of \(D_R=\operatorname{div}R_N\) from the symplectic
+basis preserving \(\Gamma\). A change of line bundle in the given
+class amounts locally to a holomorphic translation. Choose the
+translate away from the two moving theta divisors. Changes of basis,
+ordering and trivializations multiply the evaluation determinant
+by units.
+
+Increasing any of \(\tau,\sigma,x\) by one multiplies \(R_N\) by
+a constant. For \(x\) this follows term by term. For \(\tau\),
+write \(e(r^2/(2N))=(-1)^r e((N+1)r^2/(2N))\). The second factor
+depends only on the row, and the first is absorbed by adding \(1/2\)
+to \(z_1\), since \(N/2\equiv1/2\bmod1\). The other period is the same.
+
+\subsection{A criterion for interpolation}\slabel{ord:support}
+We isolate a rank criterion on the quotient surface. We will
+need it twice, with values here and with jets in
+\Sec{jets:rank}.
+
+\begin{lemma}\label{lem:rank-obstruction}
+Let \(\pi:A\to S\) be an isogeny of complex abelian surfaces
+of degree \(n^2\) with kernel killed by \(n\). Write
+\(\widehat\pi\pi=[n]\). Let \(M\) be ample on \(A\), with
+\(M^2/2=h=s(s+1)/2\), and put
+\[
+ L_S=\widehat\pi^*M,\qquad H=L_S/n,\qquad
+                    \pi^*H=nM,\quad H^2=2h .
+\]
+If a general translate of \(\ker\pi\) fails to impose independent
+conditions of multiplicity \(s\) on \(H^0(A,M^{\otimes n})\),
+there is a torsion-free sheaf \(T\) on \(S\) with a nonzero
+map to \(I=\mathfrak m_0^s\) such that
+\begin{equation}\eqn{rank:two}
+ \begin{gathered}
+ d(T)=Hc_1(T)+2h\rk(T),\qquad
+ e(T)=\chi(T)+Hc_1(T)+h\rk(T),\\
+                0<d(T)<2h,\qquad e(T)>0 .
+ \end{gathered}
+\end{equation}
+Every ordinary slope factor of \(T\) has \(d>0\), and every
+such factor of the kernel of the map has \(d\le0\). Slopes
+are taken with respect to \(L_S\).
+\end{lemma}
+
+\begin{proof}
+Both dimensions are \(n^2h\). Translation of an ample bundle
+ranges over all its flat twists. A failure of rank gives a
+section of \(M^{\otimes n}\otimes\pi^*I\) for a general flat
+twist. Pulling back by \(\widehat\pi\), which also induces a
+surjection on the dual varieties, gives positive cohomological
+rank
+\[
+ h^0_{I,L_S}(1/n)
+ =n^{-4}h^0(S,[n]^*I\otimes L_S^{\otimes n}\otimes\alpha)>0
+             \quad(\alpha\in\Pic^0(S)\text{ general}).
+\]
+We use \cite[\S2.2, Proposition~2.3]{Rojas}, based on
+\cite[Theorem D and \S6.2]{LR}. The rank formula at a
+rational parameter applies to any polarized abelian surface.
+
+Tilt at \(\beta=-1/n\), normalizing ordinary slopes by \(L_S^2\).
+In the tilted heart the degree-zero cohomology has torsion-free
+part of minimum slope \(>\beta\), and degree-minus-one cohomology
+is torsion-free of maximum slope \(\le\beta\), allowing zero
+sheaves. The central charge on the boundary has imaginary part
+\(nd\) and negative real part \(e\), with the additive functions
+in \Eq{rank:two}. Thus \(d\ge0\). If \(d=0\), the degree-zero
+sheaf has finite length and the degree-minus-one sheaf, if
+nonzero, is semistable of slope \(\beta\). Bogomolov's
+inequality and the Hodge index theorem then give \(e\ge0\).
+Indeed for any ordinary semistable torsion-free sheaf of rank
+\(r\) and first Chern class \(C\),
+\begin{equation}\eqn{rank:bog}
+         r e\le (C+rH)^2/2\le d^2/(4h).
+\end{equation}
+
+The ideal \(I\) lies in the heart and has \((d,e)=(2h,0)\).
+The cited formula expresses the positive rank above as the
+sum of \(e\) over the factors of nonnegative tilt slope in its
+Harder--Narasimhan filtration, assigning slope \(+\infty\) at
+\(d=0\). This initial segment gives a subobject \(T\) with
+\(e(T)>0\). The quotient has positive \(d\), since its \(e\)
+is negative. The ordinary cohomology sequence shows that \(T\)
+is a sheaf mapping to \(I\) with kernel the degree-minus-one
+sheaf of the quotient. In particular \(T\) is torsion-free,
+and the asserted slope conditions follow from membership in
+the heart. The map is nonzero, since its source and kernel
+cannot agree. This proves the lemma.
+\end{proof}
+
+\subsection{A bound on the support}
+Apply the lemma with \(n=N\), \(M=L\), \(s=1\) and
+\(S=A/\Gamma\). The lattice of \(S\) divides the first
+symplectic pair by \(N\), so \(L_S\) is primitive of type
+\((1,N^2)\). If \(R_N\) vanishes, take an ordinary slope factor
+of \(T\) with \(e>0\). It still has \(0<d<2\). With \(r\) its
+rank and \(C\) its first Chern class, \Eq{rank:bog} gives
+\[
+ 0<r e\le (C+rH)^2/2,\qquad
+ 0\le (HC)^2-2C^2=d^2-2(C+rH)^2<4.
+\]
+Equality on the left in the second inequality forces \(C\) proportional
+to \(H\), whence \(HC\in2N\Z\) by primitivity, impossible for \(0<d<2\).
+
+Let \(X_i,Y_i\) be dual to the real and period blocks on \(A\).
+The pullback of \(C\) as an alternating form is
+\[
+ N^2uX_1Y_1+vX_2Y_2+
+ N(-lX_1Y_2+mX_2Y_1+rX_1X_2+sY_1Y_2),
+\]
+with exterior products understood. Here \(r\) is a new integer.
+We have \(NHC=N^2u+v\), \(C^2/2=uv+lm-rs\).
+Writing \(d=N^2u-v\), evaluation on the two columns
+\((-\Omega e_i,e_i)\) gives the Hodge condition and its discriminant
+\begin{equation}
+ \begin{aligned}
+  r(\tau\sigma-N^2x^2)+l\tau+dx+m\sigma+s&=0,\\
+  0<\Delta=d^2-4N^2(lm-rs)&=N^2((HC)^2-2C^2)<4N^2 .
+ \end{aligned}                                                     \eqn{wall}
+\end{equation}
+For a fixed quintuple the freedom in \(u,v\) is addition of an
+integral multiple of \(L_S\). These hypersurfaces, taken with
+primitive integer coefficients up to sign, contain all zeros.
+In particular the determinant factor is not identically zero.
+By Baire's theorem on the smooth locus of each irreducible component,
+each divisor component is contained in one of these hypersurfaces.
+
+\subsection{Reduction of the equation}\slabel{ord:smith}
+The subgroup preserving \(\Gamma\) contains the product of the two
+integral \(\SLg_2\)'s acting separately in the pairs. They fix \(d\)
+and give determinant-one row and column operations on
+\(\twoby{r}{-l}{-m}{s}\). If the four entries are not relatively
+prime, first put \(r=s=0\) by Smith reduction. Then replace \(x\)
+by \(x+1\), an allowed integral period change. The new constant
+is \(d\), so the entries are relatively prime by primitivity of the
+quintuple. This also works if the original matrix is zero. Smith
+reduction with signed interchanges now gives \(r=s=0,\ m=1\).
+Thus every primitive equation has a representative
+\begin{equation}
+           l\tau+dx+\sigma=0,\qquad l=(d^2-\Delta)/(4N^2).          \eqn{wallrep}
+\end{equation}
+The intersection of this plane with the period domain is convex
+and nonempty for \(\Delta>0\). In particular the hypersurfaces are
+irreducible. Denote the order of \(R_N\) there by \(M(l,d)\),
+zero if it is not a divisor component. The reduction above preserves
+the integer \(d\) itself.
+
+\subsection{One Fourier--Jacobi coefficient}\slabel{ord:fj}
+Write \(N=2k+1,\ q=e(\tau),\ Y=e(x),\ Q=e(\sigma)\). Use the
+odd theta function \(\vartheta(\tau,x)\) with leading term
+\(q^{1/8}(Y^{1/2}-Y^{-1/2})\), and set
+\[
+ \phi_N(\tau,x)=
+ \frac{\vartheta(\tau,(N-1)x)\vartheta(\tau,(N+1)x)}
+      {\vartheta(\tau,x)^2}
+       =\sum_{l,d}c(l,d)q^lY^d .
+\]
+All apparent poles in \(x\) are removable. We claim
+\begin{equation}
+ R_N=Q^{(N^2-1)/24} R_0(\tau,x)
+             \big(1-Q\phi_N(\tau,x)+O(Q^{3/2})\big),\quad R_0\not\equiv0.
+                                                                    \eqn{fj}
+\end{equation}
+To prove it let \(F_i(t)=\sum_{r\equiv i\ (N)}q^{r^2/(2N)}e(rt)\).
+For \(N\) variables \(t_j\) use
+\[
+ \det(F_i(t_j))=
+ C(\tau)\theta\big(\tau,\textstyle\sum_j t_j\big)
+              \prod_{j<j'}\vartheta(\tau,t_{j'}-t_j),
+\]
+where the one-dimensional \(\theta\) uses the same convention as
+\Eq{surfacefactor}. Indeed the determinant vanishes on each diagonal
+modulo periods. After removing their simple factors the quotient
+in each variable has the two period equations of the indicated
+degree-one theta function. Translation by one acts trivially since
+\(N-1\) is even. For translation by \(\tau\) the determinant and the
+product have factors \(e(-N\tau/2-Nt_j)\) and
+\(e(-(N-1)\tau/2-Nt_j+\sum_i t_i)\), respectively. The remaining
+constant is nonzero for every \(\tau\) by linear independence of
+the \(F_i\), whose Fourier supports are disjoint.
+
+At \(z=0\) a term of column \(j\) in \(M\) is \(Q^{u^2/(2N)}F_i(ux)\)
+with \(u\equiv j\bmod N\). The least choice uses \(-k,\ldots,k\)
+and has total exponent \((N^2-1)/24\). Below an increment of \(3/2\)
+the only changes are replacing \(-k\) by \(k+1\) or \(k\) by
+\(-k-1\), or both. Each single change preserves the sign after
+sorting, keeps the differences and changes the sum to \(\pm Nx\).
+The resulting terms of relative order \(Q^{1/2}\) agree with those
+of \(\theta(\Omega,0)\) after scaling the constant terms. Changing
+both interchanges the ends with negative sign, restores zero sum,
+changes their distance from \(N-1\) to \(N+1\) and each list of
+distances to the interior from \(1,\ldots,N-2\) to \(2,\ldots,N-1\).
+The ratio of the products is \(\phi_N\). Since the denominator has
+no term of degree one in \(Q\), division gives \Eq{fj}, uniformly
+on compact subsets where the leading coefficient is nonzero.
+
+\subsection{Recovering the multiplicities}\slabel{ord:contour}
+We show, for \(\Delta=d^2-4N^2l>0\), that
+\begin{equation}
+ c(l,d)=\sum_{m\ge1}\mu(m)M(m^2l,md),\qquad
+ M(l,d)=\sum_{m\ge1}c(m^2l,md).                                   \eqn{mobiuswall}
+\end{equation}
+Choose \(c_0\) irrational with \(N^2 c_0^2<dc_0-l\) and
+\[
+ N^2c_0^2<B_-<dc_0-l<B_+,\qquad B_+-N^2c_0^2>1,
+\]
+so \(1,c_0,B_\pm\) are separately rationally independent.
+On the three real periods with imaginary parts
+\((t,-c_0t,Bt)\), \(t\) large, put
+\[
+ J(B)=\int_{[0,1]^3}
+ e(-l\tau-dx-\sigma)\frac{\partial_\sigma R_N}{2\pi\ii R_N}
+                      \,\dd\Re\tau\,\dd\Re x\,\dd\Re\sigma.
+\]
+The integrand is periodic. For \(B\ge B_-\) no component with
+\(r\ne0\) can occur. In fact, with primes denoting the coefficients
+of a possible component, completing the square gives
+\[
+ (\tau+m/r)(\sigma+l'/r)-N^2(x-d'/(2rN^2))^2
+                            =-\Delta'/(4N^2r^2).
+\]
+The modulus on the left is at least \((B-N^2c_0^2)t^2\) by
+normalizing the imaginary part to the identity and orthogonally
+diagonalizing the real part. The right side has modulus \(<1\).
+When \(r=0\), crossing requires \(l'-d'c_0+mB=0\), so
+\[
+ 0<\Delta'=(d'-2N^2mc_0)^2+4N^2m^2(B-N^2c_0^2)<4N^2.
+\]
+Irrationality excludes \(m=0\). Orient by \(m>0\). There are only
+finitely many \(m,d',l'\), none for \(B\ge B_+\), and both end
+contours are free of zeros.
+
+At \(B_+\) move the \(\sigma\)-contour to infinity at fixed \(t\).
+The leading coefficient in \Eq{fj} is nonzero on the remaining
+contours, since \(\vartheta(\tau,rx)\) cannot vanish there for a
+nonzero integer \(r\). Extracting the coefficient of \(Q\) in the
+logarithmic derivative gives \(J(B_+)=-c(l,d)\), using holomorphy
+of \(\phi_N\) to translate the other contours.
+At \(B_-\) let \(t\to\infty\). In the absolutely convergent series
+for \(\det M(\Omega,0)\) group equal frequencies. They are rational
+positive semidefinite forms with bounded denominators, with only
+finitely many terms of bounded length on the chosen positive
+definite ray. By rational independence the least nonzero term is
+unique, with modulus independent of the real parts. The remaining
+terms and their derivatives are exponentially smaller, uniformly.
+As \(\theta(\Omega,0)\) starts with one, the logarithmic derivative
+is bounded. The exponential in the integral has modulus
+\(\exp(2\pi t(l-dc_0+B_-))\to0\), giving \(J(B_-)\to0\).
+
+The lower integral minus the upper integral equals the sum of the
+residues with the \(2\pi\ii\) normalization removed. For given
+\(l',d',m\), group all intercepts \(s\bmod m\) with
+\((l',d',m,s)=1\). Their common multiplicity is \(M(l'm,d')\) by
+\Sec{ord:smith}. The exponential factor on a residue is
+\[
+ e\big((l'/m-l)\tau+(d'/m-d)x+s/m\big).
+\]
+Unless \(m\) divides both \(l'\) and \(d'\), the allowed set of
+intercepts is invariant under addition of \((l',d',m)<m\),
+and the sum vanishes. Otherwise the first two real integrals
+vanish except for \(l'=ml,\ d'=md\). This crossing is at \(dc_0-l\)
+and the remaining sum is \(\sum_{(s,m)=1}e(s/m)=\mu(m)\).
+One can shift the starting point of the \(\sigma\)-period to
+avoid endpoints. At coincidences logarithmic orders add.
+This proves the first identity of \Eq{mobiuswall}. The second is
+finite M\"obius inversion since the discriminant scales by \(m^2\)
+and the support is bounded. In particular it is essential here to
+include nonintegral intercepts after division by \(m\).
+
+\subsection{The polar coefficients}\slabel{ord:polar}
+The function \(\phi_N\) is even, and translation of \(x\) by
+\(\tau\) multiplies it by \(q^{-N^2}Y^{-2N^2}\). Thus \(c(l,d)\)
+depends only on \(\Delta\) and \(\pm d\bmod 2N^2\). For
+\(0\le d\le N^2,\ \Delta>0\) we have
+\begin{equation}
+ c(l,d)=
+ \begin{cases}
+   (2j+1)N-d,& l=j(j+1),\ j\ge0,\ d<(2j+1)N,\\
+   0,&\text{otherwise}.
+ \end{cases}                                                       \eqn{polar}
+\end{equation}
+Indeed expand for \(1<|Y|<|q|^{-1}\). If the numerator indices
+are \(\alpha,\beta\in\Z+1/2\), then \(h_0=\alpha+\beta\) and
+\(d_0=\beta-\alpha\) are integers of opposite parity. In
+\(q^{1/4}/\vartheta(\tau,x)^2\) the largest exponent of \(Y\)
+at \(q^\nu\) is at most \(\nu-1\), and at \(\nu=0\) the coefficient
+is \(\sum_{s\ge1}sY^{-s}\). For the bound, after factoring out
+the leading term of \(\vartheta\), the Laurent coefficient at
+\(q^{i(i+1)/2}\) has highest degree \(i\), so the bound by the
+\(q\)-degree persists under inverse squaring. Hence
+\[
+ 4l=h_0^2+d_0^2-1+4\nu,\qquad d\le Nh_0+d_0-1+\nu .
+\]
+If \(d_0^2-1+4\nu\ge0\) then \(d>N|h_0|\) and
+\[
+ N^2(d_0^2-1+4\nu)<(d-N|h_0|)(d+N|h_0|)
+                     \le 2N^2(d_0-1+\nu),
+\]
+forcing \((d_0-1)^2+2\nu<0\). Thus \(d_0=\nu=0\),
+\(h_0=2j+1>0\) and the numerator signs cancel. This proves
+\Eq{polar}. The boundary values \(d=0,N^2\) do not contribute,
+using \(l\ge0\) and, at \(d=N^2\), \(4j(j+1)<N^2\).
+
+Equivalently, for each positive multiple of a primitive equation
+choose its sign and add a multiple of \(L_S\) to the class \(C\).
+There is a contribution precisely when
+\begin{equation}
+ 0<t=NHC<N^2,\qquad C^2/2=j(j+1),\qquad s=(2j+1)N-t>0             \eqn{classrep}
+\end{equation}
+for an integer \(j\ge0\), and that contribution is \(s\).
+Indeed \(t\equiv-d\bmod 2N^2\), addition of \(L_S\) increases
+\(t\) by \(2N^2\), and in the interior its representative up to
+sign is unique. Also \(C^2/2=(t^2-\Delta)/(4N^2)\).
+Multiplication acts on \((\Delta,d)\) by \((m^2\Delta,md)\).
+This proves the assertion from \Eq{mobiuswall} and \Eq{polar}
+and expresses it independently of the chosen basis.
+
+\subsection{Restriction to a pair of elliptic curves}\slabel{ord:restrict}
+Factor \(\pi=\pi_0\circ([b],[a])\). Then \(\ker\pi_0\) is the
+graph of \(\psi'=(a/b)\psi\), of multiplier \(K/D\), and
+\(\pi_0^*H=p(a/b,b/a)\) in the two product degrees. Use the
+product polarization to write the integral symmetric homomorphism
+of a class in \Eq{classrep} as
+\[
+ \pi_0^*C=\begin{pmatrix}n&-f^\vee\\-f&m\end{pmatrix},
+ \qquad f:E\to F.
+\]
+It is positive semidefinite by \(HC>0,\ C^2\ge0\).
+Intersections and annihilation of the kernel give
+\begin{equation}
+ t=b^2n+a^2m,\quad nm-\deg f=j(j+1)p^2,\quad
+ f[p]=m\psi',\quad Dn\equiv Km\pmod p,                             \eqn{pushrect}
+\end{equation}
+where we set \(\deg0=0\). For the last relation compose
+the dual of \(m\psi'\) with \(\psi'\), without dividing by \(m\).
+
+Write \(X=b^2n-jN,\ Z=a^2m-jN\). Then
+\[
+ X+Z=N-s,\qquad XZ=a^2b^2\deg f+jNs .
+\]
+If \(j>0\), then \(t\ge2N\sqrt{j(j+1)}>2jN\), so \(X,Z>0\).
+If \(j=0\) they are nonnegative, with at least one positive.
+Suppose \(f=0\). Write \(n=pn_0,\ m=pm_0\), as required by
+\Eq{pushrect}. Integrality on the enlarged lattice of the graph
+requires \(Dn_0+Km_0\equiv0\bmod p\). Indeed pairing two graph
+vectors divided by \(p\) gives the product alternating form with
+coefficient \((n_0+(K/D)m_0)/p\) modulo \(\Z\).
+Now \(p\mid s\) and \(4jNs\le(N-s)^2<N^2\), so \(j<ab/4\).
+Under \Eq{rect}, the inequalities \(X,Z<N\) give
+\[
+ 0<Dn_0+Km_0 < (j+1)(Da/b+Kb/a)\le Da^2+Kb^2<p,
+\]
+since \(j+1\le ab\), a contradiction. Under the conditions of
+Corollary~\ref{cor:admissible}, if \(j>0\) then
+\(n_0m_0=j(j+1)\) and \(0<X,Z<N\) place
+\((n_0,m_0)\) in the two open intervals in \eqref{f:R1}.
+If \(j=0\), just one of \(n_0,m_0\) is positive and it is
+less than \(\max(a/b,b/a)\le ab<p\). Both possibilities
+contradict the congruence. Thus no contributing
+hypersurface contains the whole product domain, and \(f\ne0\).
+In particular \(4a^2b^2\deg f\le(N-s)^2<N^2\), and \(p\nmid nm\).
+
+Conversely, given \Eq{rectord}, the same identities with \(h\) in
+place of \(\deg f\) give \(t>2jN,\ 0<s<N,\ 4h<p^2,\ p\nmid nm\).
+Also \(4jNs<(N-s)^2\) gives \(4j<N\), hence \(2j+1<N\)
+and \(t<N^2\). On the specified graph there is a unique choice
+of sign giving \(f[p]=m\psi'\), since \(h\equiv m^2K/D\bmod p\).
+The displayed matrix descends integrally. To check this, its product
+alternating form must pair a lattice vector with a graph lift into
+\(p\Z\), and two graph lifts into \(p^2\Z\). The first condition is
+annihilation of the graph. For the second, lift modulo \(p^2\)
+as \((z,m^{-1}fz)\). The image under the matrix has coordinates
+\(((n-h/m)z,0)\) modulo \(p^2\), both zero. Thus we have an integral
+form of type \((1,1)\), giving a line bundle class on \(S\).
+It has \(\Delta>0\), as \(f\ne0\) prevents proportionality to \(H\),
+and satisfies \Eq{classrep}.
+
+Finally, in marked coordinates \(f(1)=u+v\tau'\),
+\(f(\tau)=w+y\tau'\), the restricted Hodge equation is
+\[
+                   (u+v\tau')\tau-w-y\tau'=0 .
+\]
+Indeed the two diagonal area terms vanish on the two antiholomorphic
+vectors, leaving the pairing of \(f(-\tau,1)\) with \((-\tau',1)\)
+up to a nonzero constant. Since \(u+v\tau'\ne0\), the restriction
+has order one at a general point of the graph. Different multiples
+were already counted in \Eq{mobiuswall}. Different hypersurfaces
+restricting to the same graph contribute additively, and on a general
+point of the graph the homomorphism group has rank one, so a given
+degree specifies the map up to sign. This proves
+Proposition~\ref{prop:surford} and Corollary~\ref{cor:admissible}.
+
+For later enumeration an exact change of variables is useful.
+Put \(x=bn-jpa,\ y=am-jpb\), so \(X=bx,\ Z=ay\). The conditions are
+\begin{equation}
+ \begin{gathered}
+ 0<x<pa,\quad 0<y<pb,\quad p\nmid xy,\quad aDx\equiv bKy\pmod p,\\
+ s=N-bx-ay>0,\quad b\mid x+jpa,\quad a\mid y+jpb,\qquad
+ j\ge0,\quad h=(xy-jps)/(ab)>0 .
+ \end{gathered}                                                     \eqn{xyrect}
+\end{equation}
+Indeed substituting \(n=(x+jpa)/b,\ m=(y+jpb)/a\) reverses all the
+equations. The bound on \(j\) or the last strict inequality suffices
+for a finite enumeration.

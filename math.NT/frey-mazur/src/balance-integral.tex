@@ -1,0 +1,269 @@
+\section{The local inequalities for the comparison}\slabel{balance:local}
+
+We give the precise lower bounds used in \Eq{balance:test}.
+The same local specialization must supply the orders, charges
+and discounts at a prime. In particular, taking independent
+minima over the two curves before imposing the constraints
+on their orders would lose some of the terms needed here.
+
+\subsection{Both invariants integral}\slabel{balance:integral}
+For two and three use the minimum at the end of \Sec{21}
+with \(\lambda,X_i\) as above. At two the two occurrences
+of \(V_2\) can be combined as
+\[
+              V_2+\min\Big(\sum a_2,\sum d_2\Big).
+\]
+In \Eq{small:ordinary}, \Eq{small:trivial},
+\Eq{small:wild2} and \Eq{small:wild3} multiply the plane
+terms \(G_k,H_k\) by \(1+t\) before taking the minima.
+This is valid since \(r\ge1+t\) and
+\((ar-b)_+\ge(1+t)(a-b)_+\) for \(a,b\ge0\).
+Here the plane terms use only \Eq{pair:area}. Leave the
+tame and noncyclic bounds unchanged.
+At \(\ell\ge5,\ \ell\ne p\) define
+\begin{equation}\eqn{balance:basic}
+ \begin{aligned}
+ B_4&=g_4(1+t)-6q-u_1-u_2,\\
+ B_6&=g_6(1+t)-4-v_1-v_2,\\
+ B_R&=g_6(1+t)-4q-\max(v_1+j_{2,2},v_2+j_{2,1}).
+ \end{aligned}
+\end{equation}
+By \Eq{17.2}, \(r\ge1+t\), and the orientation and charge
+rules in \Sec{17.2}, these are lower bounds in the cases of
+projective inertia order two, order three with equal orientations,
+and order three with opposite orientations, respectively.
+Trivial projective inertia gives no charge. This exhausts
+the possibilities by \Sec{10.4}. We verify that all three
+bounds are positive. Here we need no smallness of \(\ell\).
+
+If also \(\ell\in\cP(P)\), then \(16\ell<p^2\).
+Write
+\[
+  c_5=[\ell=5](s_{5,1}+s_{5,2}),\qquad
+  D(c)=4\big(J_0\sqrt{\kappa PX/(6c)}-1\big)_+ .
+\]
+We can use the minimum of the following bounds.
+\begin{enumerate}
+\item For trivial projective inertia take
+ \(\min(L_\ell^{\rm ord}+c_5,L_\ell^0)\) by \Sec{17.1}.
+ At five an ordinary curve has \(j\) a unit, since \(j=0\)
+ is supersingular there by the Hasse invariant criterion.
+\item For order two take
+ \[
+ B_4+\min\big(T_4,u_1,u_2\big)+c_5,\qquad
+ T_4=\begin{cases}\mathcal G_2(\ell;t)&\ell\equiv1\bmod4,\\
+                       0&\text{otherwise}.\end{cases}
+ \]
+ At a split prime opposite orientations are excluded. If
+ both orders at \(1728\) are one, we can add the tangent
+ estimate \Eq{17.4}. Otherwise at least one charge is absent.
+ At five this centre has \(j\) a unit.
+\item For order three at a split prime take
+ \[
+             B_6+\min\big(\mathcal G_3(\ell\sqrt3/2;t),v_1,v_2\big).
+ \]
+ Again we have equal orientations. Either the tangent estimate
+ applies or the total charge is at most \(\max(v_1,v_2)\) by
+ \Sec{17.2}. At an inert prime take instead
+ \[
+                \min\big(B_R+D(\ell),D(1)-v_1-v_2\big).
+ \]
+ In the second term the line of \Eq{17.3} replaces the
+ plane bound. In the first it can be added to the bound
+ from the trace-zero space.
+\end{enumerate}
+
+At \(p\) itself use \Eq{16.1}. The two cases there
+cannot occur together by \Sec{16.1}. Thus the deficit
+of \Eq{balance:local} below zero is at most
+\begin{equation}\eqn{balance:loss}
+ \max\left\{0,\
+ \begin{aligned}
+ &u_1+u_2-(1-2/P)(g_4(1+t)-6.006),\\
+ &v_1+v_2-(1-2/P)(g_6(1+t)-4.004)
+ \end{aligned}\right\}.
+\end{equation}
+For the two positive factors before subtraction one uses
+\(g_4>6.006,\ g_6>4.004\). Call the displayed maximum \(e(t)\).
+On each interval of \Eq{balance:F} it is convex, and
+\(e(1)=0\) is verified. To bound \(e(t)\log p\), define
+\(\mathcal E\) by interpolating \(e(t)\log359\) at
+\(0,.03,.06\), and then \emph{keeping the value at \(.06\)}
+up to \(1\). Indeed \(p<359\) up to \(.06\). On the last
+interval \(e(t)\le e(.06)(1-t)/.94\), and
+\((1-t)\log(P/(1-t)^2)\) is decreasing since \(\log P>2\).
+
+\subsection{Separating the poles}\slabel{balance:poles}
+If there is a pole and its order is a multiple of \(p\)
+at \(\ell\ge(\sqrt p-1)^2\), this place is outside
+\(\cP(P)\). By \Eq{14.2} all positive orders are at least
+\(p\) and the corresponding ends have type \(\mathrm D\).
+Their \(w_i\) vanish. A nonpolar end has no charge by
+\Sec{14.1}. Hence the terms \(\sum_i\rho_i m_{i,\ell}\)
+alone are available, with no use of \Eq{14.3}.
+
+All remaining places with a pole are matched double poles,
+with orders \(m,n>0\). If \(p\) divides one order it divides
+both. Otherwise \Eq{14.1} gives
+\begin{equation}\eqn{balance:sign}
+              \delta=n/m\bmod p,\qquad \chi_p(mn)=\eps ,
+\end{equation}
+since \(\det\vp\) has the character of the ratio of the two
+diagonal entries. For all matched double poles we may add to
+the following estimates
+\begin{equation}\eqn{balance:credit}
+   D_\ell=\begin{cases}
+         12\lambda+p_{2,1}+p_{2,2},&\ell=2,\\
+         6\lambda+p_{3,1}+p_{3,2},&\ell=3,\\
+         s_{5,1}+s_{5,2},&\ell=5,\\
+         0,&\text{otherwise}.
+         \end{cases}
+\end{equation}
+Indeed the denominator differences at two and three are six
+and three per pole. We can always use \(p_{2,i}\) there since
+\(l_{2,i}\ge p_{2,i}\). At five a pole forces \(\nu_5 V_i=0\).
+In \Eq{balance:local} the costs \(w_i\) apply only at
+\(\ell\ge5\).
+
+\subsection{Orders of small product}\slabel{balance:short}
+If \(mn<400\), both orders are prime to \(p\). First let
+\((m,n)=1\), \(h=mn\). Test all such
+directions, whether or not they satisfy \Eq{balance:sign}.
+The packing bound in \Eq{jet:orders} is at least
+\[
+             g(h)=2\sqrt{10h}/\pi ,
+\]
+since \(9L\ge10\beta^2\) for \(s_z\ge4\).
+Write \(g_-(h)\) for its downward rounding.
+When \(h\le25\) and \(KDh\) is a square, take
+\(A:B=Dm:\sqrt{KDh}\) in lowest terms. These integers
+are prime to \(p\). Denote by \(J_z(m,n)\) the value of
+\(\Xi_{A,B}\) in \Eq{jet:orders} with \(p\) replaced by \(P\).
+For the reversed direction the lift
+\(A':B'=nA/c:mB/c\) replaces \(c\) by \(mn/c\), giving
+the same value. By \Eq{balance:sign} the determinant is
+necessarily enabled if the direction actually occurs.
+
+For \(h\le25\) use
+\[
+ Q_{m,n}(t)=\mf g_-(h)+
+ \sum_{\substack{z:\ KDh\text{ a square}\\ J_z(m,n)\ge g_-(h)}}
+       f_z\big((1+2t)J_z(m,n)-g_-(h)\big).
+\]
+Indeed \(p/P=r^2\ge1+2t\). The subtracted term removes
+exactly the packing credit for the same determinant.
+For \(25<h<400\) take only \(\mf g_-(h)\).
+Include the improvement of \Sec{pos:short} in
+\(Z_{\rm line}\) for \(h\le25\).
+
+Set
+\begin{equation}\eqn{balance:R}
+ \begin{aligned}
+ R_{m,n}={}&Z_{\rm line}(m,n;t)+Q_{m,n}(t)\\
+       &+m(\rho_1-(1-t)\gamma_1)+n(\rho_2-(1-t)\gamma_2).
+ \end{aligned}
+\end{equation}
+We used \(1/r^2\le1-t\) and the line estimate of
+\Sec{pos:affine}. For \(\ell\in\cP(P)\) let \(U_\ell^-(h)\)
+denote a lower bound for \Eq{14.4}. Use the sums
+\(R_D^-\) of \Sec{pair:area}, dropping the bound when
+both \(\ell>13\) and \(h>25\). For \(h\le25\) we sharpen
+each retained term. With \(z\) its rounded argument
+at \(P\), use
+\[
+ W_\nu(z)-\tfrac{14}{5}zW_\nu'(z)\min(t,.06)
+\]
+in the same monotone convex range as \Eq{pair:tangent}.
+Indeed the actual argument is at most \(z(1-t)^3\) and
+\(1-(1-t)^3\ge2.8\min(t,.06)\). Use the two downward
+roundings of \Eq{pair:tangent}. Take zero outside
+\(\cP(P)\). Thus at each prime we have
+\begin{equation}\eqn{balance:short}
+ P_\ell\ \ge\ D_\ell+U_\ell^-(h)+R_{m,n}
+                          -[\ell\ge5]\big(w_1(m)+w_2(n)\big).
+\end{equation}
+Use the minimum over directions and both orderings.
+We verify the additional strict inequality for each direction
+and each ordering
+\begin{equation}\eqn{balance:nonnegative}
+                      R_{m,n}-w_1(m)-w_2(n)>0 .
+\end{equation}
+It justifies using the same primitive bounds if the orders
+have a common divisor. Indeed writing the actual orders as
+\(dm,dn\) with \(d\ge1\), the homogeneous part giving
+\(R_{m,n}\) can be multiplied by \(d\). This includes the
+Gauss bound on every determinant, since the weights on the
+two variables scale together. The unit excess is used once,
+and \(w_i\) is nonincreasing for positive orders. This proves
+\Eq{balance:short} in all the stated cases.
+
+\subsection{Orders of large product}\slabel{balance:long}
+Write \(k=k_\ell,\ Y=\gamma_1+\gamma_2\). Use \(Z\)
+without the line in \Sec{pos:affine}, and \(Z_1=Z(1,1;t)\).
+We verify \(Z_1\ge Y\). If both orders are multiples of \(p\)
+at a remaining matched place, use
+\begin{equation}\eqn{balance:multiples}
+                   P_\ell\ge D_\ell+PZ_1-kY .
+\end{equation}
+Indeed both orders are at least \(p\), and every end with
+positive \(\gamma_i\) has order at most \(kr^2\). Apply
+monotonicity and homogeneity of \(\Gamma_\delta\), then
+\Eq{positivezero}. There is no \(w_i\) charge.
+
+For \(mn\ge400,\ p\nmid mn\), truncate both orders from
+above at \(kr^2\), which affects only ends with
+\(\gamma_i=0\). Order the results as \(u\le v\), with
+ends \(i,j\) in that order. We still have \(uv\ge400\)
+and \(v\ge20\). The three affine expressions we need are
+\begin{equation}\eqn{balance:corners}
+ \begin{aligned}
+ &Z(20,20;t)-20(1-t)Y+\mf g_-(400),\\
+ &Z(1,400;t)-(1-t)(\gamma_i+400\gamma_j)+\mf g_-(400),\\
+ &A(1,k;t)-(1-t)\gamma_i-k\gamma_j+\mf g_-(k).
+ \end{aligned}
+\end{equation}
+We may take their minimum, subtract
+\([\ell\ge5](w_i(1)+w_j(20))\), and add \(D_\ell\).
+As before take the minimum over both orders.
+
+Here are details of this reduction. Discard all positive
+\(\rho\)-terms. Keep \(\delta\) fixed even when varying
+the arguments. By \Eq{jet:orders} the packing bound may be used
+with smaller real arguments, since \(g\) is increasing.
+It is also concave.
+For \(20\le v\le400\) use \(\mf g(400)\). The remaining
+expression
+\[
+             \Gamma_\delta(u,v)-(\gamma_i u+\gamma_j v)/r^2
+\]
+is concave in \(u\), so it suffices to consider \(u=v\)
+and \(u=400/v\). At equality use \(v(Z_1-Y/r^2)\),
+whose lower bound is nondecreasing in \(v\). More precisely,
+use \(v\) times the exact origin lower bound at \((1,1)\)
+less \(Y/r^2\), nonnegative by the test on \(Z_1\).
+This gives the first line. At \(400/v\) use \Eq{positivezero}
+directly. The positive part is constant and the remaining
+terms have form \(-a/v-bv\) with \(a,b\ge0\), hence are
+concave in \(v\). The two endpoints give the first two lines.
+
+For \(400\le v\le kr^2\) use
+\(\mf g(\min(v,k))\), a concave function of \(v\).
+Again it suffices to consider \(u=v\) and \(u=1\).
+The former gives at least the first line. For \(u=1\)
+use concavity in \(v\) and the two endpoints \(400,kr^2\).
+At the latter endpoint use \(A(1,k;t)\) from
+\Sec{pos:affine}. The negative term in \(v\) is then exactly
+\(-k\gamma_j\). This proves \Eq{balance:corners}, applying
+any rounding or downward allowances to the final bounds only.
+
+\boxnote{Choice of \(Y_\ell\)}
+For each prime of \(\cP(P)\), at each endpoint take the
+minimum among the bounds of \Sec{balance:integral},
+\Eq{balance:short}, \Eq{balance:multiples} and the bounds from
+\Eq{balance:corners}, including all indicated charges and
+discounts. Round down and interpolate to get \(Y_\ell\).
+We check nonnegativity at every knot. The same pole
+bounds with \(k=530,\ D_\ell=0\) are checked positive
+without the unit terms for all unreserved matched places.
+Together with \Eq{balance:basic} and \Eq{balance:loss}
+this accounts for every prime.

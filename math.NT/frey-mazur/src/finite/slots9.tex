@@ -1,0 +1,133 @@
+\subsection{The two oriented columns at a ramified pole}
+\label{vfour:slotsnine}
+
+Here is a refinement on chart $2$. It applies to the
+original table and to each of the two modified tables
+of degree $120$. Use it on a
+matched pole of known order $m>0$ on one given end, at a
+prime $\ell=2,3,5$. Write
+\[
+ \begin{gathered}
+ \tau=1/(\ell-1),\qquad b=\tau+[\ell\nmid m],\\
+ (c_1,c_3,d_1,d_3)=
+ \left(\frac{m+3[\ell=3]}{30},
+       \frac{m+9[\ell=3]}{90},b,b+[\ell=3]\right).
+ \end{gathered}
+\]
+The indices refer to the inner root and to any of the
+three reciprocal outer roots. These are bounds for the
+depth from below and the relative logarithmic loss from
+above. Indeed at three use Section~\ref{s:4.4} with $n=m+3$.
+Before thirtieth roots the losses are at most $1,2$,
+reduced to $0,1$ if $3\mid n$. At two and five the inner
+root is on a side of length one and the three outer
+roots in reciprocal coordinates are tame of depth $m/3$.
+Their logarithmic losses are at most one. If $\ell\mid m$,
+the inner
+root has integral logarithmic derivative since it is
+rational over $\mathbf Q_\ell$ and its valuation is divisible
+by $\ell$. For the outer roots one needs an extra argument.
+With $B$
+the reciprocal coordinate, put $J=B^2+18B-27$. This is a unit
+and
+\[
+                 J^2=64(1-t)B^3 .
+\]
+At five the only case requiring the argument has $m\ge5$.
+The two nonconstant monomials in $J$ have depth at least
+one. Their first-order absolute coefficients are integral
+by the tame bound, and so is $DJ$ by \Eq{2.5}.
+At two the coefficients $2,18$ on differentiating the
+corresponding powers give the same conclusion, as in
+Section~\ref{vfour:smallplaces}. Since $64(1-t)$ is
+rational of valuation $-m$ and $3$ is a unit, $DB$ is
+integral. Here $D$ is the logarithmic operator of \Sec{4.1}.
+Taking thirtieth roots and passing to the relative ring
+increase the losses by $\tau$ in total.
+
+For clarity concerning the choice of columns, put
+$M=30/\ell$. At base frequency $x\in[1,\ell)$ the input
+with frequency $Q_i x$, $Q_i=\ell^{j_i}$, and embedding
+$r_i$ is in the component determined by
+\[
+ t_i=r_i\ell^{-j_i}\bmod M,\qquad
+ s_i=\min(t_i,M-t_i).
+\]
+This follows from the residue Frobenius in Section~\ref{s:2.3}
+and the quotient by inversion in the real cyclotomic field.
+Choose the lift of the primitive root in the factor with
+residue exponent $s_i$. More explicitly, if $T$ is the
+image of the real trace in the component ring, solve
+$u^2-Tu+1=0$ with the selected residue. The two residues
+are distinct since $s_i$ is a unit modulo $M>2$.
+After an unramified extension this is a unique Hensel lift,
+also on the thickening used for the second layer. Its
+images at all inputs in this component select
+$\zeta^{r_i}$ or $\zeta^{-r_i}$ according as $t_i=s_i$
+or $t_i=M-s_i$. At two the rational sign is restored
+after shifting the odd-order root. Thus undoing the
+original flag basis and the matrix of Section~\ref{s:4.1}
+is one invertible change on the entire component. The two
+coordinates become $R,S$ or $S,R$ in the notation of \Sec{4.1}.
+Reciprocating a root interchanges both columns throughout.
+
+Fix $(c,d)=(c_1,d_1)$ or $(c_3,d_3)$. Before division by
+$Q_i$ the depth bounds are $(a_i,b_i)=(r_i c,0)$ if
+$t_i=s_i$, and $(0,r_i c)$ otherwise. In a double position
+one may take $r_i c-d$ for the determinant. The main
+derivative term has at least this valuation, and the
+error term has valuation at least $r_i c-\tau$ by
+Sections~\ref{s:wild:columns}--\ref{s:wild:positive}. Apply \Eq{2.6} in increasing $Q_i$,
+retaining every occurrence at equal frequency.
+For a multiplicity $n_i=1,2$, distribute $u_i+v_i=n_i$
+between the two columns. With $U_i,V_i$ the corresponding
+prefix sums, take the minimum of
+\[
+ \sum_i \frac{u_i a_i+v_i b_i-u_iv_i d+
+             \tau(u_i U_{i-1}+v_i V_{i-1})}{Q_i} .
+\]
+The minimum uses only nonnegative integral allocations.
+Sum over components and integrate against $dx/x^2$. Denote
+the result by $P_\ell(c,d)$. Choosing the zero-depth column
+for each occurrence gives at most the full collision
+allowance in \Sec{wild}, so this use of \Eq{2.6} needs no increase
+in the stability allowance.
+
+Write $q=1$ for the original table and take the
+corresponding scale $q$ on a changed table. Leave the common content $6$ or $3$ outside
+at two or three. With the new $A,D$ and fixed local upper
+cost $b_\ell^*$ take the lower price
+\[
+ (q-1)m+\frac{120q}{D}
+ \left(b_\ell^*+[\ell=2]A/20+
+ \frac{P_\ell(c_1,d_1)+3P_\ell(c_3,d_3)}4\right).
+\]
+Indeed the axis weight is zero and the two-adic fixed
+term is $-A/20$. For $q>1$ we drop the possible increase
+on the content. At five the expression already prices the
+entire pole, including any ordinary weight or unit discount.
+When the table has been fixed, take the larger of the
+new lower bound and the one already proved for that
+table. Add only the improvement, before minimizing over
+polar columns. For a bound to be used indiscriminately
+on two tables take the smaller of the two new bounds
+before comparing with their common lower bound.
+Each changed table uses its own allowance $\delta$.
+
+For fixed $d$, every allocation gives a nondecreasing
+affine function of the order. One may round $m$ down to
+a positive knot using $b=\tau+1$ and, if $\ell\mid m$,
+also to a multiple of \(\ell\) using \(b=\tau\).
+% @source slot9.py | Uniform lower bounds for the oriented columns at the given orders
+The knots are
+\[
+ 1,2,3,4,5,6,8,10,12,14,15,16,17,18,20,22,24,28,29,30,
+ 32,34,38,40,45,60,90,120,180.
+\]
+The recurrence keeps $U_i$ as its only state. On each
+piece it multiplies the objective by $90(\ell-1)\max_i Q_i$,
+an exact common denominator. The piece mass including the
+reciprocal maximum frequency is restored before division by
+$90(\ell-1)$. All lower-price roundings precede the
+comparisons and all interval divisions retain the sign
+of the numerator.

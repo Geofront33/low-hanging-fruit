@@ -1,0 +1,68 @@
+\label{vfour:route}
+
+We prove the finite estimates used in \Sec{core:finite} and
+\Sec{core:nineteen}. Throughout Parts~VIII--X assume that
+\(211\le p<317\) and that \(\vp\) gives a marked pair of
+non-CM curves with \(\Hom_{\Qbar}(E,F)=0\).
+We keep the notation of \Sec{1.1} and use \(\vp_D\)
+from \Sec{words} for the reciprocal identity.
+In describing the numerical inequalities
+we call a finite relation of \Sec{core:orders} a \emph{graph},
+and a choice of coefficients for a comparison a \emph{row}.
+
+The starting point is \Eq{core:master}, with
+\(\cH=H_1+H_2\) and \(H'=H'_1+H'_2\) as in \Eq{core:heights}.
+Our first task is to bound \(\cH\) by a constant depending
+only on the signed level. To do this we will need a graph
+with degree coefficient strictly below one and with enough
+multiplicity at the elliptic centres to cover both spectral
+charges. A small degree alone does not suffice.
+
+\begin{enumerate}
+\item This section specifies the complete spectral bounds
+available at a given depth. The graph need only cover their
+weighted sum. The next two sections give the correction to
+an exact relation and the local terms for that same relation.
+\item Proposition~\ref{prop:wave} bounds its real contribution,
+with a saving for each zero near our point.
+With this in hand Proposition~\ref{vfour:coarseproof}
+gives the desired height bound and a bound for the smaller
+matched order. Lemma~\ref{vfour:before-sides} then reduces
+the other order to a finite list.
+\item The remaining estimates strengthen the inequalities
+on this domain. A rectangle retains the ratio of the two
+orders. A radial estimate bounds a sum over many ratios.
+At the real place we can fix the mark as well as the
+two depths. In each application we retain the ordered local
+data required for Lemma~\ref{lem:separation}.
+\end{enumerate}
+
+\subsection{Local terms and rounding}\slabel{entry:prices}
+In Lemma~\ref{lem:separation} call a local choice a
+\emph{column}. The entries include \(\log\ell\) at a named
+prime and are rates in the remaining list, the tail.
+For a combined row write
+\begin{equation}\eqn{entry:budget}
+ \begin{gathered}
+ \sum_{\ell\in L}c_\ell(e_\ell)+
+      \sum_{\ell\in T}c_*(e_\ell)\log\ell\le B,\\
+ c_\ell(e)=C_\ell(e)-m_\ell,\qquad c_*(e)=C_*(e)-m_*,
+ \qquad B=-a-\sum_{\ell\in L}m_\ell-Mm_* .
+ \end{gathered}
+\end{equation}
+We call \(c_\ell,c_*\) the excesses and \(B\) the budget.
+We call a lower bound for a required contribution its
+price. Round excesses down and budgets up. Alternatively
+one may first round the signed entries down and apply the
+lemma to this weaker row. In this case recompute its minima
+and use the \emph{same} rounded minimum on both sides,
+also in every deletion in a pass. Lowering \(m_\ell\) alone
+raises the budget by exactly the increase in the excess.
+For \(m_*\) the budget increase dominates by the bound \(M\).
+A difference of two lower bounds alone would not suffice.
+
+We use three consequences. A negative budget excludes a
+whole cell. An unaffordable column can be deleted from
+every row there, and the minima taken again. Any labels
+still required together are subject to \Eq{core:cover}
+and, when words are retained, \Eq{core:convolution}.

@@ -1,0 +1,548 @@
+\section{Arithmetic tensor geometry and a height inequality with local terms}\slabel{2}
+
+The two applications of correspondences in this paper need
+different estimates for rational invariants. In the descent
+argument the unknown support of the numerator can be charged
+to nontrivial inertia, by \Eq{inertia-charges}. There is then
+a lower bound on every nonzero denominator order, and at the
+small levels we need only a single global height bound as input
+to a determinant. For a general pair of curves we must keep
+the terms for every small denominator order, distinguish the
+orders one and two in the numerator, and retain the variation
+of the real contribution. We derive these bounds from one
+spectral comparison. The two resulting propositions are
+stated in \Sec{height:goals}.
+
+\boxnote{The source of the saving}
+Here is the calculation to keep in mind. Choose a cover
+\(z\mapsto t\) and a family of polynomial pairs of integrated
+degree \(A\). Sum the comparison over the fibre of \(t\).
+The degree terms cost \(AH\), up to a bounded error.
+At finite places the pairs have high contact with a few
+fixed lines, the flags. We choose the flag weights so as
+to recover \(K\log|V|+F\log N\) from these contacts.
+For large \(d\), where the quartic map is used,
+\(\log|V|\ge H+\log(1-\e^{-d})\) and \(\log N=H-d\).
+The coefficient left to divide by is
+\[
+                         D=K+F-A .
+\]
+It is positive but small compared with \(A\). A leading
+coefficient alone thus gives little information about the
+bound. Even the contribution independent of \(t\) from
+overlapping frequency intervals must be estimated accurately.
+At small \(d\) the degree-twelve map instead recovers
+\(K\log N\), with \(D=K-A\). Both estimates use a common pair
+of input coordinates on each component. Vanishing at one
+frequency restricts the possible values at all the others.
+
+\subsection{The input from arithmetic tensor geometry}\slabel{2.1}
+The external input is the spectral height inequality on the
+projective line with \emph{independent orders}. It compares the
+heights of a finite list of lines with the local cost of imposing
+them successively on common inputs. The orders measure how many
+successive coefficients are prescribed at a frequency. We use at
+most two, with the second on only part of the support. The
+independence across embeddings matters even for the first
+coefficient. The fields of the flags are generally much smaller
+than a field of definition of the data. The relative form of
+the theorem prevents the introduction of the discriminant of
+the latter field into our final bound.
+
+Proposition~\ref{prop:SHT} states the precise consequence of
+\cite{SHT} that we use. We take the spectral theorem as an
+external result in the version specified in the references.
+The calculations below check its applications.
+
+\subsection{Normalization of the spectral comparison}\slabel{2.2}
+We use \cite[Definitions 9.13 and 10.1, Theorem 10.2 and Lemma 10.3]{SHT},
+abbreviated SHT. The simultaneous adelic comparison, in particular
+the jet windows of \cite[Theorem 15.5]{SAC}, enters through this
+theorem. We spell out the change of coefficient field because both
+the level multiplicities and the different affect the constants.
+For the first-order rules we give the short arguments in the
+same rings below. Compare \cite[Lemma 2.7, (2.2)]{EMW} and
+\cite[Lemma 4.1]{Beal}.
+
+Fix one root \(z\) of the cover. Choose a totally imaginary finite
+Galois extension \(L/\Q\) containing all rows, flags and their
+conjugates, adjoining \(\ii\) if necessary. Write \(e_L=[L:\Q]\).
+Our coefficient subfield \(K_0\) is one of
+\(\Q,\Q(\zeta_6),\Q(\zeta_k)^+\) for \(k=7,30\),
+with the plus sign denoting the maximal real subfield. Let
+\(b_0=[K_0:\Q]\). Write
+\(\sigma:K_0\hookrightarrow L\), \(g\in\Gal(L/\Q)\) and
+\(\omega_v=[L_v:\Q_\ell]/e_L\) for \(v\mid\ell\).
+Use the usual integral lattice at finite places and Hermitian metrics
+of Gram determinant one at infinity, compatible with conjugation.
+For a nonzero row \(y\) set
+\[
+ \mathfrak h([y])=\frac1{e_L}\sum_\iota\log\|\iota y\|_\iota
+             -\sum_{\ell}\sum_{v\mid\ell}
+               \omega_v\min_j\nu_v(y_j)\log\ell .
+\]
+Here \(\nu_v(\ell)=1\). Below, a sum over \(v\mid\ell\) with \(\ell\)
+unspecified includes all finite places. Write \(h_0(z),h_2(z)\)
+for the absolute heights of \((z,1)\) using respectively the maximum
+and Euclidean norms at infinity.
+
+Choose a flag line \(\al_v\in\PP^1(K_0)\) and a weight
+\(w_v\log\ell\ge0\) at each finite place, with finite positive support.
+At embedding \(\sigma\) use an integer step function
+\(n_\sigma(u)\in\{0,1,2\}\) of compact support in \(0<u<\infty\).
+The variable \(u\) is the frequency at which the row is prescribed.
+On each active piece the evaluated line \(P_\sigma(u)\) is fixed
+and may be defined over \(L\). The line for height and stability is
+\[
+                \Lambda_g(u)=g^{-1}P_\sigma(u),\qquad g|_{K_0}=\sigma.
+\]
+In particular the orders and \(g\Lambda_g\) depend only on the
+restriction of \(g\), just as in SHT (10.6). Put
+\[
+ d\mu=\frac{du}{u^2},\qquad M=\sum_\sigma\int n_\sigma\,d\mu,\qquad
+ W=\sum_{v\mid\ell}\omega_v w_v\log\ell .
+\]
+We assign mass \(\omega_v w_v\log\ell\) to each flag and
+mass \(n_\sigma\,d\mu/e_L\) to the lines \(\Lambda_g\) for each
+\(g\). The total mass is \(W+M/b_0\).
+Stability requires that the mass of any one line be at most
+half this total. All coincidences count, including a coincidence
+of a flag with a marked line. A violating line with flag mass
+\(W_1\) has mass at most \(W_1+M/b_0\). Thus instability implies
+\[
+                         W<2W_1+M/b_0.
+\]
+This implication will be used root by root.
+
+For the archimedean form we need a partition into classes in the
+sense of SHT, Definition 9.13. Refine at all endpoints. Group pieces of a
+fixed evaluated row for one \(g\) into one class, keeping distinct
+rows separate even if the lines coincide. More generally a class
+here uses just one \(g\) and a single constant \(\Lambda_g\).
+Leave unmarked pieces separate. Each \(K_0\) is abelian, so every
+product of two complex conjugations acts trivially on \(K_0\).
+Thus \(a_g=n_{g|_{K_0}}\) satisfies SHT (10.3) with \(b_g=a_g\).
+In (10.4) the ratios are one on the support, and a zero
+envelope makes its cross term zero. There is no clipping cost.
+
+Let \(V_v\) be the integrated sum of successive minimum
+valuations (pivots) over the relative ring of \Sec{2.3}.
+The correction \(\Phi\) below depends only on the coefficient
+field, the orders and the partition into classes.
+
+\begin{proposition}[Relative spectral inequality]\label{prop:SHT}
+For the data above, if every line has mass at most
+\((W+M/b_0)/2\), then
+\begin{equation}\eqn{2.2}
+ \sum_{v\mid\ell}\omega_v\log\ell\,
+       \big(V_v-b_0w_v\mathfrak h(\al_v)\big)
+ \ \le\ \frac{b_0}{e_L}\sum_g
+       \int n_\sigma\,\mathfrak h(\Lambda_g)\,d\mu+\Phi .
+\end{equation}
+\end{proposition}
+\begin{proof}[Deduction from SHT]
+Use SHT with \(E=L,\ F=K_0,\ d=[L:K_0]=e_L/b_0\).
+Its place weights are \(\omega_v\), its valuations
+\((\log\ell)\nu_v\), and its flag weights \(w_v\log\ell\).
+A row on \(\Lambda_g\) primitive at \(g^{-1}v\) becomes a row
+on \(P_\sigma\) primitive at \(v\) after applying \(g\).
+The flag descends to \(F\), and the evaluated data satisfy
+SHT (10.6). Stability in SHT (10.1) is precisely the stated
+condition, with equality allowed.
+
+Write \(R_2=\sum_\sigma\int n_\sigma^2\,d\mu\),
+\(\delta_v=\nu_v(\mathfrak D_{L_v/\Q_\ell})\),
+\(\delta_0=1-1/e_\ell\), where \(e_\ell\) is the ramification
+index in \(K_0\). This last field is Galois and tame, so each
+completion used at \(v\) has different valuation \(\delta_0\).
+Write \(C_v^0\) for the relative scalar contact in our units.
+With \(V_v^L,C_v^L,G_v^L\) in SHT units, Lemma 10.3 gives
+\[
+ \frac{V_v^L}{d\log\ell}-V_v
+ =\frac{C_v^L}{d\log\ell}-C_v^0
+ =\tfrac12(\delta_v-\delta_0)R_2 .
+\]
+Each \(\sigma\) has \(d\) lifts. Substitution into SHT (10.2)
+therefore gives exactly
+\[
+ \frac{b_0G_v^L}{\log\ell}
+      =V_v-\tfrac12 C_v^0-\tfrac14\delta_0 R_2.
+\]
+Multiply SHT (10.5) by \(b_0\) and move the last two deductions
+to the right. The archimedean coefficient on the SHT form is
+\(b_0/(2e_L)\). This yields \Eq{2.2} with the following \(\Phi\).
+
+\smallskip\noindent
+\emph{Archimedean part (SHT (5.2), \S8.1).}
+Replace an interval by its inverse-frequency interval
+\([a,b]=[1/u_{\rm hi},1/u_{\rm lo}]\). Write
+\(f(y)=y\log y,\ f(0)=0,\ \Gamma_0=\gamma_{\rm Euler}+\log(2\pi)\).
+A piece of order \(n\) contributes
+\[
+ \frac{n^2}{4}\{f(b)-f(a)-f(b-a)-\Gamma_0(b-a)\}.
+\]
+For a second piece \([c,d']\) of order \(m\) at the same embedding
+with \(b\le c\), add once per unordered pair
+\[
+ \frac{\epsilon nm}{4}
+       \{f(d'-a)-f(c-a)-f(d'-b)+f(c-b)\},
+ \qquad
+ \epsilon=\begin{cases}-1&\text{same class},\\1&\text{different classes}.\end{cases}
+\]
+For each ordered pair \((\sigma,\bar\sigma)\) add, over all pairs
+of their pieces,
+\[
+ \frac{nm}{8}\{f(b+d')-f(a+d')-f(b+c)+f(a+c)\}.
+\]
+This last sum includes self-pairs at a real embedding. In fact
+\(g,cg\) for a complex conjugation \(c\) are distinct and are in
+different classes even then. To see the factors, the doubled
+archimedean form of SHT is multiplied by \(b_0/(4e_L)\) before
+counting the lifts. The corrected diagonal coefficient is
+\(1-\gamma_{\rm Euler}-\log(2\pi\e)=-\Gamma_0\).
+The two double integrals have kernels \(1/|s-t|\) and \(1/(s+t)\)
+in inverse frequencies, so the formulas follow from \(f''(y)=1/y\),
+with the reflection counted in both directions.
+
+
+\smallskip\noindent
+\emph{Finite part.}
+The ramification indices \(e_\ell\) of \(K_0\) are tame. Include
+\[
+       \sum_\ell\frac{1-1/e_\ell}{4}\log\ell\,
+                         \sum_\sigma\int n_\sigma^2\,d\mu .
+\]
+For distinct embeddings at the same frequency on the same component
+include once per unordered pair
+\[
+               \frac{\log\ell}{2e_\ell}
+                 \int n_\sigma(u)n_\tau(u)\,d\mu .
+\]
+For \(q=\ell^a>1\) include for each ordered pair with upper slot
+\(\sigma\) and lower slot \(\tau\) on the same component
+\[
+               \frac{\log\ell}{2e_\ell}
+                 \int n_\sigma(u)n_\tau(u/q)\,d\mu .
+\]
+Here \(\sigma=\tau\) is allowed. No \(q\) larger than the ratio
+of the extreme frequencies contributes. The last two sums
+are half the scalar contact. Indeed SHT (6.17) counts
+unordered pairs of distinct slots. For unequal shifts \(i,j\),
+label the higher slot first. In \Eq{2.3} below,
+\(\max(q_i,q_j)^{-1}dx/x^2=du/u^2\) for
+\(u=\max(q_i,q_j)x\). This accounts for the ordered rule
+without an extra factor of \(q\) or two.
+\end{proof}
+
+\subsection{Components and successive evaluations on a common input}\slabel{2.3}
+For \(v\mid\ell\) choose the embedding into \(\C_\ell\) defining \(v\).
+In the notation of SHT, \S\S6 and 10, use
+\[
+ \mathfrak A=W(\OO_{\C_\ell^\flat}),\qquad
+ \mathfrak S=\mathfrak A\otimes_{\Z}\OO_{K_0},
+\]
+where \(W\) here denotes Witt vectors of the valuation ring of the
+tilt. Concretely, a compatible system of \(\ell\)-power roots of an
+integral element specifies a multiplicative bracket in \(\mathfrak A\).
+The map \(\theta\) sends this bracket to the element and evaluates a
+Witt expansion by summing the resulting terms with their powers of
+\(\ell\). For base frequency \(1\le x<\ell\) a slot \(i=(\sigma,j)\)
+has multiplier \(q_i=\ell^j,\ j\in\Z\), frequency \(u=q_ix\) and
+order \(n_\sigma(u)\). The evaluation \(\theta_i\) acts on the factors
+by \(\theta\circ\Fr^j\) and \(\sigma\). On its component let
+\(\eta_i\) generate its kernel. For integral \(b\) let \([b]_i\) be a
+bracket shifted to satisfy \(\theta_i[b]_i=b\). Put
+\[
+             \nu_i(y)=q_i^{-1}\vord(y).
+\]
+Then \(\nu_h(\theta_h[b]_i)=\nu_i(b)\). Use multiplicatively
+compatible brackets \(T_t\) of base valuation \(t\), using inverses for
+negative shifts only in the thickenings after inverting \(\ell\).
+Indeed the bracket evaluates to a nonzero element of \(\C_\ell\),
+and the reduction kernel of the thickening is nilpotent. Initially
+take shifts in the value group. We use the same convention for
+brackets of quotients, choosing compatible roots of the two terms.
+A product of such brackets of nonnegative total base valuation
+is the bracket of an integral element of the tilt, even if an
+individual factor uses an inverse.
+
+The decomposition into components separates the input coordinates.
+On a fixed component all slots evaluate a single pair of integral
+inputs \(Y\in\mathfrak S^2\). This common domain is essential
+in the calculations below.
+Take a unimodular flag basis \(B_v\) over
+\(\OO_{K_0}\otimes\Z_\ell\) with first row spanning \(\al_v\) on
+each local factor. Take a row on \(P_\sigma(u)\) primitive at \(v\)
+and let \(\wt P_i\) be its algebraic lift to the thickening of order
+\(n_\sigma(u)\). The lift uses \(\mathfrak S[1/\ell]/(\eta_i^{n_\sigma})\)
+on this component by simple-root lifting. The input is integral.
+The request at layer \(k=0,\ldots,n_\sigma(u)-1\) is
+\[
+       \theta_i\left(\eta_i^{-k}\wt P_i B_v^{-1}
+               \diag(T_{xw_v/2},T_{-xw_v/2})Y\right)
+\]
+on the common kernel of all earlier requests. Previous layers at the
+same slot permit the division. Sum the least \(\nu_i\) of a nonzero
+output at each request, then integrate against \(dx/x^2\), to get
+\(V_v\). For a single slot the ordinary valuation with \(du/u^2\)
+gives the same weighting since \(d\mu(q_ix)=q_i^{-1}d\mu(x)\).
+This prescription uses exactly the relative change of coefficients
+of SHT, Lemma 10.3. In particular the flag descends to \(K_0\)
+even when the marked row does not.
+
+Components are indexed by the place of \(K_0\) and
+\(\Fr^{-j}\bar\sigma\) on its residue field. For \(K_0=\Q\) there is
+one. In \(\Q(\zeta_6)\) label the embeddings by \(s=1,5\).
+At three there is one component, elsewhere use \(s\ell^{-j}\bmod3\).
+In \(\Q(\zeta_k)^+\) use the labels \(s=1,7,11,13\) for
+\(k=30\), and \(1\le s\le(k-1)/2\) for prime \(k\).
+Group by
+\[
+        \pm s\ell^{-j}\bmod m_\ell,\qquad m_\ell=k/(k,\ell),
+\]
+using one component for modulus one. Indeed the prime-to-\(\ell\)
+part of the root of unity detects the unramified embedding.
+Changing the localization embedding permutes all labels together.
+In \(\Q(\zeta_6)\) the ramified prime is three with index two.
+For prime conductor \(k\) in the real case the only ramified
+prime is \(k\) with index \((k-1)/2\). At conductor 30 the
+ramified primes are three and five, with \(e_\ell=\ell-1\).
+Conjugation moves a primitive \(m_\ell\)-th root at both, so
+the full cyclotomic field is unramified over the real field
+there. Also \(\zeta_{30}-\zeta_{30}^{-1}\) is a unit by
+\(\Phi_{15}(1)=1\).
+
+For distinct slots on the same component we have
+\begin{equation}\eqn{2.3}
+ T_{ih}:=\nu_h(\theta_h\eta_i)=\nu_i(\theta_i\eta_h)
+                       =\frac1{e_\ell\max(q_i,q_h)}.
+\end{equation}
+In fact the relative generator is a uniformizer minus its shifted
+bracket. At different frequencies its two terms under \(\theta_h\)
+have ordinary valuations \(1/e_\ell,q_h/(q_i e_\ell)\). At equal
+frequencies we need the difference of the two uniformizer images.
+For the quadratic field at three use \(\zeta_3-1\). In the real field of prime
+conductor use the uniformizer \(\zeta_k+\zeta_k^{-1}-2\).
+The difference between two images is a product, up to a unit,
+of two differences of distinct \(k\)-th roots, so its valuation
+is \(2/(k-1)\). At \(\ell=3,5\) for
+conductor \(30\), write \(\zeta_{30}=\alpha\beta\) with \(\alpha\)
+of order \(m_\ell\) and \(\beta\) of order \(\ell\). A uniformizer is
+\[
+ \alpha\beta+(\alpha\beta)^{-1}-(\alpha+\alpha^{-1})
+      =(\beta-1)(\alpha-\alpha^{-1}\beta^{-1}).
+\]
+Indeed the subtracted trace is unramified, and the last factor is
+a unit since the reduction of \(\alpha\) has order greater than two.
+Choose signs to make the prime-to-\(\ell\) parts of the two embeddings
+agree. The difference of traces then factors into the difference of
+two distinct primitive \(\ell\)-th roots times a unit, since
+\(m_\ell>2\). This proves \Eq{2.3}. Multiplying by the product of
+the orders and changing to the higher frequency gives the contact
+terms in \Sec{2.2}.
+
+\boxnote{A two-frequency example}
+Take one unramified component with two first layers at
+\(x,\ell x\), both with row \((1,0)\) and weight zero.
+Separately the two minimum valuations are zero. Together
+the first evaluation forces the first input coordinate to
+be a multiple of \(\eta_i\). The second pivot is then
+\(T_{ih}=1/\ell\) by \Eq{2.3}. After subtracting the scalar
+contact charge, the net gain is \(1/(2\ell)\) in base-frequency
+units. For rows \((1,0),(0,1)\) the second pivot would still
+be zero and the net term would be \(-1/(2\ell)\). Thus it matters
+how often two polynomial rows select the same direction.
+
+\smallskip\noindent
+\emph{Why the order can be changed.}
+At each step the next request on the preceding kernel is linear
+through its own evaluation. Its output is nonzero on some integral
+input. In fact, after inverting \(\ell\), the distinct evaluation
+ideals on a component are comaximal by \Eq{2.3}. A unit coordinate
+in the thickening lets us prescribe a nonzero current coefficient
+while setting the earlier ones to zero. We then clear denominators.
+
+The kernel stays free. Choose a basis vector with least output
+valuation and subtract multiples of it from the other vectors,
+using integral lifts of the output ratios. Replace the chosen
+vector by its product with \(\eta_i\). The resulting vectors
+generate the kernel, since the remaining coefficient must be
+in \((\eta_i)\), and are independent. We call the least output
+valuation, taken in the slot's units, the pivot.
+
+For two interchangeable adjacent requests on one component,
+normalize each output row on the present basis to least valuation
+zero, accounting separately for its scalar. Make the first row
+\((1,0)\) by an integral basis change and write the second as
+\((a,b)\). If \(b\) is a unit there is no increment in either
+order. Otherwise \(a\) is a unit. Lift \(b/a\) to \(z\) under
+\(\theta_h\). Reading \(i\) first gives a weighted increment
+\(\min\{T_{ih},\nu_h(\theta_h z)\}\). In the reverse order substitute
+\(X=-zY+\eta_h Z\), giving the same expression with \(\nu_i(\theta_i z)\).
+The two truncated values agree, since
+\(z-[\theta_h z]_h\in(\eta_h)\). The final kernel is identical.
+This proves invariance under all permutations preserving the order
+within each slot. Real shifts follow by continuity as in SHT.
+
+\smallskip\noindent
+\emph{Content of an integral row.}
+For a homogeneous row evaluated in a primitive local chart,
+a common factor of depth \(c\) adds \(c\) to the ordinary pivot
+at \emph{each} layer without changing the successive kernels.
+Indeed at the second layer the derivative of the multiplier
+is multiplied by the vanishing first value. Its total weighted
+contribution equals the content subtracted on the height side
+of \Eq{2.2}, by permuting the places by \(g^{-1}\) in the
+height of \(g^{-1}P_\sigma\). Thus we may compute with the
+integral row, using on the right its degree times \(h_0\)
+or \(h_2\) of the parameter and the archimedean remainder, with
+no further content subtraction. The heights of the flag lines
+are retained. Compare \cite[\S5.4, (5.2)]{Ju}. For the common-column method
+compare also \cite[Lemma 4.7 and \S5.7]{Ju}.
+
+
+\subsection{The first two layers of a single slot}\slabel{2.4}
+Shift a slot back to zero and put
+\(\partial_{\rm rel}y=\theta((\wt y-[y])/\eta)\).
+For a row with integral coordinates \(A,B\) in the flag basis,
+write \(t_0=uw_v\). The first pivot in isolation and the sum
+of both isolated pivots in ordinary valuation units are
+\begin{equation}\eqn{two:general}
+ \begin{aligned}
+ f&=\min(\vord(A)+t_0/2,\vord(B)-t_0/2),\\
+ F&=\min\{2f,\vord(A\partial_{\rm rel}B-B\partial_{\rm rel}A)\}.
+ \end{aligned}
+\end{equation}
+Pivot on a coordinate attaining \(f\). For instance if it is
+the first, eliminate the other using the integral lift
+\(T_{-xw_v}[B/A]_i\) in the original slot, with compatible
+brackets. Indeed the base valuation of this product is
+\((\vord(B)-\vord(A)-t_0)/q_i\ge0\). The pivot vector times
+the kernel parameter gives second value \(f\). The eliminated vector gives the determinant
+valuation in \Eq{two:general} minus \(f\), by multiplying out
+the two first-order expansions. Interchange columns if needed.
+The error from changing brackets has depth at least
+\(\vord(A)+\vord(B)\ge2f\) in the determinant. For an identically
+zero coordinate use \(F=2f\) for a row of algebraic lifts.
+In particular a row \((1,y)\) with \(c=\vord(y)\ge0\) gives
+\begin{equation}\eqn{2.4}
+ \begin{aligned}
+ f'&=\min(t_0/2,c-t_0/2),\\
+ F'&=\min(t_0,2c-t_0,\vord(\partial_{\rm rel}y)).
+ \end{aligned}
+\end{equation}
+
+When the second layer is read after requests at other slots,
+the allowed input set has only decreased. Its contribution is
+at least \(F'-f'\). In particular the amount to subtract here
+is the \emph{actual} isolated first pivot, or an upper bound for it.
+At weight zero we can interchange the coordinates to put a unit
+first. For a one-layer row with coordinate depths at least \(a,b\)
+the direct bound is \(\min(a+t_0/2,b-t_0/2)\).
+
+At shift zero take \(\xi=\ell-[\ell]\) as absolute kernel
+generator. We show that \(\xi=\eta Z\) with
+\(\vord(\theta Z)=1-1/e_\ell\), as in
+\cite[Lemma 2.7, (2.2)]{EMW}. Use the component selected by the
+residue embedding. Its unramified constants map into \(\mathfrak A\)
+by their Witt lift. For the Eisenstein polynomial \(F_\pi\) of a
+relative uniformizer over these constants, \(F_\pi([\pi])=\xi U\)
+in \(\mathfrak A\). Modulo \(\ell\), both \(F_\pi([\pi])\) and
+\(\xi\) have tilt valuation one, so \(U\) is a unit.
+In the relative component \(\eta=\pi-[\pi]\) and
+\(F_\pi([\pi])\equiv-F_\pi'(\pi)\eta\bmod\eta^2\).
+The derivative has valuation \(1-1/e_\ell\) by tameness.
+This proves the claim and shows that, with the same bracket,
+passing from the absolute \(\partial\) to
+\(\partial_{\rm rel}\) \emph{adds} \(1-1/e_\ell\) to the valuation.
+
+For \(s\ne0\) write \(Ds=\partial s/s\) modulo integral elements.
+For compatible brackets the product rule follows on multiplying
+the expansions modulo \(\xi^2\). Two choices of roots have bracket
+ratio in \(1+\xi\mathfrak A\), so \(Ds\) is well defined.
+For integral arguments satisfying a polynomial relation over \(\Z_\ell\),
+the polynomial on their brackets lies in \(\xi\mathfrak A\)
+and on the algebraic lifts is zero. First-order expansion thus
+gives an integral sum of partial derivatives times the absolute
+coefficients. Applying this to a defining polynomial with
+separable reduction gives integrality of \(\partial\) on an
+unramified generator, hence on all unramified integers.
+With the bracket defining \(\xi\), \(\partial\ell=1\). Thus we get the rules of
+\cite[Lemma 4.1]{Beal},
+\[
+             D(ab)\equiv Da+Db,\qquad
+             D(\ell^n u)\equiv n/\ell
+             \quad(u\text{ an unramified unit}).
+\]
+For any relation \(\sum b_i=0\)
+with zero terms omitted,
+\begin{equation}\eqn{2.5}
+             \vord\left(\sum b_i D b_i\right)\ge\min_i\vord(b_i).
+\end{equation}
+Divide by a term of least valuation and apply the polynomial rule
+to integral arguments. The polynomial vanishes on the algebraic
+lifts and is an integral multiple of \(\xi\) on the brackets.
+The derivative of the divisor cancels by the original relation.
+When large terms cancel, the error in \Eq{2.5} still uses the
+original minimum.
+
+In a finite local field of ramification index \(e\),
+\(\vord(Ds)\ge-1-\vord(e)\). Indeed for a uniformizer with Eisenstein
+polynomial over the unramified field, the derivative of its leading
+monomial has valuation \(1-1/e+\vord(e)\). The other nonzero terms in
+the derivative have distinct fractional parts, all different from this
+one. The derivative valuation is at most the displayed number.
+The coefficients have integral first-order terms, so the polynomial
+rule bounds the absolute first-order coefficient of the uniformizer
+from below by \(-1+1/e-\vord(e)\) in valuation. Express an integral
+unit as a polynomial in the uniformizer and use multiplication to
+conclude. In particular in a tame field
+\(\vord(\partial s)\ge\vord(s)-1\). Contact of depth \(c\) with an
+unramified integral centre therefore gives the lower bound
+\(\min(0,c-1)\) at zero weight. At positive weight use the contact
+coordinate itself.
+
+\begin{lemma}[Logarithmic slope]\label{lem:log-slope}
+Write \(\nu=\nu_\ell\). Suppose
+\(
+ T^e\prod_A A(T)^{d_A}=\ell^m u
+\)
+with integral exponents, \(d_A\ne0\), unramified unit \(u\)
+and polynomials \(A=\sum a_i T^i\) over the unramified
+integers. All factors are nonzero. Put
+\[
+ J=e+\sum_A d_A\,TA'(T)/A(T),\qquad
+ q_A=\nu A(T)-\min_{a_i\ne0}
+    \{\nu(a_iT^i)-[\ell\nmid\nu(a_i)]\}.
+\]
+If \(J\ne0\), then
+\begin{equation}\eqn{log-slope}
+ \nu(DT)\ge-
+ \left(\nu J+\max\{[\ell\nmid m],\ \max_A(q_A-\nu d_A)\}\right)_+ .
+\end{equation}
+In particular for integral \(T\) and unit values of the
+polynomials all \(q_A\) vanish. At positive depth and
+\(\ell\nmid e\), \(J\) is then a unit.
+\end{lemma}
+\begin{proof}
+By \Eq{2.5} applied before any cancellation, and the rule
+for \(Da_i\), the error in replacing \(D(A(T))\) by
+\((TA'/A)DT\) has valuation at least \(-q_A\). Use fixed
+representatives of the derivatives throughout. Multiply
+by \(d_A\), add and use \(D(\ell^m u)\equiv m/\ell\).
+This gives \Eq{log-slope}, allowing for integral errors.
+\end{proof}
+
+We record a change-of-coordinate detail. In an integral chart a
+unimodular fractional linear change preserving zero is of the form
+\(Ay/(1+By)\) with \(A\) a unit, \(B\) integral and denominator a
+unit at the point. Suppose the constants have integral relative lifts,
+as for constants over the relative coefficient field and its
+unramified extensions. Substitute in the first-order expansion.
+The term with no derivative belongs to \(T_c\mathfrak S\) on the
+component. Replacing it by a bracket of the same value changes it by
+an element of \(T_c\eta\mathfrak S\), since division by \(T_c\)
+leaves evaluation zero. Thus any first-order lower bound at most
+\(c\) is preserved. For a nonpositive lower bound one may also
+change unit charts directly.
+

@@ -1,0 +1,359 @@
+\subsection{Homogeneous maps and two limits}\label{sec:cut-height}
+We now construct two functions on the common abscissa line.
+One is homogeneous of weight two under multiplication on the
+elliptic curve and changes by a logarithm on scaling the
+abscissa pair. The other has the same weight and is independent
+of scale. In rank one the two are proportional on rational
+points after adding finite corrections. Subtracting the two
+curves' identities removes the unknown common scale.
+
+Let
+\[
+                    v^2=u^3+\alpha u^2+\beta u+\gamma
+\]
+be an elliptic curve over \(\Q\). Use homogeneous
+lifts \(\delta_m\) of the abscissa of
+multiplication by \(m\ge1\), normalized by
+\(\delta_m(1,0)=(1,0)\). These polynomial
+pairs have degree \(m^2\), have no common
+projective zero, and satisfy
+\(\delta_{mn}=\delta_m\delta_n=\delta_n\delta_m\).
+Indeed the abscissa is the quotient by the
+two signs, and the normalization fixes the
+constant factor. In particular
+\begin{align}
+ \delta_2(U,V)_1&=U^4-2\beta U^2V^2-8\gamma UV^3
+                        +(\beta^2-4\alpha\gamma)V^4,\notag\\
+ \delta_2(U,V)_2&=4V(U^3+\alpha U^2V+\beta UV^2+\gamma V^3).
+                                                  \label{eq:cut-dup}
+\end{align}
+For odd \(m=2k+1>1\), take
+\((h,l)=\delta_k(u,1)\) and
+\((s,t)=\delta_{k+1}(u,1)\). Then
+\begin{align}
+ V_m&=(ht-sl)^2,\notag\\
+ U_m&=2\big((hs+\beta lt)(ht+sl)+2\alpha hslt
+                          +2\gamma l^2t^2\big)-uV_m,\qquad
+ \delta_m(u,1)=(U_m,V_m).                         \label{eq:cut-add}
+\end{align}
+This is the sum of the two possible abscissas
+of addition followed by subtraction of the
+known difference abscissa. The leading
+coefficients are \(1,m^2\) in degrees
+\(m^2,m^2-1\) for \(U_m,V_m\) respectively,
+by induction. Since the degree of the quotient
+map is \(m^2\), no cancellation occurs.
+This proves the recurrence. At a prime of
+good reduction on the given equation with
+residue characteristic \(q>3\) the reductions
+remain relatively prime, since the same formulas
+give multiplication of degree \(m^2\) also
+in that characteristic, allowing inseparability.
+One can also descend multiplication on the
+good model to its projective-line quotient.
+
+At a finite prime \(l\) put
+\(w_l(U,V)=\min(v_l U,v_l V)\), with
+\(v_l(0)=+\infty\). For \(z=(U,V)\ne(0,0)\)
+set
+\begin{equation}\label{eq:cut-nu}
+                 \nu_l(z)=\lim_{j\to\infty}
+                        4^{-j} w_l(\delta_2^j z).
+\end{equation}
+This retains the scale in the Kummer correction
+of M\"uller and Stoll \cite[\S\S2, 4, (4.1)]{CutMS}.
+Indeed \(\epsilon_l(R)=w_l(\delta_2 z)-4w_l(z)\) on the
+local elliptic curve is independent of the abscissa lift
+and locally constant, since the two polynomials have
+no common zero. By compactness it is constant on cosets
+of some open subgroup (take a finite subcover by translates
+of formal neighbourhoods). The sequence
+\(\epsilon_l(2^jR)\) is eventually periodic on the finite
+quotient. Hence
+\(\nu_l(z)=w_l(z)+\sum_{j\ge0}4^{-1-j}\epsilon_l(2^jR)\in\Q\).
+Scaling by \(a\)
+adds \(v_l(a)\). Also
+\(\nu_l(\delta_m z)=m^2\nu_l(z)\)
+by commutation, since \(w_l(\delta_m z)-m^2 w_l(z)\)
+is bounded for fixed \(m\), by compactness on
+primitive pairs.
+
+Choose a good prime \(q\ge5\) as above,
+with integral coefficients at \(q\).
+Use \(\log_q\) on \(\Q_q^\times\) with
+\(\log_q q=0\). Pass to the short coordinates
+\[
+                 (U',V')=(U+\alpha V/3,V)
+\]
+and conjugate the lifts by this change.
+For the rest of this paragraph use these
+short coordinates and the conjugate lifts.
+By \eqref{eq:cut-dup}--\eqref{eq:cut-add}
+their expansions at infinity have the form
+\[
+    \delta_m(1,t)=(A_m(t),B_m(t)),\qquad
+    A_m(t)=1+O(t^2),\qquad
+    B_m(t)=m^2t+O(t^3)
+\]
+over \(\Z_q\). Indeed the short equation has no coefficient of
+weight two. Its two remaining coefficients have weights
+four and six, while the abscissa has weight two. Equivalently apply the recurrences to
+the two leading terms of both polynomials.
+
+For \(t=V'/U'\in q^2\Z_q\), start at
+\((U'_0,V'_0)=(U',V')\), iterate \(\delta_q\),
+and write \(t_j=V'_j/U'_j\). Define
+\begin{equation}\label{eq:cut-limits}
+     S_q(z)=\lim_{j\to\infty}q^{-2j}\log_q U'_j,
+            \qquad
+     L_q(z)=\lim_{j\to\infty}q^{-2j}t_j .
+\end{equation}
+Both limits are analytic on small discs.
+In fact in the ring of restricted power series
+over \(\Z_q\) in \(t/q^2\),
+\(t_j\in q^{2+2j}\), since
+\(t_{j+1}=q^2t_j+O(t_j^3)\).
+The two successive differences lie in
+\(q^{2+2j}\) and \(q^{4+4j}\) respectively,
+using \(q^{-2j-2}\log_q A_q(t_j)\)
+for the first. Consequently
+\[
+   S_q(z)=\log_q U'+O(q^2),\qquad
+   L_q(z)=t+O(q^4)
+\]
+with these bounds on the coefficients.
+The expansions for any \(m\) and commutation
+show that both functions at \(\delta_m z\)
+are \(m^2\) times their values at \(z\).
+Indeed the respective extra terms
+\(q^{-2j}\log_q A_m(t_j)\) and
+\(q^{-2j}O(t_j^3)\) tend to zero.
+Scaling \(z\) adds \(\log_q a\) to \(S_q\)
+and leaves \(L_q\) fixed.
+
+For an arbitrary abscissa of a local point,
+first multiply by an integer \(m\) killing
+the reduction, then divide each answer
+by \(m^2\). After multiplication the parameter
+is in \(q^2\Z_q\) because the abscissa has
+a double pole at the origin. Independence
+of \(m\) follows by taking common multiples.
+This defines \(S_q,L_q\) with the same laws
+on all such pairs.
+
+\begin{lemma}[Rank one]\label{lem:cut-height}
+For rational points \(R\) on an integral equation as above with abscissa
+represented by \(z\), put
+\[
+          H_q(R)=S_q(z)-\sum_{l\ne q}
+                             \nu_l(z)\log_q l .
+\]
+This is independent of the lift and satisfies
+\(H_q(mR)=m^2 H_q(R)\), as does \(L_q(R)\).
+If the rational rank is at most one and
+\(L_q(R_0)\ne0\), then identically on rational
+points
+\[
+               H_q(R)=\frac{H_q(R_0)}{L_q(R_0)}
+                                             L_q(R).
+\]
+\end{lemma}
+\begin{proof}
+At almost every prime the input is primitive
+and the curve good with relatively prime
+duplication polynomials, so the terms are zero.
+Independence follows from the scaling laws and
+\(\log_q a=\sum_{l\ne q}v_l(a)\log_q l\)
+for \(a\in\Q^\times\). The multiplication
+laws have been proved. Both functions vanish on torsion.
+Any nontorsion point has a nonzero multiple equal,
+up to sign, to a nonzero multiple of \(R_0\). This proves the identity.
+\end{proof}
+
+\subsection{The correction at every prime away from the test prime}
+
+For a primitive pair \((a,b)\) representing
+\(X\), write \Eq{cut-twin} in coordinates
+\(v^2=u^3+\alpha u^2+\beta u+\gamma\).
+The ordinates are \(4y\) and \(4d z\)
+respectively. The coefficients and homogeneous
+lifts \(z_i\) of the abscissas are given by
+\[
+\begin{array}{c|c|rrr}
+ i&z_i&\alpha &\beta &\gamma\\\hline
+ B&(4a,b)&-4&-112&656\\
+ C_d&(4d(a+b),b)&-5d&-32d^2&448d^3 .
+\end{array}
+\]
+In subscripts below use \(C\) for \(C_d\).
+Put \(r=1\) if \(a\equiv4b\bmod11\), \(r=0\)
+otherwise. We claim
+\begin{equation}\label{eq:cut-off}
+ \begin{split}
+ \sum_{l\ne q}\nu_l(z_B)\log_q l
+           &=\log_q4+(r/2)\log_q11,\\
+ \sum_{l\ne q}\nu_l(z_C)\log_q l
+           &=\log_q(4d)+(2r/3)\log_q11.
+ \end{split}
+\end{equation}
+
+First take \(l\ne11\). The abscissa of the
+original long equation is scaled by \(c=4\)
+or \(-4d\), respectively. For
+\(T(U,V)=(cU,V)\), completion of the square
+and \eqref{eq:cut-dup} give
+\(\delta_2 T=c^3 T\delta_{2,\rm long}\).
+Here \(\delta_{2,\rm long}\) is the lift in \cite[\S2]{CutMS}.
+The long discriminants are \(-11^3,-11^4\).
+The two long lifts carry primitive pairs to primitive
+pairs at \(l\ne11\), as in \cite[Lemma~4.3(ii)]{CutMS}.
+For odd \(l\) this follows directly on completing the square.
+An affine zero of the second polynomial is a root of the
+cubic, where the first polynomial is the square of its
+nonzero derivative. At two the reductions are \((U^4,V^4)\)
+and \((U^4+V^4,U^2V^2)\). Apply this to the pairs
+\((a,b),(-a-b,b)\).
+Iteration introduces a factor
+\(c^{4^j-1}\), and the final \(T\) affects \(w_l\) by
+a bounded amount. Hence \(\nu_l(z_i)=v_l(c)\).
+
+At eleven both lifts are primitive. Translate the abscissa
+by \(16\) on \(B\) and \(20d\) on \(C_d\), so that the reduced
+right sides become \(u^3\). In translated coordinates the
+duplication pair reduces to \((U^4,4U^3V)\), so any input
+off the singular abscissa remains primitive and off it.
+For \(r=1\) normalize \(b=1\) over \(\Z_{11}\) and put
+\(a=4+11t\). In the original coordinates, direct substitution
+in \eqref{eq:cut-dup} gives the integral pairs
+\[
+ \begin{aligned}
+ 11^{-2}\delta_{2,B}(z_B)&\equiv (6+t,9+9t),\\
+ 11^{-2}\delta_{2,C_d}(z_C)&\equiv (d^4,5d^3)
+ \end{aligned}\qquad\bmod 11.
+\]
+The first pair is off the singular abscissa since
+\((6+t)-5(9+9t)\equiv5\). The second stays on it, with unit
+denominator, since \(1-20\cdot5\equiv0\). Thus one loses two
+powers of eleven once on \(B\), and two at every step on
+\(C_d\), after each primitive normalization. The corrections are
+\(2/4\) and \(\sum_{j\ge1}2/4^j=2/3\). This proves
+\eqref{eq:cut-off} without reduction-type tables.
+
+\subsection{One test prime for the six centres}
+
+Take \(k=|j|\) from \Eq{cut-residues}. In order \(k=0,\ldots,5\)
+the primitive pairs for \(X(kP)\) are
+\[
+  (a_0,b_0)=(1,0),\ (4,1),\ (2,1),\ (5,4),\
+                  (-2,1),\ (-8,9).
+\]
+For \(T\in\Z_q\) at \(q=23\) use the local lifts
+\[
+ (a,b)=(a_0+qT,b_0)\quad(k\ne0),\qquad
+ (a,b)=(1,q^2T)\quad(k=0).
+\]
+In every case a rational solution in the selected class
+has \(T\in q\Z_q\). For a finite centre this follows from the
+congruence modulo \(q^2\). At the origin \(1/X\) has a double
+zero, so the congruence actually gives \(b\in q^4\Z_q\).
+
+At finite centres take \(m_i\) to be the order of the
+\emph{whole group} of the reduced elliptic curve over \(\F_q\).
+Counting the solutions in \Eq{cut-twin} gives \(m_B=33\)
+in all cases, \(m_C=22\) for \(d=67\) and \(m_C=26\) for
+\(d=1,3,163\). These integers kill the respective reductions
+and are units at \(q\). At the origin take \(m_B=m_C=1\). Write
+\[
+  (U,V)=\delta_{m_i}(z_i(T)),\quad
+  W=U+\alpha_i V/3,\quad
+  S_i(T)=S_q(z_i(T)),\quad L_i(T)=L_q(z_i(T)).
+\]
+In each case \(W\bmod q\) is a nonzero constant
+and \(V\in q^2\Z_q[T]\). At \(T=0\) these facts follow from
+good reduction, multiplication into the formal group and the
+double pole of the abscissa. The check \(V(1)\equiv0\bmod q^2\)
+suffices for the rest, since each coefficient of degree \(h\)
+contains \(q^h\). These conditions let the limits define
+analytic functions on the whole disc, even when a lift to the
+elliptic curve was initially specified only at a rational point.
+
+It follows from \eqref{eq:cut-limits} that
+\(S_i/q\) and \(L_i/q^2\) are restricted
+series with integral coefficients and
+\begin{equation}\label{eq:cut-reduce}
+ \frac{S_i(T)}q\equiv
+   -\frac{W^{q-1}-1}{qm_i^2},\qquad
+ \frac{L_i(T)}{q^2}\equiv
+   \frac{V}{q^2 m_i^2 W}\pmod q .
+\end{equation}
+The first formula is the Fermat quotient
+form of the logarithm. The right sides
+modulo \(q\) have degrees at most one
+and two. Compute them at \(T=0,1,-1\).
+At a finite centre put
+\[
+           c_i=qH_q(R_{i,0})/L_i(0),
+\]
+where \(R_{i,0}\) is the point on the
+respective curve at the centre with either
+choice of ordinate. The second entries at the
+finite centres in the table below show that
+\(c_i\) exists and is integral. Its residue
+is given by \eqref{eq:cut-off} and
+\eqref{eq:cut-reduce} at zero. For each curve the ratio is independent of the centre by
+Lemma~\ref{lem:cut-height}. At the origin use the ratio from
+\(k=3\), also on \(B\) and \(C_1\).
+
+Set
+\[
+   \mathcal F(T)=\frac{S_B(T)-S_C(T)}q
+                     -c_B\frac{L_B(T)}{q^2}
+                     +c_C\frac{L_C(T)}{q^2}.
+\]
+Every rational point in the selected class
+satisfies
+\begin{equation}\label{eq:cut-vanish}
+                      \mathcal F(T)=\mathcal F(0).
+\end{equation}
+Indeed apply Lemma~\ref{lem:cut-height}
+to each curve and subtract. The two
+corrections in \eqref{eq:cut-off} depend
+only on \(d\) and the common parity already
+fixed. Changing from a primitive rational
+lift of \(X\) to the chosen local lift
+changes both \(S_i\) by the same amount,
+because the two abscissa pairs are linear
+in the same variables. This cancellation
+is the global condition on the two local
+square roots.
+
+In the table \(B_0,C_0\) are the pairs of
+residues in \eqref{eq:cut-reduce} at zero.
+The last column is modulo \(23\).
+\[
+\begin{array}{c|r|cc|c|c}
+ k&d&B_0&C_0&(c_B,c_C)&
+                  \mathcal F(T)-\mathcal F(0)\\\hline
+ 0&1 &(12,0)&(12,0)&(1,6)&7T\\
+ 1&3 &(22,2)&(15,6)&(1,22)&16T+4T^2\\
+ 2&67&(20,8)&(16,16)&(1,5)&15T+13T^2\\
+ 3&1 &(15,18)&(8,18)&(1,6)&10T+12T^2\\
+ 4&3 &(21,9)&(10,8)&(1,22)&21T+9T^2\\
+ 5&163&(1,4)&(6,6)&(1,18)&2T+4T^2
+\end{array}
+\]
+Only arithmetic modulo \(23^3\) with
+\eqref{eq:cut-dup}--\eqref{eq:cut-add}
+is needed. Each linear coefficient is a
+unit. Thus on \(T\in q\Z_q\) the difference
+divided by \(T\) is a unit, and
+\eqref{eq:cut-vanish} forces \(T=0\).
+
+This proves \(X(Q)=X(kP)\). Taking both signs, or just
+\(O\) at infinity, proves Theorem~\ref{thm:cut-four}.
+% @source eleven/sign_height.py eleven/division_crosscheck.py | Local heights at 23 by recurrence and by division polynomials
+The table admits a second calculation using short Weierstrass
+division polynomials, with binary multiplication for the
+reductions in \Eq{cut-residues}. In row zero the logarithms are constant
+and the two normalized parameters are \(T/4\), giving
+\((6-1)T/4=7T\) modulo \(23\).

@@ -1,0 +1,170 @@
+\section{The extra plane for anticommuting Frobenius}\slabel{projection}
+Take \(\ell<P\) and \(e_\ell=1\), and suppose that Frobenius
+anticommutes with \(J\). By \Sec{1.5} the invariant is integral
+at \(\ell\). After the twist of \Sec{10.4} take a good model
+over \(\Z_\ell\). Indeed inertia acts by signs on the good
+special fibre and hence on all prime-to-\(\ell\) torsion, so
+the twist has good reduction by the N\'eron--Ogg--Shafarevich
+criterion \cite[VII \S7]{AEC}. The twist transports both bases
+by the same geometric isomorphism and leaves the full-level
+point unchanged. Write \(\pi_\ell\) for Frobenius on the
+special fibre. Its trace is zero modulo \(p\) and
+\(2\sqrt\ell<p\), so the trace is zero and
+\(\pi_\ell^2=[-\ell]\). In particular the reduction is
+supersingular, since the square of Frobenius is bijective on
+geometric points. We already have the line of \(\pi_\ell\)
+in \(\mT\). We now find maps in \(\mC\) and count them by
+projecting off the scalars.
+
+\subsection{An obstruction of rank at most one}\slabel{projection:depth}
+Write \(\OO=\OO_\ell\) and \(V=\OO\cap\pi_\ell^\perp\), with
+the inner product of \Sec{11.1}. Put
+\[
+ L^{(1)}=\{x\in V:x[p]\in\mC\}
+\]
+and let \(L^{(j)}\subset L^{(1)}\) consist of the maps lifting
+on the good model modulo \(\ell^j\) over \(O\). All these
+groups contain the integer scalars. For \(j\ge1\),
+\begin{equation}
+                     [L^{(j)}:L^{(j+1)}]\le\ell .                   \eqn{index:one}
+\end{equation}
+Indeed \(z=x-\Tr(x)/2\) anticommutes with \(\pi_\ell\) since
+these two trace-zero quaternions are orthogonal. Thus arithmetic
+Frobenius acts on \(V\) by
+\[
+     \sigma x=\pi_\ell x\pi_\ell^{-1}=\Tr(x)-x .
+\]
+This follows from naturality of relative Frobenius, and the
+last expression is integral also at two. The previous lift is
+unique, and the obstruction \Eq{obstruction} to the next lift
+is additive, compatible with Frobenius and zero on the scalars.
+The obstruction line has a basis over \(\F_\ell\), including
+the factor \(\ell^j/\ell^{j+1}\). In this basis its values
+satisfy \(w^\ell=-w\). There are just \(\ell\) solutions, proving
+\Eq{index:one}.
+
+\subsection{Covolumes and integral translates}\slabel{projection:translate}
+For any \(x\in\OO\), both \(\pi_\ell\bar x\) and its conjugate
+\(x\bar\pi_\ell=-x\pi_\ell\) have zero differential. Thus
+\(\ell\mid\Tr(\pi_\ell\bar x)\), even at two. The projection
+of \(\OO\) to the unit vector \(\pi_\ell/\sqrt\ell\) has spacing
+at least \(\sqrt\ell/2\). By \Eq{11.1},
+\(\vol_3 V\le\sqrt\ell/2\). Projecting \(V\) to its trace-zero
+plane preserves this volume as area, since the kernel has
+primitive generator 1 of length one.
+
+The image \(z[p]\) is defined by using \(2z\) and dividing by
+two in \(\Fp\). The matrix of \(\pi_\ell\) has discriminant
+\(-4\ell\ne0\bmod p\), so its anticommuting space has dimension
+two and contains \(J\). Imposing \(z[p]\in\Fp J\) adds at most
+one linear condition, exactly the condition \(x[p]\in\mC\).
+Let \(L_i\) be the projection of \(L^{(i+1)}\). The index
+in the original projection divides \(p\ell^i\), and
+\begin{equation}
+           \area L_i\le H_i=p\ell^i\sqrt\ell/2 .                    \eqn{proj:area}
+\end{equation}
+For \(0\ne z\in L_i\), choose any lift \(x\). Its fibre is
+\(x+\Z\), with degrees
+\[
+                    \|z\|^2+(b+\Tr(x)/2)^2,\qquad b\in\Z .
+\]
+Take one sign of \(z\). We may use \Eq{diag:column}, replacing
+\(a^2n^2\) by \(\|z\|^2\) and \(g_d\) by the corresponding
+fraction of integer translates of norm \(-1\bmod d\).
+An odd trace requires the displayed half shift. The entire
+scalar line \(z=0\) is omitted. We use \(i=0\) at all \(\ell<P\)
+in this case, and also \(i=1,2,3\) at two and three. Each layer
+has length one by the definition of \(L^{(i+1)}\).
+
+\smallskip\noindent
+\emph{Determining the fractions in an arbitrary integral basis.}
+We need \(g_1=1,\ g_2,g_3,g_4\), then \(g_6=g_2g_3\) and
+\(g_{12}=g_4g_3\). At primes away from \(p\ell\) neither of
+the two indices just bounded changes the local lattice. The
+kernel of \(\Tr(\pi_\ell x)=0\) in the order and its quotient
+by the primitive scalar axis commute with completion. The
+matrix identification in \Sec{11.1} applies at every power of
+such a prime, compatibly by using bases on the Tate module.
+The following lists therefore suffice. In each list \((a,b)\)
+are free local coordinates in the quotient, and we count
+\(c\bmod d\) giving determinant \(-1\) after adding \(cI\).
+We include all invertible basis changes modulo three and four.
+
+\begin{itemize}
+\item If \(\ell\ne3\), Frobenius over \(\Z_3\) can be put in
+companion form \(\twoby{0}{-\ell}{1}{0}\), since its reduction
+has unit discriminant. One can lift a vector and its image
+forming a basis modulo three. The trace-zero representatives
+are \(\twoby{a}{\ell b}{b}{-a}\). If \(\ell=3\) use \(g_3\ge0\).
+\item At \(\ell=2\), even norm means zero differential. Two
+consecutive scalar shifts have different differentials, so
+use \(g_2\ge1/2,\ g_4\ge0\).
+\item For odd \(\ell\) and nonscalar Frobenius modulo two, again
+use companion form, by taking a vector outside the eigenline
+and its image. The relation is \(x_{12}=\ell x_{21}\).
+Subtracting \(x_{22}I\) gives representatives
+\(\twoby{a}{\ell b}{b}{0}\), with translated norm
+\(c^2+ac-\ell b^2\).
+\item For odd \(\ell\) and scalar Frobenius modulo two, it must
+be the identity there. Then \(\pi'=(\pi_\ell-1)/2\) is integral,
+of trace \(-1\) and norm \(k=(\ell+1)/4\), forcing
+\(\ell\equiv3\bmod4\). Its odd trace ensures a nonscalar
+reduction. Use companion matrix \(\twoby0{-k}1{-1}\). The
+equation for \(\pi_\ell=1+2\pi'\) is
+\(x_{11}-x_{22}=2(kx_{21}-x_{12})\). There are trace-zero
+representatives \(\twoby{a}{kb-a}{b}{-a}\), with translated
+norm \(c^2-a^2+ab-kb^2\).
+\end{itemize}
+These computations retain integral coordinates even when division
+by two is unavailable. Pair every admissible dyadic list with
+every ternary list, which can only weaken the lower bound.
+For \(\ell\ge5\) the lists depend only on \(\ell\bmod48\).
+
+\subsection{Covering the continuous shapes}\slabel{projection:boxes}
+Take a reduced basis \(e_1,e_2\) of \(L_i\), with \(e_1\)
+shortest, choosing signs so the projection of \(e_2\) onto
+the first axis is \(-z e_1,\ 0\le z\le1/2\). Let
+\(x=\|e_1\|^2/H_i\). We have \(0<x\le2/\sqrt3<7/6\)
+by \Eq{proj:area}. The transverse length is the actual area
+divided by \(\|e_1\|\). Hence
+\begin{equation}
+ \frac{2\pi\|a e_1+b e_2\|^2}{B}
+    \le\pi R\ell^i\sqrt\ell\big((a-bz)^2x+b^2/x\big).                \eqn{projection:height}
+\end{equation}
+Here \(p/B=r\le R\). Both choices in each case of \Sec{9}
+have the same \(H_i\), shape coordinates and residue classes
+of the basis. We can combine the two weighted sums before
+minimizing. Each prime \(p\) may have an entirely different shape.
+
+Take \(0\le b\le5,\ |a|\le5\) with \(a>0\) for \(b=0\), giving
+60 sign classes. Subdivide \([0,7/6]\times[0,1/2]\) equally
+into \(64\times8\) rectangles. The parenthesis in
+\Eq{projection:height} is convex separately, so use the
+maximum at the four corners. At \(x=0\) take infinity for
+\(b>0\), the limit for \(b=0\). Cap the parenthesis at 1000.
+This does not change the resulting lower bound at larger
+values, since the prefactor exceeds \(1/4\), \(m/d^2\ge1/12\)
+and \(F\) vanishes above six.
+
+Round both factors in \Eq{projection:height} and their product
+up to multiples of \(10^{-6}\), then multiply by \(m/d^2\)
+and round up to a multiple of \(10^{-5}\). Evaluate \(F\)
+rounding down to a multiple of \(10^{-7}\). For kernel weight
+\(w\) in \Sec{9}, round \(24wu/\sqrt m\) down to a multiple
+of \(10^{-6}\) in the nonnegative main term. Deduct the error
+of \Eq{diag:column} with the unrounded coefficient and fraction
+one, for all 60 columns and every \(d\mid m\). Add the two
+kernel contributions and minimize over the rectangles and
+paired lists. Take the positive part for each layer, then sum
+over the indicated layers. Denote this result by \(\Pi_\ell\).
+
+% @source graph/projection.py | Projection on the commuting label and bounds for the rounded products
+The \(6g_d\) are integral by enumeration. For each nonnegative
+matrix sum, bound the products before performing signed 64-bit
+arithmetic. For the \(600001\) arguments \(j/10^5\), enclose
+the exponential by successive directed
+multiplications by \(\e^{-1/10^5}\). After multiplication by
+the exact polynomial, both ends give the same floor at the
+specified precision. This estimate is for the commuting label.
+It can be added to the anticommuting Frobenius line even if
+an individual action vanishes on \(p\)-torsion.

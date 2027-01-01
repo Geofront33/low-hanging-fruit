@@ -1,0 +1,25 @@
+\subsubsection{A common radius in the Poisson polynomial}
+Use the upper coefficients \(v_j\) in \eqref{f:M10} after
+subtracting \(M\), so \(v_0\le0\). Put
+\(D=(1+r^m)^2\) and \(L=D^{-1}\sum_{0\le j<m}v_j(r^j-r^{2m-j})\).
+If the larger endpoint upper bound \(b\) for \(L\) on
+\([l,u]\) is nonpositive, we may also use
+\begin{equation}
+ L(r)\le b+\frac{(u-l)^2}{8D(l)}
+ \sum_{1\le j<m}\big\{v_j^-j(j-1)u^{j-2}
+       +v_j^+(2m-j)(2m-j-1)u^{2m-j-2}\big\}. \label{f:CH10}
+\end{equation}
+Here \(v_j^\pm=\max(\pm v_j,0)\). The sum bounds
+\(-[D(L-b)]''\) from above by convexity of
+\(-bD+v_0(1-r^{2m})\). Subtracting the sum times
+\((r-l)(u-r)/2\) from \(D(L-b)\) gives a convex function
+nonpositive at the endpoints, proving \eqref{f:CH10}.
+
+Take \(l=i/400,\ u=(i+1)/400\). Round the rational
+endpoint multipliers outwards and the curvature multipliers
+upwards to millionths. The latter are bounded by
+\(322\cdot321/(8\cdot400^2)<1/10\) for \(m\le161\).
+The three dot products together cost at most
+\(3\cdot161\cdot6000\cdot10^{12}<2^{63}\) in absolute
+integer units. Test the sign before restoring \(M\).
+% @source chord10.py poisson4.py | Endpoint and curvature bounds at a common radius

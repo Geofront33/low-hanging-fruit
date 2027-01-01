@@ -1,0 +1,41 @@
+\subsection{Applications below 251 without prime labels}\label{vfour:squarepair}
+Take \(X\ge Y\) and one graph of weight \(q_0>0\)
+in \eqref{f:S1}, with \(c=1+s,d=1-s\) (here \(s\)
+denotes the imbalance). When an interval is unbounded
+take its right endpoint to be \(20400\), by the coarse
+height bound.
+
+\paragraph{The nonsquare cases at 239 and 241.}
+For \(p=239,241\) and \(\eps=-1\) take \(s=1/8\),
+\(k=1\), and round the minimum permissible \(q_0\) up to the
+mesh \(10^{-7}\).
+% @source singlebill4.py | One graph at each nonsquare level, with seed prefix fitf11x560x33x33x1200_
+At each level use one graph on the full grid.
+After the two initial boxes the real cuts are
+\[
+ 5,16,22,25,27,29,30,31,32,32.5,33,33.5,34,34.5,
+ 35,38,44,56,75,110,200.
+\]
+Keep the common upper bound from depth 200 on.
+The overlaps allow either full chart. On each of the
+\(23^2\) ordered pairs use one admissible pair of charts,
+the wave estimate and the local refinements through \(43\).
+The margins in \eqref{f:S2} exceed \(3.57,14.01\),
+respectively. Thus neither signed level allows a single pole.
+
+\subsubsection{Single poles confined to one curve}
+\label{vfour:sole}
+With \(L_1\ge r\log P\) and \(L_2=0\), check
+\(\xi_1\ge0\) and use \(P_\nu=r\xi_1\log P\)
+with no sign requirement at the second end.
+
+At \(233^-\) this bound with \(r=1\) suffices for
+all positive orders on that end. Apply \eqref{f:HS5}
+on the \(24^2\) ordered boxes with one further bisection.
+One can use the wave bound on either graph and, on the
+first, the interpolation and zero estimates of
+\S\ref{vfour:green}. Every leaf gives a strict inequality.
+The important point is that the exponent on the occupied
+end has only a lower bound here.
+% @source cert/shares/sole233n-1.json | Two graphs and the comparisons for the single occupied end
+% @source verify/tiling4.py verify/sole4.py | Coverage by all ordered real boxes

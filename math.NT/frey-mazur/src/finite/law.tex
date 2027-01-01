@@ -1,0 +1,119 @@
+\subsection{The real marking and the symbols at single poles}
+\label{vfour:law}
+
+Suppose all double poles are matched and their orders are
+prime to \(p\). Use the notation and choice of \(D,g,c\)
+in \Sec{words} and \S\ref{vfour:tate-words}, with \(n=(p-1)/2\). By
+Lemma~\ref{lem:marked-reciprocity} the remaining local
+terms at two and at the single poles must balance the real
+term and all the odd terms in \eqref{f:Q3}. This is an identity
+of full words even at \(239\).
+
+\paragraph{The real marking.}
+We describe a refinement when the
+same mark is used in Section~\ref{vfour:retained}.
+Take the first curve with period $z$ and the second with
+period $w$, with real parts $ap/2,bp/2$ for $a,b\in\{0,1\}$.
+The primitive horizontal and vertical periods are congruent to
+$1,(1+a)z$ and $1,(1+b)w$ modulo $p$ on the respective
+lattices. Their designation as the real or the imaginary axis
+may be interchanged by the choice of the differential.
+The harmonic estimate uses a matrix \(M\) of determinant
+\(D_0\) directed from \(w\) to \(z\). To recover the mark
+\(\vp_D\) from \(E\) to \(F\) we must reverse this direction.
+Choose a positive integral lift of \(D_0\), still denoted by
+\(D_0\), and an integral lift
+\(M=\left(\begin{smallmatrix}A&B\\C&D'\end{smallmatrix}\right)\)
+with this determinant. Such a lift exists by surjectivity of
+\(\SLg_2(\Z)\to\SLg_2(\Fp)\) after factoring out
+\(\diag(1,D_0)\). On the graph \(z=Mw\),
+multiplication by \(D_0/(Cw+D')\) takes the
+basis \((1,w)\) to the columns of
+\(\left(\begin{smallmatrix}A&-B\\-C&D'\end{smallmatrix}\right)\)
+in \((1,z)\). Take the adjugate of this last matrix and
+multiply by \(t\) with \(t^2D_0=D\bmod p\). This represents
+\(\vp_D\) up to sign. For \(h_r\) and \(g_{r0}\) respectively
+the adjugates before scaling are
+\[
+ \begin{pmatrix}r&0\\0&D_0/r\end{pmatrix},
+ \qquad \begin{pmatrix}0&-D_0/r\\r&0\end{pmatrix}.
+\]
+The second exchanges the axes. On primitive periods the
+two multipliers, modulo sign, are therefore
+\[
+ \begin{array}{c|cc}
+       &\text{horizontal source}&\text{vertical source}\\\hline
+ h_r   &tr       &t(D_0/r)(1+a)/(1+b)\\
+ g_{r0}&tr/(1+b) &t(D_0/r)(1+a).
+ \end{array}
+\]
+Let \(i,j\) be the indices of their inverses. In either
+case \(i+j=-v+(b-a)h\bmod n\).
+% @source law4.py | Real phases for the marking in both orientations
+This calculation concerns the marking alone. The relation
+\(z=Mw\) was used to determine the change of basis for
+correspondences and is not imposed on the given pair.
+
+\paragraph{Single terms.}
+Suppose just $E$ has a pole at $\ell$ of order $p k$.
+By Lemma~\ref{vfour:lines} after the common twist the first
+curve is Tate and the second has good reduction. If $\ell\ne p$
+put $C=\widetilde F/\vp_D(\mu_p)$ and let $B'$ be the image of
+$\vp_D(Q)$ on $C$, with $Q^p=q_E$. This is a rational point
+of order $p$ since the quotient coordinate is fixed by
+Galois. The same quotient also makes the image independent
+of the choice of the root \(Q\). If $\ell=p$ take $C=\widetilde F$ and use the
+reduction of $\vp_D(Q)$, of order $p$ by the connected-line
+calculation there. Write
+\begin{equation}
+   V_i=\vartheta_\ell(\psi_{g,C}(g^iB')),\qquad
+   T_\ell=k[L,[c,V]], \label{f:Q4}
+\end{equation}
+with \(\vartheta_\ell\) as in \S\ref{vfour:tate-words}.
+The Hasse bound at a
+single pole gives \(\ell>7\), so all the short equations
+and the division polynomials used in this calculation have
+good leading coefficients. The root line contributes zero. At $\ell=p$
+the good argument on that line may be formal but still has
+even valuation. In a nonzero quotient class represented by
+$j$ the valuation parity in the Tate argument is $k L_{\operatorname{ind}j}$
+times the ramification degree, by the Tate product and
+$\nu_\ell(q_E)=pk$. The second argument is a unit. In the
+odd local symbol the residue character is the character of
+the residue norm. For $\ell\ne p$, the good torsion is
+unramified, so this gives a product over the whole coset.
+The identity for the quotient isogeny $\lambda$ with
+kernel $A=\vp_D(\mu_p)$ is
+\[
+ \prod_{S\in A}\psi_{g,\widetilde F}(Z+S)
+   =\psi_{g,C}(\lambda Z)
+        \prod_{S\in A\setminus\{0\}}\psi_{g,\widetilde F}(S)
+\]
+when the differentials are compatible. This follows by
+matching divisors and leading terms, since $g$ is prime
+to $p$. The constant is a square by pairing $S,-S$,
+and scaling differentials changes only a square.
+Here the product over one representative of each pair
+\(S,-S\) is rational over the residue field, since the
+factors are even and the kernel is stable.
+At $\ell=p$ the $p$ points of the coset all give the same
+nonzero reduction, with odd total multiplicity counting
+the ramification degrees. This proves \eqref{f:Q4} in both cases.
+Indeed the coset for \(j\), evaluated at scalar \(g^i\),
+contributes \(k L_b[c,V]_{i+b}\) for \(b=\operatorname{ind}j\).
+At a single pole on $F$ use the involution $R^{-v}J$.
+
+On a short model put $B=B'/2$, and let $w_i$ be the additive
+character of the ordinate of $g^i B$. Then
+$V_i=w_i+w_{i+1}$ with $w_n=w_0+\vartheta_\ell(-1)$, by the
+two multiplication formulas for $\psi_{2g}$. The two
+ordinates are nonzero since $p$ is odd. For a different
+choice of generator in a rational line the resulting word
+is a translate. Thus all the single terms are obtained by
+the catalogue of \S\ref{vfour:catalogue}.
+Put \(K=[L,[c,e_0]]\). One ordinate character at
+index $i$ contributes $R^i K+R^{i-1}K$, and the end sign
+contributes $\vartheta_\ell(-1)R^{n-1}K$. Reading the negative
+representative of a multiple adds that same character to
+the corresponding ordinate bit. This explains both
+parts of the sign correction in the catalogue algorithm.

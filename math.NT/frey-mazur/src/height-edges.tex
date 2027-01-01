@@ -1,0 +1,185 @@
+\subsection{Changing the endpoints of the height comparison}\slabel{height:edges}
+We need the same height inequalities on shorter intervals in
+both parts of the product argument. Here \(t=V/N=j/1728\)
+and \(d=\log\max(1,|t|,|1-t|)\). We may suppose
+\(t\ne0,1\). We use the degree \(12\) inequality when
+\(H\ge80\), and the two quartic constructions when \(H\ge110\).
+We will check the smaller heights directly whenever applying
+the inequalities without these hypotheses.
+
+\subsubsection{The quartic charts}
+
+For \(k=6,30\) we use the bands of \Sec{quartic:bands}
+and the calculation of \Sec{wild:taylor}, in particular
+\Eq{wild:factorial}. Retain \(H_c,C_b\) of \Sec{4.6} and
+write \(r=\exp(-d)\). For \(d\ge7/2\) the intercept
+\Eq{5.2} is
+\begin{equation}
+ \frac{A H_c-K\log(1-r)+F d+
+        4k(C_b+\Phi-G+\sum_{\ell\mid k} b_\ell\log\ell)}
+      {K+F-A}. \label{f:S4}
+\end{equation}
+The term \(b_3\) for \(k=6\) includes the subtraction
+\(F_{18}/4\) exactly once.
+
+For clarity, write \(P_k(v)=P_*(v)\) as in \Sec{4.6}.
+Thus \(C_b=(P_k(x)+3P_k(y))/4\), with \(x,y\) obtained
+by the four iterations there. When \(k=30\) we allow
+a further upper bound in computing \(P_k\). For a row
+of index \(i\) and exponent \(j_0\), with primitive polynomial
+\(P\) and coefficients \(c_a\), use
+\[
+ |P|_{\rm abs}(v)
+ \le c_0\left(1+v\,\frac{30i-j_0}{30+j_0}\right)^i
+                      \qquad(0\le v\le1).
+\]
+For \(i=0\) both sides are constant. Otherwise the coefficients
+are positive, and after dividing by the binomial factor
+their successive ratios
+\((30(i-a)-j_0)/(30(a+1)+j_0)\) are largest at \(a=0\).
+For the reverse use \(c_i,-j_0\) instead of \(c_0,j_0\).
+Here \(c_0,c_i\) are taken after removal of the common content.
+Convexity in \(d\) persists by the same argument as in
+\Sec{4.6}. For \(k=30\) we have \(F=0\), so this bound is
+also nonincreasing. Overlapping charts are allowed, with the
+entire inequality changed at each switch.
+For degree \(120\) the value at \(200\) is below \(144\).
+% @source verify/realcost.py verify/latecost.py | Quartic intercepts and the degree 120 majorant at large depth
+
+\subsubsection{The two small-depth ranges}\label{vfour:shallow-real}
+
+In degree $12$ it pays to keep the actual archimedean norms.
+We give the formula once, since it also permits a second choice
+of height inequality at a shallow end. Let $\lambda$ be a cross
+ratio of the four branch points of the double cover of the line.
+The average below is over its six transforms.
+
+Write $P_i$ for the primitive integral polynomial $P$ in
+\Sec{row:family} with $s=2$, $r=2i+1$, using the positive
+constant term given there. Use the weights
+\[
+ B=1/.88-1/1.12,\quad
+ \mu_i=2/(4i+1)-2/(4i+3)+B[i=0],\quad
+ A=\sum_{i=0}^8\mu_i(4i+1).
+\]
+With $P_i^*$ the reversed polynomial set
+\[
+ \Psi_i(y)=\tfrac12\log
+  \frac{|y|^{2i+1}|P_i(y)|^2+|P_i^*(y)|^2}
+       {(1+|y|)^{4i+1}}.
+\]
+In particular $\Psi_0=0$, and each summand is invariant under
+inversion and conjugation.
+
+Let $a=|\lambda|,b'=|1-\lambda|$ and put
+\[
+ R=\log 4+2\log\frac{(1+a)(1+b')(a+b')}{ab'},\qquad
+ P=\sum_i\mu_i\operatorname{avg}_y\Psi_i(y).
+\]
+The expression for $R$ follows by multiplying over the six
+transforms, including both square roots of each. With $D$ the
+same positive denominator as for degree $12$, the input with
+the actual Euclidean norms gives
+\[
+ C_{12}\le d+3\log3+
+ \frac{AR+12(P-.565018+3B\log2+2B\log3)}{D}.
+\]
+
+First suppose $1-e^{1/2}\le t<1$. Use degree $12$ and put
+\[
+ t=4(b_0^2-1)^3/(27 b_0^2),\qquad
+ \lambda=1-b_0^2/2+\mathrm i b_0\sqrt{1-b_0^2/4}.
+\]
+The first expression increases on $(0,2]$ and at $3/8$ lies
+below the lower endpoint. The six cross ratios are
+$\lambda,1-\lambda,(1-\lambda)^{-1}$ and their conjugates.
+Thus we may use
+\[
+ P=\tfrac13\sum_i\mu_i(\Psi_i(\lambda)+2\Psi_i(1-\lambda)),
+ \qquad R=\log 4+2\log\frac{2(1+b_0)^2}{b_0}.
+\]
+The norm formula above, with $d$ enlarged to $1/2$,
+gives $C_{12}<140$ by closed intervals of width $1/1024$ on
+$[3/8,2]$. After inversion where necessary the cross ratio
+has modulus between $3/8$ and $1$. Since the absolute constant coefficient
+exceeds the sum of absolute values of all other coefficients
+by at least one for each of these nine polynomials, we have
+$2\Psi_i\ge -(4i+1)\log(16/3)$, leaving
+more than $2$ in the stability inequality after replacing
+the original Bombieri allowance.
+% @source verify/realcost.py | Legendre norms and the stability bound near zero
+
+In the remaining range $d\le5$, use degree $24$ and let
+$\sigma=1$ if $t=e^d$, $\sigma=-1$ if $t=1-e^d$.
+The latter case needs only $d\ge1/2$. Write the two real
+roots as $-\sigma x,-\sigma y$, $x\le y$. They satisfy
+\[
+ (1+9\sigma x)^3(1+\sigma x)=64x(e^d-[\sigma<0]).
+\]
+For the positive sign the two roots lie on either side of
+$(2\sqrt 3-3)/9$. For the negative sign they lie in $(0,1/9)$
+and $(1,\infty)$. This follows by differentiating the left
+side divided by $x$. Thus $x$ decreases and $y$ increases
+with $d$. The identity for $1-t$ excludes real roots of the
+other sign. By the product of the roots the remaining pair
+has modulus $h=(729xy)^{-1/2}$. Use continuity at $d=0$.
+In \eqref{f:S4} take
+\[
+ H_c=\log729-d+\log^+y+2\log^+h,\qquad
+ C_b=\tfrac14\sum_{v=x,y,h,h}P_6(\min(v,1/v)).
+\]
+Drop the term $-K\log(1-r)$ for $\sigma=1$ since
+$|t|=e^d$ exactly. On each closed interval of length $1/16$
+enclose $x,y$ from their endpoints by $72$ signed bisections,
+bounding $xy$ by the products of the independent endpoints.
+The bound on $P_6$ is increasing in its argument. This gives
+$C_{24}<136$ on the $80$ and $72$ intervals respectively.
+At the endpoints of the deep intervals the same calculation
+with \eqref{f:S4} gives the following upper bounds.
+% @source verify/realcost.py | Quartic norms on the shallow intervals and values at the deep endpoints
+\[
+\begin{array}{c|rrrrr}
+ d&5&18&22&25&34.5\\\hline
+ \text{upper bound on } C_{24}&116&133&153&170&222.37 .
+\end{array}
+\]
+\begin{corollary}\label{cor:common-caps}
+For \(j\ne0,1728\) the height bound \Eq{2.1} holds with
+the following intervals and intercepts. Interpolate linearly
+on each bounded interval. These letters will denote the depth
+ranges used for the half-line in Part~VII. At a common
+endpoint either adjacent bound is valid.
+\begin{equation}\eqn{height:caps}
+\begin{array}{c|c|c|rr}
+ &d&\text{degree}&C_{\rm left}&C_{\rm right}\\\hline
+ \mathrm s &[0,7/2]&12,\ 24&149&149\\
+ \mathrm b &[7/2,33]&24&149&214\\
+ \mathrm u &[33,200]&120&216&144\\
+ \mathrm d &(200,\infty)&120&144&144
+\end{array}
+\end{equation}
+Use the charges and discounts of \Sec{height:tables}.
+In \(\mathrm s\) take the componentwise maximum of the
+charges for the two degrees and the componentwise minimum
+of the discounts.
+\end{corollary}
+
+\begin{proof}
+On \(\mathrm s\) use the two small-depth estimates just
+proved. For heights below the applicable threshold use
+\(80\) in degree \(12\) and \(110\) in degree \(24\), plus
+the largest discount at each prime times its logarithm.
+These give less than \(149\) separately. We may then weaken
+the two estimates to the displayed common one.
+
+In the two middle rows substitution of \(d=33\) in
+\eqref{f:S4} gives upper bounds \(213.74\) and \(215.63\)
+respectively. In the last computation use the binomial
+majorant above. The same majorant gives less than \(144\)
+at \(200\) and is decreasing past that point. Use convexity
+as in \Sec{height:tables}. Below height \(110\) we also have \(d<110\).
+The decreasing chord in degree \(120\) is then at least
+\((90\cdot216+77\cdot144)/167\), whereas \(110\)
+plus all possible discounts is less than \(153.641\).
+\end{proof}
+% @source upper/intercepts.py | Common charts including the small-height comparison and the knot at depth 33

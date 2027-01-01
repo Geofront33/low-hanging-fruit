@@ -1,0 +1,341 @@
+\section{The degree-twelve cover}\slabel{3}
+In this section assume \(H\ge80,\ 0\le d\le d_*\).
+At \(p=19\) take \(d_*=28,\ \eta=.26,\ P_0=19\).
+For \Eq{largeheight} and \Eq{height:bridge} take
+\(\eta=.12,\ P_0=211\), with \(d_*=7/2\) and \(21/2\),
+respectively. For \Eq{2.1} take \(d_*=7/2,\ \eta=.12,\ P_0=311\).
+Here \(P_0\) specifies the truncation, even when some
+poles have smaller order.
+
+All the degree sums, masses and slopes
+in this section refer to the Legendre cover. Its four poles
+will produce the leading term in \(\log N\).
+
+\subsection{Flags, polynomial rows and their costs}\slabel{3.1}
+Write \(\lambda=z^2\). The Legendre formula gives
+\[
+ \begin{aligned}
+ t&=\frac{4(z^4-z^2+1)^3}{27z^4(1-z^2)^2},\\
+ 4(z^4-z^2+1)^3-27z^4(1-z^2)^2
+          &=(z^2+1)^2(2z^2-1)^2(z^2-2)^2.
+ \end{aligned}
+\]
+We work on one of the twelve roots at a time. With the standard
+Euclidean metric, take the four flags \([(\omega,1)]\)
+at \(\omega=0,\infty,1,-1\), using \([(1,0)]\) at infinity.
+Group the two axes as type \(a\) and the two remaining flags
+as type \(b\). Use the following ramification indices, flag
+heights and weight parameters, in that order.
+\[
+ (e_a,h_a,\lambda_a)=(4,0,1.018),\qquad
+ (e_b,h_b,\lambda_b)=(2,\half\log2,.983).
+\]
+
+Use \(K_0=\Q\), with \(0\le i\le8\) and the row of
+\Sec{row:family} for \(s=2,\ r=E_i=2i+1\), of degree
+\(4i+1\). The band is \(|u-E_i|<1/2\), with order one,
+increased to two on \(|u-1|<\eta\). The main row, the only
+one with a second layer, is \((z,1)\).
+After removing the finite contents as in \Sec{2.3},
+\Eq{row:norm} bounds the right side of \Eq{2.2} by
+\(Ah_2(z)+P+\Phi\), using \Eq{row:data}. For \(L=a,b\) put
+\begin{equation}\eqn{3.1}
+ \begin{aligned}
+ I_L(m)={}&\int_{n=1}\min(\lambda_L u/2,E_i-\lambda_L u/2)\,d\mu\\
+        &+\int_{n=2}\min(\lambda_Lu,2-\lambda_Lu,1-e_L/m)\,d\mu
+                                                      -\lambda_Lh_L,\\
+ K_L={}&I_L(P_0),\qquad K=2(K_a+K_b),\qquad D=K-A .
+ \end{aligned}
+\end{equation}
+
+Use the flag at a centre of type \(L\) with weight \(w=\lambda_L c\)
+when its local parameter has depth at least \(c\).
+Suppose the main first-order coefficient of that parameter
+has depth at least \(c-\delta\). By Lemma~\ref{lem:row} and
+\Eq{2.4} the integral on the main and other rows, less the
+flag cost, is at least
+\[
+             cK_L-B(\delta-ce_L/P_0)_+ .
+\]
+For \(c=m/e_L>0,\ \delta=1\), the bound \(c I_L(m)\)
+retains the exact truncation. The two bounds apply also
+when the appropriate chart is reciprocal.
+
+Except for the bands at level 19 we add the full gain \(G\)
+of \Eq{2.13} at all odd primes, with \(\epsilon_j=n_j j\).
+The four centres have distinct reductions and the test
+\Eq{2.11} with all test parameters one becomes
+\[
+            4\min(u/2,E_i-u/2)>4i+1,\qquad |u-E_i|<1/2.
+\]
+The axes and signs give the required target compatibility.
+Formula \Eq{ordinary:full} gives exactly the preceding bounds
+with this gain added. At \(p=19\) put \(G=0\).
+
+\subsection{Finite places on the Legendre cover}\slabel{3.2}
+We first estimate what remains after subtracting the flag costs.
+We add the common quantity \(G\) only once, after these
+local estimates have been made.
+
+\smallskip\noindent
+\emph{Primes \(\ell\ge5\).}
+The distinct geometric centres above \(0,1,\infty\) remain distinct,
+as one checks in the two factorizations of \Sec{3.1}. The indices
+are \(3\) at the four zeros, \(2\) at the six centres over \(1\),
+and \(4,4,2,2\) at the poles. Their excesses add to \(22\),
+accounting for the entire ramification of the separable reduction.
+Each centre lifts over an unramified extension. A base parameter of
+depth \(m>0\) is locally an \(e\)-th power of the centre parameter
+times a unit. Extract the unit root by Hensel's lemma to get tame
+branches of depth \(m/e\). The remaining fibres are unramified.
+
+At \(U\) and \(V\) take weight zero. By \Sec{2.4} we lose at most
+\(B(1-m/2)_+\) and \(B(1-m/3)_+\), respectively. If \(\vord N=m>0\)
+take \(c=m/e_L\) at each pole. The first-order valuation is at least
+\(c-1\), so the average of the twelve lower bounds is at least
+\[
+ \frac{K m}{12}
+ -\frac{2m}{12}\big(K_a-I_a(m)+K_b-I_b(m)\big)_+ .
+\]
+
+The subtraction vanishes for \(m\ge P_0\).
+At \(p=19\) and for \Eq{largeheight} this applies at every
+ordinary pole by \Sec{1.5}. For \Eq{height:bridge} and
+\Eq{2.1} we retain the following charge after multiplication
+by \(12/D\).
+
+\begin{equation}\eqn{3.2}
+ w_{12}(m)=\frac{2m}{D}
+         \big(K_a-I_a(m)+K_b-I_b(m)\big)_+
+             \qquad(m>0).
+\end{equation}
+Only the double intervals need to be used in this difference.
+
+\smallskip\noindent
+\emph{Ramification at two and three.}
+The transformations \(\lambda\mapsto1-\lambda\) and
+\(\lambda\mapsto1/\lambda\) give six distinct parameters.
+Indeed, the exceptional orbits in characteristic zero lie over
+\(0,1728\) or a pole, all excluded here. A Galois element fixing
+one of these parameters fixes its entire orbit. Consequently
+the Galois group of their splitting field acts freely, and the
+local degree divides six. Adjoining a square root gives \(z\). Thus the ramification index has
+2-part at most four and 3-part at most three. The general bound in
+\Sec{2.4} gives first-order valuation at least \(c-3\) at two and
+\(c-2\) at three for an integral contact coordinate of depth at
+least \(c\).
+
+\smallskip\noindent
+\emph{At two.}
+At \(p=19\) use zero weight and lose \(3B\)
+per root, and allow no positive contribution. Otherwise
+proceed as follows.
+Write \(m=\nu_2 N\). If \(m=0\) take weight zero and lose \(3B\).
+Otherwise \(\nu_2 j=6-m\) and
+\[
+                 j=256\frac{(1-\lambda+\lambda^2)^3}
+                                   {\lambda^2(1-\lambda)^2}.
+\]
+Every \(\lambda\) must be near \(0,1\) or \(\infty\), since away
+from them the valuation would be at least eight. The depth is
+\((m+2)/2\), with two roots per centre by the transformations above.
+After square rooting there are four roots at each axis of depth
+\((m+2)/4\). For each of the other four the depths of \(z-1,z+1\)
+sum to \((m+2)/2\), and the difference of the parameters has depth
+one. For \(m>2\) the larger depth is \(m/2\), with two roots of
+each sign. For \(m=1,2\) both depths equal \((m+2)/4\ge m/2\),
+and we can assign two roots to each sign. Take only \(c=m/e_L\)
+throughout. The average is bounded below by \(K m/12-3B\).
+For \(\nu_2(j)\le-993\) we have \(m\ge3P_0\), so the
+truncation in \Eq{3.1} removes the loss \(3B\).
+
+For the general pair there is also the following improvement.
+When \(\nu_2(j)=0\) we can reduce that loss to \(2B\). Here \(m=6\).
+Take \(y\) of depth four among \(\lambda,1/\lambda,1-\lambda\),
+which leaves the equation unchanged. Write \(f=1-y+y^2\).
+The terms \(Dj,D(256)\) are integral. By \Eq{2.5} for the units
+\(f,1-y\),
+\[
+        \left(3\,\frac{-y+2y^2}{f}-2+\frac{2y}{1-y}\right)Dy
+                                                        \equiv0 .
+\]
+The coefficient has valuation one, giving \(\nu_2(Dy)\ge-1\).
+At an axis \(y\) is the square of our integral coordinate whose
+logarithmic derivative thus has valuation at least \(-2\).
+Otherwise \(z=\sigma+s,\ \sigma=\pm1,\ \nu_2(s)=3\) and
+\(y=-s(2\sigma+s)\). In \(Dy\) the coefficient
+\(1+s/(2\sigma+s)\) of \(Ds\) is a unit. The term
+\((2\sigma/(2\sigma+s))D(2\sigma)\) has valuation at least \(-1\)
+and the error from \Eq{2.5} is integral. This gives
+\(\nu_2(Ds)\ge-1\), proving the saving on every branch without
+any unramifiedness assumption on the roots.
+
+For \Eq{largeheight} and \Eq{height:bridge} use a different bound, always on the
+same slots. At two extract the quantity
+\(\min(uw/2,E_i c-uw/2)\) per layer, taking \(w=c=0\)
+at \(m=0\). The remainder has integral coordinates, and the
+main first-order determinant after removing twice that quantity
+has valuation at least \(-3\) by the ramification estimate.
+Apply \Eq{2.6} in every component with the ordinary bounds
+\((0,0,-3)\), divided by the respective multipliers. Call
+the integral \(g\). We have
+\[
+       -.456091115481\le g\le-.456091115480 .
+\]
+The extraction less flag costs is \(c I_L(\infty)\ge c K_L\).
+Thus the total is at least \(Km+12g\), including at \(m=0\).
+If \(\iota_2=1\), \Eq{sign:deep} gives \(m=0,\ \nu_2 V\ge6\),
+so the polynomial for the roots has content at least two in
+2-adic valuation. This will lower the sum of heights.
+
+\smallskip\noindent
+\emph{At three.}
+Write \(m=\nu_3 N\). Take weight zero when \(m\le3\).
+For \(m>3\) the depths at the three \(\lambda\)-poles are
+\((m-3)/2\), hence \((m-3)/e_L\) at the four \(z\)-poles.
+This gives the common average bound \(K(m-3)_+/12-2B\).
+If \(\nu_3(j)=0\), then \(m=3\), and \(\lambda,1-\lambda\)
+and \(1-\lambda+\lambda^2\) are all units. The last is congruent
+to \((1+\lambda)^2\bmod3\). The ordinary logarithmic derivative
+of the rational function of \(\lambda\) for \(j\) reduces to
+\(-2/\lambda+2/(1-\lambda)\), which can vanish only at
+\(\lambda\equiv-1\). This was excluded. Hensel's lemma gives
+unramified \(\lambda\) and \(z\), so the entire \(2B\) loss
+disappears. The gain of \Eq{2.13} still applies.
+
+
+At \(p=19\) use just the loss \(2B\).
+For \Eq{largeheight} and \Eq{height:bridge} we have \(m\le3\) and can use the loss
+\(11B/6\). We have just treated \(m=3\). When \(m\le2\),
+\(\nu_3j\ge1\), forcing both \(\lambda,1-\lambda\)
+to be units and \(\nu_3(1-\lambda+\lambda^2)\ge1/3\).
+Then \((1+\lambda)^2=1-\lambda+\lambda^2+3\lambda\)
+shows that \(z\) is at depth at least \(1/6\) from an
+unramified square root of \(-1\). Apply the ramification
+bound to the difference.
+
+\subsection{Unstable roots and the mean height}\slabel{3.3}
+Fix a root. Suppose first that the comparison on this root is
+unstable. For the flag mass \(W_1\) on a single line, the product
+formula applied to its wedge with \((z,1)\) gives
+\[
+          W_1\le L(h_2(z)+\half\log2),\qquad
+          L=\max(\lambda_a,\lambda_b).
+\]
+Indeed this wedge is nonzero. In primitive finite coordinates its
+depth is at least \(c\) at the selected places and nonnegative
+elsewhere. At infinity use the product of the Euclidean norms.
+A line carrying no flag has \(W_1=0\).
+If stability fails, \(W<2W_1+M\) for one line. The desired sum
+of the individual local lower bounds, apart from \(G\), is at
+most \(\kappa W\) with
+\(\kappa=\max(I_a(\infty)/\lambda_a,I_b(\infty)/\lambda_b)\), since the savings
+at two and three at most cancel the first-order losses.
+
+We have \(12h_2(z)\ge H-\log31\). On the unit Euclidean sphere the
+homogenization of \(\lambda^2-\lambda+1\) has absolute value
+at most one by the triangle inequality, the denominator form
+is bounded by \(27\), and the third coordinate by \(31\).
+At finite places use integrality. 
+At \(p=19\) we may instead take
+\(\kappa=\max(K_a/\lambda_a,K_b/\lambda_b)\), since we
+request only \(c K_L\) at the poles and use no weights at
+two and three. In every application the checks are
+\[
+ A>2L\kappa,\qquad
+ (A-2L\kappa)\frac{80-\log31}{12}
+          +P+\Phi-G-\kappa(M+L\log2)>0 .
+\]
+Consequently the requested comparison holds also for an
+unstable root. We can now sum it over all roots.
+
+The polynomial \(4N(z^4-z^2+1)^3-27Vz^4(1-z^2)^2\) has
+3-adic content at least \(\min(\nu_3 N,3)\). Let
+\(a=|\lambda|,\ b'=|1-\lambda|\) for any one complex root.
+Multiplicativity of finite Gauss norms gives
+\begin{equation}\eqn{3.3}
+ \begin{aligned}
+ 12\ov{h_2(z)}&\le\log N+R-\min(\nu_3 N,3)\log3,\\
+ R&=\log4+2\log\frac{(1+a)(1+b')(a+b')}{a b'} .
+ \end{aligned}
+\end{equation}
+In fact the leading coefficient contributes \(\log(4N)\).
+The two square roots give a sum \(\log(1+|\lambda|)\) at infinity,
+and taking the product over the six transforms gives the square
+of the displayed fraction.
+
+Permuting and rescaling the three side lengths \(1,a,b'\) by
+these transforms, we may take \(a\le1\le b'\le1+a\).
+For fixed \(a\) the fraction is nondecreasing in \(b'\) and at
+most \(2/a+5+2a\). If \(a\ge.07\) then \(R<8.47\).
+For \(a<.07\), use \(d\ge\log|t|\) and
+\(|1-\lambda+\lambda^2|\ge b'-a^2\) to obtain
+\[
+ R-d\le\log27+2\log((1+a)(1+b')(a+b'))-3\log(b'-a^2).
+\]
+The right side is nonincreasing in \(b'\). Multiplying its
+derivative by \(b'\), the two positive terms total at most
+\(2(1+a)/(2+a)+2(1+a)/(1+2a)\le3\), and the negative term is
+at most \(-3\). Substitute \(b'=1\), then \(a=.07\), to get
+\(R-d<4.97\). Since \(8.47=4.97+7/2\), \(K=A+D\),
+and \(d_*\ge7/2\), both cases imply
+\begin{equation}\eqn{3.4}
+                  A R+Dd\le4.97A+d_* K .
+\end{equation}
+
+\subsection{Summing at small real depth}\slabel{3.4}
+% @source check_charts.py | Refinement of these constants on the short real intervals used in the finite comparison
+If \(\iota_2=1\) in \Eq{largeheight}, subtract another
+\(2\log2\) on the right of \Eq{3.3} for content.
+In the following formulas set
+\[
+                R_*=4.97A+Kd_*+12(P+\Phi-G).
+\]
+The coefficient of \(\log N\) is \(K\) on summing the lower
+bounds and \(A\) on summing the upper bounds. The possible
+loss at three of \(K\min(\nu_3N,3)\) is reduced by the
+corresponding content, leaving at most \(3D\). The
+losses at \(U,V\), summed over the twelve roots, have
+coefficients \(6B,8B,4B\) in the order of \Eq{charges:ordinary}.
+Adding \(Dd\) and applying \Eq{3.4} gives the following.
+
+\smallskip\noindent
+\emph{Level 19.}
+Using \(\nu_2N\le6\) we get
+\[
+ h\le\log1728+3\log3+
+ \frac{R_*+6K\log2+12B(3\log2+2\log3)}D+\frac{6B}D S .
+\]
+Outward bounds, with the intercept including \(\log1728\), are
+\[
+\begin{array}{c|rrr}
+ p&D\text{ lower}&6B/D\text{ upper}&\text{intercept upper}\\\hline
+ 19&.285667&11.714&680.976
+\end{array}
+\]
+This proves \Eq{finiteheight} for \(p=19,\ d\le28\).
+
+\smallskip\noindent
+\emph{Descent for \(p\ge211\).}
+Here \(\nu_2 N\) is fully accounted for. By \Eq{inertia-charges},
+\begin{equation}\eqn{leg:large}
+ H\le c_{12}+\frac{6B}D W_\circ-\frac{2A}D\iota_2\log2,
+ \qquad
+ c_{12}=3\log3+\frac{R_*+12(-g\log2+11B\log3/6)}D .
+\end{equation}
+In this formula \(c_{12}<184.526,\ 6B/D<7.117,\ 2A/D>25\).
+We will account for the real floor and the discount at three
+in \Sec{height:transfer}.
+
+\smallskip\noindent
+\emph{A general pair.}
+We obtain \Eq{2.1} with the pole charge \Eq{3.2} and
+\begin{equation}\eqn{3.5}
+ \begin{aligned}
+ C&=3\log3+\frac{R_*+12B(3\log2+2\log3)}{D},\\
+ (u_0,v_0,j_2)&=\frac BD(6,8,4),\qquad
+ (s_2,l_2,s_3)=\frac{12B}D(1,3,2).
+ \end{aligned}
+\end{equation}
+All other discounts are zero. We round the bounds together in
+\Sec{height:tables}.

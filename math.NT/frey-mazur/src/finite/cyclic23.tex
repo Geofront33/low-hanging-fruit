@@ -1,0 +1,17 @@
+\paragraph{Recovering the primitive.}\label{vfour:cyclic23}
+At \(239^+\) solve \eqref{f:P34} by binary elimination
+and check it on all \(238\) edges. In step order the
+index \(i\) becomes \(110i\bmod119\) since
+\(66\cdot110\equiv1\bmod119\). Apply
+Lemma~\ref{lem:observed} only while \(S\) is stored.
+If it is unavailable allow all \(128\) lifts.
+% @source cyclic23.py | Linear map on each generator
+In step-\(66\) order apply \eqref{f:PR2} and
+\eqref{f:P35} to this primitive for \(j=1,3,5\) reserved
+primes, always the first \(j\) of \(3,5,7,11,13\).
+Take the
+strongest bound, restarting at the original prices each time.
+% @source cyclic23.hpp | Prefix at full capacity
+Cap at \(10^{14}\), above all active allowances.
+Each update adds at most two capped prices. Stop a start
+only if all paths already exceed every relevant budget.

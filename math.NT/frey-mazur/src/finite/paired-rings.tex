@@ -1,0 +1,189 @@
+\subsection{The cost of an odd boundary}\label{vfour:ring}
+
+Each odd prime below 211 is one slot, used at most once.
+Complete its list by an empty letter \(E\) of word zero
+and price zero. We may give \(E\) a higher price only if
+it bounds \emph{every} remaining zero alternative from below.
+The pooled tail is one unrestricted slot, with no required
+entry. By \eqref{f:Q3} the other letters are short and long
+edges
+\[
+       s_i=\pi(e_i+e_{i+h}),\qquad
+       l_i=\pi(e_{i-h}+e_{i+h}) .
+\]
+Regard an edge as labelled by its type and index, even if
+images agree. Allow both residue signs, both orders and the appropriate
+transport of the word. Their prices in any one row of
+\eqref{f:P7} are denoted by \(C_\ell(e)\). A missing
+letter has infinite price.
+
+\begin{lemma}[Prices at named primes]\label{lem:slot}
+Fix any binary linear observation \(P_0\) of the words.
+Let \(S\) consist of the nonzero images occurring an odd
+number of times. Take rewards \(u_s\ge0\), with \(u_0=0\),
+and signed numbers \(d_\ell\), zero on the tail, satisfying
+\[
+    C'_\ell(e)=C_\ell(e)-d_\ell-u_{P_0 e}\ge0 .
+\]
+The total price in this row is at least
+\begin{equation}
+  \sum_{\ell\ {\rm named}}d_\ell+
+            \sum_{s\in S}u_s+\sum_{\rm actual} C'_\ell(e). \label{f:P11}
+\end{equation}
+The last sum admits any of the following lower estimates.
+\begin{enumerate}
+\item Assign one representative of each \(s\in S\) to
+distinct slots, allowing unlimited use of the tail.
+\item For a prescribed projected sum, use convolution
+\Eq{core:convolution}, with one list per named prime.
+\item For the full boundary \(w=w_X+w_Y+z+t\), use the
+least prices \(c(e)=\min_\ell C'_\ell(e)\) and compute
+\begin{equation}
+ \min_{\pi(1+R^h)b=w}
+ \ \min_{a_i\in\{0,1\}}
+ \sum_i\{a_i c(l_i)+(b_i\oplus a_i\oplus a_{i+h})c(s_i)\}. \label{f:PR2}
+\end{equation}
+Here \(\oplus\) denotes addition modulo two. If a lift
+\(b\) is prescribed use just that lift.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Every named slot, even an empty one, pays its \(d_\ell\)
+exactly once. Each member of \(S\) occurs at least once.
+This proves \eqref{f:P11} and the first assertion, by
+selecting such occurrences. For the second, Lemma~\ref{lem:sum}
+allows cancellation of pairs in the unrestricted list.
+For the third, drop empty letters and cancel repeated
+edges in pairs. A short edge has primitive \(e_i\) and a long
+edge \(e_{i-h}+e_i\). With long bits \(a_i\), the short
+bits are therefore forced as displayed. Conversely every
+displayed choice supplies the required boundary. This
+computes the exact minimum after the slot relaxation.
+\end{proof}
+
+\paragraph{Evaluating the two minima.}
+In the projected convolution start with zero at the origin
+and infinity elsewhere. At each named slot take the minimum
+of translates of the preceding array increased by the
+respective prices. Use only the unaltered preceding array.
+For each nonzero tail image take a separate optional list
+with its cheapest price. Nonnegativity permits discarding
+costs above the bound.
+% @source odd7.cpp | Projected sums with one letter per named prime
+
+For \eqref{f:PR2} use Lemma~\ref{lem:119lifts},
+including the parity on each cycle.
+At \(239\) impose also \(\kappa(w)=0\), testing all
+\(2^7\) possible lifts unless one is fixed. For fixed \(b\)
+the term at \(i\) is a two-by-two transition matrix indexed
+by \(a_i,a_{i+h}\). Multiply along each cycle with minimum
+and addition and take the smaller diagonal entry. Indeed
+each off-diagonal state would fail to close the cycle.
+We can multiply in blocks of at most eight, or seven at
+239 where the lift changes repeat with period seven.
+At \(241\) there are ten cycles of length twelve. The first
+eleven partial sums determine the twelfth, zero, and the
+other primitive is the twelve-bit complement. Thus a table
+of \(2^{11}\) values per cycle suffices, multiplying blocks
+of eight and four for each choice of primitive.
+% @source ring5.cpp split5.cpp four6.cpp | Cyclic transition matrices with a prescribed closing bit
+
+\begin{lemma}[Cutting cycles]\label{lem:cycle-cut}\label{vfour:stripe12}
+Write \(\sigma_i=c(s_i),\ \varphi_i=c(l_i)\).
+Choose charges
+\begin{equation}
+   0\le d_i\le\sigma_i,\qquad d_{i-h}+d_i\le\varphi_i \label{f:P18}
+\end{equation}
+and subtract \(d_i,d_{i-h}+d_i\) from these prices respectively.
+Partition the cycles into intervals in step order, with
+\(m_I(b)\) the least entry of the resulting matrix product
+on \(I\). At a fixed primitive \(b\), \eqref{f:PR2} costs
+at least
+\[
+                  \sum_i b_i d_i+\sum_I m_I(b).
+\]
+If the matrices are dropped, the minimum of the first
+sum over all lifts is
+\begin{equation}
+ \sum_{J}\min_{\epsilon=0,1}\ 
+       \sum_{i\in J:\ b_i=\epsilon}d_i, \label{f:P19}
+\end{equation}
+where \(J\) ranges over the cycles, or at \(239\) the
+residues modulo seven.
+\end{lemma}
+\begin{proof}
+Each edge pays the charges of its incident primitive bits.
+A bit one is paid at least once. With the residual prices,
+freeing the two outer states of each interval gives the
+second term. The independent complements of
+Lemma~\ref{lem:119lifts} give \eqref{f:P19}.
+\end{proof}
+
+Use the following two specializations at \(239\), with
+\(K=60000\), absent cost \(K+1\) and indices in step order.
+In both tests the original labels determine the remaining
+budget \(D\le K\). Retain equality and use the full cyclic
+test on survivors, including word zero.
+\begin{itemize}
+\item In \eqref{f:P19}, initialize all charges and then
+update them one site at a time by the two respective rules
+\[
+ d_i=\min(\sigma_i,\lfloor\varphi_i/2\rfloor,\lfloor\varphi_{i+1}/2\rfloor),
+ \qquad d_i\gets\min(\sigma_i,\varphi_i-d_{i-1},\varphi_{i+1}-d_{i+1}).
+\]
+Both preserve \eqref{f:P18}. Complement each seventeen-bit
+column to end in zero. Its first sixteen bits index the
+minimum of the two sums, capped at \(K+1\).
+Even the uncapped total is at most \(119(K+1)<2^{32}\).
+% @source stripe12.hpp chunk12.hpp | Linear prefix and per-residue bound
+\item With \(d_i=0\), take seventeen intervals of seven.
+For each repeated correction \(v\) discard \(b+v\) only if
+\[
+ \min\left(255,\sum_I\left\lfloor240m_I(b+v)/K\right\rfloor\right)
+                      >\lfloor240D/K\rfloor .
+\]
+Capping each summand and partial sum at 255 has the same
+effect by nonnegativity. The \(128\) corrections can thus
+use separate unsigned bytes.
+% @source floor9.hpp | Upper cutoff of 255 on the sum of the seventeen lower bounds
+\end{itemize}
+
+\paragraph{Retaining prime capacities.}\label{vfour:restore}
+For up to seven named primes \(J_0\) keep a second state,
+the set \(M\subset J_0\) of primes spent, initially empty.
+Let \(a_j(e)\) be the adjusted price at \(j\) and \(a_*(e)\)
+its minimum outside \(J_0\). Replace a charge for \(e\)
+in \eqref{f:PR2} by the operation
+\begin{equation}
+ (P_e f)(M)=\min\big\{f(M)+a_*(e),\
+     \min_{j\in M}(f(M\setminus\{j\})+a_j(e))\big\}. \label{f:P35}
+\end{equation}
+Read the old array throughout an update. If two edges occur
+apply both updates in succession. Close the long bit on every
+cycle, carrying \(M\) across cycles, then minimize over \(M\).
+This enforces exactly the retained capacities, since cancellation
+of equal pairs only frees primes. Surcharges \(u_j\ge0\) outside
+\(J_0\) mean \(d_j=-u_j\) in \eqref{f:P11}. Refund the actual
+rounded sum.
+% @source restore6.cpp cyclic23.hpp | Prime capacities and unrestricted pool
+
+\paragraph{Testing a letter.}
+With zero rewards, let \(D(b,c)\) denote the inner minimum
+in \eqref{f:PR2} for prescribed primitive \(b\) and edge prices
+\(c\). In any one inequality \(\sum W_{je}\le R\) on the slots
+take domains \(A_j\) containing the actual choices. Fix any
+letters, adding their prices to \(F\) and subtracting their
+primitives from \(b\), to obtain \(b'\). Each remaining slot
+may be charged any \(d_j\le\min_{e\in A_j}W_{je}\), including
+the empty choice when allowed, with \(d_*=0\). Then
+\begin{equation}
+ F+\sum_{j\ {\rm remaining}}d_j+D(b',c)\le R,\qquad
+ c(e)=\min_{\substack{j\ {\rm remaining}\\ e\in A_j}}
+                       (W_{je}-d_j) \quad(e\ne E). \label{f:slot-test}
+\end{equation}
+This is \eqref{f:P11} after relaxing the adjusted price of
+an empty letter to zero. When testing one possible letter,
+strict failure for any row removes it from every row on the
+same domain. Inductively no actual assignment is lost.
+An empty domain excludes the case. If a domain is split,
+all children must be excluded.

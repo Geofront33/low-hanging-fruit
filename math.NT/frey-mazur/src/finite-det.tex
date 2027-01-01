@@ -1,0 +1,324 @@
+\section{A determinant on the nonsplit modular curve}\slabel{det:module}
+We prove the upper bound used in \Sec{single:small}
+for \(19\le p<211\). We will bound a sum of logarithms of primes
+at which a putative non-CM point has the same reduction as
+a rational CM point. A separate finite calculation will
+force a larger sum. In this argument the unknown height of
+the non-CM point is eliminated by \Eq{finiteheight}.
+The use of several centres in the determinant is important.
+It supplies, in addition to the comparison with the particular
+CM point, a contribution from \emph{every} prime charged in
+that height estimate.
+
+\subsection{The curve and its unramified elliptic fibres}\slabel{det:curve}
+Write \(Y=X_{\rm ns}^+(p)\), with its finite map \(j\) to the
+line. We use the usual model over \(\Q\) with full determinant
+\cite[\S2.3, in particular (2.1)]{RSZ}. Away from the cusps
+a geometric point specifies an elliptic curve with the
+structure in \Sec{1.4}, up to isomorphism. By the determinant
+surjection on the normalizer, over \(\C\) we can use just
+one component of full level with fixed Weil pairing. The
+normalizer has image of order \(p+1\) in
+\(\mathrm{PSL}_2(\Fp)\) after intersection with determinant
+one. Consequently the degree is
+\[
+                              D=p(p-1)/2 .
+\]
+All cusp widths are \(p\), since a group of order \(p+1\)
+has trivial intersection with cusp inertia of order \(p\).
+There are \((p-1)/2\) cusps. At other points ramification
+can occur only at the elliptic values.
+
+Let \(\mathcal R_2,\mathcal R_3\) denote the sets of points
+over \(1728,0\) respectively at which the map to the \(j\)-line
+is unramified. These are the structures fixed by the projective
+automorphism group at that value. In fact locally one takes
+the quotient of the marked disc by the stabilizer, and on
+the base by the full group of order two or three. Their
+cardinalities are
+\begin{equation}\eqn{det:counts}
+ m_2=(p-\chi_p(-1))/2+[\chi_p(-1)=-1],\qquad
+ m_3=[\chi_p(-3)=-1].
+\end{equation}
+Here is a calculation that will also be used for Frobenius.
+For a nonscalar determinant-one operator \(\pi\) of trace \(t\)
+use a cyclic basis \(v,\pi v\). Thus
+\(\pi(x,y)=(-y,x+ty)\). An anisotropic form can be normalized
+to have first coefficient one. Comparing the three coefficients
+of \(Q\circ\pi=\pm Q\) gives exactly
+\begin{equation}\eqn{det:forms}
+ \begin{array}{ccl}
+    +& Q=x^2+txy+y^2 & \chi_p(t^2-4)=-1,\\
+    -& Q=x^2+bxy-y^2 & t=0,\quad \chi_p(b^2+4)=-1 .
+ \end{array}
+\end{equation}
+Apply this for \(t=0,-1\), choosing automorphisms of order
+four and three. In the minus row \(\sum_b\chi_p(b^2+4)=-1\)
+by factoring a difference of squares, and there are
+\(1+\chi_p(-1)\) zeros of \(b^2+4\). This proves \Eq{det:counts}.
+Both sets are Galois stable.
+
+Let \(P\in Y(\Q)\) be the point from the supposed non-CM
+curve. In particular \(j(P)\ne0,1728\). Let \(R_0\in Y(\Q)\)
+be one of the CM points specified in \Sec{finite:cm}, with
+integer \(j_0\), \(\log^+|j_0|\le41\). It is unramified
+over the \(j\)-line. Let \(\mathcal T\) be a set of primes
+\(q\ge5,\ q\ne p\) such that the following hold.
+\begin{itemize}
+ \item The two points have the same geometric reduction
+ as elliptic curves with the structure, allowing an isomorphism
+ on the special fibre. In particular \(\nu_q(j(P)-j_0)\ge1\).
+ \item If \(j_0\ne0,1728\), then \(q\nmid j_0(j_0-1728)\).
+\end{itemize}
+We only need a finite set of these primes. Put
+\(W=\sum_{q\in\mathcal T}\log q\).
+
+\begin{proposition}[Bound for marked coincidences]\label{prop:upper}
+Let \(19\le p<211\) be prime. For \(P,R_0\) and any such
+\(\mathcal T\) we have
+\[
+                         W\le\mathcal U(p,j_0),
+\]
+with the bound defined by \Eq{det:conclusion}.
+\end{proposition}
+The proof occupies the rest of this section and \Sec{det:arch}.
+We shall count the zeros contributed by \(\mathcal T\) in
+addition to those coming from the elliptic fibres.
+
+\subsection{Rows of coefficients and a fixed basis}\slabel{det:rows}
+Let \(x,y\ge0\) be rational, \(v=4/3\), and let the positive
+integer \(L\) tend to infinity. Use consecutive Taylor coefficient
+rows, starting at zero, in the parameter \(j-j(R)\) at
+each centre \(R\). Take
+\[
+  L\ \text{at }P,\quad
+  \lfloor xL\rfloor\ \text{at each }R\in\mathcal R_2,\quad
+  \lfloor vxL\rfloor\ \text{at each }R\in\mathcal R_3,
+  \qquad\lfloor yL\rfloor\ \text{extra at }R_0 .
+\]
+When \(R_0\) is one of the elliptic centres extend the existing
+block by the indicated number of rows. Write \(a_R\) for the
+resulting length at \(R\), and put
+\begin{equation}\eqn{det:dimension}
+ r=m_2+vm_3,\qquad d=\frac{1+rx+y}{D},\qquad
+ n=\lceil dL\rceil+c_p .
+\end{equation}
+The variable \(d\) here is local to the determinant argument.
+Let \(A\) be the polar divisor of \(j\). With constants \(c,c_p\)
+independent of \(L\), the rows on the following columns have
+full rank,
+\begin{equation}\eqn{det:columns}
+               B_i j^a,\qquad 1\le i\le D,\quad0\le a\le n-c .
+\end{equation}
+
+Indeed the coordinate ring off the cusps is finite torsion free
+over \(\Q[j]\). Choose a basis over this polynomial ring,
+multiplying each \(B_i\) by a fixed nonzero integer so it
+satisfies a monic equation over \(\Z[j]\). Let \(c\ge1\)
+bound the degrees in \(j\) of all coefficients in these equations.
+The poles of \(B_i\) are bounded by \(cA\). Write \(B_i^*\)
+for the trace-dual basis in the function field and choose
+\(c'\) bounding their poles at the cusps by \(c'A\).
+For \(f\in H^0(Y,\mathcal O(sA))\), its coefficients
+\(\operatorname{Tr}(fB_i^*)\) are polynomials in \(j\).
+Their degrees are at most \(s+c'\) by the bound on the
+conjugates at infinity. This remains true over a number
+field containing the centres. Hence \Eq{det:columns} spans
+a space containing all such sections for \(s=n-c-c'\).
+Take \(c_p\) sufficiently large that \(sD-\sum_R a_R>2g(Y)-2\).
+Riemann--Roch before and after imposing the initial blocks gives
+the full rank assertion. Fix a nonzero full-row minor
+\(\mathcal D\) for each \(L\).
+
+At every finite place the monic equations give, pointwise,
+\[
+                         |B_i|\le\max(1,|j|)^c .
+\]
+Otherwise the leading term strictly dominates. On an analytic
+disc with the structure lifted and \(|j|\le1\), all coefficients
+of all columns have absolute value at most one, by Gauss norms
+on radii tending to one. On a Tate disc \(q_{\rm T}=Q^p\)
+with \(0<|Q|<1\), the functions \(Q^{pn}B_i j^a\) have
+the same bound, including removability at zero. In particular
+no denominator varying with the centre has been introduced.
+
+\subsection{A normalization common to the local coordinates}\slabel{det:normal}
+Write \(j_*=j(R)\), and use \(e=2,3\) at \(1728,0\)
+respectively and \(e=1\) elsewhere. Put
+\[
+ C_1=j_*^4(j_*-1728)^3,\qquad
+ C_2=(1728^4/2^6)^2,\qquad C_3=((-1728)^3/3^6)^3 .
+\]
+Apply the product formula, with logs divided by six, to
+\begin{equation}\eqn{det:normalize}
+                     \mathcal D^6\prod_R C_{e(R)}^{\binom{a_R}2}.
+\end{equation}
+For \(e=1\) use the value specific to the centre. If a local
+arc satisfies
+\[
+    (\dd j/\dd\sigma)^6=j^4(j-1728)^3\Lambda,\qquad
+                              \Lambda(0)\ne0 ,
+\]
+then \(j-j_*=c_0\sigma^e+\cdots\) with
+\(c_0^6=C_e\Lambda(0)^e\), by equating orders and then
+coefficients. We use nonconstant arcs. Replace the row of
+order \(k\) in \(j-j_*\) by the coefficient of order \(ek\)
+in \(\sigma\). The triangular change has diagonal \(c_0^k\).
+Its net cost after the normalization in \Eq{det:normalize} is
+\begin{equation}\eqn{det:arc}
+                           |\Lambda(0)|^{-ek/6}
+\end{equation}
+per row. The elementary calculation of \Sec{10.1} gives a
+unit \(\Lambda\) in a good integral slice, including the long
+equations at two and three. In a Tate or complex parameter use
+\[
+  \Lambda=\Delta(q_{\rm T})
+      \left(\frac{\dd\log q_{\rm T}}{\dd\sigma}\right)^6 ,
+  \qquad \Delta(q_{\rm T})=q_{\rm T}
+                           \prod_{m\ge1}(1-q_{\rm T}^m)^{24}.
+\]
+This follows from \(q_{\rm T}\,\dd j/\dd q_{\rm T}=-jE_6/E_4\),
+\(j=E_4^3/\Delta\) and \(j-1728=E_6^2/\Delta\).
+Only the diagonal of the triangular change is used, also
+for high coefficients.
+
+\subsection{Single blocks at finite places}\slabel{det:places}
+Use the absolute values with \(|\ell|=\ell^{-1}\), weighting
+by local degrees divided by the field degree. At a centre
+of integral \(j\) pass to a good model and a slice as in
+\Sec{10.1}. Its construction by varying one coefficient with
+unit normalized differential works in every residue characteristic.
+At \(\ell\ne p\) the level structure extends over the open
+unit disc by the finite \'etale property, working over a
+strictly Henselian base. Thus the logarithmic cost is at most
+zero by \Eq{det:arc} and the monic equations.
+
+\smallskip\noindent
+\emph{The torsion prime.}
+Here all centres have integral \(j\), including \(P\) by
+\Sec{1.5}. Choose a rational number \(\epsilon>1/(p-1)\),
+\(\nu_p(\beta)=\epsilon\), and scale the parameter of the
+good slice to \(p\beta T\). We justify analytic extension
+of the structure on \(|T|<1\) at this scale.
+
+Work over \(\mathcal O[[T]]\) for a sufficiently large finite
+extension with ring of integers \(\mathcal O\), containing
+the good model, the centre torsion points and \(\beta\).
+The deformation is constant modulo \(p\beta T\).
+Lift each torsion point to a section with the specified
+reduction modulo this ideal by smoothness, or by lifting in
+a smooth local chart. Its error under multiplication by \(p\)
+is a section of the formal group with parameter in
+\(p\beta T\mathcal O[[T]]\). In the formal group
+\[
+              [p](Z)=pZ+\sum_{i\ge2}a_i(T)Z^i,\qquad
+                   p\mid a_i(T)\quad(2\le i<p),
+\]
+since in characteristic \(p\) multiplication by \(p\) factors
+through relative Frobenius. Substitute \(Z=\beta Z'\) and
+divide by \(p\beta\). The linear term is \(Z'\) and the remaining
+coefficients have valuations at least
+\(\min(\epsilon,(p-1)\epsilon-1)>0\), tending to infinity.
+Hence we can correct the error uniquely with
+\(Z'\in T\mathcal O[[T]]\), by iteration.
+After inverting \(p\) the torsion is finite \'etale. The
+equality locus of two sections is open and closed, and the
+base is connected. All group laws, distinctness and the
+Weil pairing are therefore determined at \(T=0\). This gives
+the desired full level on the disc, so the monic bounds
+apply there. By \Eq{det:arc} each row costs at most
+\(ek(1+\epsilon)\log p\). We will take \(L\) to infinity
+for fixed \(\epsilon\), then take the infimum in \(\epsilon\).
+This gives the coefficient \(eB_p\) per unit of order, with
+\begin{equation}\eqn{det:Bp}
+                         B_p=\frac p{p-1}\log p .
+\end{equation}
+
+\smallskip\noindent
+\emph{Poles of \(j(P)\).}
+Use \(Q^p=q_{\rm T}\) and the marked Tate curve with basis
+from \(\mu_p,Q\). Expand the columns after multiplication by
+\(Q^{pn}\) at \(Q_P\). Their coefficients are integral.
+This multiplication acts triangularly on the block with
+diagonal \(Q_P^{pn}\). Undoing it costs \(|Q_P|^{-pn}\)
+per row. For \(\sigma=Q-Q_P\) the other factor
+\Eq{det:arc} is \(|Q_P/p|^k|\Delta(q_{\rm T})|^{-k/6}\).
+As \(\ell\ne p\) and
+\(|\Delta(q_{\rm T})|=|q_{\rm T}|=|j|^{-1}\), the total
+logarithmic cost in this row is at most
+\begin{equation}\eqn{det:pole}
+           (n+fk)\vord b\log\ell,\qquad f=1/6-1/p .
+\end{equation}
+
+\subsection{The gains from coincident reductions}\slabel{det:coincide}
+We justify first why each prime in \(S\) supplies a centre
+with the right parameter. Work at \(\ell\ge5,\ \ell\ne p\).
+At \(j_*=1728,0\), respectively, use the slices
+\[
+                  y^2=x^3-x+s,\qquad y^2=x^3+sx+1
+\]
+over a strictly Henselian local base. Then \(j-j_*\) is
+\(s^e\) times a unit in the power series ring in \(s^e\),
+for \(e=2,3\) respectively. Extend a structure uniquely from
+the special fibre. Modulo the common signs, the centre
+automorphisms act by rotations of \(s\) by the \(e\)-th
+roots of unity and by their action on the set of Cartan structures.
+This follows directly from the short equations, since the
+unit changes by fourth and sixth roots lift. For a fixed
+structure the coarse marked disc has integral parameter
+\(j-j_*\), by taking invariants. Otherwise there is a full
+orbit of length \(e\), with parameter \(s\) on a chosen
+marked branch.
+
+In the cases charged in \(S\), \(w=\vord(j(P)-j_*)\)
+is prime to \(e\). Thus \(s(P)\) has valuation \(w/e\).
+Over the maximal unramified field the \(e\) conjugate values
+are all realized by inertia. Indeed \(s(P)^e\) is determined
+by inversion of the unit-linear series and has valuation \(w\).
+Before identification of the slices, inertia fixes the
+reduced structure. As \(P\) is rational, the rotation identifying
+the conjugate slice with the original one must fix that structure.
+It follows that the disc contains a centre in \(\mathcal R_e\)
+and \(j-j_*\) is its integral parameter. This works at every
+embedding, even if the chosen centre varies. The extra rows at
+\(R_0\) present no difficulty since \(R_0\) is rational.
+
+At \(q\in\mathcal T\) with \(j_0=0,1728\), the same description
+applies because the projective automorphism group fixes the
+structure at \(R_0\). Otherwise both elliptic values are
+avoided on reduction and \(j-j_0\) is again an integral
+parameter, by \Sec{10.1}. In either situation we are comparing
+on a single disc. The columns have integral expansions in
+this parameter. In the elliptic case one may also see this
+by taking invariant series in \(s\) and reverting the
+unit-linear series in \(s^e\).
+
+Let \(R\) be the centre thus obtained, \(u=j-j(R)\) and
+\(z=j(P)-j(R)\). From the \(P\)-rows subtract the Taylor
+coefficients at \(z\) of the truncation through degree
+\(a_R-1\) at \(R\). These are row operations. In every column
+the remainder is \(u^{a_R}\) times an integral series.
+On Taylor coefficients at \(z\) the multiplication has
+diagonal \(z^{a_R}\), giving an extra valuation at least
+\(L a_R\vord(z)\) in the determinant. We can still use the
+single-block bounds on all the other rows.
+
+At places of \(S\) the normalization of the \(P\)-block
+in \Eq{det:normalize} supplies a further valuation
+\(\binom L2(1-1/e)w\) after division by six, since we
+have used the integral \(j\)-parameter itself. The factor
+\(C_e\) of the other centre is a unit. Dividing by \(L^2\)
+and taking the limit gives the respective gains
+\[
+                 x+\tfrac14,\qquad vx+\tfrac13,\qquad
+                                      2vx+\tfrac23 .
+\]
+They dominate \((x+1/4)(1,4/3,2/3)\) term by term.
+Each \(q\in\mathcal T\) gives at least \(y\) from the extra
+rows. If the same place occurs in both contributions then the
+rows used are disjoint parts of one block and the normalization
+of \(P\) is used just once. Thus the total gain in logarithmic
+units after division by \(L^2\) is at least, in the limit,
+\begin{equation}\eqn{det:gain}
+                         (x+1/4) S+y W .
+\end{equation}

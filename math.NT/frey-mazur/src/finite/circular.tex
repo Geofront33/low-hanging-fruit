@@ -1,0 +1,306 @@
+\subsection{The zeros in one translation orbit}\label{vfour:translation-lemma}
+For the remaining real estimates let \(w=x+iy\) be the source,
+\(z=u+iv\) the target and \(P\) the matrix of the marking
+from source to target, with \(D=\det P\). When interchanging
+them we use the adjugate. We give a common enumeration for
+the mean, the nonconstant Fourier terms and the return from zeros.
+
+\begin{lemma}\label{lem:marked-orbits}
+For determinant \(h>0\) prime to \(p\), work up to sign and
+translation of the target by \(p\). Fix an integral lower row
+\((c,d)\) with \(c>0\) or \(c=0<d\), and put \(t=(c,d)\).
+There are no matrices unless \(t\mid h\). Otherwise the
+following are the numbers of matrices at the given marking.
+All tests on the row of \(P\) are over \(\mathbf F_p\).
+\begin{equation}
+\begin{array}{c|cc}
+ &\text{scalar}&\text{trace zero}\\\hline
+ (c,d)=q(P_{21},P_{22}) &t[h=q^2D]&pt[h=-q^2D]\\
+ \text{independent rows} &0&t
+\end{array} \label{f:O1}
+\end{equation}
+Within each nonempty entry the images \(Aw\) form one
+progression of length \(m\) equal to that entry, of step \(p/m\)
+and ordinate \(\eta=hy/|cw+d|^2\).
+\end{lemma}
+\begin{proof}
+Starting with any upper row \((a,b)\) of determinant \(h\),
+add \(j(c,d)/t\), \(j\bmod pt\). This translates \(Aw\) by \(j/t\).
+In the first line \(AP^{-1}\) is upper triangular with diagonal
+\(h/(qD),q\), and the other entry varies with nonzero slope.
+In the second line the trace varies with nonzero slope.
+This proves the table and gives the phase. For the first
+admissible upper row the real coordinate is
+\[
+ \xi=\begin{cases}
+ (a-h(cx+d)/|cw+d|^2)/c&c>0,\\
+ (ax+b)/d&c=0 .
+ \end{cases}
+\]
+\end{proof}
+For a cutoff \(Y>0\) enumerate the rows with \(hy>Y|cw+d|^2\).
+This is finite, includes \(c=0\) and permits \(p\mid c\).
+Multiples of a matrix are counted at their own determinant.
+
+\paragraph{Green function of an orbit.}
+For \(v,\eta>Y\) put \(a=2\pi(v-Y)/p,\ b=2\pi(\eta-Y)/p\)
+and \(\theta=2\pi(u-\xi)/p\). Before multiplication by
+the common weight the disk correction for the orbit is
+\begin{equation}
+ \tfrac12\log
+ \frac{\cosh m(a+b)-\cos(m\theta)}
+      {\cosh m(a-b)-\cos(m\theta)}
+ \ \ge\ G(ma,mb),\qquad
+ G(a,b)=\log\frac{\cosh((a+b)/2)}{\cosh((a-b)/2)} . \label{f:O2}
+\end{equation}
+Indeed in the parameter \(\exp(2\pi i(z-iY)/p)\), summing
+the Green functions amounts to multiplying the Blaschke factors.
+The product is one factor on the \(m\)-th powers, giving the
+formula. It increases in the cosine, so take \(-1\) for a
+uniform bound. The function \(G\) is increasing and concave in
+each argument separately by differentiation, with
+\(G(a,b)=2\operatorname{arctanh}(\tanh(a/2)\tanh(b/2))\).
+At a boundary zero use the limiting correction zero.
+
+\subsection{The two cusps in opposite real position}\label{vfour:circular}
+
+We give a version of the two-circle comparison which keeps the
+depth distribution of nontriangular zeros. It applies on the
+entire distinguished boundary of a smaller polydisk. In particular
+it is compatible with the convexity argument of
+Section~\ref{vfour:boxreal}. No assumption on either of the
+two real signs is needed.
+
+\paragraph{Normalization.}
+Let \(a_h,b_h\) be the weights of the scalar and trace-zero
+correspondences, supported at \(p\)-units, with \(h<p^2\) and
+\(h\le35\), respectively. Put
+\[
+ \mathfrak D=p(p^2-1)/2,\quad
+ o=\sum b_h\sigma_1(h)-p\alpha,\qquad
+ L=12po\log(p)/(p^2-1).
+\]
+Here \(\alpha\) is the degree divided by \(\mathfrak D\).
+In the two real bases, the matrix representing the fixed
+identification is antidiagonal, as complex conjugation has
+distinct eigenvalues. Write its projective representative as
+\(\left(\begin{smallmatrix}0&-k\\1&0\end{smallmatrix}\right)\)
+with \(\chi_p(k)=\eps\). The inverse has the same projective
+representative. Write \(x=e^{2\pi i z/p},y=e^{2\pi i w/p}\).
+Let \(F\) denote the normalized graph function multiplied by
+\((xy)^{p\alpha N_0}\), with a common integer \(N_0\) clearing
+the weights and the torsion. The graph divisor and expansion
+give
+\[
+ F=\mathcal U\prod_{i,j\ge1}(y^j-x^i)^{N_0 b_{ij}},
+ \qquad b_{ij}=b_{i\cdot j},\qquad
+ U=N_0^{-1}\log|\mathcal U|+L.
+\]
+Indeed triangular matrices are excluded from the scalar class.
+The trace-zero condition there sets the upper right entry
+equal to zero modulo \(p\). These binomials extend on the
+bidisk and remove exactly the triangular branches, including
+their multiplicities. The quotient has no zero on either axis.
+
+Here is the explicit form of the axial normalization used
+in the calculation. Index \(r,m\) by
+\(\mathbf F_p^*/\{\pm1\}\) and let \(B_2(X)=X^2-X+1/6\).
+Solve for \(d_m\) in
+\begin{equation}
+ \frac{p^2}{2}\sum_m B_2(\{mr/p\})d_m
+ = -p\alpha+\sum_{i,j}j\big(a_{ij}[j/i=kr^2]
+                         +p b_{ij}[j/i=-kr^2]\big). \label{f:A1}
+\end{equation}
+Equalities in brackets are in \(\mathbf F_p\).
+The matrix is nonsingular. Its row sum is \(-p(p-1)/24\).
+For a nontrivial even character \(\chi\bmod p\), the Fourier
+series of \(B_2\) gives
+\[
+ \sum_{m\bmod\{\pm1\}}\chi(m)B_2(\{m/p\})
+      =\frac{\tau(\chi)}{2\pi^2}L(2,\overline\chi)\ne0 .
+\]
+Here \(\tau(\chi)\) is the Gauss sum. Nonvanishing follows
+from its absolute value \(\sqrt p\) and the absolutely
+convergent Euler product. The matrix therefore takes each
+character to a nonzero multiple of its inverse. The numerical
+bounds on \(d_m\) are obtained by interval inversion. Summing
+the orders gives \(\sum d_m=12o\). The right side in \eqref{f:A1}
+is the order of the axis modular unit at the parallel cusp
+\((0,r)\). At a nonparallel cusp its order is \(o\).
+As in \Sec{7.3}, multiply the Siegel units with indices
+\((a,m)/p\) over all \(a\bmod p\). Their combined order is the
+matrix entry in \eqref{f:A1} at a parallel cusp and \(1/12\) at each
+other cusp by the Bernoulli distribution identity. The product
+of these expressions to the powers \(d_m\) thus gives the
+unit up to a constant. Applying the norm normalization of
+the graph fixes its logarithmic constant to
+\(-p^2\sum d_m\log(p)/(2\mathfrak D)=-L\). In this norm only
+cusps perpendicular to the given row contribute a nontrivial
+leading absolute value. They give \(p\) copies of each
+\(|1-\zeta^r|\), \(r\bmod\{\pm1\}\), with
+\(\zeta=e^{2\pi i/p}\). This explains the cancellation of
+the normalization cost at an axis.
+
+The product expansion after removing its initial power has
+constant \(1-\zeta^m\) and factors
+\((1-\zeta^m x^j)(1-\zeta^{-m}x^j)\), \(j\ge1\). Hence
+\[
+ \begin{gathered}
+ U(x,0)=C_k+A_k(x),\qquad
+ C_k=\sum_m d_m\log|1-\zeta^m|,\\
+ A_k(x)=-2\Re\sum_{j\ge1}\frac{c_j x^j}{j(1-x^j)},\qquad
+ c_j=\sum_m d_m\cos(2\pi mj/p).
+ \end{gathered}
+\]
+The other axis has the same formula.
+For \(|x|\le t<1\) use the sum of absolute bounds through
+\(j=48\) and an extra
+\(2\|d\|_1 t^{49}/(49(1-t)^2)\). Starting with a fixed
+\(k_0\), changing to \(k_0 u^2\) just permutes the solution
+by \(d_m\mapsto d_{m/u}\).
+
+\paragraph{A deficit from interior zeros.}
+Fix \(Y=6\), \(r=2\pi Y/p\) and \(R=e^{-r}\).
+Work on \(|x|=R e^{-a}, |y|=R e^{-b}\) with \(a,b>0\).
+Let \(u=\tanh(a/2)\), \(v=\tanh(b/2)\).
+For \(t\ge0\) put
+\[
+ f_a(t)=ut-G(a,t).\]
+This is nonnegative, increasing and convex since
+\[
+ f_a'(t)=\frac{u(1-u^2)\tanh^2(t/2)}
+                    {1-u^2\tanh^2(t/2)}.
+\]
+Let \(D_a(y)\) sum \(f_a(\log(R/|\xi|))\) over the nontriangular
+zeros \(\xi\) in the first disk at the second coordinate \(y\),
+with normalized multiplicities. Let \(D_b(x)\) use the
+other projection. Write \(P_x,P_y\) for the Poisson kernels on
+the outer circles, with probability angular measures implicit.
+Then
+\[
+ U(x,y)\le u U(0,y)+D_a(y)+
+                 \int(P_x-u)U(\xi,y).
+\]
+Apply Poisson--Jensen with \eqref{f:O2} for individual zeros,
+then Jensen at zero. Use \(u\le P_x\le1/u\) and apply the same argument in
+the second coordinate inside the last integral.
+
+Let \(B\) be the wave bound on the outer circles with total error
+\(14.98\), so \(N_0^{-1}\log |F|+L\le B-14.92\alpha\) there.
+The archimedean cost after restoration of the depth terms has
+the following upper bound with \(e=(1-u)(1-v)\).
+\begin{align}
+ &e B+(1-e)(14.92\alpha+C_k)+u A_k(y)+v A_k(x)\notag\\
+ &\quad +D_a(y)+\int(P_x-u)D_b(\xi)\notag\\
+ &\quad +\sum_{i,j} b_{ij}\{er\min(i,j)+
+                      \log(|x|^i+|y|^j)\}. \label{f:A2}
+\end{align}
+Indeed the single variable means of the nonconstant part of
+a triangular boundary logarithm vanish. Its double Poisson
+integral equals \(\log|1-x^i\bar y^j/R^{2\min(i,j)}|\).
+The modulus of the restored quotient is at most
+\((|x|^i+|y|^j)/(1+|x|^i|y|^j/R^{2\min(i,j)})\), by
+maximizing over the relative angle. This proves the stated
+weaker upper bound as well. Zeros on a circle may be handled
+by limits or local integrability of the logarithms.
+The coordinates used in \eqref{f:A2} are the radii associated with
+\(s,t\) in the real box, so \(a=(s+7.4)/p-r\) and
+\(b=(t+7.4)/p-r\). The bound is used only for \(s,t\ge50\),
+where the discriminant estimates with errors 7.4 and 7.46 hold.
+
+\paragraph{Grouping by the depth of a zero.}
+At outer height \(Y\), every nontriangular zero comes from the
+scalar class. Indeed a matrix with lower left entry \(c>0\)
+must have determinant \(H>c^2Y^2\). We have \(c<p\). Its
+diagonal entries are divisible by \(p\), and \(H=kc^2\bmod p\).
+Fixing the other variable at height \(W\ge Y\), write
+\(T=H/c^2\). The normalized logarithmic depth is
+\[
+ t(q)=\frac{2\pi}{p}\left(\frac{TW}{q^2+W^2}-Y\right)_+,
+ \qquad q=\Re w+d/c,
+\]
+where \(d\) is the lower right entry. Modulo target translations
+by \(p\) and one period of the source, the number of residue
+pairs is
+\[
+ N(H,c)=\#\{(a,d)\bmod c:ad=H\bmod c\}
+       =\sum_{g\mid(H,c)}g\phi(c/g).
+\]
+This follows from the Chinese remainder theorem and the two
+zero diagonal entries modulo \(p\). Within each residue pair
+the possible \(q\)'s form a progression of step \(p\).
+At \(W=Y\) integration over a period unfolds the whole real
+line once for each residue pair. With
+\(\psi(z)=\arccos\sqrt z-\sqrt{z(1-z)}\) the mean of
+\((t-\tau)_+\), per pair, is
+\begin{equation}
+ J_\tau(T)=\frac{4\pi T}{p^2}
+    \psi\left(\frac{Y^2}{T}(1+\tau/r)\right), \label{f:A3}
+\end{equation}
+understood to be zero beyond argument one. Integrating the
+displayed Cauchy kernel directly proves \eqref{f:A3}. In particular
+\(J_0(T)\) is increasing with \(T\).
+
+Use bins \(l<T\le h\), starting at \(Y^2\) and iterating
+\(l\mapsto\lceil11l/10\rceil\). For each admissible
+\(k\) accumulate the positive mass
+\[
+ M_{k,l,h}=\sum a_H N(H,c)J_0(H/c^2)
+\]
+with the above bin and congruence restrictions. The following
+majorant uses only these masses.
+Put \(m=r(h/Y^2-1)\). Interpolate \(f_a\) linearly at
+\(jm/8\), \(0\le j\le8\). If the successive slopes are
+\(s_j\), \(0\le j<8\), put \(s_{-1}=0\) and
+\[
+ Q_a(h)=\min\left\{\frac{f_a(m)}m,
+       \sum_{j=0}^7(s_j-s_{j-1})
+              \frac{J_{jm/8}(h)}{J_0(h)}\right\}.
+\]
+The integral of the sum of zero deficits on the outer circle
+in this bin is bounded by \(M_{k,l,h}Q_a(h)\). To see this,
+both piecewise linear functions majorize \(f_a\) on \([0,m]\).
+Every slope increment is nonnegative, and
+\(J_\tau(T)/J_0(T)\) is nondecreasing in \(T\). Indeed
+\(-z\psi'(z)/\psi(z)=\sqrt{z(1-z)}/\psi(z)\) increases.
+For \(z\le1/2\) this is immediate. For \(z>1/2\), differentiate
+and use \(\psi(z)\le(1-z)\sqrt{(1-z)/z}\), obtained by
+integrating the decreasing function \(-\psi'\). This proves
+the ratio assertion, also where the numerator is zero.
+
+Two bounds are available for the first deficit in \eqref{f:A2}.
+For fixed \(H,c\) its sum over the zeros is subharmonic in
+the other coordinate. Locally each branch contributes a
+convex nondecreasing function of a harmonic depth, extended by
+zero past the boundary. The sums are locally finite and
+periodic, and vanish for \(W\) sufficiently large. Thus this
+also holds at the origin of the disk. The Poisson kernel in
+that coordinate is at most \(1/v\). Alternatively work on the
+actual circle of height \(W=(t+7.4)/(2\pi)\) corresponding
+to the second depth parameter. The allowed interval for
+\(q\) has length at most \(2\sqrt{TW/Y-W^2}\le h/Y\) when
+nonempty, and the maximum depth is at most
+\(m_W=(2\pi/p)(h/W-Y)_+\). We obtain
+\begin{equation}
+ \begin{aligned}
+ &D_a(y)+\int(P_x-u)D_b(\xi)\\
+ &\quad\le \sum_{l,h}M_{k,l,h}\left[
+    \min\left\{\frac{Q_a(h)}v,
+     \frac{(1+\lfloor h/(pY)\rfloor) f_a(m_W)}{J_0(l)}
+         \right\}+(u^{-1}-u)Q_b(h)\right].
+ \end{aligned} \label{f:A4}
+\end{equation}
+Omit the second entry of the minimum if \(l=Y^2\).
+Interchanging \(x,y\) gives another bound. Take the smaller
+one at the same \(k\), before maximizing over \(k\).
+The coarser bound \((u/v+v/u-uv)\sum M_{k,l,h}\) follows from
+\(f_a(t)\le ut\), \(f_b(t)\le vt\).
+
+Use interval arithmetic for the nonrational terms of
+\eqref{f:A4}. No quadrature or choice of sectors at individual
+zeros is needed. The
+bound holds for every pair of arguments on the distinguished
+boundary. The maximum principle is applied to \(F\) after
+restoring the triangular factors. This last step allows the
+use of the exact smaller radii even if the actual modular
+coordinates are strictly inside them.

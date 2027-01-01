@@ -1,0 +1,79 @@
+\section{Double poles and the two individual heights}\label{part:exceptional}
+
+\begin{lemma}\label{lem:parallel}
+At every signed level in \S\ref{part:entry}, all double
+poles are matched and their orders are prime to \(p\).
+\end{lemma}
+
+\begin{proof}
+It remains to exclude \(t>0\) in \eqref{f:PS2}.
+In this case \(H'_1,H'_2\ge p\log(2p-1)>110\).
+For \(251\le p<317\), substituting the data of \(X\)
+in \eqref{vfour:c4} gives, for every coarse chart pair,
+\[
+       (2\rho p+Z(1,1)-2\max(\omega_i,\omega_j))
+                  \log(2p-1)>B_{ij}.
+\]
+This contradicts \eqref{vfour:c4} by the same estimate as
+\eqref{f:N2}. All other orders outside the matched set pay
+for their own charges.
+
+\paragraph{The real ranges.}\label{vfour:flatreduce}
+Use charts \(0,1,2\) of \S\ref{vfour:spectral}. Our five
+basic bands are the special range \(1-\exp(1/2)\le j/1728\le1\),
+the rest of \([0,5]\) in depth, and
+\([5,25],[25,125/4],[125/4,\infty)\). Use respectively
+the charts \(0,1,1,1,2\), with intercepts \(140,136\)
+on the shallow bands, the larger endpoint intercept on the
+bounded deep bands and the left value on the last ray.
+For additional choices and subdivisions of these ranges see
+\S\ref{vfour:retained}.
+
+\paragraph{One test below \(251\).}
+Use all \(24^2\) ordered boxes of that subdivision, without
+bisection. In \eqref{f:PS2} take \(c=d=1\), one chart per
+end, and a single graph. For every ordered pair of charts
+multiply the graph by the least multiple of \(10^{-3}\)
+at least one satisfying the centre conditions and \eqref{f:TP1}.
+Discard the row if the multiple reaches four or if either
+slope is negative. Keep all valid chart pairs on each box.
+Let \(D\) denote the maximum of the right side of
+\eqref{f:PS2} less \((1-A)(d_1+d_2)\), using
+the endpoint rule of \S\ref{vfour:physical}. Let \(B\) be a lower bound on
+the primed sum. Test on each box
+\begin{equation}
+          \max_{\rm rows}\{(\xi_1+\xi_2+\zeta)\log P_\pm
+                            +B-D\}>0. \label{f:Ntest}
+\end{equation}
+Indeed the occurrence of one nonparallel pole would contradict
+this by \eqref{f:N2}, whatever the remaining support.
+
+For \(B\) use the full list \eqref{f:L2}, with the two
+orders, the local unit term and \S\ref{vfour:tamecredit}.
+Through \(\min(199,P-1)\), where \(P\) is the least
+prime with \(P+1+\lfloor2\sqrt P\rfloor\ge p\), take
+also the integral alternatives of \S\ref{vfour:physical}.
+Use no mark restriction at two. Beyond that point allow
+zero, and charge a negative tail minimum on the entire
+allowed mass. Use the wave estimate with independent
+times \(2,5/2,\ldots,19/2\). At \(211^\pm,239^+\)
+allow in addition the parent grid of
+\S\ref{vfour:retained} used below for the products.
+Take the upper bound over \emph{all} phases and marks
+for each row before selecting the best row. No identity
+on reciprocal words is needed.
+% @source transverse.py stack8.py cart6.py | Nonparallel poles before separating the two supports
+
+The certificate uses a single graph at ten levels,
+three at each sign of \(211\), two at \(239^+\) and
+four at \(241^+\). The number of boxes tested is therefore
+\(14\cdot24^2=8064\), each with a possibly different
+maximizing row. Round the lower and upper estimates
+outwards to millionths as in \S\ref{vfour:physical}.
+The minimum over the boxes gives a strict
+margin greater than \(13.53\) in \eqref{f:Ntest}. This
+excludes \(t>0\) and proves the lemma.
+\end{proof}
+
+\input{finite/short-end}
+\input{finite/empty}

@@ -1,0 +1,107 @@
+\subsection{A lower bound for nonaxial terms on a real box}
+\label{vfour:moment}
+
+For any finite list of matrices in \eqref{f:TR1} with all
+entries nonzero, fix the indices, mark and wave parameters.
+Write the allowed return as
+\((1-\eta)\sum_i w_i(f_i-\epsilon)_+\) with \(w_i\ge0\).
+Choose $x_0,y_0>0$ and write $D_{ij}$, $1\le j\le4$, for
+the four terms of the denominator at the reference point,
+and $D_i=\sum_jD_{ij}$. A common positive factor may be used
+in all these $D$'s. Put
+\[
+ r=(x_0/x,x/x_0,y_0/y,y/y_0),\qquad
+ 0\le u_i\le f_i(x_0,y_0).
+\]
+For each group $B$ of matrices define
+\[
+ S_B=\sum_{i\in B} w_i u_i,\qquad
+ M_{Bj}=\sum_{i\in B} w_i u_iD_{ij}/D_i,\qquad
+ Z_B=\epsilon\sum_{i\in B}w_i .
+\]
+Cauchy's inequality with the denominators
+$\sum_j r_jD_{ij}/D_i$ gives
+\begin{equation}
+ \sum_{i\in B}w_i f_i(x,y)
+      \ge S_B^2/\sum_j r_j M_{Bj}. \label{f:A9}
+\end{equation}
+Use zero for an empty numerator. Rounding $S_B$ down,
+$M_{Bj}$ up and $Z_B$ up preserves the resulting bounds.
+We group by the three signs of $D_1-D_2,D_3-D_4$ and
+$D_1+D_2-D_3-D_4$ within a row, assigning ties to the
+nonnegative sign.
+
+The denominator on the right of \eqref{f:A9} is a sum of positive
+exponentials of linear forms in $\log v,\log w$. It is at
+most its largest corner value. Thus for each group take the
+least corner value of \eqref{f:A9}, subtract $Z_B$, and sum the
+positive parts. Alternatively sum \eqref{f:A9} over the groups at each
+corner, multiply the least of the four sums by the
+interpolation factor in \S\ref{vfour:periodinterp} and
+subtract \(\sum_B Z_B\). Indeed each summand of
+\eqref{f:TR1} has the same second derivative bound in
+either log period. Use the better result before multiplying
+by \(1-\eta\).
+
+In opposite position a simpler estimate at
+\((x_0,y_0)=(40st,t/s)\) uses
+\(\rho=1/\max_j\sup r_j\) on the box. Since
+\(f_i\ge\rho f_i(x_0,y_0)\), take
+\begin{equation}
+ \left(\rho\sum_i w_i\,2^{-34}\lfloor2^{34}f_i(x_0,y_0)\rfloor
+                  -\epsilon\sum_i w_i\right)_+. \label{f:TR3}
+\end{equation}
+Round weights down in billionths, with cutoff \(R=2^{16}\)
+below. In all variants count independent terms once
+and minimize over marks after summing.
+
+\paragraph{Exact enumeration.}
+For the scalar terms take $d>0$ and $b>0$, accounting for
+simultaneous sign and reflection of the two off-diagonal
+entries. Solve $ad\equiv T\pmod{p^2}$ using $p\nmid d$,
+and put $m=(ad-T)/p^2$. For $m\ne0$ write $b=pB,c=pm/B$
+with $B$ a positive divisor of $|m|$. The reference
+cut $f\ge 1/R$ implies
+$2|ad|,2|bc|\le T(R+1)$ by the arithmetic-geometric
+mean inequality and $ad-bc=T$. Order divisors by
+$b^2/y_0+c^2 y_0$. A failed denominator test then ends
+this divisor loop. For trace-zero terms take $c,d>0$
+and $g=(c,d)\mid T$. With $C=c/g$, $D=d/g$ take
+$b_0\equiv-(T/g) C^{-1}\pmod D$, $0\le b_0<D$,
+and $a_0=(T/g+C b_0)/D$. When $D=1$ use $b_0=0$.
+All solutions are $(a,b)=(a_0+Cj,b_0+Dj)$.
+Enumerate the allowed $j$ in residue classes modulo $st$
+and test the full cut. In either case apply the real
+sublattice conditions and the same marked congruences as
+in the fixed-wave estimate. Reflection preserves these
+conditions on the nonaxial terms and accounts for the factor
+two. The reference cut is optional, as every omitted term
+has nonnegative income.
+
+% @source solid.cpp | Integral denominators and moment sums at the reference point
+Multiplying by $L$ makes the denominators integral. Take
+$u_i=2^{-34}\lfloor2^{34} f_i(x_0,y_0)\rfloor$.
+The products for the four upward roundings of
+$2^{34}u_iD_{ij}/D_i$ have numerator at most
+$2^{34}2TL<2^{62}$. Each partial count is at most
+$2^{28}$ and a partial sum is at most $2^{62}$.
+Accumulation over at most $44000$ indices with each
+weight below $2^{41}$ fits in an unsigned 128-bit integer.
+% @source moment4.py | Integer bounds before interpolating on the corners
+For each graph use units of $10^{-5}$ for the three
+rounded quantities in \eqref{f:A9}. Round the
+ratios $r_j$ up on a mesh of $10^{-6}$.
+The checked bounds for the numerator, the four coefficients
+and the four ratios before the integer products are
+$2^{31},2^{32},2^{28}$, respectively, in their mesh units.
+The sum of four products therefore fits with room for the
+upward rounding. In mesh units the sum of the four
+coefficients is at least the rounded numerator \(S\).
+Each rounded ratio is at least one mesh unit. The rounded
+denominator is thus at least \(S/10^6\), so a quotient with
+numerator \(S^2\) is bounded by \(10^6 S\), also when
+\(S=0\) and the denominator is replaced by at least one.
+Summing eight of these in signed 64-bit arithmetic is safe.
+The bound on a corner sum is checked before
+multiplication by the interpolation factor on a mesh of
+$10^{-8}$.

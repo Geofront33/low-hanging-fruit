@@ -1,0 +1,106 @@
+\subsection{The opposite end of the same pair}\label{vfour:short-end}
+
+\begin{lemma}\label{vfour:short}
+For every signed level of \S\ref{part:entry}, \(H'_i>110\).
+If a single pole occurs on the first curve, \(H'_2>461\).
+For \(251\le p<317\) the latter bound improves to \(H'_2>980\).
+\end{lemma}
+\begin{proof}
+A nonparallel pole already contributes at least \(p\log(2p-1)\)
+on each end. Otherwise use the graph \(O\) with spectral
+weights \((2,0)\), so the real expense at first tag \(i\)
+uses heights \(Y_i,.866\), error \(\beta_i+8.02\) and
+wave parameters \(11/2,4\). Put
+\[
+ A=\alpha_+(O),\quad r=2-A,\quad s_i=r-2w_i(p)/p,\quad
+ N_i=2C_i+G_O(Y_i,.866,\beta_i+8.02)-B_i^- .
+\]
+Here \(A,s_i>0\). For \(B_i^-\) use the following lower
+bound on the local payments excluding the order terms.
+Include the negative level deficit \(-\Delta\log p\) in both cases.
+\begin{itemize}
+\item Below \(251\) retain zero besides the deficit. Check
+\(\Gamma_{n/m}(m,n)\ge 2w_i(m)\) on the records of
+\eqref{f:C3} in both orders and drop the nonnegative credits.
+\item From \(251\) retain the integral reserves through 31.
+At each prime below 211 add the lesser of zero and the
+minimum of \eqref{f:G4} times \(\log\ell\) on the preceding
+list in both orders. Check all tail replacements are
+nonnegative. Single primes exceed 31, so none uses a reserve.
+\end{itemize}
+Writing \(P\) for the least prime with
+\(P+1+\lfloor2\sqrt P\rfloor\ge p\), and \(F_1\) for the
+single-pole part of \(\log b_1\), \eqref{f:PS2} gives
+\begin{equation}
+ rH'_1-AH'_2-2w_i(p)F_1/p\le N_i . \label{f:E3}
+\end{equation}
+If \(F_1>0\), then \(H'_1\ge F_1\ge p\log P\) and
+\begin{equation}
+ H'_2\ge M=\min_i\lfloor(s_i p\log P-N_i)/A\rfloor_*
+  >
+  \begin{cases}461 &p<251,\\ 980 &p\ge251.\end{cases} \label{f:HS2}
+\end{equation}
+Here \(\lfloor\cdot\rfloor_*\) is the identity below \(251\) and downward rounding to \(10^{-6}\) otherwise.
+If \(H'_2\le110\), neither end can have a single pole,
+so \(H'\le\max_i(N_i+220)/r\), strictly below 670 from
+\(251\) and 900 otherwise. In the first case \eqref{f:E2}
+with width \(11/2\), cap \(2.65\) and nonnegative pole terms
+gives \(H'\ge T_{11/2}>690\).
+
+For \(p<251\) take width \(5\), cap \(5/2\) in \eqref{f:E2}.
+The area and three-vector bounds in \S\ref{vfour:radialbasis}
+give \(T=T_5>556,\ c\ge4.67,\ 1<b\le1.027\).
+% @source verify/check61.py verify/end4.py | Area, three vectors, and both uses of O
+We claim that \(d_1+d_2>400\).
+Write \(x=\sqrt{mn}\). Since \(m+n\le1+x^2\), the loss
+\(m+n-B_\ell\) is bounded above by
+\[
+ f_\ell(x)=1.027(1+x^2)-4.67x+2.5[\ell\ge5] .
+\]
+By \eqref{f:E1}, \(1\le x\le y_\ell=13\cdot910/(6\cdot211\log\ell)\).
+This convex function is negative at 1, and
+\(f_{17}(y_{17})<0\). Thus for every \(\ell\ge17\) the loss
+is nonpositive whenever a pole is possible. On the other six
+primes
+\[
+ \sum_{\ell<17}\max(0,f_\ell(y_\ell))\log\ell<156.
+\]
+Subtract the log denominators from \eqref{f:E2} to obtain the claim.
+It follows that \(d_1>290\).
+
+Reapply the same graph \(O\) using the degree-120 spectrum at the
+first end with intercept 144, wave heights \(33,.866\) and total
+error \(15.51\). Call this bound \(G\). At \(\ell=2,3,5\) use the
+local integral lower bounds \(z_\ell\) of \eqref{f:G4} with weights \((2,0)\).
+Put \(V=\sum_{\ell\le5}z_\ell\log\ell-\Delta_2\log p\), where the
+subscript 2 on the level deficit refers to the degree-120 table.
+On replacing an integral place by a pole, charge the amount
+\[
+ \begin{aligned}
+ C_\ell(m,n)&=\Gamma_{n/m}(m,n)+U_\ell(mn/\gcd(m,n)^2)
+ +12[\ell=2]+6[\ell=3]\\
+ &\quad +2s_5[\ell=5]+2\min_{a\in\{m,n\}} l_{2,\ell}(a)-z_\ell .
+ \end{aligned}
+\]
+The factor 2 in the discount term follows from the weight on
+the first spectrum. In particular only one denominator difference
+is used, with that same weight. Put
+\[
+ c_\ell=\min\bigl(0,\min_{m,n}(C_\ell(m,n)+rB_\ell^-)\bigr),
+\]
+where \(B_\ell^-\) is the lower bound in \eqref{f:E2}, rounded down in
+the square root. The inner minimum ranges over \(m\le n\) with
+\(\chi_p(mn)=\eps\) and
+\(mn\le(13\cdot910/(6p\log\ell))^2<182\).
+It covers every possibility by \eqref{f:E1}. Outside these three primes
+all net terms are nonnegative by the record test. Add \(r\)
+times \eqref{f:E2} to the comparison from \(O\). The required inequality is
+\[
+      0\ge rT-220-288-G+V+\sum_{\ell\le5}c_\ell\log\ell .
+\]
+% @source verify/end4.py | Both uses of the corrected graph O (solo) and the last positive difference
+The right side is positive with the same corrected
+coefficients of \(O\) in the two comparisons.
+Interchanging the two ends uses the inverse of the original
+isomorphism and completes the proof.
+\end{proof}

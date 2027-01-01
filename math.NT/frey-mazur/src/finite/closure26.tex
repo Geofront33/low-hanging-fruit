@@ -1,0 +1,59 @@
+\subsection{Using the same prime assignments in all comparisons}
+\label{vfour:closure26}
+
+At the first stage test every retained lift on all
+\(576\) cells. Keep the same primitive through refinements.
+Use the signed rounding of \S\ref{vfour:prefix} at \(P=211\).
+Thus \(R\) in \eqref{f:slot-test} is the maximum real allowance
+on this cell for word \(t\) less the two product charges and
+the dyadic price for \(z\). Skip unavailable rows. There are
+\(45\) slots for the primes from \(3\) to \(199\) and the
+unrestricted pool from \(211\). Use the nonnegative excess
+prices \(W_{je}\) of \eqref{f:P7}. The short and long
+letters at \(i\) have indices \(2i,2i+1\), the empty one
+index \(238\). Keep the minimum for the empty letter in
+the square-unit comparison, using zero in the other rows.
+The square-unit prices replace the corresponding original
+prices throughout.
+
+Use \eqref{f:slot-test} twice with integer fees
+\(0\le\lambda_j\le10^{10}\), \(\lambda_*=0\), chosen
+independently for the two tests. First, with full domains and
+no fixed letters, take \(d_j=-\lambda_j\), giving
+\begin{equation}
+       D\big(b,(\min_j(W_{je}+\lambda_j))_{e\ne E}\big)
+                      -\sum_j\lambda_j\le R . \label{f:P40}
+\end{equation}
+Next track the six primes \(3,5,7,11,13,17\). Start their
+domains afresh for each label pair, cell and primitive.
+In one pass through the rows test each candidate letter
+at a tracked prime by fixing it and all the other singleton
+domains. Use
+\begin{equation}
+ d_j=\begin{cases}
+  \min_{f\in A_j} W_{jf}-\lambda_j&j\text{ tracked and remaining},\\
+  -\lambda_j&j\text{ untracked}.
+ \end{cases} \label{f:P41}
+\end{equation}
+The untracked minima are independent of the letter tested.
+Only strict violations delete letters. There is no branching
+here.
+
+In \eqref{f:PR2} a bit change interchanges the columns
+of \(\left(\begin{smallmatrix}0&S_i\\L_i+S_i&L_i\end{smallmatrix}\right)\)
+for short and long costs \(S_i,L_i\). Fixing a short
+letter affects only \(i\), a long one \(i-1,i\bmod119\),
+an empty one neither.
+
+In each interval the first comparison uses \(100\) price
+matrices. Of these, \(80\) use the dyadic unit described
+in \S\ref{vfour:routing27}. The remaining \(20\) use the
+ordinary refinement of \S\ref{vfour:ordinary25} and the
+odd unit alone. With repeated use of a row at different
+fees these give \(80+31=111\) tests. The additional rows
+at all six subsequent stages use the dyadic unit.
+% @source prime28.py ordinary25.py | The 80 initial rows with the dyadic unit and 20 further matrices using Price25 and units9
+% @source family11.py | With the initial grid and pending list the closure26 parameters are (6,0,1,1,1), overriding (14,8,3,12,128)
+% @source closure26.py closure26.cpp | Tracked primes, depth, passes, branch and node limits equal 6, 0, 1, 1, 1 in every stage
+Skip inactive rows and charge \(10^{14}\) for absent
+letters, strictly above the active budgets.

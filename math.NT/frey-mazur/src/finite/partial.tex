@@ -1,0 +1,99 @@
+\subsubsection{A bound for incomplete lists}\label{vfour:partial}
+
+Put \(k=|S|\). Order the possible nonzero images by
+ranks, and put
+\[
+ a_{s\ell}=\min_{P_0 e=s} C_\ell(e),\qquad
+ b_\ell=\min_{s\ne0}a_{s\ell}.
+\]
+Take \(k\) copies of the tail. Let \(M_k\) be the sum of
+the \(k\) smallest \(b_\ell\), with last price \(v\)
+(\(M_0=v=0\)). A missing finite price among the \(k\)
+cheapest makes this size impossible.
+
+\begin{corollary}\label{lem:parity-cost}
+The odd price is at least \(M_k\), or the minimum assignment
+price if each of the \(k\) ranks is restricted to a given set.
+In each slot take the minimum over the allowed ranks of
+that task. To keep the full boundary as well, use
+\eqref{f:P11} with \(u_s=u\in[0,v]\) for \(s\ne0\)
+and \(d_\ell\le-(u-b_\ell)_+\) at the named primes.
+For \(u=v\) and equality in these choices the constant
+already charged is exactly \(M_k\).
+\end{corollary}
+\begin{proof}
+Use Lemma~\ref{lem:slot} first with zero adjustments.
+For the adjusted comparison \(v\) is at most the tail
+price and \(kv-\sum_{\ell\ {\rm named}}(v-b_\ell)_+=M_k\).
+\end{proof}
+
+\paragraph{A bound on one product.}
+Suppose \(0\le A\le 16U\), \(U=10^6\), and a row gives
+\(sA+a+\sum_j n_j\le m\), with \(s,a,n_j\ge0\). Here \(a\)
+can be a partial assignment price and \(n_j\) lower bounds
+for losses relative to the best marks or cell.
+For \(m\ge0\) put \(r=\lfloor Us\rfloor\),
+\(d=\max(1,r,\lceil m/1024\rceil)\), \(q=m+16(d-r)\).
+Then \(dA\le U(q-a-\sum_j n_j)\), whence
+\begin{equation}
+ A\le\left\lfloor U(q-a)/d\right\rfloor-
+                     \sum_j\lfloor U n_j/d\rfloor . \label{f:P10}
+\end{equation}
+The assertion applies to \(B\) as well.
+
+For an endpoint independent of the real choice, take the
+\emph{maximum} over allowed cells and marks of the
+\emph{minimum} over valid rows there. One can omit rows,
+minimize losses over fibres or take any verified cover of
+the cells. Keep different labels with the same projected
+word whenever their later prices or lifts can differ.
+After an upper endpoint test, a lower bound on the full
+odd cost can replace the partial bound. Only a residual cost,
+as in \eqref{f:P11}, may be added to a cost already charged.
+
+\paragraph{Computing the assignment.}
+Keep just the \(k\) cheapest slots for each task, stopping
+at an unrestricted slot. At most \(k-1\) can be blocked by
+the other tasks. After assigning the known ranks, identical
+tasks take the cheapest free slots. A partial sum can be
+stopped at a cap exceeding the budget. For two classes of
+identical tasks, \(m\) restricted and \(k-m\) unrestricted
+in rank, write their per-slot minima \(B_i,A_i\).
+Take \(k\) copies of the tail. Sort by \(B_i-A_i\), using
+a common cap for infinite prices. Since
+\(B_i+A_j\le A_i+B_j\) for \(i<j\), exchange gives the price
+\begin{equation}
+ \min_{m\le j\le N-k+m}
+ \left\{s_m(B_1,\ldots,B_j)+s_{k-m}(A_{j+1},\ldots,A_N)\right\},
+ \label{f:P16}
+\end{equation}
+where \(s_r\) sums the \(r\) smallest entries. This works for
+any rank restriction, in particular a lower bound on the
+first rank of a missing final list.
+
+\paragraph{Normalizing a cover.}
+In each row first subtract the least dyadic charge and
+charge real deviations from the maximum on the assigned
+cells. If \eqref{f:P11} is used subtract its constant as well.
+A negative remainder excludes those cells. Otherwise divide
+through by the larger of one and the remainder, multiply by
+\(K=60000\), and round nonnegative terms down. Rates can be
+rounded down in millionths before multiplication by integral
+increments. Prices and rates may be capped at \(K+1\).
+Take entrywise minima over the cover and minimize each
+adjusted edge over slots. For the resulting rates \(a,b\),
+mark charges \(F,G\), and least edge charge \(c_s\) with
+image \(s\), we obtain
+\begin{equation}
+ \lfloor aA\rfloor+\lfloor bB\rfloor+
+       \min_{\tau\mapsto T}F(\tau)+\min_{z\mapsto Z}G(z)+
+       \sum_{s\in S}c_s\le K, \label{f:P24}
+\end{equation}
+where \(T,Z\) are the projected real and dyadic marks.
+Indeed each entry is no larger than that from a row
+covering the actual cell. With the original marks one can
+instead minimize over the entire cyclic representation.
+A test with all adjustments zero applies at every \(k\).
+Use each proposed cover, requiring also that some individual
+row in a designated cover pass on its assigned region.
+

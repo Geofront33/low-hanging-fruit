@@ -1,0 +1,111 @@
+\subsection{Bounds before factorization}\label{vfour:tailsnine}
+By Lemma~\ref{lem:parallel} we can use \eqref{f:PS2}
+with \(t=0\) and coprime \(X,Y\) as in \Eq{core:products}.
+Start with the entire list \eqref{f:L2} for occupied ends.
+Write \(P\ge191\) for the prime of Lemma~\ref{vfour:short},
+and \(P'\) for the next prime. Write \(x=\log X,\ y=\log Y\).
+Each copy of a factor costs
+at most \(w_i(p)\) on chart \(i\), however large its multiplicity.
+
+\begin{lemma}[The two products]\label{lem:prime-product}
+Let \(r,s\) be lower bounds on the numbers of prime factors
+with multiplicity. For \(\xi_1,\xi_2\ge0\),
+\begin{equation}
+ \xi_1 x+\xi_2 y\ge(r\xi_1+s\xi_2)\log P+
+             \min(r\xi_1,s\xi_2)\log(P'/P). \label{f:M12}
+\end{equation}
+If \(\max(X,Y)<P^j\), each product has at most \(j-1\)
+factors. In particular for \(j=2\) the occupied ends
+give distinct primes.
+\end{lemma}
+\begin{proof}
+Every factor is at least \(P\) and at most one support
+contains \(P\).
+\end{proof}
+
+\paragraph{Signed rates.}\label{vfour:productsnine}
+On two occupied ends impose any of \(X\ge A,Y\ge B,XY\ge C\)
+and write \(a,b,c\) for lower endpoints of their logarithms
+(zero for an absent constraint). For \(y\ge b\) take
+\[
+ u(y)=\max(a,c-y),\qquad
+ u(y)=\max(a,c-y,y)\quad\text{if }X\ge Y.
+\]
+To bound \(l x+m y\) below, check \(l\ge0\) and \(m\ge0\),
+replacing the latter by \(l+m\ge0\) in the ordered case.
+Minimize \(lu(y)+my\) at \(b\) and the breaks of \(u\).
+Indeed \(x\ge u(y)\) and the last ray is nondecreasing.
+Use both assignments if the order is unknown. On one
+occupied end check just its ray and starting point.
+We use the rates \(\xi_i-p\lambda\) in \eqref{f:PS2}
+or both rates one for a lower bound on \(x+y\), hence on \(z\).
+For \(239^+\) round the logarithms down to millionths.
+
+There is also a gain in the spectral bounds themselves.
+On any occupied end in the inner interval the intercept
+\(140\) can be reduced to \(133\), by \eqref{f:ED2}.
+For the two quartic charts \S\ref{vfour:extendednine}
+gives further comparisons with a cost per copy of each
+prime factor. We retain the weaker original bounds when
+sufficient, specifying every use of an improvement.
+
+Before a cutoff has been obtained, test also the unbounded
+intervals without prime labels. On half-open product rectangles
+check all left endpoints in the common refinement, including
+the diagonal. Membership is constant between cuts. With the
+same cuts on both axes \(X\ge Y\) implies the same order
+on the left endpoints. A necessary parity test independent of
+the number of factors is available at \(241^+\)
+in \S\ref{vfour:orderedseven}.
+
+\subsection{Separating the two products}\label{vfour:single}
+
+Take a row \(\nu\) of \eqref{f:PS2} with \(\lambda=0\),
+one chart \(i,j\) at each end for now, and graph weights
+\(r_g\). Write
+\[
+ r=c-A,\quad s=d-A,\quad
+ \xi_1=pr-cw_i(p),\qquad \xi_2=ps-dw_j(p).
+\]
+Use the centre and disk tests at the actual weights. Fix
+any label \(e\) to be retained across comparisons, such as
+the choice at two or the real mark. On a box \(I_1\times I_2\)
+put
+\[
+ D_\nu(e)=\sum_{\ell<211}m_\ell+M m_* - E_0
+   +\min_{I_1}r d_1+\min_{I_2}s d_2
+   - cC_i-dC_j-\sum_g r_gG_g .
+\]
+Here \(E_0=\Delta\log p\), the \(C\)'s and \(G\)'s are
+upper bounds at \(e\) on the box, and the minima
+of \Eq{entry:budget} for \eqref{f:PS1} are restricted
+to choices compatible with \(e\). As usual one may omit
+restrictions. Include zero at every possible single base
+and take \(M=\lceil\widehat H_+/2\rceil\) unless
+\(m_*=0\). Use \(\min(c,d,A_-)\) for the one-sided
+denominator credits of \S\ref{vfour:physical}. For the
+actual \(e\),
+\begin{equation}
+ D_\nu(e)+\xi_1 L_1+\xi_2 L_2\le0,\qquad
+                 L_1=\log X,\quad L_2=\log Y . \label{f:S1}
+\end{equation}
+This follows by dropping the remaining nonnegative
+excesses in \eqref{f:PS2}. A vacant end has \(L_i=0\);
+its depth minimum still uses the sign of the depth slope.
+
+On any product region let \(P_\nu\) be a lower bound on
+the two logarithmic terms together, as above. With
+\begin{equation}
+        L_\nu(e)=D_\nu(e)+P_\nu , \label{f:HS4}
+\end{equation}
+the common test of \S\ref{vfour:separation} becomes
+\begin{equation}
+                 \min_e\max_{\nu} L_\nu(e)>0 . \label{f:HS5}
+\end{equation}
+A single row can suffice. For instance, set \(X\ge Y\),
+\(L_*=\log P\). To prove \(L_1<kL_*\) it suffices that
+\begin{equation}
+ D_\nu(e)+kL_*(\xi_1+\min(\xi_2,0))>0,\qquad
+              \xi_1+\min(\xi_2,0)\ge0 . \label{f:S2}
+\end{equation}
+This is the ordered test with \(Y\) allowed to be one.

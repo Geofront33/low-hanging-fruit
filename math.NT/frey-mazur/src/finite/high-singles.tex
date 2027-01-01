@@ -1,0 +1,151 @@
+\subsection{An occupied end with no further restrictions}
+\label{vfour:highsingles}
+\begin{lemma}\label{lem:intermediate-single}
+For \(251\le p<317\), \(\max(X,Y)>1\) is impossible.
+\end{lemma}
+\begin{proof}
+Use \eqref{f:HS1} and the notation of Lemma~\ref{vfour:short}.
+Put $\lambda=\lfloor p\log P\rfloor_{10^{-7}}$. For the
+thirteen signed levels where $h<2\lambda$ one also finds
+$h+20<\lambda+M$. The two bounds exclude single poles on
+both ends and on just one end respectively. The remaining
+eleven signed levels are
+\begin{equation}
+       251^\pm,\ 257^\pm,\ 263^+,\ 269^\pm,\ 271^+,\ 
+       277^-,\ 281^+,\ 311^+ . \label{f:HS3}
+\end{equation}
+
+\paragraph{Supporting inequalities on a common list.}
+In case P both ends are occupied. In case A only the first
+is occupied. Use the special range of \S\ref{vfour:flatreduce}
+and the intervals cut out on its complement by
+\[
+ 0,5,20,23,25,27,29,30,31,31.5,32,32.5,33,34,
+ 36,38,42,46,52,60,80,110,150,200,5150 .
+\]
+Use chart 0 on the special range and otherwise chart 1 or 2,
+switching at lower endpoint 32. On subintervals of
+\([25,34.5]\) allow both. In P order the two intervals
+by interchanging the entire pair. We keep both orders
+of the local entries. Apply the last test in \eqref{f:L2}
+also in the form \((gP+J)\log\ell\le h+10\).
+
+For a chart pair \(i,j\) in \eqref{f:PS2} take weights
+\(c=1+\eta,d=1-\eta\) and give \(X,O\) independent
+weights \(a,b\) (here \(X\) denotes the graph of
+\S\ref{vfour:hightrees}). Put \(r=c-A,\ s=d-A\).
+A certificate row specifies
+\[
+  (D,D\eta,Da,Db)\in\mathbb Z^4,\qquad
+  D>0,\quad 0\le2\eta\le1,\quad 0\le a,b\le2.
+\]
+There are \(10\cdot18+90=270\) rows, in
+\path{comparison/inputs/middle-weights.tsv}. For each row
+check the centre tests, deduct the disk deficit and
+check \eqref{f:PS1} on \emph{all} tail columns for
+nonnegativity. At the other places both signs of the
+payment are allowed. In P require \(\eta=0\).
+At \(j=2\) the rows labelled F are additional A rows
+with \(s\ge0\). This last condition changes which
+endpoint pays for the second real depth. No optimality
+or rule for finding the weights is needed.
+
+In \eqref{f:HS4} let \(e\) denote the choice at two
+(integral or ordered pole). Use the integral reserves
+through \(31\), zero above it. No single base is below \(211\)
+here.
+Check \(r,\xi_1>0\) and, in P, \(\xi_2>0\). Use
+\(P_\nu=(\xi_1+\mathbf1_{\rm P}\xi_2)\log P\).
+Round individual nonnegative graph weights down on
+the \(10^{-18}\) mesh, keeping \(A\) unrounded in costs.
+Use downward millionths for the base reserve, changes
+to the reserve and the two product charges.
+% @source vertex489.py hull489.py boxes489.py middle-weights.tsv | Rational weights and ordered physical charges
+
+At ten of the levels use six P rows (\(i\le j\)), nine A
+rows and three with \(s\ge0\). First take the wave bound
+with times \((11/2,4)\). For lower endpoints below 200 use
+also the actual ordinate intervals with the three axial
+families, weight cutoff \(10^{-4}\), loss \(1/80\), then
+the nonaxial bound of \S\ref{vfour:moment} in opposite
+position. At indices \(s_0\le t_0\) use reference
+\((40s_0t_0,t_0/s_0)\), the first 8800 direct and up to
+29 dual indices and truncation parameter 16384.
+For each graph minimize the return over marks, positions
+and both orders. Sorting the ordinate intervals for this
+purpose is justified by adjunction, which preserves the
+unit-area norm and carries the scalar and trace-zero tests
+to those for the inverse mark. No finite entry is reordered
+in this operation. In these ten cases we may minimize the local
+payment separately in each row. Indeed, on all
+\(10(325+625)\) boxes the check gives
+\[
+ 1\le\max_\nu\min_e L_\nu(e)\le\min_e\max_\nu L_\nu(e).
+\]
+The second inequality holds because each row minimum
+bounds its value from below at every fixed \(e\).
+
+\paragraph{Retaining the common dyadic choice.}
+At \(263^+\) the list has 14463 columns, 6166 at two.
+Use \eqref{f:HS5} with \(1+2\cdot6166=12333\) choices.
+As second graph use \(O,P_{22},C_{21}\) in turn,
+in the order indicated by prefixes \(1,2,3\).
+For each take all nine ordered P rows, the twelve A rows
+(including F) and a second weight choice for each of the
+nine unrestricted A rows.
+In A one can also use a P row omitting its second product
+charge. All 90 rows retain all dyadic choices.
+Round the dyadic change relative to the integral choice
+down separately, using \(\log2\) bounded on the appropriate
+side at scale \(10^{24}\). Its integer term and the
+remaining term in millionths are each below \(2^{50}\)
+in absolute value before addition.
+% @source calc500.py close500.py both504.py | The common alternative at two and the special real end
+
+In A split the last interval of the second depth at
+\(320\), retaining the intercept at \(200\). Above 320 the actual
+ordinate exceeds 52. For \(X,O\) allow \eqref{f:TR4}
+at \(Y_0=33,Z=52\), taking the first ordinate range
+over the entire group \([27,32.5],[32.5,38]\) or
+\([38,60]\) for this return only. In the two-point
+estimate use 12000 direct indices and truncation
+parameter 65536. At a special end the real index is two:
+in index one \(j(iy)-1728=E_6(iy)^2/\Delta(iy)\ge0\),
+and equality would be CM. For the real return put this
+end first by adjunction, use both \((2,t)\), \(t=1,2\),
+and cut its ordinate range at
+\(.50,.55,.60,.70,.80,.90,1,1.10,1.20,1.30,1.40,1.50\).
+For both positions take reference \((6t,6t)\), using
+the actual coordinates of \eqref{f:TR1} at each corner.
+The four denominator monomials still form inverse pairs
+in logarithmic coordinates, so reversing a sign preserves
+the one-coordinate interpolation bound in
+\S\ref{vfour:moment}. Keep the list selected at the
+reference point throughout each box, and take the minimum
+over the eleven intervals and all possible indices, marks
+and positions. This gives \eqref{f:HS5} on all \(325+650\)
+boxes and finishes the proof.
+\end{proof}
+
+\paragraph{Why the choice at two matters.}
+At \(263^+\) take \(X>1,\ Y=1\) and
+\((d_1,d_2)\in[33,34]\times[30,31]\).
+Charts 1 and 2 are available at each end. For each second
+graph we have four P rows, eight A rows and two F rows,
+giving \(42\) rows in all.
+Write \(\widetilde L_\nu\) for the lower bounds in
+\eqref{f:HS4} rounded as above, using the two-point estimate.
+On the \emph{same} table one obtains
+\[
+  \max_\nu\min_e\widetilde L_\nu(e)=-16.685501,
+  \qquad
+  \min_e\max_\nu\widetilde L_\nu(e)=10.317122 .
+\]
+Thus every row by itself allows some choice at two.
+No choice works for all rows. Among the \(650\) boxes in A
+this change of sign occurs \(197\) times at the first
+successful test of the box, \(120\) with the initial bounds
+and \(77\) with the two-point estimate. The comparison
+concerns just these rows and bounds.
+% @source close500.py check_compact.py | Both orders of the extrema at the first positive test
+

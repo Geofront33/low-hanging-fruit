@@ -1,0 +1,154 @@
+\section{The forced coincidences}\slabel{finite:end}
+\subsection{The rational centres}\slabel{finite:cm}
+% @source scripts/cm_models.py check_tables.py | The thirteen CM models and the printed list of invariants
+In this section \(D\) indexes a negative discriminant \(-D\).
+Use the following integers.
+\[
+\begin{array}{r|r@{\qquad}r|r@{\qquad}r|r}
+D&j_D&D&j_D&D&j_D\\ \hline
+3&0&4&1728&7&-3375\\
+8&8000&11&-32768&12&54000\\
+16&287496&19&-884736&27&-12288000\\
+28&16581375&43&-884736000&67&-147197952000\\
+163&-262537412640768000&&&&
+\end{array}
+\]
+Use \cite[\S1.9, Table~1]{Zyw} with \(D=df^2\) for fundamental
+discriminant \(-d\) and order conductor \(f\). For example the
+whole list can be checked from the short models \(y^2=x^3+Ax+B\)
+there by the identities
+\[
+       \Delta=-16(4A^3+27B^2),\qquad j_D\Delta=(-48A)^3 .
+\]
+The specification of the endomorphism orders is the classical
+CM input in that table. By Lemma~\ref{lem:cm}, for
+\(\chi_p(-D)=-1\) the order modulo \(p\) acts as a quadratic
+field on the full torsion. Its multiplicative group is
+normalized by Galois. It defines a rational point \(P_D\)
+with the required structure. The point is unramified over
+\(j\), even for \(j=0,1728\), since every automorphism belongs
+to this group. Use just these \(P_D\) for the choices of
+\(R_0\) in \Sec{det:curve}. In particular a discriminant
+divisible by \(p\) does not supply a centre.
+
+\subsection{The comparison algorithm}\slabel{finite:compare}
+% @source scripts/certificate.py | The two determinant bounds, the tests on the reductions and the strict comparison at each level
+We now give the converse estimate for a CM point and set of
+primes selected using the reductions of the putative point.
+
+\begin{proposition}[Forced marked coincidences]\label{prop:lower}
+Suppose a non-CM curve over \(\Q\) gives a point \(P\) as
+in \Sec{det:curve}, with \(19\le p<211\).
+There is a discriminant \(-D\) from \Sec{finite:cm} with
+\(\chi_p(-D)=-1\) and a set \(\mathcal T_D\) of auxiliary
+primes satisfying the conditions of \Sec{det:curve} for
+\(R_0=P_D\), such that
+\[
+       \log\prod_{q\in\mathcal T_D}q>
+                     \mathcal U(p,j_D)+3/10.
+\]
+\end{proposition}
+
+We give the finite proof in this subsection and \Sec{finite:census}.
+For each \(p\) write \(q_0,\ldots,q_{n-1}\) for the chosen
+primes. Use the images of \Sec{finite:fields}, taking the
+reference root to be the \((q-1)/p\)-th power of the least
+positive generator at the place. The following tests use
+only integers and rational weights.
+\begin{enumerate}
+\item At every place discard a record if \(A_k(q)=1\)
+and \(X_k\ne1\) for some chosen \(k\). Start with all
+remaining indices at \(q_0\).
+\item For each later \(q\), keep the coordinates for which
+both unit images are nontrivial. For each current initial
+index transport its values along the bijections with graphs
+\[
+        \{(A_k(q_0)^i,A_k(q)^i):0\le i<p\}.
+\]
+At \(p\ge23\) apply all common scalings \Eq{finite:scale}
+to the transported vector. At \(19\) use the vector itself.
+Record the set of all remaining indices at \(q\) matching
+at least one such vector on those coordinates, with no
+multiplicity for multiple matches. Delete the initial
+index if this set is empty.
+\item Call the reading at \(q\) forced if the set has total
+weight one and just one \(j\), which is finite. In that case
+retain this \(j\). Otherwise leave the reading blank.
+\item For each surviving index require a finite initial
+\(j\), and match that \(j\) and every forced reading to
+\(j_D\) modulo the corresponding primes, with \(D\) from
+\Sec{finite:cm} satisfying \(\chi_p(-D)=-1\). Check exactly
+one match per index, and group the indices by \(D\).
+\item Check that each such \(D\) occurs, that the initial
+indices in its group have total weight one, and that at
+each later place they all give exactly the same set of
+matching indices. Take \(\mathcal T_D\) to consist of \(q_0\)
+and the places with forced readings for this group. When
+\(j_D\ne0,1728\), check \(q\nmid j_D(j_D-1728)\) at every
+one of these places.
+\end{enumerate}
+
+To justify the inference, any rational candidate under
+consideration gives an initial record and passes every test
+up to step three by \Eq{finite:unit}. Indeed the transport
+maps are homomorphisms, so for \(p\ge23\) a change of scale
+at either end can be absorbed by the common scale at the
+target. At \(19\) the pairing has already been taken into
+account, with all cusp possibilities retained. Pairwise
+testing against \(q_0\) can enlarge the surviving set, which
+is harmless. In particular \(P_D\) survives and must be
+assigned to its own group. By \Sec{finite:coarse}, the checks
+in steps four and five force every candidate in that group
+to have the same \emph{marked} reduction as \(P_D\) at
+all \(q\in\mathcal T_D\), including \(q_0\). Merely knowing
+the residual \(j\)-invariant would not justify this conclusion.
+
+\subsection{When to stop adding places}\slabel{finite:census}
+% @source scripts/replay_fields.py check_frobenius.py | Exhaustion of the auxiliary fields and independent reconstruction of the models
+We use one stopping rule for the entire range. Run the five
+tests of \Sec{finite:compare} on an initial segment of the
+eligible primes, starting with at least two. For each centre
+let \(L_D\) be the sum over \(\mathcal T_D\) of the rational
+lower bounds for \(\log q\) in \Sec{det:table}. Stop when
+the tests succeed and, for \emph{every} centre, the
+coefficients of \Eq{det:quadratic} at \(p,j_D\) satisfy
+\begin{equation}\eqn{finite:integer}
+ L_D-a_1-3/10>0,\qquad (L_D-a_1-3/10)^2>4a_0a_2 .
+\end{equation}
+
+There is a short way to certify the stopping point. Fix any
+surviving initial index in the final test. It survives every
+shorter comparison, since its set of matches at \(q\) depends
+only on \(q_0,q\) and that index. Its final \(D\) is still a
+possible match, so any successful shorter test assigns it the
+same \(D\). Its set of forced places is precisely truncated
+to the shorter segment. Thus if dropping the last prime makes
+\Eq{finite:integer} fail for even one \(D\), no earlier
+segment suffices. It is enough to check the proposed segment
+once and perform this last subtraction.
+% @source scripts/certificate.py check_tables.py | Upper determinant coefficients and the last necessary place for each prime
+
+For \(29\le p<211\), every place in the segment is forced
+for every centre. Thus the length is determined already by
+\Eq{finite:integer} with the full sum, before computing any
+torsion points. The lengths lie between four and eight.
+At \(19\) and \(23\) only part of the segment need be forced.
+The lengths are \(54\) and \(19\), with the last prime needed
+for \(D=11\) and \(D=3\), respectively. The supplement gives
+the lengths, the forced sets and the bounds for each centre.
+
+The calculation uses \(279\) fields. The \(341\) surviving
+initial indices give \(258\) groups and \(1753\) triples
+\((p,D,q)\) with \(q\in\mathcal T_D\). The minimum of
+\(L_D-\mathcal U(p,j_D)\), rounded down to twelve places,
+is \(0.345730720256\). It occurs at \(p=61\) for
+\(D=7,8,11,28,43,67\), where the product is
+\(367\cdot733\cdot977\cdot1709=449165783623\).
+
+By \Eq{finite:integer},
+\(\sum_{q\in\mathcal T_D}\log q\ge L_D>\mathcal U(p,j_D)+3/10\).
+A non-CM point in this group would be distinct from \(P_D\)
+and would satisfy the hypotheses of \Sec{det:curve} with
+\(R_0=P_D\) and \(\mathcal T=\mathcal T_D\). This proves
+Proposition~\ref{prop:lower}, the second estimate used in
+\Sec{single:small}.

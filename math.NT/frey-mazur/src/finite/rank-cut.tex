@@ -1,0 +1,207 @@
+\subsection{The same cut on two lists}\label{vfour:slots10}\label{part:products}
+
+Use \eqref{f:P7} and Corollary~\ref{lem:parity-cost}, with
+\(P_0\) the indicated linear map on the 119 coordinates.
+The odd slots are the primes below 211 and the unrestricted
+tail. Order the possible nonzero images by ranks
+\(0,\dots,n-1\). A cover on which \(M_{k_0+1}\) exceeds
+the maximum allowance proves \(k\le k_0\), regardless of
+multiplicities. For an actual increasing list \(s_1,\ldots,s_k\)
+of ranks write \(v_i\) for the image of rank \(i\).
+
+Apply Lemma~\ref{lem:word-cut} to the support of odd
+multiplicity from \eqref{f:P11}, with
+\[
+ v_L=P_0w_X+T_L,\quad v_R=P_0w_Y+Z+T_R,\qquad T_L+T_R=T ,
+\]
+where \(Z,T\) are the projected dyadic and real words.
+Take \(T_L=T\) or \(0\) as prescribed.
+For fixed \(h,k\) generate increasing lists of lengths
+\(h,t=k-h\) in \([0,n-t)\), \([h,n)\) respectively.
+The last rank plus one on the left must be strictly below
+the first rank plus one on the right, using \(0,n+1\) for
+empty lists. Price any missing ranks over ranges containing
+all their possibilities. When no missing rank is charged
+we simply drop its nonnegative price.
+
+\begin{corollary}[Cut in a scaled coordinate]\label{lem:common-cut}
+Let \(L\le X<H\) and \(\xi=\lfloor s_T X/U\rfloor\),
+where \(U=10^6,\ U\le s_T\le4U\). Put
+\(H'=1+\lfloor(\max_T s_T)(H-1)/U\rfloor\le2^{19}\).
+For a table \(W(j,i)\) of integers in \([210,2^{19})\),
+extended with 210, take \(\gamma_r=0\) in \eqref{f:cut}.
+Then the prefix bounds \(\xi\) by
+\(\min(\{H'-1\}\cup\{W(j,s_j):j\le h\})\).
+For a nonempty suffix beginning with \(r\), take
+\(0\le h\le\min(r,k_0-t)\) with
+\begin{equation}
+ \begin{gathered} a=\max(L,1+W(h+1,r))\le \xi\le D(h,r),\\
+ D(h+1,r+1)=\max\{D(h+1,r),\min(D(h,r),W(h+1,r))\}.\end{gathered}
+ \label{f:P13}
+\end{equation}
+where \(D(0,r)=H'-1\) and \(D(h,0)=210\) for \(h>0\).
+If \(h>0\) the last missing prefix rank is at most
+\(\max\{j<r: W(h,j)\ge a\}\).
+\end{corollary}
+\begin{proof}
+\(D(h,r)\) is the largest acceptable integer in \([210,H')\)
+for some length \(h\) prefix below \(r\), with 210 also
+representing an empty family. Indeed each prefix accepts an
+initial interval, and one either omits the new last rank or
+appends it. Since \(\xi\ge211\), the convention is harmless.
+Failure at \(r\) gives the lower bound and the last accepted
+rank must itself admit \(a\).
+\end{proof}
+
+For an accepted upper endpoint \(b\), require
+\(X\le\lfloor(U(b+1)-1)/s_T\rfloor\).
+For each possible \(h\) on the other side put
+\(l_T=\max(L,\lceil Ua/s_T\rceil)\) and discard \(l_T\ge H\).
+Subtract from the real allowance for every lift of \(T\)
+\[
+   \left\lfloor \lfloor Ux_i\rfloor
+                 \big(b(l_T)-b(L)\big)/U\right\rfloor
+\]
+before maximizing. This follows from \eqref{f:P7} with the
+original logarithms, since \(X\ge l_T\). Maximize the resulting
+endpoint for \(Y\) over admissible missing lengths. With empty
+suffix one may use \(X\ge L\) alone. Use \(s_T=U\) for the
+unscaled cut. At a join require the strict rank boundary and
+the actual failure inequality if a suffix occurs, using the
+very same projected \(T\). Also check \(h+t\le k_0\), \(X>Y\),
+\(XY<C\) and coprimality. These rules exhibit one common
+split for every actual support even if the thresholds have
+no monotonicity.
+% @source gates11.py scale18.py gate13.hpp | The common cut and the mark-dependent coordinate
+
+\subsubsection{Endpoints from partial ranks and marks}\label{vfour:joint11}
+
+In \eqref{f:P10} take \(m_i\) to be the maximum allowance of
+row \(i\) on its cells after the preceding subtraction and
+the least dyadic charge, and \(a_i\) its assignment cost.
+Take the rate for the product being bounded, dropping the other
+nonnegative increment. When only the suffix is known, one
+may use \eqref{f:P16} with its \(t\) ranks restricted to
+ranks at least the smallest possible first suffix rank.
+This preliminary cost can eliminate a cell, but is never
+added to another price of these slots. Use the missing-prefix range from \eqref{f:P13}
+when charging the earlier ranks. Drop cells on which a row
+already fails at the corner with \(M_k\).
+The following choices of the losses \(n_j\) in \eqref{f:P10}
+all apply to the same inequality.
+\begin{itemize}
+\item The loss from a projected dyadic mark is the minimum
+on its fibre less the unrestricted minimum.
+\item For the real allowance use the row maximum less the
+maximum on the cell, then the loss to the projected real
+mark on that cell. The latter can be minimized over the
+assigned cells. Alternatively use one loss down to the
+maximum on that cell in that fibre. When both marks are
+transferred take both losses, each once.
+\end{itemize}
+Denote the first floor by \(m_{ri}\) for partial list \(r\)
+and the subtracted floors by \(o_{ic},f_{iz}\), with \(c\)
+the cell and \(z\) the indicated projected mark. In the joint
+case \(o\) also depends on \(T\). Truncate each subtraction at
+\(1.15\cdot10^9\), since the first term is at most \(1040U\).
+For a negative first term use \(-1\) as an exclusion.
+For valid rows \(I(c)\) the bound used is
+\begin{equation}
+ \max\{-1,\min(16U,\max_c\min_{i\in I(c)}
+                   (m_{ri}-o_{ic}-f_{iz}))\}. \label{f:P14}
+\end{equation}
+It suffices also to choose the row minimizing the first
+two terms before learning \(z\), keeping the maximum over
+cells with that choice. For the exact minimum, discard a
+cell at a negative partial result, visit marks through
+\(f_{iz}\le m_{ri}-o_{ic}\) in the chosen row, and stop
+a cell once any valid row reaches or improves the existing
+upper endpoint from another cell for that mark (that is,
+gives a value no greater than the existing maximum).
+For the suffix, offset columns with \(-1\) at unavailable
+rows can be ordered componentwise. A smaller column has
+fewer constraints and smaller losses on common rows, so
+dominates the larger in this maximum.
+% @source envelope10.py slot10.cpp prune11.py react11.cpp both12.py | Losses before and after the mark is known
+
+For a prefix of length \(h\) there is also a bound
+before specifying ranks. On each cell and original real
+mark subtract the corner charge, least dyadic price and
+\(M_h\). With remainder \(s\) and \(r=\lfloor Ux_i\rfloor\),
+use \(-1\) for \(s<0\), \(16U\) for \(s\ge0,r=0\), and
+\(\lfloor U\min(s,16r)/r\rfloor\) otherwise. Indeed
+\(rA\le Us\). Take the minimum over valid rows \emph{before}
+maximizing over cells and lifts of \(T\).
+% @source cell11.py charge11.py | Common lift and the exchange minimum
+
+\paragraph{Pruning suffixes.}
+For a suffix of length \(t>0\), let the \(h\) missing
+ranks be below \(u\). By the equality case of \eqref{f:P11}
+use \(e_i=\min_\ell(a_{i\ell}-\min(v,b_\ell))\).
+For a beginning \(r=a_1<\cdots<a_j\) a lower assignment price is
+\begin{equation}
+ M_k+h\min_{i<u}e_i+\sum_{b=1}^j e_{a_b}
+                 +s_{t-j}\big((e_i)_{i>a_j}\big) . \label{f:P25}
+\end{equation}
+Omit the second term for \(h=0\). Indeed the unassigned
+suffix ranks must be distinct. Compute the last minimum
+by taking or omitting the next rank, with zero cost for
+zero remaining entries and infinity for insufficient ranks.
+In row \(i\), substitute this lower bound \(L_i\) for \(a_i\)
+and drop the unknown mark loss. For a required logarithmic
+increment \(l\) it is necessary that
+\(q_i-L_i\ge\lceil d_i(l+o_{ic})/U\rceil\).
+Discard all continuations only if every cell fails, and
+take the union over missing-prefix alternatives. This
+proves the completeness of the recursion on increasing
+ranks before \eqref{f:P14} is reapplied.
+% @source thin14.cpp | The bound on all continuations
+
+\subsubsection{Recovering every equality}\label{vfour:route11}
+
+Check the six components of \S\ref{vfour:orderedseven} on
+the lists. For every \(u\) and each part of a partition of
+the eight \(v\)'s generate all eligible rotations. The
+components have period dividing seven. Products in cost
+order give address prefixes \(119j+r<119j_0\),
+\(0\le r<119\), since no cutoff separates rotations of
+one input. Count a zero word once. In decreasing endpoint
+order the prefixes never grow. Apply the exhaustion rule
+of \S\ref{vfour:commonprices} first to the high bits of
+the sum and then to the low residues, restoring all
+original labels and rotations. 
+
+\paragraph{Application to the two intervals.}\label{vfour:both12}
+Of the \(39\) rectangles in \S\ref{vfour:stacks}, one
+closes by a scalar bound. In \(25\) use
+Corollary~\ref{lem:common-cut} with \(T_L=T\), in the
+other \(13\) use \(k\le1,\ T_L=h=0\). In the latter
+partition the first catalogue by at most three further
+bits, checking the full projection and the disjoint
+exhaustive partition on rotations. After joining use
+\eqref{f:P24}, the cyclic test with all \(128\) lifts
+and \S\ref{part:terminal}.
+% @source meet10.cpp meet11.cpp chunk12.hpp wide12.hpp turn19.hpp bitmap14.hpp | Equality of the keys and recovery of whole fibres
+
+If a rank table fills, keep the length and boundary but
+replace the lower charge by zero. No equality may be lost
+for lack of space.
+% @source gate13.hpp thin14.cpp both12.py | Capped list costs and the two address formats
+
+\paragraph{The twelve rectangles for \(\boldsymbol{dd}\).}
+For consecutive endpoints \(a,b\) in
+\[
+\begin{gathered}
+ 47053,\ 109691,\ 121769,\ 140149,\ 167857,\ 181879,\ 205109,\\
+ 214127,\ 220651,\ 225481,\ 230669,\ 233179,\ 500000
+\end{gathered}
+\]
+take \(a\le X<b,\ 47053\le Y<\min(b,\lceil C/a\rceil)\),
+as \(Y<X\) and \(XY<C\). By the slot minima the first
+three rectangles require \(k=0,1\), the next eight only
+\(k=0\), and the last none. Verify this on each
+rectangle at its first excluded size. With \(h=0,T_L=T\)
+choose the comparison before fixing the mark on both
+sides of \eqref{f:P14}. The fourteen joins leave no
+tuple after the cyclic test.
+% @source scan10.py rules10.py meet10.cpp | The fourteen joins on the twelve rectangles in paired10

@@ -1,0 +1,43 @@
+\subsection{The spectral height input and the three charts}
+\label{vfour:spectral}
+
+We use \Eq{core:heights} and \Eq{2.1}. On each end we
+select one of the three height estimates, called charts
+\(0,1,2\) in order of increasing degree \(12,24,120\).
+The ends may use different charts on the same real box.
+% @source profile.sh | Reconstitution of the three height tables from the spectral calculations
+Write \(t=j/1728=V/N,\ U=N-V,\ b=\operatorname{den}(j)\),
+\(m=(-\nu_\ell j)_+\) and \(\delta_\ell=\nu_\ell(N/b)\).
+Thus \(H-H'=\sum_\ell\delta_\ell\log\ell\) on this end.
+In the notation for finite relations the height estimate reads
+\begin{equation}
+ H\le C(d)+\sum_\ell (f_\ell-c_\ell)\log\ell,\quad
+ f_\ell=[\ell\ge5]\big(
+ u[\nu_\ell U=1]+v[\nu_\ell V=1]+j_*[\nu_\ell V=2]+w(m)\big).
+ \label{f:S3}
+\end{equation}
+Take \((u,v,j_*)=(u_0,v_0,j_2)\), the pole charge \(w\) and
+the discounts \(c_\ell\) together from \Sec{height:tables}.
+In particular \(w(m)=0\) for \(m\ge311\) even at \(p<311\).
+
+We record two refinements of
+the first chart only in the projectively unramified
+supersingular cases. The coefficient at $2$ for $\nu_2 j\ge12$
+can be taken to be $25$. The content of the Legendre equation
+is then divisible by $4$, giving $2A/D>25$. At $3$ with
+$\nu_3 t=0$, $\nu_3(1-t)\ge3$ and good reduction after a
+quadratic twist the discount can be taken to be $28.39$.
+Indeed the two-division points and the square roots of their
+unit cross ratios are unramified. The one-layer rule of
+Section~\ref{s:2.4} removes the zero-weight loss, giving $24B/D$
+with $B=1/.88-1/1.12$. These two refinements use only the
+stated rows. In the coarse estimate it suffices to use
+$110+43\log2+29\log3+4\log5<198$ if $H\le110$, as these
+are upper bounds for all the discounts at $2,3,5$.
+Only after both $H'_i>110$ are established will we use the
+more precise shallow intercepts.
+
+For the real calculations, including the two small-depth
+ranges and the intercepts at the endpoints, we use
+\Sec{height:edges}. When \(H'>110\) the height hypotheses
+there follow from \(H\ge H'\).

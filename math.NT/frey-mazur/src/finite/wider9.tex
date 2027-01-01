@@ -1,0 +1,203 @@
+\subsection{A change of spectral bands}\label{vfour:width}
+
+\begin{lemma}[Transfer on a fixed end]\label{lem:transfer}
+In \eqref{f:S3} put \(B_\ell=f_\ell-c_\ell\), allowing the
+upper charge \(r_\ell w(p)\) for an unmatched order \(pr_\ell\)
+as in \eqref{f:PS2}. Take \(r_\ell=0\) elsewhere.
+Let stars distinguish a second complete bound on the same end.
+Suppose \(q\ge1\) and, on each allowed local choice,
+\[
+     (q-1)m+B_\ell-q B_\ell^*
+        \ \ge\ \Delta r_\ell+h_\ell-\eta_\ell,
+ \qquad \sum_\ell\eta_\ell\log\ell\le\delta .
+\]
+Then one may keep the original entries and replace \(C(d)\) by
+\begin{equation}
+       qC^*(d)-(q-1)d+\delta-\Delta x ,\qquad
+       x=\sum_\ell r_\ell\log\ell . \label{f:WB2}
+\end{equation}
+In addition one may increase the local payment by
+\(h_\ell+(q-1)\delta_\ell\), where \(\delta_\ell=\nu_\ell(N)-m\).
+\end{lemma}
+\begin{proof}
+Multiply the starred bound by \(q\), and subtract
+\((q-1)H=(q-1)(d+\sum_\ell(m+\delta_\ell)\log\ell)\)
+on both sides.
+\end{proof}
+
+For a whole region a lower bound on \(x\) (or \(y\) at the
+other end) suffices if \(\Delta\ge0\). One can also assign
+separate coefficients to the two bounds in \eqref{f:PS2},
+adding them for the centre and graph tests, with total
+weight two across both ends. In that case add \(\Delta\)
+to the corresponding single slope and count it only there.
+Keep \(h_\ell\) on its own ordered column until after taking
+the weighted sum. The rule applies also in \eqref{f:PS3}.
+
+\subsubsection{Three quartic tables for both multipliers}\label{vfour:extendednine}
+For \(24^*,120^*,120^{**}\) use \Sec{quartic:bands}
+with the same flags and polynomials as for the unstarred
+tables. Recompute \(A,M,B,J,\Phi,G\) with the actual
+multiplicities. This includes the reflected terms and
+same-frequency costs. At different frequencies use \(n_hn_l\)
+in the overlap cost, \(n_h\) in the unramified gain.
+In \Eq{5.1}--\Eq{5.2} take \(P_0=311\) for
+\(F=F_6+F_{18}\) at \(k=6\), \(F=0\) at \(k=30\).
+At \(\ell\mid k\) take the maximum of the applicable local
+costs before rounding up to \(10^{-10}\). The common
+\(F_{18}/4\) subtraction at three cancels in discounts.
+
+% @source wkernel9.py wbands9.py | New bands and kernel. Use bounds with the final axis terms at 311 for k=6.
+The two \(k=30\) systems have the same counts. We give
+lower bounds for \(D\) and the margin in \Eq{5.1} at height
+\(110\), followed by \(q,\delta\) of Lemma~\ref{lem:transfer}
+and the choice of \(\Delta\) at \(239\).
+\[
+\begin{array}{c|rrr|rr|rrr}
+ &\text{rows}&\text{pieces}&\text{double}&D&\text{margin}
+ &q&\delta&\Delta(239)\\\hline
+ 24^*&96&124&14&.76856754&29.35&1.02687&.1818973&6.2205496\\
+ 120^*&1302&1338&18&3.50949101&65.51&1.01056&.0533157&2.5238399\\
+ 120^{**}&1302&1338&18&4.12248999&65.46&1.00017&.0312830&.0406299
+\end{array}
+\]
+For example, at \(k=6\) the mass of the double bands
+satisfies \(B\ge .438641082318\), and at \(P_0=311\)
+the numerator charge is \(u\le6.848705759245\).
+Thus \(D=12B/u>.76856754\). At \(k=30\) the cutoff
+does not enter \(D\).
+
+Write \(C_k^*(d)\) for \eqref{f:S4} on the new bands,
+using \S\ref{vfour:threecentres} for \(d\ge16\).
+
+\paragraph{Local verification.}
+All three scaled numerator charges fit within the old bounds.
+For \(1\le m\le311\) check
+\begin{equation}
+             g(m)=q(m-w^*(m))-(m-w(m))>0. \label{f:WB1}
+\end{equation}
+At \(k=6\) use the two truncated axis integrals at \(6/m,18/m\)
+as in \eqref{f:S3}, and at \(k=30\) take
+\(w^*(m)=u^*((30-m)_++(90-m)_+)/60\).
+Beyond \(311\) use \(g(m)=(q-1)m\), also when both charges
+are removed by divisibility. Do not assume this saving in the
+undistinguished tail or at five on either degree-\(120\) chart.
+For either sign and every \(p\ge211\) we may take
+\[
+ \Delta=\min\{g(p),(q-1)p\}\ \ge\
+ \begin{cases}
+   5.37&24^*,\\
+   2.228&120^*,\\
+   .0358&120^{**}.
+ \end{cases}
+\]
+Indeed the check of \eqref{f:WB1} gives the first lower
+bound for \(211\le m\le311\), and both degree-\(120\) prices
+vanish already at \(90\). At order \(pr\) the gain over
+\(r w(p)\) is at least \(r\Delta\) since \(pr>311\)
+for \(r>1\). The same reasoning permits the exact zero
+price at even multiplicity. The last column of the table
+rounds \(\Delta\) down.
+
+At $2,3,5$ compare each old discount to $q$ times the
+corresponding new one. For the polar alternatives allow
+the additional $(q-1)m$, ignoring any further benefit from
+$\nu_\ell(N)-m$. The two and three formulas in
+Section~\ref{vfour:smallplaces} apply with the new bands.
+For $k=6$ compare the two chord prices at all fourteen
+knots and check the constant from $993$ separately.
+The new lower price on a segment is concave and
+nondecreasing, so the endpoints suffice. Also compare the
+unit discounts used when the order is divisible by the prime.
+For $k=30$ the scaled slope $120qB/D$ exceeds $14.28$.
+Thus the two linear improvements can be kept, after allowing
+for the base and long-pole discounts. In each comparison
+the geometry of the type at $2$ is unchanged.
+Take the maximum shortfall, including zero, separately
+for each prime and multiply by its logarithm. Their sum is bounded by \(\delta\) in the table.
+% @source widen9.py | Sum of the maximal losses at the finite places
+
+Thus one can take \(h_\ell=0\) everywhere. For independent
+coefficients we can retain more. At a matched order \(m\) use
+\[
+ h_\ell=\begin{cases}
+      g(m)&\ell\ge5,\\
+      (q-1)(m-M)_+&\ell=2,3,
+ \end{cases}\qquad M=993\ (k=6),\quad M=180\ (k=30).
+\]
+Indeed the discounts at five were compared separately.
+At two and three the old discounts are constant on each
+divisibility class from \(M\) on, and the new ones are
+nondecreasing there, so the excess linear term is available.
+The next subsection can improve the complete price on the same
+column. Take the larger bound, including the original price once.
+% @source extended9.py | Combining complete spectra in the original columns
+
+\paragraph{Real comparison.}
+Both the old and the new real upper functions
+are convex on their common domain. Each has its own
+affine chord on the depth interval. Take their lower
+envelope, then the nonnegative weighted sum over charts
+on the given curve, and include the affine depth terms.
+The maximum occurs at an endpoint or at an intersection
+of two chords for a single chart. The intersection
+parameters are rational and all of them are tested.
+% @source change9.py | Lower envelopes of the original and modified chords
+This argument uses one and the same real depth in
+all comparisons on that curve.
+
+\paragraph{Actual roots at moderate depth.}
+
+The degree-$24$ norm estimate of
+Section~\ref{vfour:spectral} works for either band system
+with the primitive polynomials for that system. For
+$0\le d\le16$ in the second shallow range or beyond, take
+the two real roots $-\sigma x,-\sigma y$ and the modulus
+$h$ of the conjugate pair as there. The negative sign is
+needed only for $d\ge1/2$. The larger root is bracketed
+by $128$ throughout, by substitution at $d=16$. Write $a$
+for a member of the pair. Vieta's formulas give
+\[
+ \operatorname{Re}a=2/3+\sigma(x+y)/2,\qquad
+ (\operatorname{Im}a)^2=h^2-(\operatorname{Re}a)^2,\qquad
+ h^2=(729xy)^{-1}.
+\]
+The two moduli of polynomial values on the pair are
+unchanged on conjugation. Use the positive square root of
+the nonnegative interval for the squared imaginary part.
+On each root of modulus at most one, use the smaller of
+the coefficient majorant and the modulus of the actual
+polynomial evaluated on the resulting complex interval.
+Use inversion if the entire modulus interval is above one.
+If it meets one use the coefficient majorant at one.
+At the double roots use continuity. These operations apply
+to both the polynomial and its reverse.
+
+For the Mahler term, if $h>1$, the expression becomes
+\[
+ -\log x-d+\log^+(1/y).
+\]
+Use the exact identity
+\[
+ -\log x-d=\log64+\log(1-[\sigma=-1]e^{-d})
+             -3\log(1+9\sigma x)-\log(1+\sigma x).
+\]
+If $h\le1$ the term is $\log729-d+\log^+y$.
+Take the larger of the two upper bounds and intersect with
+the earlier bound.
+% @source signed9.py | Enclosures of the signed roots and rational supporting lines, routine affine9
+Use a closed mesh of width \(1/16\) with certified root
+brackets and upper values valid throughout each interval.
+The changed chart also includes $-(q-1)d$, using the
+left endpoint here. This is a constant bound on each
+interval, so no interpolation across a change of root
+orientation is needed.
+
+For a fixed outer interval $[a,b]$ we can retain an affine
+bound on the same depth. For each closed mesh interval
+$[u,v]$ with constant bound $h$ list $(u,h),(v,h)$.
+A supporting line of their upper convex hull over $(a+b)/2$
+is sufficient. Check by rational arithmetic that both its
+endpoint values on each \([u,v]\)
+are at least $h$. Consequently the line holds between the
+endpoints, even for a discontinuous choice of majorant.

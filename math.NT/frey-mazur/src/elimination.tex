@@ -1,0 +1,134 @@
+\section{Two ways of using a common kernel}\slabel{elimination}
+We prove bounds for the left side of \Eq{2.2}, first by
+eliminating one column at a time, then by retaining congruences
+to several powers of the residue characteristic. In both arguments
+the input is shared by an entire component. Choosing a new input
+at each frequency would remove the gains from the other requests.
+The two bounds on a given set of requests may be compared, but
+their gains cannot simply be added.
+
+\subsection{An elimination bound including second layers}\slabel{2.5}
+Fix a place, base frequency and component. Use the units of
+\(\nu_i\) from \Sec{2.3}, so all depths include division by
+\(q_i\). Write \(c_i=1/(e_\ell q_i)\), with \(e_\ell\) the
+ramification index of the coefficient field here. In each row
+we may remove a common scalar, adding its valuation separately
+for every layer. For the remaining row write \(A_i,B_i\)
+for the shifted coordinates after evaluation and \(a_i,b_i\)
+for lower bounds on their depths. Where \(n_i=2\), write the
+row modulo \(\eta_i^2\) as
+\[
+  ([A_i]_i,[B_i]_i)+\eta_i([A_i']_i,[B_i']_i).
+\]
+We allow denominators in the thickening. Suppose
+\begin{equation}
+ \nu_i(A_i B_i'-B_i A_i')\ge d_i,\qquad d_i\le a_i+b_i-c_i .        \eqn{two:condition}
+\end{equation}
+We can always decrease the bound to satisfy the second condition.
+
+\begin{lemma}\label{lem:columns}
+For \(m_i,t_i\ge0\) integers with \(m_i+t_i=n_i\), set
+\(U_i=m_i a_i+t_i b_i\), except that \(U_i=d_i\) for \(m_i=t_i=1\).
+The pivot sum is at least
+\begin{equation}\eqn{2.6}
+       \min\left\{\sum_i U_i+\sum_{i<h}T_{ih}(m_i m_h+t_i t_h)\right\},
+\end{equation}
+the minimum being over these allocations of the layers.
+\end{lemma}
+\begin{proof}
+Induct on the number of remaining layers. If necessary interchange
+the columns and bounds. Choose \(i\) with
+\(\Delta_i=\nu_i(B_i)-\nu_i(A_i)\) largest and nonnegative,
+using infinity for a zero coordinate. Set
+\(r=B_i/A_i,\ \alpha=\nu_i(A_i)\ge a_i\). Read the pivot
+\(\alpha\), substituting
+\[
+                         X=\eta_i Z-[r]_iY .
+\]
+For another slot \(h\) the new coordinates are \(At,B-Au\), with
+\(A=A_h,\ B=B_h,\ t=\theta_h\eta_i,\ u=\theta_h[r]_i\).
+The maximality of \(\Delta_i\) gives
+\(\nu_h(Au)\ge\nu_h(B)\), including the zero cases, so the
+new lower bounds are \(a_h+T_{hi},b_h\).
+
+If \(n_h=2\), write \(t',u'\) for the first-order terms of
+\(\eta_i,[r]_i\) at \(h\). Their respective depths are at least
+zero and \(\nu_i(r)\). Indeed a shifted bracket is a bracket of
+its value with the transported roots. Changing brackets of the
+same value introduces a first-order error of at least its depth.
+On adding brackets the error is at least the minimum depth of
+the summands, by first extracting a common bracket. This works
+also for negative depths in the thickening. Up to errors of
+depth at least \(a_h+b_h+T_{hi}\), the new determinant is
+\[
+     t(AB'-BA')-A(B-Au)t'-A^2tu' .
+\]
+The three terms have depths at least \(d_h+T_{hi},a_h+b_h\)
+and \(a_h+b_h+T_{hi}\). When a value vanishes we retain its
+first-order coefficient in the determinant. Since
+\(T_{hi}\le c_h\), we may take \(d_h+T_{hi}\) as new bound,
+still satisfying \Eq{two:condition}.
+
+If \(i\) has a second layer, it becomes a first-layer request
+with first entry of depth \(\alpha\), and second entry of depth
+at least \(d_i-\alpha\). The latter follows from \(B'_i-rA'_i\),
+since a change of compatible brackets adds an error of depth at
+least \(b_i\). Thus choosing the first column again gives at least
+\(2\alpha\ge2a_i\) for the two readings, and changing columns
+gives at least \(d_i\). By induction every other slot contributes
+the extra contact \(T_{hi}\) once for each of its layers assigned
+to the first column. This accounts for the first reading of \(i\).
+The induction counts contacts with any remaining layer of \(i\).
+We obtain the minimum with the first reading of \(i\) constrained
+to the first column. Here the contact between two readings
+of the same slot is never included. Its possible loss has
+already entered through \(d_i\). Removing the constraint proves \Eq{2.6}.
+All these changes of order are allowed by \Sec{2.3}.
+\end{proof}
+
+We can also apply the lemma to all first layers alone and add the
+isolated second-layer bounds of \Sec{2.4}. To evaluate the minimum
+sort the \(q_i\) in nondecreasing order, allowing ties. Given
+cumulative counts \(a,b\) in the two columns, the increment for
+the choice \(m_i,t_i\) is
+\[
+                    U_i+(am_i+bt_i)c_i .
+\]
+Keep the least cost for each new count, starting at \((0,0)\)
+with cost zero. For the integration, split \([1,\ell)\) at every
+band endpoint divided by a power of \(\ell\) that lies in this
+range. A constant on \([l,h]\) has mass \(1/l-1/h\). For costs
+affine on a further subdivision the minimum is concave there,
+so a lower bound is obtained by integrating the chord. For
+endpoint values \(v,w\) the integral of this chord is
+\begin{equation}
+ v(1/l-1/h)+\frac{w-v}{h-l}\big(\log(h/l)+l/h-1\big).              \eqn{integral:chord}
+\end{equation}
+
+\smallskip\noindent
+\emph{An independent computation of the minimum.}
+For a check on the recurrence put
+\[
+ f_n(a)=\binom a2+\binom{n-a}2,\quad
+ N_j=\sum_{i\le j}n_i,\qquad X_j=\sum_{i\le j}m_i .
+\]
+With \(c_{j+1}=0\) after the last slot, the objective is
+\[
+ \sum_j\big(U_j-c_j f_{n_j}(m_j)\big)
+                  +\sum_j(c_j-c_{j+1})f_{N_j}(X_j).
+\]
+Indeed each pair in different slots first occurs in the prefix
+ending at the later slot. The first sum removes pairs in the
+same slot. For two layers the two successive differences of
+\(U_j-c_j f_{n_j}\) as \(m_j\) increases are
+\(d_j-2b_j+c_j,\ 2a_j-d_j-c_j\), in increasing order by
+\Eq{two:condition}. To convolve two such convex lists, merge
+their differences in increasing order. The smallest \(r\) of the
+merged differences can be taken in two prefixes of total length
+\(r\), keeping the original order at ties. Then add
+\((c_j-c_{j+1})(2r-N_j-1)\) to the \(r\)-th difference,
+\(1\le r\le N_j\), for the second sum at step \(j\).
+The list stays convex. At the end take the value at zero and
+add all negative differences. Keeping the origin of each difference
+gives an allocation attaining the minimum.
+% @source large/marginal.py | Convex convolution by merging marginal costs

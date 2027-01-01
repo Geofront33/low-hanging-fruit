@@ -1,0 +1,198 @@
+\subsection{The real marking and the three translation sums}
+\label{vfour:translations}
+
+Consider two actual real points before any circular average.
+The two primitive eigendirections of complex conjugation in
+each period lattice span a sublattice of index $s,t\in\{1,2\}$
+respectively. Indeed twice every period belongs to their sum,
+and neither of the two primitive periods can be halved in the
+lattice. In index two one adds half the sum. In suitable orders
+write the ratios of lengths as $sv,tw\ge1$. For a rectangular
+lattice $v\ge1$ is the standard imaginary part. In index two
+use $\langle1,(1+iR)/2\rangle$, $R=2v\ge1$. If $R<\sqrt3$,
+inversion with a translation gives standard imaginary part
+$2R/(1+R^2)$ and $1/2\le v<\sqrt3/2$. Otherwise $v$ is already
+the standard imaginary part. The same conventions apply at the
+second end. For the wave cost use the standard representatives.
+The lower limit $1/2$ in a translation sum does not change the
+lower limit $.866$ there.
+
+Order the axes of one lattice to agree with the other under
+the real involution, with $o=1$ for equal and $o=-1$ for
+opposite orders by length. The matrix on the two primitive
+bases is $t^{-1}\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$
+with integral entries in its numerator. In the following
+display $h$ is the degree and $r$ is the hyperbolic distance
+used in \eqref{f:W4}. Rescale the two rectangular bases to unit area.
+The determinant and the squared norm of this real matrix in
+these coordinates give
+\begin{equation}
+ x=tw/(sv)^o,\quad y=tw(sv)^o,\quad T=sth=ad-bc,\qquad
+ f=\operatorname{sech}r=\frac{2T}{a^2/x+b^2/y+c^2y+d^2x}.
+ \label{f:TR1}
+\end{equation}
+Here one may take $o=-1$ by rotating one rectangular basis by
+a quarter turn when the long axes correspond to opposite
+eigenvalues. The index-two integrality conditions, obtained
+by mapping the two periods and, when present, half their sum,
+are
+\[
+ \begin{array}{c|l}
+ t=2&a=c,\ b=d\pmod2\\
+ s=2&a+b=c+d=0\pmod2\\
+ s=t=2&a+b=c+d\pmod4 .
+ \end{array}
+\]
+On the two eigenlines the fixed marking is diagonal modulo
+$p$. Write $\lambda$ for the ratio of its diagonal entries.
+The determinant character in the primitive bases gives
+$\chi_p(st\lambda)=\eps$. For a scalar term require
+$b=c=0$ and $a=\lambda d$ modulo $p$, and for a trace-zero
+term require $a=-\lambda d$ modulo $p$. These alternatives
+come from comparing the matrix to the given marking. They
+hold simultaneously with the integrality conditions. Take
+the smaller total over the two relative positions and over
+the possible marks only after summing. Interchange of the
+curves corresponds to adjunction and inversion of the ratio.
+One may restrict to $s\le t$ on trying both assignments of
+the unequal indices to the two intervals.
+
+\paragraph{Zero entries.}
+There are three disjoint families, each modulo overall sign.
+For positive $a,d$ with $ad=T$, use the terms with $bc=0$.
+The free entry is divisible by $p$ in the scalar part with
+$\lambda=a/d$, and arbitrary in the trace-zero part with
+$\lambda=-a/d$. For the remaining family take positive
+$b,-c$ with $-bc=T$ and $ad=0$. Use the trace-zero part
+with the free entry divisible by $p$, for every mark.
+Double zeros are counted once. The parity restrictions above
+give, by reading four consecutive residues of the free index,
+either no terms, $L\mathbf Z$, or $L(\mathbf Z+1/2)$, with
+$L$ the initial step times $1,2$ or $4$.
+
+Write $f=2T/(u+Qn^2)$ along one such progression of entries
+$n$. For $z=\pi\sqrt{u/Q}/L$ the two full sums are
+$(2T/u)z\coth z$ and $(2T/u)z\tanh z$ by the partial
+fractions of the hyperbolic cotangent. In the first case we
+subtract $2T/u$ if the origin is accounted for separately.
+The number of terms with $f>e$ is at most
+$1+2\sqrt{2T/(Qe)}/L$. Apply \eqref{f:W4} with
+$g=\operatorname{atanh} f$. Integrating that count up to
+$\delta$ bounds the total deduction for replacing $f$ by
+$(f-\delta)_+$ by
+\begin{equation}
+       \delta+4\sqrt{2T\delta/Q}/L . \label{f:TR2}
+\end{equation}
+Here and below use the $\delta$ for the part of the graph in
+question. The smallest $Q$ on the whole interval suffices.
+At an origin counted once we can also add
+$\operatorname{atanh} f-f$, evaluated at a lower bound for
+$f$. This follows directly by subtracting $\min(f,\delta)$
+from $g$. This extra term at the origin is optional.
+Multiply the entire lower bound by $79/80$.
+
+\paragraph{Interpolation in the periods.}\label{vfour:periodinterp}
+In either log period variable $z'$ the summands before the
+deduction are positive multiples of
+$(A e^{z'}+B e^{-z'})^{-1}$, with second derivative at most
+the function itself. A sum on a rectangle
+$[l,h]\times[m,n]$ is therefore at least its smallest
+corner value times
+\[
+       \frac{2\sqrt{lh}}{l+h}\frac{2\sqrt{mn}}{m+n}.
+\]
+For a finite sum this follows in one variable by comparison
+with the solution of $u''=u$ with equal end values, and then
+in the other. Take increasing finite sums for the infinite
+series. Apply \eqref{f:TR2} after this interpolation. One can take
+the extra origin term separately since the minimum of
+$2T/(a^2/x+d^2x)$ on an interval of $x$ occurs at an endpoint,
+and likewise for $y$.
+
+% @source axisreturn.py axissum.cpp | Translation sums on the two real axes
+For integer summation round $u$ down to multiples of $2^{-12}$
+in $z$, and $2T/u$ independently down to multiples of $2^{-44}$
+in the prefactor. Both $z\coth z-1$ and $z\tanh z$ increase.
+Use $3.1415926$ for $\pi$, a lower mesh of step $1/500$ to
+$10$, then $z-1$ and $z-10^{-7}$ respectively, since
+$2z/(e^{2z}+1)\le20/(e^{20}+1)$ for $z\ge10$. In the extra
+origin term round the lower bound for $f$ down to thousandths
+and cap it at $.999$. The factor for interpolation is rounded
+down to eight decimal places. The square roots in the integer
+formula are corrected by comparison of squares. There are
+fewer than $2^{21}$ summands of sizes below $2^{62}2^{41}$
+in each call, within unsigned 128-bit arithmetic.
+
+\subsubsection{A deep target}
+
+At depth at least $s\ge200$, the ordinate is at least
+$(s+7.4)/(2\pi)$ by Section~\ref{s:wave:disc}. Thus $Y\ge Z$
+with $Z=33,40,52,96,128,160$ for
+$s=200,245,320,600,800,1000$, respectively.
+Fix the other point at $x+iv$, $x=0,1/2$,
+$1<L\le v\le U$. After clearing the target pole, use the wave
+bound on the circle of height $Y_0=33$ and Poisson majorization
+inside, with multiplier $e^{-2\pi|m|(Y-Y_0)/p}$ at frequency $m$.
+
+Normalize the projective marking matrix $P$ for the
+correspondence to have lower row $(0,1)$ or $(1,-x)$.
+Indeed the horizontal eigenvector on the target has preimage
+one of the two eigenlines generated by $(1,0)$ and $(x,1)$.
+Write the lower row as \(g(c,d)\) with \((c,d)=1\).
+Apply \eqref{f:O1}, retaining only the entries of length \(g\).
+Thus for \((c,d)\) equal to \(q\) times the lower row of \(P\)
+modulo \(p\) retain the scalar part when \(h=(gq)^2\det P\).
+Otherwise, for independent rows, retain the trace-zero part.
+In each case \(g\mid h\) and the height and period are
+\[
+       u=\frac{h/g^2}{c^2v+(d+cx)^2/v},\qquad T=p/g .
+\]
+
+Put $a=\sqrt{u^2+Y_0^2}$. The hyperbolic secant in
+\eqref{f:W4} is $2uY_0/(X^2+a^2)$ at horizontal displacement $X$.
+The Poisson semigroup on the line changes the Cauchy scale
+to $a+Y-Y_0\ge Z$, preserving the integral $2\pi uY_0/a$.
+Periodization commutes with this averaging since $p/T=g$ is
+an integer. Minimizing over the phase gives the return
+\begin{equation}
+ \frac{79}{80}
+ \left(\frac{2\pi}{T}\frac{uY_0}{a}\tanh(\pi Z/T)
+ -\delta-4\sqrt{2uY_0\delta}/T\right)_+ . \label{f:TR4}
+\end{equation}
+The deduction follows by the same superlevel-set computation
+as \eqref{f:TR2}, uniformly in phase. No further translation return
+is added here.
+
+% @source orbit.py | Bounding the image height uniformly over a period interval
+Put
+$u_-=(h/g^2)/(c^2U+(d+cx)^2/L)$, so
+$u_-\le u\le (U/L)u_-$. In the first term of \eqref{f:TR4} use
+$.890u_-$, $.380u_-+.255Y_0$, $.825Y_0$ for $uY_0/a$
+as $u_-/Y_0$ runs through the intervals cut by $1/2,3/2$.
+These bounds follow from monotonicity and concavity of
+$z/\sqrt{1+z^2}$ and its endpoint values. Use $(U/L)u_-$
+in the deduction. Take $g\le70$ and round weights down to
+$10^{-8}$, retaining weights at least $10^{-4}$. Cut the
+denominator of $u_-$ at $30000000$ or $200000$ in the
+parallel or nonparallel case respectively. We may omit nonnegative
+returns or take the positive part after summing over a group.
+% @source orbit.cpp | Sum in a fixed determinant class
+Round reciprocals down and inverse square roots up in units of $10^{-10}$.
+All parallel returns at the same $D$ are added before
+minimizing over the $(p-1)/2$ choices.
+
+\paragraph{A bound on the smaller depth.}
+% @source align72.py | The upper cutoff for the second depth
+With no singles and \(d_1\ge d_2\ge l\ge200\), use the preliminary
+graph with equal weights. By \eqref{f:TR5} there is one trace-zero
+upper right residue per diagonal. Use the two exponents \(l+1\)
+in \S\ref{vfour:boxreal}, for \(l\) integral. Thus
+\[
+ (l+1)p^{-1}\sum_h Z_h\sum_{ij=h}\min(i,j)
+       +2l(1-\alpha_+)\le288+G^{(0)}.
+\]
+Here the intercepts are at most 144 each and \(G^{(0)}\) is the
+wave bound at \((.866,.866)\) with allowance \(16.04\) and times
+\((11/2,4)\), plus the disk cost less the two small-prime reserves.
+The first violating integer bounds \(d_2\) from above. We use
+the full function afresh after this test.

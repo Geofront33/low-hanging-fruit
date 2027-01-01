@@ -1,0 +1,101 @@
+\subsection{Verifying the catalogue of rational lines}
+\label{vfour:catalogue}
+
+Here $p\in\{211,223,227,229,233,239,241\}$, and $q$ is a prime
+in $[191,2^{19})$. We allow $p=q$. A catalogue contains the lines
+$\langle B\rangle$ with $B$ of order $p$ in $C(\mathbf F_q)$
+for one representative of every $\mathbf F_q$-isomorphism class
+of elliptic curves $C$. Keep distinct lines even if an automorphism
+of the model interchanges them. The following certificate avoids
+computing traces for the curves omitted from the catalogue.
+
+Use \(H(d)\) of \S\ref{vfour:classnum}, with positive
+argument for discriminant \(-d\). Dividing each form
+by its content gives the sum of the proper class numbers
+of discriminants \(-d/f^2\) over \(f^2\mid d\), omitting
+nondiscriminants and dividing the contributions at
+\(-3,-4\) by \(3,2\) respectively.
+Define
+\[
+ \mathcal A_q=\{t\in\mathbf Z:t^2<4q,\ t\equiv q+1\pmod p\},
+ \quad M_q=6\sum_{t\in\mathcal A_q} H(4q-t^2).
+\]
+Set $N_q=0$ if $q\not\equiv 1\pmod p$. Otherwise put
+\[
+ N_q=6\sum_{\substack{t\in\mathcal A_q,\ t\ne0\\
+                         t\equiv q+1\pmod {p^2}}}
+                 H((4q-t^2)/p^2).
+\]
+The discriminants here are integers since
+$t^2-4q=(t-q-1)(t+q+1)+(q-1)^2$.
+
+\begin{lemma}[Completeness of the catalogue]\label{lem:cat-full}
+Give a model the weight $12/\#\operatorname{Aut}_{\mathbf F_q} C$.
+List distinct models up to rational isomorphism. On each listed
+model supply either one line or $p+1$ distinct lines, verifying
+the order of their generators. Require the sum of model weights
+over all listed models to equal $M_q$, and the sum restricted
+to models with $p+1$ supplied lines to equal $N_q$. Then all
+models admitting a rational point of order $p$ have been listed
+and all their rational lines have been supplied.
+\end{lemma}
+
+\begin{proof}
+We use the class number formulas of Kaplan and Petrow
+\cite[p.~1, (27)--(28) and Lemmas 2 and 4, pp.~21--22]{KP}.
+Their probability of a singleton is
+$1/(q\#\operatorname{Aut}_{\mathbf F_q} C)$. By Lemma~2
+the weight of the trace-$t$ class, summed over rational
+isomorphism classes, is $6H(4q-t^2)$ when $t^2<4q$.
+Indeed $q$ is prime, $q>3$, and the only trace divisible
+by $q$ is zero, for which the same expression holds.
+Cauchy's theorem and Hasse's bound give precisely
+$\mathcal A_q$ as the traces to retain. This proves the first
+weight identity for the complete set, also when $q=p$.
+
+If $q=p$ a full rational $p$-torsion group would exceed
+the Hasse bound. For $q\ne p$, the Weil pairing requires
+$q\equiv1\pmod p$ for full rational torsion. In this case
+Lemma~4 with $n=p>2$ applies and gives $N_q$ for the total
+weight of such models. These are exactly the models with
+more than one rational line, each having $p+1$ lines.
+Every supplied model and every model with $p+1$ supplied
+lines belongs to the respective set. Since weights are
+strictly positive, both inclusions are equalities.
+\end{proof}
+
+\paragraph{Distinct models and lines.}
+For $z\in\mathbf F_q\setminus\{0,1\}$ use
+$y^2=x^3-3zx+2z$ and its twist by the least positive nonsquare.
+Indeed $j=1728z/(z-1)$ takes each nonspecial invariant once.
+The weight is $6$. For $j=0$ and $1728$ respectively use
+$(a,b)=(0,u)$ and $(u,0)$ in $y^2=x^3+ax+b$.
+Take the first positive representative of each value
+$u^{(q-1)/e}$ with $e=\gcd(6,q-1)$ or $\gcd(4,q-1)$
+respectively. The scaling of short equations gives exactly
+these representatives and weight $12/e$.
+
+% @source verify/catalogue4.cpp | Enumeration, two masses at each prime and line witnesses
+Sieve the whole half-open interval, computing both masses
+at every prime. For \(M_q>0\) require strictly increasing
+pairs (model index, least line abscissa). Use the smaller root
+of a nonzero square as initial ordinate. With \(n=(p-1)/2\)
+form \(B,\ldots,nB\) by the curve law and check
+\[
+ y(iB)\ne0,\quad x(iB)\ge x(B)\quad(1\le i\le n),
+ \qquad (n+1)B=-nB.
+\]
+This proves exact order \(p\). The \(n\) abscissas are
+distinct and exhaust the line off zero, so the minimum
+identifies it uniquely. In particular after doubling,
+addition of \(B\) always has nonzero denominator.
+Use these same ordinates for \S\ref{vfour:law}, allowing
+every cyclic translation. Batching lines at \(239\)
+leaves these tests unchanged.
+
+Check both masses separately at each prime by
+Lemma~\ref{lem:cat-full} and require exact exhaustion
+of the input. The total line weight \(\sum_q(M_q+pN_q)\)
+alone would not suffice.
+% @source verify/catalogue4.cpp | Positive-mass prime count and the weight of lines
+% @source lanes10.hpp | Block verification of the same lines at 239

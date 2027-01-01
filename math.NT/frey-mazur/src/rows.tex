@@ -1,0 +1,103 @@
+\section{Polynomial rows for four auxiliary covers}\slabel{rows}
+
+\subsection{Integral rows with prescribed contact}\slabel{row:family}
+Here and in the height estimates a row denotes a pair of homogeneous
+polynomials, usually written in one variable on the standard affine
+chart. Let \(s\ge2,\ i\ge0,\ r>0\) be integers with \((s,r)=1\).
+Use the primitive vector \((c_j)_{0\le j\le i}\) obtained by dividing
+\[
+ b_j=\binom ij\prod_{n=i-j+1}^i(sn-r)\prod_{n=j+1}^i(sn+r)
+\]
+by the positive gcd \(g\) of its entries. Write
+\[
+ \begin{aligned}
+ P(T)&=\sum_{j=0}^i c_jT^j,& P^*(T)&=T^iP(1/T),\\
+ R(Z)&=Z^rP(Z^s),& S(Z)&=P^*(Z^s),&
+ a&=si+r,& E&=2i+1 .
+ \end{aligned}
+\]
+The first and last coefficients are nonzero, and units at
+\(\ell\mid s\). We also use \((s,r,i)=(6,-1,0)\), with
+\((R,S)=(1,Z),\ a=1,\ E=1\).
+
+\begin{lemma}\label{lem:row}
+The row \((R,S)\) has no base point in characteristic zero.
+At each \(\omega^s=1\) it has contact of order \(E\) with
+\((\omega^r,1)\). For \(r>0\) it has contact of order \(r\)
+with the respective coordinate lines at zero and infinity, and
+\begin{equation}\eqn{Wronskian}
+ R'S-RS'=r c_0 c_i Z^{r-1}(Z^s-1)^{2i}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The exceptional linear row is immediate. Put \(h_j=2sj+r-si\).
+They are nonzero with distinct squares since \(s\nmid r\).
+Multiplying out gives
+\[
+ h_j\prod_{m\ne j}(h_j^2-h_m^2)
+  =(4s)^i(-1)^{i-j} j!(i-j)!\prod_{m=0}^i(r+s(j+m-i)).
+\]
+In the reciprocal sequence the ratio of entry \(j+1\) to entry
+\(j\) is \((i-j)(s(i-j)-r)/((j+1)(s(j+1)+r))=b_{j+1}/b_j\).
+Lagrange interpolation at \(h_j^2\), taking the leading
+coefficient, therefore gives \(\sum c_j h_j^{2n+1}=0\) for
+\(0\le n<i\), and a nonzero sum for \(n=i\). Since
+\[
+ e^{-at/2}(R(e^t)-S(e^t))=2\sum_j c_j\sinh(h_jt/2),
+\]
+the difference has order exactly \(E\) at one. Rotation gives
+the other contacts. The left side of \Eq{Wronskian} thus contains
+\((Z^s-1)^{2i}\), and contains \(Z^{r-1}\) at zero. Its leading
+coefficient gives the identity by degree. If \(S(1)=0\), replacing
+\(R\) by \(R-S\) shows that the order there would be at least
+\(E\), a contradiction. Rotation, the end coefficients and
+\Eq{Wronskian} exclude all other common zeros.
+\end{proof}
+
+\subsection{Translation at a ramified prime}\slabel{row:translation}
+Put \(C_j=[X^j]P(1+X)\) and similarly \(C_j^*\) for \(P^*\).
+Then
+\begin{equation}\eqn{translate}
+ g C_j=\binom ij\prod_{n=i-j+1}^i(sn-r)\,
+                 s^{i-j}\frac{(2i-j)!}{i!},
+\end{equation}
+and \(g C_j^*\) is given by changing \(r\) to \(-r\).
+Indeed, factor out the binomial and the product displayed in
+\Eq{translate} from \(\sum_b\binom{j+b}j b_{j+b}\).
+For \(L=i-j\), dividing the rest by \(s^L L!\) gives
+\([X^L](1+X)^{L-r/s}(1+X)^{i+r/s}=\binom{L+i}L\).
+Reversing the original coefficients interchanges the two products.
+For \(\ell\mid s\), writing \(v(n)=\vord(n!)\), we get
+\begin{equation}\eqn{translate:val}
+ \vord C_j=\vord C_j^*
+      =L\vord s+v(i+L)-v(i-L)-v(L).
+\end{equation}
+In particular this is at least \(L\vord s\), and for even \(s\)
+at least \(2L\) at two, by integrality of
+\(\binom{i+L}{2L}\) and \(\nu_2((2L)!/L!)=L\).
+In the last case \(C_j-C_j^*\) gains one more power of two.
+
+\subsection{The archimedean cost of a row}\slabel{row:cost}
+When \(R,S\) have disjoint supports put
+\[
+      B_{s,r,i}=\frac12\log\left(
+        \sum_{j=0}^a\frac{([Z^j]R)^2}{\binom aj}\right).
+\]
+Reversal gives the same number for \(S\). Applying
+Cauchy--Schwarz on the two disjoint sets of exponents and adding
+gives
+\begin{equation}\eqn{row:norm}
+ \log\|(R(z),S(z))\|_2
+       \le B_{s,r,i}+\frac a2\log(1+|z|^2).
+\end{equation}
+Disjointness holds in our family by the two distinct residues
+modulo \(s\). The same bound holds in the reciprocal chart with
+the homogeneous factor removed.
+For bands of rows with multiplicity \(n=1,2\), use throughout
+\begin{equation}\eqn{row:data}
+ A=\int na\,\dd\mu,\qquad M=\int n\,\dd\mu,\qquad
+ B=\int[n=2]\,\dd\mu,\qquad P=\int n B_{s,r,i}\,\dd\mu.
+\end{equation}
+Integrals include addition over all bands, with the measure
+and frequency convention of \Sec{2.2}. Thus \(B\) counts
+second layers. Here \(P\) includes every copy of a row.

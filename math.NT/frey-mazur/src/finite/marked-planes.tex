@@ -1,0 +1,118 @@
+\subsection{Lower bounds on a plane for a fixed marking}
+\label{vfour:marked-planes}
+
+We describe an optional refinement of the comparison at integral
+places. Here \(5\le\ell<p-1\), \(16\ell<p^2\), \(\ell\ne p\).
+Apply \eqref{f:P1} with weights rounded down.
+In this section the two cutoffs are \(N<p^2\) and \(M<p\).
+The weights vanish outside the respective cutoffs and the scalar
+weights are set to zero for the wrong determinant class.
+These conventions apply both to a corrected finite graph and
+to retained terms of the full radial comparison.
+
+\paragraph{Multiplication of lifts.}
+Normalize \(v(\ell)=1\). If \(f\) lifts modulo the ideal of
+valuation at least \(s\ge1/(\ell-1)\), then \([\ell]f\)
+lifts modulo the ideal of valuation at least \(s+1\).
+Indeed the new depth in \Sec{10.6} is at least
+\(\min(1+s,\ell s)=1+s\). We use this repeatedly with initial
+depth \(1\) or \(1/b\), \(b=2,3\), since \(\ell\ge5\).
+
+\paragraph{Projectively trivial inertia.}
+By \Sec{17.1} use \(H=4\ell-a^2\) for common trace \(a\),
+all reduced forms \(Q=[A,B,C]\) with \(0\le B\le A\le C\)
+and \(4AC-B^2=H\), and every line \(D\) of norm character
+\(\eps\). Reflection allows the sign on \(B\), and the form
+need not be primitive. For this one line take the sum
+\begin{equation}
+ \sum_{(x,y)\ne(0,0)\,/\pm}
+ (1+v_\ell(\gcd(x,y)))\left(
+ W_{Q(x,y)}[(x,y)\in D]+Z_{Q(x,y)}[(x,y)\perp D]\right).
+ \label{f:P2}
+\end{equation}
+The tests in brackets are modulo \(p\). A vector in the
+radical satisfies the second test for every line. The
+unmarked common lift has depth at least one at projectively
+trivial inertia. Thus \eqref{f:P2} is valid for the given line.
+Only now take the minimum over lines and forms.
+
+At \(a=0\), also add the entire \(Z\)-sum with the same
+depths on the second plane of \Sec{17.1}, minimizing separately
+over forms of discriminant \(-4\ell\).
+
+\paragraph{Split centres.}
+For projective inertia order \(b=2,3\) let
+\(O=\mathbf Z[\omega]\) with \(\omega\) of norm one and trace
+\(b-2\). The degree form in this plane is
+\(Q_b=x^2+(b-2)xy+y^2\). At a split prime
+\(\ell\equiv1\pmod{2b}\) opposite orientations are excluded
+by the common Frobenius comparison. Formula \eqref{f:P2} applies
+with initial depth \(1/b\) in place of 1. If both centre
+orders are one, the tangent lift gives another unit of depth
+on the primitive vectors satisfying
+\[
+      x+ry=\lambda(x+ty)\pmod\ell,
+ \qquad r,t\text{ the two roots of }X^2-(b-2)X+1,
+ \quad\lambda\in\mathbf F_\ell^* .
+\]
+Here primitive means that the two coordinates are not both
+divisible by \(\ell\). For any multiple, test the primitive
+part and retain the same additional unit by multiplication of
+lifts. This applies to both terms of \eqref{f:P1}, since the lifting
+equation is a statement about the homomorphism. Minimize the
+combined sum over the same \(D\) and all \(\lambda\).
+When at least one order exceeds one, omit this additional
+unit and apply the smaller charge bound for that case.
+
+\paragraph{Inert centres.}
+Let \(\ell\equiv-1\pmod{2b}\) and let \(\pi\) be Frobenius
+of the common centre. Then \(\pi t=\bar t\pi\) on \(O\),
+\(\pi^2=-\ell\), and
+\[
+ O+O\pi\subset\operatorname{End}(E_{\rm red}),\qquad
+ \deg(x+y\pi)=Q_b(x)+\ell Q_b(y).
+\]
+The sum is direct, since \(\pi\) does not commute with
+\(O\). Its norm formula follows by quaternion conjugation,
+or by polarizing degree and using \(\pi^\vee=-\pi\).
+Modulo \(p\) this orthogonal sum is nondegenerate since
+\(p\nmid 6\ell\), so it gives the full matrix algebra.
+
+In the equal orientation the marking is proportional on
+torsion to \(\beta\), and in the opposite orientation to
+\(\beta\pi\), for some \(\beta\in(O/pO)^*\) satisfying
+\(\bar\beta/\beta\in\mu_{2b}\). This follows by
+intertwining the inertia generators and then the Frobenius
+descent units. Up to a scalar and a unit of \(O\) the two
+possibilities are \(1\) and \(1+\omega\), of norms 1 and
+\(b\). Indeed unit quotients exhaust \(\mu_b\), and
+\(\overline{1+\omega}/(1+\omega)=\omega^{-1}\) supplies
+the other coset. The conjugation-fixed subalgebra is
+\(\mathbf F_p\). Multiplication by the discarded unit is
+an isometry on both copies of \(O\), preserving divisibility
+and all the indicated sums. Discard a possibility of the
+wrong determinant character.
+
+With \(D=\mathbf F_p\beta\), in equal orientation take
+\(S\)-terms on \(x\in D,y=0\), and all \(Z\)-terms with
+\(x\perp D\), leaving \(y\) free. For opposite orientation
+take \(S\)-terms on \(x=0,y\in D\), and all \(Z\)-terms
+with \(y\perp D\), leaving \(x\) free. This is the same
+polarization calculation as before. For the scalar terms
+increase the initial depth \(1/b\) by the common
+\(\ell\)-valuation of the two coordinates. For the second
+sum take just \(1/b\). Count up to simultaneous sign,
+excluding the origin. The use of a suborder requires no
+assertion about the full maximal order.
+
+\paragraph{Finite sums.}
+% @source plane4.cpp | Plane minima and the two integral convolutions
+Round the weights down to multiples of \(10^{-12}\). For reduced forms
+\(2Q\ge A(x^2+y^2)\) and \(4AQ\ge Hy^2\), giving complete
+loop bounds. Both inert trace-zero sums are convolutions of
+two integral binary representation counts with the stated
+linear test on one factor. The factor two is removed at the
+end. All possible
+cases are lower bounds for one simultaneous marking. No
+assumption is made that the restrictions at different
+places can be assigned independently.

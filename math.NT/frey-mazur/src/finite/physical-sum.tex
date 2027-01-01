@@ -1,0 +1,144 @@
+\subsection{One comparison for all pole supports}\label{vfour:physical}
+
+Write \(\mathcal M\) for the matched poles in \eqref{f:L1}. At every other
+pole the order vector is \(p(r_\ell,s_\ell)\) by
+Lemma~\ref{vfour:lines}. Set
+\[
+ x=\sum_{\ell\notin\mathcal M}r_\ell\log\ell,\quad
+ y=\sum_{\ell\notin\mathcal M}s_\ell\log\ell,\quad
+ t=\sum_{\substack{\ell\notin\mathcal M\\r_\ell s_\ell>0}}\log\ell ,
+\]
+using \(r_\ell=s_\ell=0\) at an integral pair. The two
+products \(\exp(x),\exp(y)\) can share primes. Each shared
+prime contributes to \(t\), is \(\pm1\bmod p\), and carries
+one trace-zero translation at \emph{every} positive diagonal.
+In particular \(x,y\ge t\). When \(t=0\) the products are
+the coprime integers \(X,Y\) in \Eq{core:products}.
+
+Fix a closed real box. Give the full spectral estimates on
+the two ends weights \(e_i,f_i\) supported on charts valid
+on the box, and the graphs independent weights \(r_g\),
+all nonnegative and rational. Put
+\[
+\begin{gathered}
+ c=\sum e_i,\quad d=\sum f_i,\quad c+d=2,\qquad
+ A_\pm=\sum_g r_g\alpha_{g,\pm},\quad A=A_+,\\
+ \xi_1=\sum_i e_i(p-w_i(p))-pA,\qquad
+ \xi_2=\sum_i f_i(p-w_i(p))-pA,\\
+ \zeta=\sum_g r_g\sum_{a,b\ge1}Z_{g,ab}\min(a,b).
+\end{gathered}
+\]
+Here \(Z_{g,h}\) is the lower weight of the trace-zero
+correspondence of degree \(h\). At a matched pole with
+orders \((m,n)\), let \(P_g\) be the graph payment and
+let \(b_{i,\ell}(m)\) include the denominator correction,
+discounts and negative pole charge. Use the lower entry
+\begin{equation}
+ P_\ell=\sum_g r_gP_g-A(m+n)
+     +\sum_i\bigl(e_i(m+b_{i,\ell}(m))+
+                  f_i(n+b_{i,\ell}(n))\bigr). \label{f:PS1}
+\end{equation}
+At an integral pair use the graph payment plus the analogous
+spectral corrections less the numerator charges. Write
+\(\sum'\) for the sum over these two kinds of places.
+
+\begin{proposition}[One inequality for all supports]\label{lem:free}
+In \eqref{f:G3} let \(G_g\) include both discriminant
+bounds. Write \(\Delta\) for the level deficit of the
+combined row and \(R_\ell=0\) at integral places.
+With \(q,z\) as in \eqref{f:L1}, for every real
+\(\lambda\) we have
+\begin{equation}
+\begin{aligned}
+ &(\xi_1-p\lambda)x+(\xi_2-p\lambda)y+\zeta t+
+    (c-A-\lambda)d_1+(d-A-\lambda)d_2\\
+ &\qquad+\lambda(q+pz)+\sum'(P_\ell-\lambda R_\ell)\log\ell\\
+ &\hspace{12mm}\le \sum_g r_gG_g+\Delta\log p+
+               \sum_i(e_i C_i(d_1)+f_i C_i(d_2)).
+\end{aligned} \label{f:PS2}
+\end{equation}
+Unless specified take \(\lambda=0\).
+In particular, for nonnegative slopes the presence of a
+nonparallel pole costs at least
+\begin{equation}
+              (\xi_1+\xi_2+\zeta)\log P_\pm , \label{f:N2}
+\end{equation}
+where \(P_\pm\) is the first prime congruent to \(\pm1\bmod p\).
+\end{proposition}
+\begin{proof}
+At \(\lambda=0\) use Proposition~\ref{prop:master} with \(\eta_1=c,\eta_2=d\).
+At order \(pr\) the charge is at most \(r w_i(p)\) for
+every \(r\ge0\). A single pole has no numerator charge on
+the integral side. If \(r_\ell s_\ell>0\), the unique
+entry in the trace test gives the further payment
+\(Z_{g,ab}\min(ar_\ell,bs_\ell)\) at diagonal \((a,b)\).
+This proves the inequality at zero and the
+product bound. Its coefficient of \(\lambda\) vanishes
+by \eqref{f:L1}. All sums use the same marking
+and the same ordered columns. A tabulated real bound with
+\(\alpha_{g,+}(\beta_1+\beta_2)\) removed must have that
+amount restored in \(G_g\).
+\end{proof}
+
+For the centre tests write \(U_e,V_e,J_e\) for the charges of
+orders \(1\) at 1728 and \(1,2\) at 0, obtained by summing the
+chart charges against \(e\), and use \(f\) analogously.
+Require both second-order plane bounds to exceed or equal
+\(U_e+U_f\), the direct third-order bound to cover \(V_e+V_f\)
+and the reverse bound to cover
+\(\max(V_e+J_f,J_e+V_f)\). Each bound here is summed with
+the coefficients \(r_g\). At \(p\) use the formula for \(\delta_p^*\) after
+adding the scalar bounds with weights \(r_g\), or check \eqref{f:TP1} with the same charges to remove it. This
+permits a zero lower entry wherever no other integral refinement
+is taken. For primes strictly below the first possible single
+base one may instead use the alternatives of
+Section~\ref{vfour:marked-planes}, keeping their type common.
+For instance if just one unit charge at the second-order centre
+is possible, subtract \(\max(U_e,U_f)\) from the corresponding
+sum of graph entries, then include the allowed discount.
+A negative entry can be replaced by zero only where the
+preceding unconditional local comparison applies.
+
+At 2 and 3 sum the graph terms on the same alternatives of
+Section~\ref{vfour:smallplaces}. A coefficient previously written
+as the smaller of the two spectral multiplicities and the lower
+graph degree can now be taken to be \(\min(c,d,A_-)\).
+Indeed the proof of the local estimate compares these three
+coefficients of a single nonnegative valuation. All charts on
+one end use that same valuation. The ordinary correction at 2
+has constant \(6(c+d)=12\), and the one at 3 has constant
+\(3(c+d)=6\). For a fixed binary line, first sum the separate
+graph lower bounds for that line, include the weighted
+discounts, and take the stronger of this estimate and its
+unmarked type bound. Minimize over all possible realizations of
+the word only afterwards.
+
+\paragraph{Elimination in \eqref{f:PS2}.}
+With \(\lambda=c-A\) we eliminate the first depth.
+One may also eliminate \(z\) on \([a,b]\) by taking
+\(a\) for \(\lambda\ge0\) and \(b\) otherwise. In particular
+for \(q=-10\)
+\begin{equation}
+ pz=d_1+d_2+10+p(x+y)+\sum_{\ell\in\mathcal M} R_\ell\log\ell
+                       \ \ge\ p(x+y). \label{f:PS3}
+\end{equation}
+For a positive coefficient of \(-R_\ell\) one uses a rounded lower bound on
+\(-R_\ell\log\ell\). Negating a rounded lower bound on
+\(R_\ell\log\ell\) would not suffice. For the corresponding
+negative graph degree term the sum of the two lower integer
+approximations to \(m\log\ell,n\log\ell\) is increased by two
+units before multiplying by the negative coefficient. For
+each actual depth take the endpoint maximum of the sum of
+the convex upper intercepts and the affine terms on its
+interval. If there are two candidate upper functions one
+may select either throughout an interval before doing this.
+% @source stack8.py | Integer numerators of the independent spectral weights
+The auxiliary sums use integer numerators with common
+denominator \(10^7\). The weights impose no restriction
+on the local or real choices.
+
+For a chart valid on \([a,b]\subset[5,200]\) use the
+upper secant \(C(a)-\nu(d-a)\) by the convexity in
+\Sec{4.6} and \S\ref{vfour:spectral}. Interpolate upper
+endpoints, then round \(\nu\) down, allowing either sign.
+From \(200\) use \(C_{120}(200)\) by monotonicity.

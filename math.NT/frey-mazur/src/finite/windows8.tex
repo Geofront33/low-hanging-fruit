@@ -1,0 +1,32 @@
+\subsection{Two operations on a common interval}\label{vfour:windows}
+Suppose several lists of source heights are available in
+\eqref{f:M8} or \eqref{f:M14}. Use only lists covering the entire
+source interval, with the same graph, signs, discriminant
+terms and target interval. On each take the maximum over
+all overlapping pieces and all real markings giving the
+specified word. The least of these maxima is valid since
+each includes the original marking.
+At both signs of \(211\) we add the list
+\[
+ (y,Y,N)=(5.15,1.25,50),\ (5.48,1.25,51),\ (5.81,1.25,51)
+\]
+for graphs one, two and four of \S\ref{vfour:orderedseven} on
+\([27,29]\times[25,27]\) and \([27,29]^2\). Test coverage
+on outward rational enclosures of the periods.
+% @source cart6.py tiling4.py | Second real grid for graphs bh0, bh1, bh3 on cells 199 and 200 in row order starting at zero
+
+We can also combine rows on the same cell \emph{before}
+taking local minima. At a fixed local column (and at two,
+a fixed word), average with nonnegative integer weights
+of total between \(1\) and \(10^5\), rounding down.
+Minimize over columns giving the specified edge.
+Use \S\ref{vfour:prefix} with the two averaged rates,
+refunding each nonnegative prime charge once. Each marked
+place can occur at most once in the original cycle minimum.
+This gives \eqref{f:P7} with the combined allowance,
+so exclusion requires a strict inequality. Here all
+entries are finite, of magnitude below \(10^{13}\), hence
+numerators are below \(10^{18}\) in absolute value. The
+later average with sentinels in \S\ref{vfour:primedual}
+still has total weight at most \(10^4\).
+% @source dual7.py | Column averaging before minimization in Dual7.clear

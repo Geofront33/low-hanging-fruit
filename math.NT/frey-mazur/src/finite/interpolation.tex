@@ -1,0 +1,82 @@
+\subsection{Interpolation between two real periods}\label{vfour:interp}
+
+Write $H=H_g$ as in Section~\ref{vfour:firstmode} and
+keep the same mark throughout.
+Let $U_Y(z,w)$ be its harmonic majorant in $z$ on $\Im z>Y$
+obtained by replacing the zeros as in \eqref{f:M2}, including their
+multiplicities. We use all positive translations and all negative
+translations, with the period $p$. The correction for one zero
+$t=Aw$, taken without reducing the first coordinate, is
+\[
+  B_Y(z,t)=\log\left|\frac{z-\bar t-2iY}{z-t}\right|
+\]
+when $\Im t>Y$, and zero otherwise. Summing this kernel over the
+translates by $p$ gives the disk kernel by the sine product.
+In particular all corrections are nonnegative.
+
+\begin{proposition}
+Take $0<a<b$, $w_a=x+ia$, $w_b=x+ib$, $w_*=x+i\sqrt{ab}$
+and $d=\tfrac12\log(b/a)$. Let $B$ be the hyperbolic disk of
+radius $R>d$ about $w_*$. Suppose $H(z,w)\le M$ throughout $B$
+and $\Im z\ge Y\exp(R+d)$. With
+\[
+ q=\frac{\tanh(d/2)}{\tanh(R/2)},\qquad c=\frac{1-q^2}{1+q^2},
+\]
+one has for every $a\le y\le b$
+\begin{equation}
+ H(z,x+iy)\le M-c\max\{0,M-\max(U_Y(z,w_a),U_Y(z,w_b))\}.
+ \label{f:M8}
+\end{equation}
+One may subtract on the right the Green corrections in $B$ for
+any subcollection of the zeros in $w$.
+\end{proposition}
+
+\begin{proof}
+Let $J$ be the harmonic function on $B$ obtained by adding all
+its Green corrections to $H(z,\cdot)$. It is at most $M$. The
+same statement follows by a limit if some zeros are on the circle.
+At either endpoint $w_j$, $j=a,b$, every zero $A^{-1}z$ has
+correction at most
+\[
+ G_{B(w_j,R+d)}(w_j,A^{-1}z)
+ =G_{B(z,R+d)}(z,Aw_j)\le B_Y(z,Aw_j).
+\]
+Here corrections outside a domain are extended by zero. The first
+comparison uses disk inclusion, the equality uses that $A$ acts by
+a hyperbolic isometry and the centered kernel depends only on
+distance, and the last comparison uses $B(z,R+d)\subset\{\Im>Y\}$.
+Cancel singular terms by a limit at a coincident zero. Thus
+$J(w_j)\le U_Y(z,w_j)$. In this comparison one must keep the
+unreduced matrices, even when several of the graph branches give
+the same point.
+
+The coordinate
+$(w-w_*)/((w-\bar w_*)\tanh(R/2))$ maps the disk to the unit
+disk and the two endpoints to $-q,q$. Let $P_s$ denote its
+Poisson kernel at the real coordinate $s$. For $-q\le t\le q$
+choose $A_-,A_+\ge0$ so that
+$A_-P_{-q}+A_+P_q=P_t$ at both boundary points $1,-1$.
+Such coefficients exist since the ratios of the two endpoint
+values are increasing in the real coordinate. Their sum is
+\[
+ A_-+A_+=\frac{1+t^2}{1-t^2}\frac{1-q^2}{1+q^2}\ge c .
+\]
+On the whole circle the same combination is bounded above by $P_t$.
+Indeed, for $s=\pm q$ the function
+$(1-2tu+t^2)/(1-2su+s^2)$ is convex in $-1\le u\le1$,
+since the sign of the second derivative is that of
+$s(s-t)(1-st)$. Use $u=\cos\theta$ and divide by $P_t$.
+Integrating against the positive boundary measure of $M-J$ now
+gives \eqref{f:M8} and the extra Green corrections.
+\end{proof}
+
+For rational knots $a,b$ and a lower bound $v$ for the
+first height we can take $\exp(R)=v/(Y\exp d)$ whenever
+$v>Y b/a$. The least height in the second disk is then $bY/v$.
+If $M_{\rm circ}$ bounds $H$ for all marks when both arguments have
+imaginary parts at least $.866$, one may take
+$M=M_{\rm circ}+12\alpha\max(0,\log(v/(bY)))$ for $v\ge.866$.
+To see this, transform a point of smaller height $y$ to the
+standard domain. The bottom left entry of the matrix is nonzero,
+so the automorphy factor has modulus at least $y$. This increase
+is needed only for the second point.
